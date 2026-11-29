@@ -73,6 +73,14 @@ if kind=='cpost':  # スマホの投稿画面(CAPS公式)。左のふちが斜�
     d.text((L,84),'〇〇大生の1日に',font=B(21),fill=0); d.text((L,112),'密着してみた',font=B(21),fill=0)
     d.text((L,152),'書き出し完了',font=R(16),fill=0)
     d.rounded_rectangle([W-150,H-80,W-18,H-30],radius=12,fill=40); d.text((W-132,H-72),'投稿する',font=B(22),fill=255)
+if kind=='cvideo':  # 動画の再生画面(再生数とコメント)。下は指で隠れるので、コメントは上に詰める
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=26
+    d.ellipse([L,10,L+26,36],outline=0,width=2); d.text((L+34,12),'CAPS 公式',font=B(16),fill=0); d.line([0,44,W,44],fill=0,width=2)
+    d.rectangle([L,54,W-L,128],outline=0,width=2); d.polygon([(W//2-11,76),(W//2-11,106),(W//2+15,91)],fill=0)
+    d.text((L,134),'〇〇大生の1日に密着してみた',font=B(12),fill=0)
+    d.text((L,154),'再生数  2.4万回',font=B(17),fill=0); d.line([L,180,W-L,180],fill=0,width=1)
+    for i,t in enumerate(['大学生活、楽しみになった','次は理系の人も見たい','出てみたい!']):
+        y=188+i*26; d.ellipse([L,y,L+18,y+18],outline=0,width=2); d.text((L+26,y),t,font=R(13),fill=0)
 dst=(np.c_[np.float32([tl,tr,br,bl]),np.ones(4)]@A.T).astype(np.float32)
 Mx=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),dst)
 w=cv2.warpPerspective(np.array(s),Mx,(W0,H0),flags=cv2.INTER_AREA,borderValue=255)
