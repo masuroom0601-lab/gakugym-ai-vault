@@ -62,3 +62,4 @@ GAMMA=0.6 BLACK=60 $F ep06_p22_raw.png ep06_p22_final.png 'think|430|620|全員�
 GAMMA=0.6 BLACK=60 $F ep06_p23_raw.png ep06_p23_final.png 'think|560|470|大丈夫。イヅルくんは、CAPSでたくさんのものを作ってきた。そのひとつひとつに、ちゃんと理由があったこと——私、全部知ってるから|17|10' 'think|110|1215|……いつも通りでいい。CAPSでやってきたことを、そのまま話そう|18|9' >/dev/null && put 6 23 ep06_p23_final.png
 GAMMA=0.6 BLACK=60 $F ep06_p24_raw.png ep06_p24_final.png 'oval|250|235|ありがとうございました。では——次は、CAPSのイヅルさん。お願いします' >/dev/null && put 6 24 ep06_p24_final.png
 echo "GPTのページ 文字を入れ直し済み"
+GAMMA=0.6 BLACK=60 $F ep07_p01_raw.png ep07_p01_final.png 'box|40|30|面談室|18|8' 'oval|330|205|イヅルさん。学生時代に力を入れたことを、教えてください|16|11' 'oval|225|1170|はい。私は、学生団体CAPSで、新入生に大学生活に役立つ情報を届ける活動に力を入れました|17|16' >/dev/null && put 7 01 ep07_p01_final.png
