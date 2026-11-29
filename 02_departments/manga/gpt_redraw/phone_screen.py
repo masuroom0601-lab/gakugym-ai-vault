@@ -8,7 +8,7 @@ rawp,outp=sys.argv[1],sys.argv[2]; x0,y0,x1,y1=map(int,sys.argv[3:7]); kind=sys.
 raw=np.array(Image.open(rawp).convert('L').resize((1024,1536)))
 pg=np.array(Image.open(outp).convert('L')); H0,W0=pg.shape
 k=889/1024; A=np.float32([[k,0,56],[0,k,40]])
-b=(raw[y0:y1,x0:x1]>232).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(b,4)
+b=(raw[y0:y1,x0:x1]>int(__import__('os').environ.get('THR',232))).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(b,4)
 i=1+np.argmax(st[1:,4]); m=np.zeros(raw.shape,np.uint8); m[y0:y1,x0:x1]=(l==i)*255
 m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))
 cnt,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
@@ -60,6 +60,19 @@ if kind=='count':  # フェスの来場者数(タブレットの画面)
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
     d.rectangle([0,0,W,30],fill=40); d.text((34,6),'来場者数',font=B(13),fill=255)
     d.text((W//2-70,H//2-14),'123',font=B(70),fill=0); d.text((W//2+50,H-44),'人',font=B(26),fill=0)
+if kind=='cedit':  # 動画編集ソフトの画面(ノートパソコン。横長)
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.rectangle([0,0,W,26],fill=40); d.text((10,4),'動画編集',font=B(15),fill=255)
+    pw=int(W*0.62); d.rectangle([12,36,pw,H-62],outline=0,width=2); d.polygon([(pw//2-14,(H-24)//2-16),(pw//2-14,(H-24)//2+16),(pw//2+16,(H-24)//2)],fill=0)
+    d.text((pw+16,40),'〇〇大生の1日に',font=R(13),fill=0); d.text((pw+16,58),'密着してみた',font=R(13),fill=0)
+    d.rectangle([pw+16,96,W-12,122],fill=40); d.text((pw+22,100),'書き出し完了',font=B(14),fill=255)
+    for k in range(3): d.rectangle([12+k*int(pw*0.34),H-48,12+k*int(pw*0.34)+int(pw*0.3),H-18],outline=0,width=2)
+if kind=='cpost':  # スマホの投稿画面(CAPS公式)。左のふちが斜めに切れるので、左を広くあける
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=44
+    d.ellipse([L,14,L+34,48],outline=0,width=2); d.text((L+42,18),'CAPS 公式',font=B(20),fill=0); d.line([0,62,W,62],fill=0,width=2)
+    d.text((L,84),'〇〇大生の1日に',font=B(21),fill=0); d.text((L,112),'密着してみた',font=B(21),fill=0)
+    d.text((L,152),'書き出し完了',font=R(16),fill=0)
+    d.rounded_rectangle([W-150,H-80,W-18,H-30],radius=12,fill=40); d.text((W-132,H-72),'投稿する',font=B(22),fill=255)
 dst=(np.c_[np.float32([tl,tr,br,bl]),np.ones(4)]@A.T).astype(np.float32)
 Mx=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),dst)
 w=cv2.warpPerspective(np.array(s),Mx,(W0,H0),flags=cv2.INTER_AREA,borderValue=255)
