@@ -54,4 +54,5 @@ GAMMA=0.6 BLACK=60 $F ep06_p14_raw.webp ep06_p14_final.png 'oval|410|160|俺た�
 GAMMA=0.6 BLACK=60 $F ep06_p15_raw.webp ep06_p15_final.png 'sfx|500|345|ギュッ|56|4' 'balloon|115|1385|——受けます。その勝負|20|8' >/dev/null && put 6 15 ep06_p15_final.png
 GAMMA=0.6 BLACK=60 $F ep06_p16_raw.webp ep06_p16_final.png 'box|450|45|勇者サークルとCAPS——二つのサークルが、激突する|24|13' >/dev/null && put 6 16 ep06_p16_final.png
 FINE=1 FINET=40 FINEDARK=110 GAMMA=0.6 BLACK=60 $F ep06_p17_raw.png ep06_p17_final.png 'box|950|22|面談室|18|8' 'box|250|105|企業の人事|15|8' 'box|748|60|キャリアセンター職員|15|10' 'box|395|1062|勇者サークル対イヅル——モギメン、開始|18|10' >/dev/null && put 6 17 ep06_p17_final.png
+GAMMA=0.6 BLACK=60 $F ep06_p18_raw.png ep06_p18_final.png 'oval|395|265|始める前に一つ。本来、面接はスーツが望ましいですが、今回は模擬面接のため、服装の規定はなしとします|15|12' 'oval|130|265|では、学生時代に力を入れたこと——いわゆるガクチカを、お一人ずつ教えてください。勇者サークルのみなさんから、お願いします|15|14' 'balloon|820|760|はい! 私は勇者サークルの部長として、メンバーをまとめました!|20|11' 'balloon|250|1330|なるほど|22|4' >/dev/null && put 6 18 ep06_p18_final.png
 echo "GPTのページ 文字を入れ直し済み"
