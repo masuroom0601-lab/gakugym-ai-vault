@@ -74,3 +74,4 @@ GAMMA=0.6 BLACK=60 $F ep07_p09_raw.png ep07_p09_final.png 'oval|235|285|ふざ�
 GAMMA=0.6 BLACK=60 $F ep07_p10_raw.webp ep07_p10_final.png 'oval|250|240|“何をやったか”は、誰でも言えます。“なぜ、どうやって”を語れるのは、本当に自分でやった人だけです|16|13' 'balloon|810|870|……っ!|24|4' >/dev/null && put 7 10 ep07_p10_final.png
 GAMMA=0.6 BLACK=60 $F ep07_p11_raw.webp ep07_p11_final.png 'box|940|50|夕方 キャリアセンターの前|18|14' 'balloon|250|790|——待って|26|5' >/dev/null && put 7 11 ep07_p11_final.png
 GAMMA=0.6 BLACK=60 $F ep07_p12_raw.webp ep07_p12_final.png 'oval|265|215|約束したはずよ。負けたら、今度こそちゃんと謝るって|17|10' 'balloon|800|690|う……|24|3' 'oval|850|1390|口先だけじゃなくて。イヅルくんの目を見て、ちゃんと謝って|15|9' >/dev/null && put 7 12 ep07_p12_final.png
+GAMMA=0.6 BLACK=60 $F ep07_p13_raw.webp ep07_p13_final.png 'balloon|880|870|……ごめん、なさい|17|8' 'balloon|520|880|……申し訳、ありませんでした|16|8' 'balloon|170|870|……すまなかった|17|8' >/dev/null && put 7 13 ep07_p13_final.png
