@@ -55,7 +55,7 @@ if kind=='apply':  # 理科実験教室の申し込み一覧(ノートPCの画�
     for i,(nm,st) in enumerate([('申し込み 1','受付済'),('申し込み 2','受付済'),('……',''),('申し込み 19','受付済')]):
         y=y0+i*step-2; d.text((14,y),nm,font=R(13),fill=0); d.text((W-70,y),st,font=R(13),fill=0)
     d.rectangle([8,H-50,W-8,H-6],outline=0,width=2)
-    d.text((16,H-44),'申し込み',font=B(14),fill=0); d.text((16,H-28),'目標 30人',font=R(12),fill=0); d.text((110,H-52),'19人',font=B(32),fill=0)
+    d.text((14,H-46),'申し込み',font=B(13),fill=0); d.text((14,H-26),'目標30人',font=R(12),fill=0); d.text((110,H-52),'19人',font=B(32),fill=0)
 dst=(np.c_[np.float32([tl,tr,br,bl]),np.ones(4)]@A.T).astype(np.float32)
 Mx=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),dst)
 w=cv2.warpPerspective(np.array(s),Mx,(W0,H0),flags=cv2.INTER_AREA,borderValue=255)
