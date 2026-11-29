@@ -72,3 +72,4 @@ GAMMA=0.6 BLACK=60 $F ep07_p07_raw.png ep07_p07_final.png 'oval|250|205|学ん�
 GAMMA=0.6 BLACK=60 $F ep07_p08_raw.png ep07_p08_final.png 'balloon|490|165|では、結果をお伝えします|18|6' 'oval|845|1140|このモギメン——イヅルさんの、勝利です|19|12' >/dev/null && put 7 08 ep07_p08_final.png
 GAMMA=0.6 BLACK=60 $F ep07_p09_raw.png ep07_p09_final.png 'oval|235|285|ふざけんな! 俺は部長として、メンバーをまとめてきたんだぞ! 実績なら、こっちのほうが上だろ!|19|11' 'oval|790|800|面接で見ているのは、実績の大きさではありません|18|13' 'oval|300|1200|その実績を、あなた自身が、どう考えて、どう動いて作ったのか。それを語れる経験こそが、本当のガクチカです|15|11' >/dev/null && put 7 09 ep07_p09_final.png
 GAMMA=0.6 BLACK=60 $F ep07_p10_raw.webp ep07_p10_final.png 'oval|250|240|“何をやったか”は、誰でも言えます。“なぜ、どうやって”を語れるのは、本当に自分でやった人だけです|16|13' 'balloon|810|870|……っ!|24|4' >/dev/null && put 7 10 ep07_p10_final.png
+GAMMA=0.6 BLACK=60 $F ep07_p11_raw.webp ep07_p11_final.png 'box|940|50|夕方 キャリアセンターの前|18|14' 'balloon|250|790|——待って|26|5' >/dev/null && put 7 11 ep07_p11_final.png
