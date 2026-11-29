@@ -52,4 +52,5 @@ GAMMA=0.6 BLACK=60 $F ep06_p12_raw.webp ep06_p12_final.png 'balloon|110|240|…�
 GAMMA=0.6 BLACK=60 $F ep06_p13_raw.webp ep06_p13_final.png 'oval|190|130|……許さない、だと? 上等だ|19|7' 'balloon|130|590|ここはキャリアセンターの目の前だ|18|11' 'oval|860|930|勇者サークルとCAPS、どっちのガクチカが本物か——モギメンで決着をつけようぜ|16|11' 'balloon|170|1320|モギメン……模擬面接、ですか|19|8' >/dev/null && put 6 13 ep06_p13_final.png
 GAMMA=0.6 BLACK=60 $F ep06_p14_raw.webp ep06_p14_final.png 'oval|410|160|俺たちが勝ったら、お前は勇者サークルに戻る。お前が勝ったら、二度とお前には関わらねえ|15|8' 'balloon|965|600|それと——負けたら、今度こそちゃんと謝って|15|11' 'balloon|465|570|……いいだろう。負けるわけがねえ|15|9' 'think|790|1120|(面接なんて、まだ一度も受けたことがない。相手は、先輩4人だ……)|17|10' >/dev/null && put 6 14 ep06_p14_final.png
 GAMMA=0.6 BLACK=60 $F ep06_p15_raw.webp ep06_p15_final.png 'sfx|500|345|ギュッ|56|4' 'balloon|115|1385|——受けます。その勝負|20|8' >/dev/null && put 6 15 ep06_p15_final.png
+GAMMA=0.6 BLACK=60 $F ep06_p16_raw.webp ep06_p16_final.png 'box|450|45|勇者サークルとCAPS——二つのサークルが、激突する|24|13' >/dev/null && put 6 16 ep06_p16_final.png
 echo "GPTのページ 文字を入れ直し済み"
