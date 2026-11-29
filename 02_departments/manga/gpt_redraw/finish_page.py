@@ -54,7 +54,7 @@ for it in items:
             # 心の声: 丸い(だ円の)吹き出し+しっぽの小さな丸2つ
             import math
             cx, cy = x + (w + pad * 2) / 2, y + (h + pad * 2) / 2
-            rw, rh = (w / 2 + fs * 0.7) * 1.18, (h / 2 + fs * 0.7) * 1.18
+            rw, rh = (w / 2 + fs * 0.6) * 1.38, (h / 2 + fs * 0.6) * 1.38
             per_len = math.pi * (3 * (rw + rh) - math.sqrt((3 * rw + rh) * (rw + 3 * rh)))
             n = max(10, int(per_len / (fs * 1.5))); br = fs * 0.85
             d.ellipse([cx - rw, cy - rh, cx + rw, cy + rh], fill=255, outline=0, width=3)  # 本体は、ふつうの丸(だ円)
