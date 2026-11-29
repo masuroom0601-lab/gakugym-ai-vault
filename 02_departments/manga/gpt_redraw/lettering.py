@@ -11,7 +11,8 @@ import glob
 cands = ['/usr/share/fonts/opentype/inter/Inter-Black.otf', '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'] + glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)
 FONT = cands[0] if cands else FONT
 import os
-if os.environ.get('MARKER'): FONT = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'  # マーカーで書いた感じ(ふちなし・細め)
+if os.environ.get('FONTFILE'): FONT = os.environ['FONTFILE']
+elif os.environ.get('MARKER'): FONT = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'  # マーカーで書いた感じ(ふちなし・細め)
 im = Image.open(page).convert('L'); W, H = im.size
 lay = Image.new('L', (W + 400, H + 400), 0)      # 文字の黒
 halo = Image.new('L', (W + 400, H + 400), 0)     # ふち(白)
@@ -27,14 +28,15 @@ for line in text.split('|'):
         g = g.rotate(random.uniform(-9, 9), expand=True, resample=Image.BICUBIC)
         dy = int(random.uniform(-0.12, 0.12) * fs) + (int(fs * 0.12) if k % 2 else 0)
         lay.paste(255, (x + off - 20, y + dy + off - 20), g)
-        x += int((bb[2] - bb[0]) * 1.02) + int(fs * 0.04)
+        x += (int(s * 0.98) if ord(ch) > 0x2E80 else int((bb[2] - bb[0]) * 1.02) + int(fs * 0.04))
     y += int(fs * 1.12)
 # 全体を少し傾ける
 cx, cy = x0 + off + 100, y0 + off + fs
 lay = lay.rotate(tilt, center=(cx, cy), resample=Image.BICUBIC)
 halo = lay.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(1.2))
 halo = halo.point(lambda v: 255 if v > 60 else 0)
-lay = lay.point(lambda v: 255 if v > 110 else 0)
+if os.environ.get('THICK') and int(os.environ['THICK']) > 1: lay = lay.filter(ImageFilter.MaxFilter(int(os.environ['THICK'])))
+lay = lay.point(lambda v: 255 if v > (40 if os.environ.get('THICK') else 110) else 0)
 lay = lay.crop((off, off, off + W, off + H)); halo = halo.crop((off, off, off + W, off + H))
 if not os.environ.get('MARKER'): im.paste(255, (0, 0), halo)
 im.paste(0, (0, 0), lay)
