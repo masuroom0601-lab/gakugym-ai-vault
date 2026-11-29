@@ -78,3 +78,4 @@ GAMMA=0.6 BLACK=60 $F ep07_p13_raw.webp ep07_p13_final.png 'balloon|880|870|…�
 GAMMA=0.6 BLACK=60 $F ep07_p14_raw.webp ep07_p14_final.png 'balloon|250|705|ほら、アナタも|22|7' 'balloon|700|1030|……悪かったな|20|7' 'balloon|240|1360|……はい|22|4' >/dev/null && put 7 14 ep07_p14_final.png
 GAMMA=0.6 BLACK=60 $F ep07_p15_raw.webp ep07_p15_final.png 'balloon|180|250|一つ、お前に提案がある|20|8' 'oval|790|665|勇者サークルに戻ってこい。部長の座を、お前に譲ってやる|15|10' >/dev/null && put 7 15 ep07_p15_final.png
 GAMMA=0.6 BLACK=60 $F ep07_p16_raw.webp ep07_p16_final.png 'oval|690|165|ちょっとシロさん!? 本気ですか?|16|9' 'balloon|220|440|ああ、本気だ|20|6' 'think|805|735|コイツにリーダー経験なんてないはずだ。すぐにボロが出るに決まっている|12|11' 'think|335|755|みんなの前で、その弱みを、たっぷり晒し上げてやる|12|8' 'think|155|755|ついでに、あいつの投稿技術も、全部盗んでやる|12|7' 'oval|240|1340|なあ、どうだ? 悪い話じゃないだろ?|17|7' >/dev/null && put 7 16 ep07_p16_final.png
+GAMMA=0.6 BLACK=60 $F ep07_p17_raw.webp ep07_p17_final.png 'oval|200|1250|せっかくですが、お断りします|19|8' >/dev/null && put 7 17 ep07_p17_final.png
