@@ -53,4 +53,5 @@ GAMMA=0.6 BLACK=60 $F ep06_p13_raw.webp ep06_p13_final.png 'oval|190|130|……�
 GAMMA=0.6 BLACK=60 $F ep06_p14_raw.webp ep06_p14_final.png 'oval|410|160|俺たちが勝ったら、お前は勇者サークルに戻る。お前が勝ったら、二度とお前には関わらねえ|15|8' 'balloon|965|600|それと——負けたら、今度こそちゃんと謝って|15|11' 'balloon|465|570|……いいだろう。負けるわけがねえ|15|9' 'think|790|1120|(面接なんて、まだ一度も受けたことがない。相手は、先輩4人だ……)|17|10' >/dev/null && put 6 14 ep06_p14_final.png
 GAMMA=0.6 BLACK=60 $F ep06_p15_raw.webp ep06_p15_final.png 'sfx|500|345|ギュッ|56|4' 'balloon|115|1385|——受けます。その勝負|20|8' >/dev/null && put 6 15 ep06_p15_final.png
 GAMMA=0.6 BLACK=60 $F ep06_p16_raw.webp ep06_p16_final.png 'box|450|45|勇者サークルとCAPS——二つのサークルが、激突する|24|13' >/dev/null && put 6 16 ep06_p16_final.png
+GAMMA=0.6 BLACK=60 $F ep06_p17_raw.png ep06_p17_final.png 'box|950|25|キャリアセンター|16|8' 'oval|265|235|模擬面接、頼みたいんですけど。こいつと、俺たちと、どっちが上か決めたいんでね|17|9' 'oval|700|745|おや、面白そうな話ですね。キャリアセンターとの打ち合わせで来ていた、企業の人事の者です。せっかくですから、私も面接官をやりましょう|15|13' 'balloon|265|1290|では、面談室を使いましょうか。本番の面接だと思って、真剣に臨んでくださいね|17|13' >/dev/null && put 6 17 ep06_p17_final.png
 echo "GPTのページ 文字を入れ直し済み"
