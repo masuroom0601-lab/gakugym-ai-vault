@@ -76,3 +76,4 @@ GAMMA=0.6 BLACK=60 $F ep07_p11_raw.webp ep07_p11_final.png 'box|940|50|夕方 �
 GAMMA=0.6 BLACK=60 $F ep07_p12_raw.webp ep07_p12_final.png 'oval|265|215|約束したはずよ。負けたら、今度こそちゃんと謝るって|17|10' 'balloon|800|690|う……|24|3' 'oval|850|1390|口先だけじゃなくて。イヅルくんの目を見て、ちゃんと謝って|15|9' >/dev/null && put 7 12 ep07_p12_final.png
 GAMMA=0.6 BLACK=60 $F ep07_p13_raw.webp ep07_p13_final.png 'balloon|880|870|……ごめん、なさい|17|8' 'balloon|520|880|……申し訳、ありませんでした|16|8' 'balloon|170|870|……すまなかった|17|8' >/dev/null && put 7 13 ep07_p13_final.png
 GAMMA=0.6 BLACK=60 $F ep07_p14_raw.webp ep07_p14_final.png 'balloon|250|705|ほら、アナタも|22|7' 'balloon|700|1030|……悪かったな|20|7' 'balloon|240|1360|……はい|22|4' >/dev/null && put 7 14 ep07_p14_final.png
+GAMMA=0.6 BLACK=60 $F ep07_p15_raw.webp ep07_p15_final.png 'balloon|180|250|一つ、お前に提案がある|20|8' 'oval|790|1140|勇者サークルに戻ってこい。部長の座を、お前に譲ってやる|18|10' >/dev/null && put 7 15 ep07_p15_final.png
