@@ -51,19 +51,16 @@ for it in items:
     else:
         pad = 14
         if kind == 'think':
-            # 心の声: 雲形の吹き出し(文字を囲むだ円のふちに、小さな丸いふくらみを並べる)
+            # 心の声: 丸い(だ円の)吹き出し+しっぽの小さな丸2つ
             import math
             cx, cy = x + (w + pad * 2) / 2, y + (h + pad * 2) / 2
             rw, rh = (w / 2 + fs * 0.7) * 1.18, (h / 2 + fs * 0.7) * 1.18
             per_len = math.pi * (3 * (rw + rh) - math.sqrt((3 * rw + rh) * (rw + 3 * rh)))
             n = max(10, int(per_len / (fs * 1.5))); br = fs * 0.85
-            pts = [(cx + rw * math.cos(2 * math.pi * i / n), cy + rh * math.sin(2 * math.pi * i / n)) for i in range(n)]
-            for (px, py) in pts: d.ellipse([px - br, py - br, px + br, py + br], fill=0)
-            for (px, py) in pts: d.ellipse([px - br + 3, py - br + 3, px + br - 3, py + br - 3], fill=255)
-            d.ellipse([cx - rw, cy - rh, cx + rw, cy + rh], fill=255)
+            d.ellipse([cx - rw, cy - rh, cx + rw, cy + rh], fill=255, outline=0, width=3)  # 本体は、ふつうの丸(だ円)
             # しっぽ(小さな丸が2つ、下のほうへ)
             for k, rr in ((1, fs * 0.45), (2, fs * 0.28)):
-                tx, ty = cx - rw * 0.25 - k * fs * 0.55, cy + rh + br * 0.9 + k * fs * 0.8
+                tx, ty = cx - rw * 0.25 - k * fs * 0.55, cy + rh + k * fs * 0.8
                 d.ellipse([tx - rr, ty - rr, tx + rr, ty + rr], fill=255, outline=0, width=3)
         else: d.rectangle([x, y, x + w + pad * 2, y + h + pad * 2], fill=255, outline=0, width=3)
         pc.draw_vtext(d, cols, x + w + pad, y + pad, f); print(kind, int(x), int(y), int(x + w + pad * 2), int(y + h + pad * 2))
