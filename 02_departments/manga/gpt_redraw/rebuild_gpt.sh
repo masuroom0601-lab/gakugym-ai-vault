@@ -63,3 +63,4 @@ GAMMA=0.6 BLACK=60 $F ep06_p23_raw.png ep06_p23_final.png 'think|560|470|大丈�
 GAMMA=0.6 BLACK=60 $F ep06_p24_raw.png ep06_p24_final.png 'oval|250|235|ありがとうございました。では——次は、CAPSのイヅルさん。お願いします' >/dev/null && put 6 24 ep06_p24_final.png
 echo "GPTのページ 文字を入れ直し済み"
 GAMMA=0.6 BLACK=60 $F ep07_p01_raw.png ep07_p01_final.png 'box|40|30|面談室|18|8' 'oval|330|205|イヅルさん。学生時代に力を入れたことを、教えてください|16|11' 'oval|225|1170|はい。私は、学生団体CAPSで、新入生向けの情報発信に加えて、小学生への教育支援や、イベントの開催にも取り組みました|16|16' >/dev/null && put 7 01 ep07_p01_final.png
+GAMMA=0.6 BLACK=60 $F ep07_p02_raw.png ep07_p02_final.png 'oval|565|285|最初に取り組んだのは、情報発信です。課題は、新入生に、CAPSが知られていないことでした|14|10' 'oval|700|860|対象は、1年生に絞りました。私自身が、1年生のとき、履修登録でとても苦労したからです|17|11' >/dev/null && python3 phone_screen.py ep07_p02_raw.png ep07_p02_final.png 640 20 930 545 caps && put 7 02 ep07_p02_final.png
