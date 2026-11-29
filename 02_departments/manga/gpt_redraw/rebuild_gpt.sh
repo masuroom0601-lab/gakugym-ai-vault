@@ -48,4 +48,5 @@ GAMMA=0.6 BLACK=55 $F ep06_p08_raw.webp ep06_p08_final.png 'oval|140|210|イヅ�
 GAMMA=0.6 BLACK=60 $F ep06_p09_raw.webp ep06_p09_final.png 'balloon|110|200|謝罪なら、さっきしただろ|20|13' 'balloon|830|720|謝罪って言わないわよ|20|14' 'balloon|425|1080|さすがに、不愉快ですね|17|11' 'oval|590|1340|……俺たちは、間違ったことはしていない|16|10' >/dev/null && put 6 09 ep06_p09_final.png
 GAMMA=0.6 BLACK=60 $F ep06_p10_raw.webp ep06_p10_final.png 'balloon|150|230|……謝れ、だと?|22|10' 'oval|840|590|この俺が、こんな無能に頭を下げるだと!? ふざけんな!!|20|9' >/dev/null && put 6 10 ep06_p10_final.png
 GAMMA=0.6 BLACK=60 $F ep06_p11_raw.webp ep06_p11_final.png 'oval|505|150|だいたい、CAPSなんて、四六時中SNSに嚙り付いている承認欲求お化けの寄せ集めだろ|14|11' 'oval|830|700|ドパガキサークルで、ガクチカごっこか? 笑わせんなよ|18|9' 'balloon|200|1240|あははっ、ドパガキサークル!|20|8' >/dev/null && put 6 11 ep06_p11_final.png
+GAMMA=0.6 BLACK=60 $F ep06_p12_raw.webp ep06_p12_final.png 'balloon|110|240|……取り消せよ。その言葉|20|12' 'balloon|130|550|あ?|24|4' 'oval|135|900|CAPSのみんなは、俺の大切な仲間だ。馬鹿にするのは、許さない|16|11' >/dev/null && put 6 12 ep06_p12_final.png
 echo "GPTのページ 文字を入れ直し済み"
