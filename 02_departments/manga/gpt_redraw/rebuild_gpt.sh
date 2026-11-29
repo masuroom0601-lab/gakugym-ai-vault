@@ -44,5 +44,5 @@ GAMMA=0.6 BLACK=55 $F ep06_p03_raw.webp ep06_p03_final.png 'oval|200|230|元気�
 GAMMA=0.6 BLACK=55 $F ep06_p04_raw.webp ep06_p04_final.png 'oval|180|200|俺たちも、反省してるんだよ|22|9' 'oval|130|590|お前がいかに『役に立たなかった』とはいえ、もう少し言い方があったかもなって|14|12' 'oval|780|960|そうそう。あたしたち、大人だからさ〜|20|7' >/dev/null && put 6 04 ep06_p04_final.png
 GAMMA=0.6 BLACK=55 $F ep06_p06_raw.webp ep06_p06_final.png 'box|955|335|あの日|22|8' 'oval|840|500|アイデアや雑用だけで、ちっとも戦えないじゃん|18|8' 'oval|935|800|……提案数は多い。採用数はゼロだ|16|8' 'balloon|420|790|イヅル、お前はクビだ|18|6' 'think|780|1080|さんざん、足を引っ張ってるって笑ったくせに……今さら……|20|9' >/dev/null && put 6 06 ep06_p06_final.png
 GAMMA=0.6 BLACK=55 $F ep06_p07_raw.webp ep06_p07_final.png 'oval|930|330|……ねえ。さっきのって、謝ってるつもり?|19|7' 'balloon|190|760|は? 誰、この子|22|5' 'oval|870|1150|……ああ、CAPSの子か。イヅル、お前、こんな子に面倒見てもらってんのか|17|9' >/dev/null && put 6 07 ep06_p07_final.png
-GAMMA=0.6 BLACK=55 $F ep06_p08_raw.webp ep06_p08_final.png 'oval|880|130|イヅルくんのアイデアを笑って、手柄だけ取って、勝手に追い出したんでしょ|14|8' 'balloon|110|770|それで今さら頼みごと? だったら、まずちゃんと謝って|14|12' 'oval|930|1190|頼みごとをするなら、それなりの態度があるんじゃないの?|14|9' >/dev/null && put 6 08 ep06_p08_final.png
+GAMMA=0.6 BLACK=55 $F ep06_p08_raw.webp ep06_p08_final.png 'oval|140|210|イヅルくんのアイデアを笑って、手柄だけ取って、勝手に追い出したんでしょ|15|9' 'balloon|110|770|それで今さら頼みごと? だったら、まずちゃんと謝って|14|12' 'oval|870|1190|頼みごとをするなら、それなりの態度があるんじゃないの?|14|9' >/dev/null && put 6 08 ep06_p08_final.png
 echo "GPTのページ 文字を入れ直し済み"
