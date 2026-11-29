@@ -58,10 +58,19 @@ for it in items:
             per_len = math.pi * (3 * (rw + rh) - math.sqrt((3 * rw + rh) * (rw + 3 * rh)))
             n = max(10, int(per_len / (fs * 1.5))); br = fs * 0.85
             d.ellipse([cx - rw, cy - rh, cx + rw, cy + rh], fill=255, outline=0, width=3)  # 本体は、ふつうの丸(だ円)
-            # しっぽ(小さな丸が2つ、下のほうへ)
-            for k, rr in ((1, fs * 0.45), (2, fs * 0.28)):
-                tx, ty = cx - rw * 0.25 - k * fs * 0.55, cy + rh + k * fs * 0.8
-                d.ellipse([tx - rr, ty - rr, tx + rr, ty + rr], fill=255, outline=0, width=3)
+            # しっぽ(小さな丸が2つ)。話し手の座標(tx,ty)が指定されたら、その方向へ。なければ下へ
+            if len(p) > 7 and float(p[6]) < 0:
+                pass  # しっぽなし(となりの吹き出しと重なるとき)
+            elif len(p) > 7:
+                tgx, tgy = float(p[6]), float(p[7]); vx, vy = tgx - cx, tgy - cy; L = math.hypot(vx, vy) or 1; ux, uy = vx / L, vy / L
+                t = 1.0 / math.sqrt((ux / rw) ** 2 + (uy / rh) ** 2)  # 中心から、だ円のふちまでの距離
+                for k, rr in ((0.3, fs * 0.7), (0.68, fs * 0.45)):
+                    dist = t + fs * 0.5 + (L - t - fs * 0.5) * k; tx, ty = cx + ux * dist, cy + uy * dist
+                    d.ellipse([tx - rr, ty - rr, tx + rr, ty + rr], fill=255, outline=0, width=3)
+            else:
+                for k, rr in ((1, fs * 0.45), (2, fs * 0.28)):
+                    tx, ty = cx - rw * 0.25 - k * fs * 0.55, cy + rh + k * fs * 0.8
+                    d.ellipse([tx - rr, ty - rr, tx + rr, ty + rr], fill=255, outline=0, width=3)
         else: d.rectangle([x, y, x + w + pad * 2, y + h + pad * 2], fill=255, outline=0, width=3)
         pc.draw_vtext(d, cols, x + w + pad, y + pad, f); print(kind, int(x), int(y), int(x + w + pad * 2), int(y + h + pad * 2))
 # 今の原稿と同じく、まわりに白い余白(約40px)を残す
