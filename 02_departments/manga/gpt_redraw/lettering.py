@@ -22,6 +22,12 @@ for line in text.split('|'):
     x = x0
     for k, ch in enumerate(line):
         if ch == ' ': x += int(fs * 0.35); continue
+        if os.environ.get('UNIFORM'):   # 文字の大きさ・行頭をそろえ、ゆれは小さく(ホワイトボードの書き文字用)
+            s = fs; f = ImageFont.truetype(FONT, s)
+            g = Image.new('L', (int(s * 1.6), int(s * 1.8)), 0); ImageDraw.Draw(g).text((int(s * 0.3), int(s * 0.2)), ch, font=f, fill=255)
+            g = g.rotate(random.uniform(-2.5, 2.5), center=(g.size[0] // 2, g.size[1] // 2), resample=Image.BICUBIC)
+            lay.paste(255, (x + off - int(s * 0.3), y + int(random.uniform(-0.03, 0.03) * fs) + off - int(s * 0.2)), g)
+            x += int(s * (0.98 if ord(ch) > 0x2E80 else 0.62)); continue
         s = int(fs * random.uniform(0.9, 1.15)); f = ImageFont.truetype(FONT, s)
         bb = f.getbbox(ch); w, h = bb[2] - bb[0] + 8, bb[3] - bb[1] + 8
         g = Image.new('L', (w + 40, h + 40), 0); ImageDraw.Draw(g).text((20 - bb[0], 20 - bb[1]), ch, font=f, fill=255)
