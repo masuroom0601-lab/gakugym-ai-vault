@@ -10,6 +10,8 @@ FONT = '/usr/share/fonts/truetype/inter/Inter-Black.ttf'
 import glob
 cands = ['/usr/share/fonts/opentype/inter/Inter-Black.otf', '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'] + glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)
 FONT = cands[0] if cands else FONT
+import os
+if os.environ.get('MARKER'): FONT = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'  # マーカーで書いた感じ(ふちなし・細め)
 im = Image.open(page).convert('L'); W, H = im.size
 lay = Image.new('L', (W + 400, H + 400), 0)      # 文字の黒
 halo = Image.new('L', (W + 400, H + 400), 0)     # ふち(白)
@@ -34,5 +36,6 @@ halo = lay.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(1.2
 halo = halo.point(lambda v: 255 if v > 60 else 0)
 lay = lay.point(lambda v: 255 if v > 110 else 0)
 lay = lay.crop((off, off, off + W, off + H)); halo = halo.crop((off, off, off + W, off + H))
-im.paste(255, (0, 0), halo); im.paste(0, (0, 0), lay)
+if not os.environ.get('MARKER'): im.paste(255, (0, 0), halo)
+im.paste(0, (0, 0), lay)
 im.save(page)
