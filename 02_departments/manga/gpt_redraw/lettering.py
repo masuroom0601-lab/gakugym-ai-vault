@@ -1,8 +1,8 @@
 """はずむ手書き風の英字ロゴを、仕上げ済みページの上に直接入れる(ふち白・中は黒、1文字ずつ上下・傾き・大きさをずらす)。
 使い方: python3 lettering.py ページ.png 'Welcome|to CAPS!' x y 文字の高さ 全体の傾き(度) [seed]
   x,y は1行目の左上(ページ1000x1414の座標)。'|'で改行。"""
-import sys, random, math
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import sys, random, math, os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 page, text, x0, y0, fs, tilt = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6])
 seed = int(sys.argv[7]) if len(sys.argv) > 7 else 3
 random.seed(seed)
@@ -25,7 +25,7 @@ for line in text.split('|'):
         s = int(fs * random.uniform(0.9, 1.15)); f = ImageFont.truetype(FONT, s)
         bb = f.getbbox(ch); w, h = bb[2] - bb[0] + 8, bb[3] - bb[1] + 8
         g = Image.new('L', (w + 40, h + 40), 0); ImageDraw.Draw(g).text((20 - bb[0], 20 - bb[1]), ch, font=f, fill=255)
-        g = g.rotate(random.uniform(-9, 9), expand=True, resample=Image.BICUBIC)
+        g = g.rotate(random.uniform(-float(os.environ.get('ROT', 9)), float(os.environ.get('ROT', 9))), expand=True, resample=Image.BICUBIC)
         dy = int(random.uniform(-0.12, 0.12) * fs) + (int(fs * 0.12) if k % 2 else 0)
         lay.paste(255, (x + off - 20, y + dy + off - 20), g)
         x += (int(s * 0.98) if ord(ch) > 0x2E80 else int((bb[2] - bb[0]) * 1.02) + int(fs * 0.04))
@@ -38,6 +38,14 @@ halo = halo.point(lambda v: 255 if v > 60 else 0)
 if os.environ.get('THICK') and int(os.environ['THICK']) > 1: lay = lay.filter(ImageFilter.MaxFilter(int(os.environ['THICK'])))
 lay = lay.point(lambda v: 255 if v > (40 if os.environ.get('THICK') else 110) else 0)
 lay = lay.crop((off, off, off + W, off + H)); halo = halo.crop((off, off, off + W, off + H))
-if not os.environ.get('MARKER'): im.paste(255, (0, 0), halo)
-im.paste(0, (0, 0), lay)
+if os.environ.get('TONE'):   # 網点入りの文字: 白ふちなし。中を網点、まわりを細い黒線に
+    import numpy as np, sys as _s
+    _s.path.insert(0, '../tools'); from manga_finish import halftone
+    g = np.full((H, W), int(os.environ['TONE']), np.uint8)
+    dots = Image.fromarray(halftone(g, cell=4))
+    edge = ImageChops.subtract(lay.filter(ImageFilter.MaxFilter(int(os.environ.get('EDGE', 5)))), lay)
+    im.paste(dots, (0, 0), lay); im.paste(0, (0, 0), edge)
+elif True:
+    if not os.environ.get('MARKER'): im.paste(255, (0, 0), halo)
+    im.paste(0, (0, 0), lay)
 im.save(page)
