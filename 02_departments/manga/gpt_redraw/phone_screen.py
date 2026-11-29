@@ -92,6 +92,18 @@ if kind=='status':  # ステータス表示の窓(ゲーム画面風)。QUAD環�
     if os.environ.get('QUAD'):
         q=list(map(float,os.environ['QUAD'].split(','))); tl,tr,br,bl=[np.float32(q[i:i+2]) for i in (0,2,4,6)]
         m=np.zeros(raw.shape,np.uint8); cv2.fillPoly(m,[np.int32([tl,tr,br,bl])],255)
+if kind=='banner':  # ステージの横断幕(横書きの大きな文字)。QUAD=四隅(左上,右上,右下,左下)を元の絵の座標で指定
+    import os
+    W,H=1200,240; s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.rectangle([8,8,W-9,H-9],outline=0,width=5)
+    t='CAPS ENTERTAINMENT FES'; sz=104
+    while True:
+        f1=B(sz); bb=d.textbbox((0,0),t,font=f1)
+        if bb[2]-bb[0]<W-150 or sz<30: break
+        sz-=4
+    d.text(((W-(bb[2]-bb[0]))//2-bb[0],(H-(bb[3]-bb[1]))//2-bb[1]),t,font=f1,fill=0)
+    q=list(map(float,os.environ['QUAD'].split(','))); tl,tr,br,bl=[np.float32(q[i:i+2]) for i in (0,2,4,6)]
+    m=np.zeros(raw.shape,np.uint8); cv2.fillPoly(m,[np.int32([tl,tr,br,bl])],255)
 dst=(np.c_[np.float32([tl,tr,br,bl]),np.ones(4)]@A.T).astype(np.float32)
 Mx=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),dst)
 w=cv2.warpPerspective(np.array(s),Mx,(W0,H0),flags=cv2.INTER_AREA,borderValue=255)
