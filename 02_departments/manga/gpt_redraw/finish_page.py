@@ -13,6 +13,13 @@ def finish_gpt(gray, cell=4, black=40, white=215):
     """今の原稿と同じ網点の仕上げ。GPTの絵は灰色が細かく揺れるので、濃さを段に分けると境目がまだらになる。
     そこで段に分けず、灰色の濃さに比例した大きさの網点にする(白っぽい所は白、真っ黒な所はベタ)"""
     lines = xdog(gray) < 0.97
+    # FINE=1: 顔が小さいコマで細い線(口・目の線)が消えないよう、2倍に拡大して細い線を拾い足す
+    if float(os.environ.get('FINE', 0)):
+        up = cv2.resize(gray, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+        l2 = (xdog(up, sigma=0.9, p=float(os.environ.get('FINEP', 20))) < 0.97).astype(np.uint8) * 255
+        dk = float(os.environ.get('FINEDARK', 0))  # 2倍の絵で、この濃さより暗い細い点(口など)も線にする
+        if dk: l2 = l2 | ((up < dk).astype(np.uint8) * 255)
+        lines = lines | (cv2.resize(l2, (gray.shape[1], gray.shape[0]), interpolation=cv2.INTER_AREA) > int(os.environ.get('FINET', 90)))
     sm = cv2.GaussianBlur(cv2.bilateralFilter(gray, 9, 40, 9), (0, 0), 1.5)
     # GAMMA(1未満)で、黒以外の灰色を明るくする。全体が灰色っぽい絵を、今の原稿の白っぽさに寄せるため
     gm = float(os.environ.get('GAMMA', 1.0))
