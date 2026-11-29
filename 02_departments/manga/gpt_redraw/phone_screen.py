@@ -81,6 +81,17 @@ if kind=='cvideo':  # 動画の再生画面(再生数とコメント)。下は�
     d.text((L,154),'再生数  2.4万回',font=B(17),fill=0); d.line([L,180,W-L,180],fill=0,width=1)
     for i,t in enumerate(['大学生活、楽しみになった','次は理系の人も見たい','出てみたい!']):
         y=188+i*26; d.ellipse([L,y,L+18,y+18],outline=0,width=2); d.text((L+26,y),t,font=R(13),fill=0)
+if kind=='status':  # ステータス表示の窓(ゲーム画面風)。QUAD環境変数で四隅(左上,右上,右下,左下)を指定する
+    W,H=900,230; s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.rectangle([4,4,W-5,H-5],outline=0,width=4); d.rectangle([14,14,W-15,H-15],outline=0,width=1)
+    d.text((30,22),'ステータス',font=B(24),fill=0); d.line([26,58,W-26,58],fill=0,width=2)
+    d.text((30,72),'努力値が一定量を超えました',font=B(28),fill=0)
+    d.text((30,118),'スキル【無限想像】が、エクストラスキル【無限創造】に',font=B(26),fill=0)
+    d.text((30,162),'進化しました',font=B(26),fill=0)
+    import os
+    if os.environ.get('QUAD'):
+        q=list(map(float,os.environ['QUAD'].split(','))); tl,tr,br,bl=[np.float32(q[i:i+2]) for i in (0,2,4,6)]
+        m=np.zeros(raw.shape,np.uint8); cv2.fillPoly(m,[np.int32([tl,tr,br,bl])],255)
 dst=(np.c_[np.float32([tl,tr,br,bl]),np.ones(4)]@A.T).astype(np.float32)
 Mx=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),dst)
 w=cv2.warpPerspective(np.array(s),Mx,(W0,H0),flags=cv2.INTER_AREA,borderValue=255)
