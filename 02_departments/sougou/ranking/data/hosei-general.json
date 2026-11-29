@@ -1,301 +1,304 @@
 {
- "university": "法政大学",
- "short": "法政",
- "selection": "一般選抜",
- "year": 2026,
- "count_key": "examinees",
- "source": {
-  "publisher": "法政大学",
-  "title": "2026年度 一般選抜データ(2027年度 入試ガイド掲載「一般選抜データ」)",
-  "url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf",
-  "index_url": "https://nyushi.hosei.ac.jp/nyushi/data",
-  "published": "2026-04",
-  "fetched": "2026-11-29",
-  "year_evidence": "PDF本文「2026 年度一般選抜結果」の表(学部別・方式別の志願者・受験者・合格者・倍率)/入試データページの見出し「2026年度 一般選抜データ」リンク。公表日の明記なし(PDF作成日2026-04-28)",
-  "footer": "出典:法政大学「2026年度 一般選抜データ」(2026/4公表)"
- },
- "formula": "受験者数÷合格者数(A方式=個別日程のみ。法学部・情報科学部・現代福祉学部・生命科学部の一部はPDF注記により追加合格を含む合格者数)",
- "rows": [
-  {
-   "name": "法 政治 A方式",
-   "examinees": 937,
-   "passers": 67,
-   "ratio": 14.0,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+  "university": "法政大学",
+  "short": "法政",
+  "selection": "一般選抜",
+  "year": 2026,
+  "count_key": "examinees",
+  "source": {
+    "publisher": "法政大学",
+    "title": "2026年度 一般選抜データ(2027年度 入試ガイド掲載「一般選抜データ」)",
+    "url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf",
+    "index_url": "https://nyushi.hosei.ac.jp/nyushi/data",
+    "published": "2026-04",
+    "fetched": "2026-11-29",
+    "year_evidence": "PDF本文「2026 年度一般選抜結果」の表(学部別・方式別の志願者・受験者・合格者・倍率)/入試データページの見出し「2026年度 一般選抜データ」リンク。公表日の明記なし(PDF作成日2026-04-28)",
+    "footer": "出典:法政大学「2026年度 一般選抜データ」(2026/4公表)"
   },
-  {
-   "name": "法 法律 A方式",
-   "examinees": 3175,
-   "passers": 264,
-   "ratio": 12.0,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+  "formula": "受験者数÷合格者数(A方式=個別日程のみ。法学部・情報科学部・現代福祉学部・生命科学部の一部はPDF注記により追加合格を含む合格者数)",
+  "rows": [
+    {
+      "name": "法 政治 A方式",
+      "examinees": 937,
+      "passers": 67,
+      "ratio": 14.0,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "法 法律 A方式",
+      "examinees": 3175,
+      "passers": 264,
+      "ratio": 12.0,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "デザイン工 システムデザイン A方式",
+      "examinees": 860,
+      "passers": 81,
+      "ratio": 10.6,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "キャリアデザイン A方式",
+      "examinees": 1852,
+      "passers": 209,
+      "ratio": 8.9,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "デザイン工 建築 A方式",
+      "examinees": 1492,
+      "passers": 172,
+      "ratio": 8.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "GIS グローバル教養 A方式",
+      "examinees": 101,
+      "passers": 13,
+      "ratio": 7.8,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "生命科学 応用植物科学 A方式",
+      "examinees": 666,
+      "passers": 87,
+      "ratio": 7.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "国際文化 国際文化 A方式",
+      "examinees": 1634,
+      "passers": 216,
+      "ratio": 7.6,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "社会 社会 A方式",
+      "examinees": 2129,
+      "passers": 303,
+      "ratio": 7.0,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "理工 電気電子工 A方式",
+      "examinees": 1239,
+      "passers": 180,
+      "ratio": 6.9,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "生命科学 生命機能 A方式",
+      "examinees": 1145,
+      "passers": 167,
+      "ratio": 6.9,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "スポーツ健康 A方式",
+      "examinees": 1000,
+      "passers": 147,
+      "ratio": 6.8,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "理工 創生科学 A方式",
+      "examinees": 788,
+      "passers": 117,
+      "ratio": 6.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "社会 メディア社会 A方式",
+      "examinees": 919,
+      "passers": 140,
+      "ratio": 6.6,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "経営 経営 A方式",
+      "examinees": 4042,
+      "passers": 619,
+      "ratio": 6.5,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "社会 社会政策科学 A方式",
+      "examinees": 1253,
+      "passers": 197,
+      "ratio": 6.4,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "人間環境 人間環境 A方式",
+      "examinees": 2370,
+      "passers": 375,
+      "ratio": 6.3,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "法 国際政治 A方式",
+      "examinees": 857,
+      "passers": 146,
+      "ratio": 5.9,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "現代福祉 福祉コミュニティ A方式",
+      "examinees": 920,
+      "passers": 158,
+      "ratio": 5.8,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "経済 現代ビジネス A方式",
+      "examinees": 710,
+      "passers": 124,
+      "ratio": 5.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "文 心理 A方式",
+      "examinees": 598,
+      "passers": 105,
+      "ratio": 5.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "情報科学 コンピュータ科学 A方式",
+      "examinees": 680,
+      "passers": 120,
+      "ratio": 5.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "経済 経済 A方式",
+      "examinees": 3603,
+      "passers": 636,
+      "ratio": 5.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "理工 経営システム工 A方式",
+      "examinees": 383,
+      "passers": 68,
+      "ratio": 5.6,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "生命科学 環境応用化学 A方式",
+      "examinees": 892,
+      "passers": 165,
+      "ratio": 5.4,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "経営 市場経営 A方式",
+      "examinees": 1606,
+      "passers": 309,
+      "ratio": 5.2,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "経営 経営戦略 A方式",
+      "examinees": 1834,
+      "passers": 353,
+      "ratio": 5.2,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "文 地理 A方式",
+      "examinees": 795,
+      "passers": 160,
+      "ratio": 5.0,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "デザイン工 都市環境デザイン工 A方式",
+      "examinees": 846,
+      "passers": 173,
+      "ratio": 4.9,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "文 史 A方式",
+      "examinees": 945,
+      "passers": 196,
+      "ratio": 4.8,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "経済 国際経済 A方式",
+      "examinees": 1343,
+      "passers": 288,
+      "ratio": 4.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "文 英文 A方式",
+      "examinees": 731,
+      "passers": 159,
+      "ratio": 4.6,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "情報科学 ディジタルメディア A方式",
+      "examinees": 490,
+      "passers": 107,
+      "ratio": 4.6,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "理工 応用情報工 A方式",
+      "examinees": 660,
+      "passers": 146,
+      "ratio": 4.5,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "文 哲 A方式",
+      "examinees": 508,
+      "passers": 117,
+      "ratio": 4.3,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "理工 機械工 A方式",
+      "examinees": 1269,
+      "passers": 298,
+      "ratio": 4.3,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "現代福祉 臨床心理 A方式",
+      "examinees": 298,
+      "passers": 77,
+      "ratio": 3.9,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    },
+    {
+      "name": "文 日本文 A方式",
+      "examinees": 945,
+      "passers": 255,
+      "ratio": 3.7,
+      "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+    }
+  ],
+  "school_color": {
+    "hex": "#f08300",
+    "name": "法政オレンジ",
+    "note": "法政大学公式サイト「校旗・校章・ブランドマーク」でスクールカラーはオレンジと紺(法政ブルー)。オレンジのRGB値の公式記載は確認できず、近似値を使用"
   },
-  {
-   "name": "デザイン工 システムデザイン A方式",
-   "examinees": 860,
-   "passers": 81,
-   "ratio": 10.6,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+  "campus_photo": {
+    "path": "assets/campus_hosei.jpg",
+    "credit": "写真:Kakidai / Wikimedia Commons(CC BY-SA 4.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:Hosei_University_(Boissonade_Tower).jpg",
+    "license": "CC BY-SA 4.0"
   },
-  {
-   "name": "キャリアデザイン A方式",
-   "examinees": 1852,
-   "passers": 209,
-   "ratio": 8.9,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "デザイン工 建築 A方式",
-   "examinees": 1492,
-   "passers": 172,
-   "ratio": 8.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "GIS グローバル教養 A方式",
-   "examinees": 101,
-   "passers": 13,
-   "ratio": 7.8,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "生命科学 応用植物科学 A方式",
-   "examinees": 666,
-   "passers": 87,
-   "ratio": 7.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "国際文化 国際文化 A方式",
-   "examinees": 1634,
-   "passers": 216,
-   "ratio": 7.6,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "社会 社会 A方式",
-   "examinees": 2129,
-   "passers": 303,
-   "ratio": 7.0,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "理工 電気電子工 A方式",
-   "examinees": 1239,
-   "passers": 180,
-   "ratio": 6.9,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "生命科学 生命機能 A方式",
-   "examinees": 1145,
-   "passers": 167,
-   "ratio": 6.9,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "スポーツ健康 A方式",
-   "examinees": 1000,
-   "passers": 147,
-   "ratio": 6.8,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "理工 創生科学 A方式",
-   "examinees": 788,
-   "passers": 117,
-   "ratio": 6.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "社会 メディア社会 A方式",
-   "examinees": 919,
-   "passers": 140,
-   "ratio": 6.6,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "経営 経営 A方式",
-   "examinees": 4042,
-   "passers": 619,
-   "ratio": 6.5,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "社会 社会政策科学 A方式",
-   "examinees": 1253,
-   "passers": 197,
-   "ratio": 6.4,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "人間環境 人間環境 A方式",
-   "examinees": 2370,
-   "passers": 375,
-   "ratio": 6.3,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "法 国際政治 A方式",
-   "examinees": 857,
-   "passers": 146,
-   "ratio": 5.9,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "現代福祉 福祉コミュニティ A方式",
-   "examinees": 920,
-   "passers": 158,
-   "ratio": 5.8,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "経済 現代ビジネス A方式",
-   "examinees": 710,
-   "passers": 124,
-   "ratio": 5.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "文 心理 A方式",
-   "examinees": 598,
-   "passers": 105,
-   "ratio": 5.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "情報科学 コンピュータ科学 A方式",
-   "examinees": 680,
-   "passers": 120,
-   "ratio": 5.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "経済 経済 A方式",
-   "examinees": 3603,
-   "passers": 636,
-   "ratio": 5.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "理工 経営システム工 A方式",
-   "examinees": 383,
-   "passers": 68,
-   "ratio": 5.6,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "生命科学 環境応用化学 A方式",
-   "examinees": 892,
-   "passers": 165,
-   "ratio": 5.4,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "経営 市場経営 A方式",
-   "examinees": 1606,
-   "passers": 309,
-   "ratio": 5.2,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "経営 経営戦略 A方式",
-   "examinees": 1834,
-   "passers": 353,
-   "ratio": 5.2,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "文 地理 A方式",
-   "examinees": 795,
-   "passers": 160,
-   "ratio": 5.0,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "デザイン工 都市環境デザイン工 A方式",
-   "examinees": 846,
-   "passers": 173,
-   "ratio": 4.9,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "文 史 A方式",
-   "examinees": 945,
-   "passers": 196,
-   "ratio": 4.8,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "経済 国際経済 A方式",
-   "examinees": 1343,
-   "passers": 288,
-   "ratio": 4.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "文 英文 A方式",
-   "examinees": 731,
-   "passers": 159,
-   "ratio": 4.6,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "情報科学 ディジタルメディア A方式",
-   "examinees": 490,
-   "passers": 107,
-   "ratio": 4.6,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "理工 応用情報工 A方式",
-   "examinees": 660,
-   "passers": 146,
-   "ratio": 4.5,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "文 哲 A方式",
-   "examinees": 508,
-   "passers": 117,
-   "ratio": 4.3,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "理工 機械工 A方式",
-   "examinees": 1269,
-   "passers": 298,
-   "ratio": 4.3,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "現代福祉 臨床心理 A方式",
-   "examinees": 298,
-   "passers": 77,
-   "ratio": 3.9,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
-  },
-  {
-   "name": "文 日本文 A方式",
-   "examinees": 945,
-   "passers": 255,
-   "ratio": 3.7,
-   "source_url": "https://nyushi.hosei.ac.jp/application/files/1617/7975/3265/data_2026.pdf"
+  "caption": "法政で一番倍率が高い学部・学科、知ってる?\n\n2026年度の一般選抜(A方式=個別学部日程)で倍率が高かったのはこの3つ。\n1位 法 政治 14.0倍\n2位 法 法律 12.0倍\n3位 デザイン工 システムデザイン 10.6倍\n(倍率=受験者数÷合格者数。追加合格を含む)\n\n出典:法政大学公式発表(2026年度 一般選抜データ)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #法政大学 #一般選抜 #受験生",
+  "factcheck": {
+    "status": "ok",
+    "checked_at": "2026-11-29",
+    "checker": "校正担当",
+    "notes": "機械チェック全38行OK。上位10行(法 政治14.0/法律12.0/システムデザイン10.6/キャリアデザイン8.9/建築8.7/GIS7.8/応用植物科学7.7/国際文化7.6/社会7.0 ほか)をPDF表のA方式の正しい行・受験者列・合格者列(追加合格を含む)と目視照合。年度2026(PDF本文「2026年度一般選抜結果」)、倍率=受験者÷合格者、出典・写真クレジットあり。非公開の行なし。"
   }
- ],
- "school_color": {
-  "hex": "#f08300",
-  "name": "法政オレンジ",
-  "note": "法政大学公式サイト「校旗・校章・ブランドマーク」でスクールカラーはオレンジと紺(法政ブルー)。オレンジのRGB値の公式記載は確認できず、近似値を使用"
- },
- "campus_photo": {
-  "path": "assets/campus_hosei.jpg",
-  "credit": "写真:Kakidai / Wikimedia Commons(CC BY-SA 4.0)",
-  "source": "https://commons.wikimedia.org/wiki/File:Hosei_University_(Boissonade_Tower).jpg",
-  "license": "CC BY-SA 4.0"
- },
- "caption": "法政で一番倍率が高い学部・学科、知ってる?\n\n2026年度の一般選抜(A方式=個別学部日程)で倍率が高かったのはこの3つ。\n1位 法 政治 14.0倍\n2位 法 法律 12.0倍\n3位 デザイン工 システムデザイン 10.6倍\n(倍率=受験者数÷合格者数。追加合格を含む)\n\n出典:法政大学公式発表(2026年度 一般選抜データ)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #法政大学 #一般選抜 #受験生",
- "factcheck": {
-  "status": "pending"
- }
 }
