@@ -88,3 +88,4 @@ GAMMA=0.6 BLACK=60 $F ep04_p02_raw.png ep04_p02_final.png 'box|40|25|数日後|1
 GAMMA=0.6 BLACK=60 $F ep04_p03_raw.png ep04_p03_final.png 'oval|265|210|1日密着の動画、学内でめっちゃ見られてるっすよ!|16|10' 'oval|170|1090|数字もうれしいが、『大学生活が楽しみになった』というコメントが、いちばんうれしいな!|14|12' >/dev/null && put 4 03 ep04_p03_final.png
 GAMMA=0.6 BLACK=60 $F ep04_p04_raw.png ep04_p04_final.png 'think|835|130|ほんの少し前まで、俺のアイデアは「使えない」って言われてたのに|12|14' >/dev/null && QUAD=234,1066,868,1000,862,1156,220,1228 python3 phone_screen.py ep04_p04_raw.png ep04_p04_final.png 215 1040 885 1260 status && put 4 04 ep04_p04_final.png
 GAMMA=0.6 BLACK=60 $F ep04_p05_raw.png ep04_p05_final.png 'box|940|35|数日後|16|3' 'oval|215|780|あの……1日密着の動画を見て来たんですけど|16|11' 'oval|790|1250|CAPSって、何をするサークルなんですか?|17|8' >/dev/null && put 4 05 ep04_p05_final.png
+GAMMA=0.6 BLACK=60 $F ep04_p06_raw.png ep04_p06_final.png 'oval|180|150|逆に聞くけど……何がやりたい?|18|8' 'balloon|820|560|えっ……|22|4' >/dev/null && put 4 06 ep04_p06_final.png
