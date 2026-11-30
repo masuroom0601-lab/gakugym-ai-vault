@@ -2,7 +2,7 @@
 使い方: python3 finish_page.py 元の絵.png 出力.png 'balloon|cx|cy|文字' 'box|x|y|文字' ...
   balloon = だ円のフキダシ(中心の座標)、box = ナレーションの四角、think = 心の声(角の丸い四角)。座標は元の絵(1024x1536)の上で指定する
   末尾に |fs をつけると文字の大きさ(既定 30)、|per で1列の文字数(既定 8)"""
-import sys, os, numpy as np, cv2
+import sys, cv2, os, numpy as np, cv2
 HERE = sys.path[0]; sys.path.insert(0, HERE + '/../tools')
 import page_compose as pc
 from manga_finish import xdog, halftone
@@ -45,13 +45,79 @@ def finish_gpt(gray, cell=4, black=40, white=int(os.environ.get('WHITE', 215))):
     return out
 # BLACK: これより暗い所はベタ(黒)にする。イヅルの黒髪が灰色に描かれたときは、上げて黒くする(例: BLACK=90)
 import os
-im = Image.fromarray(finish_gpt(np.array(im.convert('L')), black=int(os.environ.get('BLACK', 40)))).convert('L')
+_src_gray = np.array(im.convert('L'))
+im = Image.fromarray(finish_gpt(_src_gray, black=int(os.environ.get('BLACK', 40)))).convert('L')
+# ---- 文字の自動拡大と位置さがし(第5話14ページ=文字30を基準にそろえる。2026-11-30 益田さん指定) ----
+AUTOFS = int(os.environ.get('AUTOFS', 28))      # これより小さい文字は、この大きさに引き上げる(0で無効)
+AUTOPLACE = os.environ.get('AUTOPLACE', '1') == '1'
+_ln = (xdog(_src_gray) < 0.97).astype(np.float32)
+_ln = cv2.GaussianBlur(_ln, (0, 0), 2.0)
+_dk = (1 - cv2.GaussianBlur(_src_gray.astype(np.float32) / 255, (0, 0), 4)) * 0.25
+_cost_map = _ln + _dk
+_ii = cv2.integral(_cost_map)
+_white = (_src_gray > 244).astype(np.uint8)
+_nw = cv2.erode(1 - _white, np.ones((5, 5), np.uint8))
+_ncomp, _lab, _st, _ = cv2.connectedComponentsWithStats(_nw, 4)
+_placed = []   # すでに置いた吹き出しの外接長方形
+def _rect_cost(x0, y0, x1, y1):
+    x0, y0, x1, y1 = max(0, int(x0)), max(0, int(y0)), min(1024, int(x1)), min(1536, int(y1))
+    if x1 <= x0 or y1 <= y0: return 1e9
+    return (_ii[y1, x1] - _ii[y0, x1] - _ii[y1, x0] + _ii[y0, x0]) / ((x1 - x0) * (y1 - y0))
+def _panel_of(cx, cy):
+    l = _lab[int(min(max(cy, 0), 1535)), int(min(max(cx, 0), 1023))]
+    if l == 0:
+        return (0, 0, 1024, 1536)
+    return (_st[l, 0], _st[l, 1], _st[l, 0] + _st[l, 2], _st[l, 1] + _st[l, 3])
+def _extent(kind, w, h, fs, pad=14):
+    # 中心から見た半幅・半高(吹き出しの外形)
+    if kind == 'balloon': return w / 2 + fs * 1.4, h / 2 + fs * 1.4
+    if kind == 'oval': return (w / 2 + fs * 0.6) * 1.42, (h / 2 + fs * 0.6) * 1.42
+    if kind == 'think': return (w / 2 + fs * 0.6) * 1.38, (h / 2 + fs * 0.6) * 1.38
+    return (w + pad * 2) / 2, (h + pad * 2) / 2
+def _overlap(a, b):
+    w = min(a[2], b[2]) - max(a[0], b[0]); h = min(a[3], b[3]) - max(a[1], b[1])
+    return max(0, w) * max(0, h)
 d = ImageDraw.Draw(im)
 for it in items:
     p = it.split('|'); kind, x, y, text = p[0], float(p[1]), float(p[2]), p[3]
     fs = int(p[4]) if len(p) > 4 else 30; per = int(p[5]) if len(p) > 5 else 8
+    _raised = AUTOFS and fs < AUTOFS and kind in ('balloon', 'oval', 'think', 'box')
+    if _raised:
+        fs = AUTOFS
     f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fs)
     cols, w, h = pc.text_box_size(text, f, per)
+    if _raised and AUTOPLACE and kind in ('balloon', 'oval', 'think'):
+        # 元の位置の近くで、線(顔・髪・服)が少なく、同じコマの中に収まり、ほかの吹き出しと重ならない所を探す
+        best = None
+        for fsx in (AUTOFS, AUTOFS - 2, AUTOFS - 4, AUTOFS - 6):
+            for perx in (per, per + 2, per + 4, per + 6, max(4, per - 2)):
+                fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fsx)
+                cx_, wx, hx = pc.text_box_size(text, fx, perx)
+                rw_, rh_ = _extent(kind, wx, hx, fsx)
+                ox, oy = (x, y) if kind != 'think' else (x + (wx + 28) / 2, y + (hx + 28) / 2)
+                pl, pt, pr, pb = _panel_of(x if kind != 'think' else ox, y if kind != 'think' else oy)
+                for dy in range(-320, 321, 16):
+                    for dx in range(-320, 321, 16):
+                        cx, cy = ox + dx, oy + dy
+                        r = (cx - rw_, cy - rh_, cx + rw_, cy + rh_)
+                        if r[0] < pl + 6 or r[1] < pt + 6 or r[2] > pr - 6 or r[3] > pb - 6: continue
+                        c = _rect_cost(*r) * 100 + (abs(dx) + abs(dy)) * 0.012 + (AUTOFS - fsx) * 1.2 + abs(perx - per) * 0.3
+                        c += sum(_overlap(r, q) for q in _placed) / 400.0
+                        if best is None or c < best[0]: best = (c, fsx, perx, cx, cy, r)
+        if best:
+            _, fs, per, cx, cy, r = best
+            f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fs)
+            cols, w, h = pc.text_box_size(text, f, per)
+            if kind == 'think': x, y = cx - (w + 28) / 2, cy - (h + 28) / 2
+            else: x, y = cx, cy
+            print('  自動配置', kind, 'fs', fs, 'per', per, '位置', int(cx), int(cy), '線の多さ', round(_rect_cost(*r), 3))
+            _placed.append(r)
+    elif _raised and kind == 'box':
+        # 囲み・ナレーションは、元の位置から動かさず、はみ出す分だけ中へ寄せる
+        bw, bh = w + 28, h + 28
+        x = min(max(x, 8), 1024 - bw - 8); y = min(max(y, 8), 1536 - bh - 8)
+    if kind in ('balloon', 'oval') and not (_raised and AUTOPLACE):
+        pass
     if kind == 'sfx':  # 効果音: 太い字を白でふちどって、絵の上に直接置く(縦書き)
         f = ImageFont.truetype(pc.FONT_B, fs); cols = pc.vcols(text, per); lay = Image.new('L', im.size, 0); dl = ImageDraw.Draw(lay)
         pc.draw_vtext(dl, cols, x, y, f, fill=255)
