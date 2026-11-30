@@ -89,21 +89,25 @@ for it in items:
     if _raised and AUTOPLACE and kind in ('balloon', 'oval', 'think'):
         # 元の位置の近くで、線(顔・髪・服)が少なく、同じコマの中に収まり、ほかの吹き出しと重ならない所を探す
         best = None
-        for fsx in (AUTOFS, AUTOFS - 2, AUTOFS - 4, AUTOFS - 6):
-            for perx in (per, per + 2, per + 4, per + 6, max(4, per - 2)):
-                fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fsx)
-                cx_, wx, hx = pc.text_box_size(text, fx, perx)
-                rw_, rh_ = _extent(kind, wx, hx, fsx)
-                ox, oy = (x, y) if kind != 'think' else (x + (wx + 28) / 2, y + (hx + 28) / 2)
-                pl, pt, pr, pb = _panel_of(x if kind != 'think' else ox, y if kind != 'think' else oy)
-                for dy in range(-320, 321, 16):
-                    for dx in range(-320, 321, 16):
-                        cx, cy = ox + dx, oy + dy
-                        r = (cx - rw_, cy - rh_, cx + rw_, cy + rh_)
-                        if r[0] < pl + 6 or r[1] < pt + 6 or r[2] > pr - 6 or r[3] > pb - 6: continue
-                        c = _rect_cost(*r) * 100 + (abs(dx) + abs(dy)) * 0.012 + (AUTOFS - fsx) * 1.2 + abs(perx - per) * 0.3
-                        c += sum(_overlap(r, q) for q in _placed) / 400.0
-                        if best is None or c < best[0]: best = (c, fsx, perx, cx, cy, r)
+        for relax in (0, 1):   # 1回目: 同じコマの中だけ / 2回目(収まらないとき): コマをまたいでもよい(ページの中なら)
+            for fsx in (AUTOFS, AUTOFS - 2, AUTOFS - 4, AUTOFS - 6):
+                for perx in sorted({max(4, per + k) for k in (-6, -4, -2, 0, 2, 4, 6)}):
+                    fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fsx)
+                    cx_, wx, hx = pc.text_box_size(text, fx, perx)
+                    rw_, rh_ = _extent(kind, wx, hx, fsx)
+                    ox, oy = (x, y) if kind != 'think' else (x + (wx + 28) / 2, y + (hx + 28) / 2)
+                    pl, pt, pr, pb = _panel_of(ox, oy) if not relax else (0, 0, 1024, 1536)
+                    for dy in range(-360, 361, 16):
+                        for dx in range(-360, 361, 16):
+                            cx, cy = ox + dx, oy + dy
+                            r = (cx - rw_, cy - rh_, cx + rw_, cy + rh_)
+                            if r[0] < pl + 6 or r[1] < pt + 6 or r[2] > pr - 6 or r[3] > pb - 6: continue
+                            c = _rect_cost(*r) * 100 + (abs(dx) + abs(dy)) * 0.012 + (AUTOFS - fsx) * 1.2 + abs(perx - per) * 0.3 + (relax * 6)
+                            c += sum(_overlap(r, q) for q in _placed) / 400.0
+                            if best is None or c < best[0]: best = (c, fsx, perx, cx, cy, r)
+            if best: break
+        if not best:
+            open('/tmp/autoplace_fail.log', 'a').write(src + ' ' + text[:20] + '\n')
         if best:
             _, fs, per, cx, cy, r = best
             f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fs)
