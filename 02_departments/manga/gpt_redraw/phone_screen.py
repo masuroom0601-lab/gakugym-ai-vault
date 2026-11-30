@@ -115,6 +115,13 @@ if kind=='cnavi':  # CAPSナビ リリースのスマホ画面
     for k in range(3): d.rectangle([20,230+k*46,W-20,266+k*46],outline=0,width=2)
     d.rounded_rectangle([W//2-60,H-70,W//2+60,H-26],radius=10,fill=40); d.text((W//2-44,H-62),'はじめる',font=B(20),fill=255)
 
+if kind=='p17':  # 第5話17ページ 2段目: シロが奪い取ったスマホ(横長の画面。高さが小さい)
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.ellipse([8,6,26,24],outline=0,width=2); d.text((32,6),'CAPS 公式',font=B(16),fill=0); d.line([0,30,W,30],fill=0,width=2)
+    d.text((10,36),'CAPS ENTERTAINMENT FES',font=B(17),fill=0)
+    d.text((10,60),'企画・制作:イヅル',font=B(15),fill=0)
+    d.text((10,84),'いいね 481  シェア 120',font=R(13),fill=0)
+
 CRED='企画・制作:イヅル'
 if kind=='p16a':  # 第5話16ページ 画面2: 履修登録の投稿
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=26; cy=74
