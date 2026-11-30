@@ -24,8 +24,20 @@ def finish_gpt(gray, cell=4, black=40, white=int(os.environ.get('WHITE', 215))):
     sm = cv2.GaussianBlur(cv2.bilateralFilter(gray, 9, 40, 9), (0, 0), 1.5)
     # GAMMA(1未満)で、黒以外の灰色を明るくする。全体が灰色っぽい絵を、今の原稿の白っぽさに寄せるため
     gm = float(os.environ.get('GAMMA', 1.0))
+    # AUTO(既定オン): 絵ごとの暗さのちがいを、ガンマで自動でそろえる(第5話14ページの見え方=網点がうすく、白っぽく見やすい、を基準にした。2026-11-30 益田さん指定)
+    # 灰色の平均が TARGET(既定207)になるガンマを探す。NOAUTO=1 で従来どおり GAMMA を手で指定
+    if os.environ.get('NOAUTO') != '1':
+        _m = sm >= black
+        _lo, _hi = 0.25, 1.0
+        if (sm[_m] / 255.0).mean() * 255 >= float(os.environ.get('TARGET', 207)): gm = 1.0
+        else:
+            for _ in range(24):
+                _g = (_lo + _hi) / 2
+                if (255 * (sm[_m] / 255.0) ** _g).mean() < float(os.environ.get('TARGET', 207)): _hi = _g
+                else: _lo = _g
+            gm = max(0.25, (_lo + _hi) / 2)
     lt = (255 * (sm / 255.0) ** gm).astype(np.uint8) if gm != 1.0 else sm
-    soft = float(os.environ.get('SOFT', 0.7))  # 1より小さいと網点が小さく・うすくなる(網点の主張をおさえる)
+    soft = float(os.environ.get('SOFT', 1.0))  # 1より小さいと網点が小さく・うすくなる(網点の主張をおさえる)
     if soft != 1.0: lt = (255 - (255 - lt.astype(np.float32)) * soft).astype(np.uint8)
     out = halftone(lt, cell=cell)
     out[lt >= white] = 255; out[sm < black] = 0
