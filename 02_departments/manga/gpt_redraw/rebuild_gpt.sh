@@ -132,6 +132,7 @@ WHITE=245 AUTOFS=0 $F ep01_p21_raw.png ep01_p21_final.png 'oval|240|150|使え�
 WHITE=245 AUTOFS=0 $F ep01_p22_raw.png ep01_p22_final.png 'think|75|120|怖い人たちを、戦わずに追い返す発想力。¶それも、あんな瞬時に……|19|11' 'think|880|600|この人となら、¶何か凄いものを¶一緒に作れる気がする|19|8' >/dev/null && put 1 22 ep01_p22_final.png
 WHITE=245 AUTOFS=0 $F ep01_p25_raw.png ep01_p25_final.png 'oval|840|230|ただいま!¶すごい人、連れてきたよ!|22|8' >/dev/null && put 1 25 ep01_p25_final.png
 WHITE=245 AUTOFS=0 $F ep01_p24_raw.png ep01_p24_final.png 'think|50|745|会ってほしい人が¶いるって、¶どういうことだ……?|15|8' >/dev/null && python3 stamp_ep01_p24.py && put 1 24 ep01_p24_final.png
+WHITE=245 AUTOPLACE=0 AUTOFS=0 $F ep01_p26_raw.png ep01_p26_final.png 'oval|270|170|おっ、新入りか?|22|6' 'box|40|40|ワイルド担当¶D助|16|7' 'oval|925|760|ようこそ!¶私がCAPSの¶リーダー、¶セーターだ!|20|7' 'box|40|480|CAPSリーダー¶セーター|16|8' 'oval|110|1250|驚いたか?¶こいつが、CAPSの¶リーダーなんだ|18|8' >/dev/null && put 1 26 ep01_p26_final.png
 WHITE=245 AUTOFS=0 $F ep01_p27_raw.png ep01_p27_final.png 'oval|860|150|まあまあ、¶まずは温まって¶いくとええ|20|9' 'box|40|45|部室の料理番¶お鍋さん|16|6' 'oval|215|470|……ようこそ|22|5' 'box|440|390|無口な飾りつけ¶担当ハニワ君|15|7' 'oval|850|880|細かいことは¶いいっすよ!¶椎菜ちゃんが¶連れてきたなら、¶絶対おもしろい人っす!|16|11' 'box|60|750|音楽担当¶ヒサ|16|5' >/dev/null && put 1 27 ep01_p27_final.png
 WHITE=245 AUTOFS=0 $F ep01_p28_raw.png ep01_p28_final.png 'oval|240|120|はい、どうぞ。¶疲れた顔してるわね|21|8' 'box|40|40|SNS担当¶美央《みお》|17|7' 'think|180|1160|そんなふうに、気にかけて¶もらえたの、初めてだ|20|8' >/dev/null && put 1 28 ep01_p28_final.png
 # ep01 p29-33 (2026-11-30)
