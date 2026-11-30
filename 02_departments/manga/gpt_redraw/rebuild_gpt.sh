@@ -6,7 +6,7 @@ F="python3 finish_page.py"
 GAMMA=0.7 $F ep01_p01_raw_clean.png ep01_p01_final.png 'box|828|30|ガクチカ。それは大学生にとって、就活の運命を決定づける重要な要素だ' 'box|28|30|バイト、サークル、留学、資格、研究——学生たちはキャンパスライフを謳歌しながらも、着々と、企業にアピールできる経験を積んでいく' >/dev/null && put 1 01 ep01_p01_final.png
 BLACK=95 $F ep01_p11_raw.png ep01_p11_final.png 'balloon|770|745|やめてください!' >/dev/null && put 1 11 ep01_p11_final.png
 WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p12_raw.png ep01_p12_final.png 'balloon|575|900|いいじゃん、¶ちょっとお茶¶するだけだって|18|8' 'balloon|70|1000|お断りだって¶言ってるでしょ!|18|8' >/dev/null && put 1 12 ep01_p12_final.png
-BLACK=95 $F ep01_p18_gpt_raw.png ep01_p18_final.png 'think|40|250|……今になって、震えがきた' 'balloon|290|700|だ、大丈夫!?' >/dev/null && put 1 18 ep01_p18_final.png
+WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep01_p18_gpt_raw.png ep01_p18_final.png 'think|230|25|……今になって、¶震えがきた|17|6' 'think|930|240|法学部に所属し¶てよかった……|17|7' 'balloon|330|545|だ、大丈夫!?|20|6' >/dev/null && put 1 18 ep01_p18_final.png
 BLACK=120 GAMMA=0.6 $F ep01_p23_raw_b.png ep01_p23_final.png 'balloon|95|620|え、あ、はい……?' 'balloon|935|545|イヅルくん、今から時間ある?' 'balloon|920|1185|会ってほしい人たちがいるの!' >/dev/null && put 1 23 ep01_p23_final.png
 BLACK=70 GAMMA=0.75 $F ep02_p20_raw.webp ep02_p20_final.png 'balloon|665|790|……で、次の冒険の作戦は? 誰が立てるんだよ' 'box|30|1070|一方その頃、勇者サークルでは——ある“穴”が、静かに広がり始めていた' >/dev/null && put 2 20 ep02_p20_final.png
 GAMMA=0.75 $F ep03_p03_raw_fix.png ep03_p03_final.png 'balloon|930|185|勇者サークルさん。冒険許可書を見せてください' 'balloon|880|480|許可書? いつも顔パスだっただろ' 'balloon|920|875|いいえ。毎回、イヅルさんが前の週に申請してくれていましたよ' 'balloon|420|1112|ところでイヅルさんは本日どちらに?' >/dev/null && put 3 03 ep03_p03_final.png
