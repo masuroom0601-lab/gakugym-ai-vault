@@ -137,6 +137,18 @@ if kind=='p09':  # 第1話9ページ 4コマ目: 退出の通知(縦長の画面
     d.rounded_rectangle([12,top-12,W-12,top+int(fs*4.6)],radius=14,outline=0,width=3)
     for k,t in enumerate(['勇者サークル','(グループ)から','退出させられ','ました']): d.text((26,top+k*int(fs*1.1)),t,font=B(fs),fill=0)
 
+if kind=='rec':  # スマホの録画画面(白紙の画面に、左上の「●REC」だけ)
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    f=B(max(16,int(H*0.16))); d.ellipse([int(W*0.05),int(H*0.10),int(W*0.05)+int(H*0.14),int(H*0.10)+int(H*0.14)],fill=0); d.text((int(W*0.05)+int(H*0.2),int(H*0.07)),'REC',font=f,fill=0)
+if kind=='skill':  # 「スキル:【無限想像】」(ゲーム画面風の小さな窓。QUADで位置を指定)
+    W,H=900,180; s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.rectangle([4,4,W-5,H-5],outline=0,width=5); d.rectangle([14,14,W-15,H-15],outline=0,width=1)
+    d.text((34,18),'ステータス',font=B(30),fill=0); d.line([30,60,W-30,60],fill=0,width=2)
+    d.text((40,72),'スキル:【無限想像】',font=B(62),fill=0)
+    import os
+    q=list(map(float,os.environ['QUAD'].split(','))); tl,tr,br,bl=[np.float32(q[i:i+2]) for i in (0,2,4,6)]
+    m=np.zeros(raw.shape,np.uint8); cv2.fillPoly(m,[np.int32([tl,tr,br,bl])],255)
+
 CRED='企画・制作:イヅル'
 if kind=='p16a':  # 第5話16ページ 画面2: 履修登録の投稿
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=26; cy=74
