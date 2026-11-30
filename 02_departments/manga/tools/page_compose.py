@@ -96,7 +96,7 @@ def draw_vtext(d, cols, x_right, y_top, font, fill=0, gap=6):
     rf = ImageFont.truetype(FONT_B, max(11, int(fs * 0.58)))   # ルビは太い字で少し大きく(網点に負けないように。2026-11-30)
     _shift = 0   # ルビのある列があれば、それより左の列を、ルビの幅(約 fs*0.6)だけ左にずらす
     for ci, col in enumerate(cols):
-        if ci > 0 and any(g is not None for (_, g) in cols[ci-1]): _shift += int(fs * 0.62)
+        if ci > 0 and any(g is not None for (_, g) in cols[ci-1]): _shift += int(fs * 0.75)
         x = x_right - (ci+1)*(fs+gap) - _shift
         spans = {}
         for ri, (ch, gid) in enumerate(col):
@@ -127,7 +127,7 @@ def draw_vtext(d, cols, x_right, y_top, font, fill=0, gap=6):
 def text_box_size(text, font, per_col, gap=6):
     cols = vcols(text, per_col); fs = font.size
     ruby_cols = sum(1 for i in range(len(cols) - 1) if any(g is not None for (_, g) in cols[i]))   # ルビの右側に空ける幅
-    return cols, len(cols)*(fs+gap) + ruby_cols*int(fs*0.62), max(len(c) for c in cols)*(fs+2)
+    return cols, len(cols)*(fs+gap) + ruby_cols*int(fs*0.75), max(len(c) for c in cols)*(fs+2)
 
 def parse(line):
     m = re.match(r"^(?:\(中から\))?([^「(]+?)([「(])(.*)[」)]$", line)
