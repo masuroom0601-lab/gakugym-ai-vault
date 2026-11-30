@@ -131,3 +131,4 @@ WHITE=245 AUTOFS=0 $F ep01_p20_raw.png ep01_p20_final.png 'oval|215|170|でも�
 WHITE=245 AUTOFS=0 $F ep01_p21_raw.png ep01_p21_final.png 'oval|240|150|使えないなんて、¶そんなことない!|22|8' 'oval|170|580|想像できる人にしか、¶新しいものは作れないんだよ。¶それって、ものすごく¶貴重な力だよ!|20|12' >/dev/null && put 1 21 ep01_p21_final.png
 WHITE=245 AUTOFS=0 $F ep01_p22_raw.png ep01_p22_final.png 'think|75|120|この人の目——さっき、私を助けるときも、¶誰も傷つけない方法を探してた|19|11' 'think|880|600|こういう人と、¶一緒に何かを作ってみたい|19|8' >/dev/null && put 1 22 ep01_p22_final.png
 WHITE=245 AUTOFS=0 $F ep01_p24_raw.png ep01_p24_final.png 'think|60|880|この人、行動力が¶すごいな……!¶どこに連れて行かれるんだ!?|17|8' >/dev/null && python3 stamp_ep01_p24.py && put 1 24 ep01_p24_final.png
+WHITE=245 AUTOFS=0 $F ep01_p25_raw.png ep01_p25_final.png 'oval|840|230|ただいま!¶すごい人、連れてきたよ!|22|8' >/dev/null && put 1 25 ep01_p25_final.png
