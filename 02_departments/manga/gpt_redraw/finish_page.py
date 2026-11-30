@@ -25,6 +25,8 @@ def finish_gpt(gray, cell=4, black=40, white=int(os.environ.get('WHITE', 215))):
     # GAMMA(1未満)で、黒以外の灰色を明るくする。全体が灰色っぽい絵を、今の原稿の白っぽさに寄せるため
     gm = float(os.environ.get('GAMMA', 1.0))
     lt = (255 * (sm / 255.0) ** gm).astype(np.uint8) if gm != 1.0 else sm
+    soft = float(os.environ.get('SOFT', 1.0))  # 1より小さいと網点が小さく・うすくなる(網点の主張をおさえる)
+    if soft != 1.0: lt = (255 - (255 - lt.astype(np.float32)) * soft).astype(np.uint8)
     out = halftone(lt, cell=cell)
     out[lt >= white] = 255; out[sm < black] = 0
     out[lines] = 0

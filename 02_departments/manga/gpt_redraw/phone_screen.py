@@ -15,6 +15,10 @@ cnt,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
 box=cv2.boxPoints(cv2.minAreaRect(max(cnt,key=cv2.contourArea)))
 c=box.mean(0); ang=np.arctan2(box[:,1]-c[1],box[:,0]-c[0])
 tl,tr,br,bl=[box[np.argmin(np.abs(((ang-a+np.pi)%(2*np.pi))-np.pi))] for a in (-2.4,-0.7,0.7,2.4)]
+import os
+if os.environ.get('QUAD'):  # 四隅(左上,右上,右下,左下)を元の絵の座標で指定。白い部分との重なりだけに文字を入れる
+    q=list(map(float,os.environ['QUAD'].split(','))); tl,tr,br,bl=[np.float32(q[i:i+2]) for i in (0,2,4,6)]
+    qm=np.zeros(raw.shape,np.uint8); cv2.fillPoly(qm,[np.int32([tl,tr,br,bl])],255); m=cv2.bitwise_and(m,qm)
 W,H=300,int(300*np.linalg.norm(bl-tl)/np.linalg.norm(tr-tl))
 s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
 B=lambda n:ImageFont.truetype(pc.FONT_B,n); R=lambda n:ImageFont.truetype(pc.FONT,n)
@@ -112,11 +116,12 @@ if kind=='cnavi':  # CAPSナビ リリースのスマホ画面
     d.rounded_rectangle([W//2-60,H-70,W//2+60,H-26],radius=10,fill=40); d.text((W//2-44,H-62),'はじめる',font=B(20),fill=255)
 
 CRED='企画・制作:イヅル'
-if kind=='p16a':  # 第5話16ページ 画面2: 履修登録の投稿(画面の見える範囲は上の約200)
-    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=30; cy=62
-    d.ellipse([L,12,L+30,42],outline=0,width=2); d.text((L+38,16),'CAPS 公式',font=B(20),fill=0); d.line([0,52,W,52],fill=0,width=2)
-    d.rectangle([L,82,W-16,196],outline=0,width=3)
-    d.text((L+10,90),'履修登録で',font=B(20),fill=0); d.text((L+10,116),'失敗しない',font=B(20),fill=0); d.text((L+10,142),'5つのコツ',font=B(24),fill=0)
+if kind=='p16a':  # 第5話16ページ 画面2: 履修登録の投稿
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=26; cy=74
+    d.ellipse([L,16,L+36,52],outline=0,width=3); d.text((L+46,20),'CAPS 公式',font=B(26),fill=0); d.line([0,66,W,66],fill=0,width=3)
+    d.rectangle([L,104,W-20,300],outline=0,width=4)
+    d.text((L+14,116),'履修登録で',font=B(30),fill=0); d.text((L+14,160),'失敗しない',font=B(30),fill=0); d.text((L+14,206),'5つのコツ',font=B(36),fill=0)
+    d.text((L,330),'いいね 481  シェア 120',font=R(20),fill=0)
 if kind=='p16b':  # 画面3: 〇〇大生の1日に密着してみた
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=44; cy=48; credx=44
     d.ellipse([L,10,L+26,36],outline=0,width=2); d.text((L+34,12),'CAPS 公式',font=B(16),fill=0); d.line([0,44,W,44],fill=0,width=2)
@@ -133,7 +138,7 @@ if kind=='p16d':  # 画面5: アプリ「CAPSナビ」の紹介
     d.rectangle([0,0,W,52],fill=40); d.text((16,12),'CAPSナビ',font=B(24),fill=255)
     d.rounded_rectangle([18,86,W-18,178],radius=12,outline=0,width=3); d.text((32,98),'アプリ紹介',font=B(22),fill=0); d.text((32,134),'時間割・空きコマ・イベント',font=R(15),fill=0)
 if kind in ('p16a','p16b','p16c','p16d'):
-    d=ImageDraw.Draw(s); f=B(12); bb=d.textbbox((0,0),CRED,font=f)
+    d=ImageDraw.Draw(s); f=B(14 if kind=='p16a' else 12); bb=d.textbbox((0,0),CRED,font=f)
     d.text((credx if 'credx' in dir() else W-(bb[2]-bb[0])-14,cy),CRED,font=f,fill=0)
 dst=(np.c_[np.float32([tl,tr,br,bl]),np.ones(4)]@A.T).astype(np.float32)
 Mx=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),dst)
