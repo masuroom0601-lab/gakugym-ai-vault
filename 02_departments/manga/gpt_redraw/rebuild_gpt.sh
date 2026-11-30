@@ -125,3 +125,4 @@ python3 -c " import cv2, numpy as np from PIL import Image im=np.array(Image.ope
 AUTOFS=0 $F ep01_p14_raw.png ep01_p14_final.png 'oval|880|450|そこまでにして¶もらえますか|22|8' 'oval|690|1215|あぁ?¶なんだお前|22|6' 'oval|425|1215|……え?|22|4' >/dev/null && put 1 14 ep01_p14_final.png
 AUTOFS=0 $F ep01_p15_raw.png ep01_p15_final.png 'oval|735|250|おいおい¶ヒーロー気取りの¶あんちゃんよぉ。¶痛い目見てぇのか?|18|9' 'oval|140|920|僕は動画配信者で、今ちょうど撮影中です|21|9' 'oval|790|1365|殴ってもいいですけど、全国に配信されますよ|20|9' >/dev/null && put 1 15 ep01_p15_final.png
 WHITE=245 AUTOFS=0 $F ep01_p16_raw.png ep01_p16_final.png 'oval|240|210|あ?それって盗撮だろ?¶肖像権の侵害なんだけど?|20|10' 'oval|905|540|今は配信じゃありません。¶普段アップするときも、¶通行人にはモザイクを¶かけています|19|10' 'dark|110|930|でも……あなたたちの今の行動は、¶モザイクなしで配信したほうが、¶世の中のためかもしれませんね|15|14' >/dev/null && put 1 16 ep01_p16_final.png
+WHITE=245 AUTOFS=0 $F ep01_p17_raw.png ep01_p17_final.png 'oval|240|170|……チッ。行くぞ|24|5' 'oval|420|520|覚えてろよ!|22|6' 'sfx|960|1100|シーン……|36|6' >/dev/null && put 1 17 ep01_p17_final.png
