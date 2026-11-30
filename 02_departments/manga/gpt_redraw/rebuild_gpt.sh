@@ -113,3 +113,4 @@ python3 fix_dark_top.py ep05_p16_raw.png ep05_p16_raw_fix.png 400 && GAMMA=0.8 B
 python3 fix_dark_top.py ep05_p17_raw.png ep05_p17_raw_fix.png 1536 && WHITE=245 GAMMA=0.8 BLACK=35 $F ep05_p17_raw_fix.png ep05_p17_final.png 'oval|290|250|わたくしたちが無能とバカにしていたあの人が、学内で話題のものを、次々と作っていた……ということですね|16|11' 'think|95|1330|あいつが……?俺のサークルで、雑用しかしてなかった、あいつが……?|16|9' >/dev/null && QUAD=521,936,680,833,721,924,550,1009 python3 phone_screen.py ep05_p17_raw.png ep05_p17_final.png 470 800 770 1010 p17 && put 5 17 ep05_p17_final.png
 bash fix_p18.sh && put 5 18 ep05_p18_final.png
 $F ep05_p19_raw.png ep05_p19_final.png 'sfx|335|470|ガンッ|44|3' 'oval|120|1190|どいつもこいつも……!|20|10' >/dev/null && QUAD=213,56,692,1,845,407,328,407 python3 phone_screen.py ep05_p19_raw.png ep05_p19_final.png 170 0 870 412 p19 && put 5 19 ep05_p19_final.png
+AUTOFS=0 $F ep01_p03_raw.png ep01_p03_final.png 'box|215|60|……つもりだった|18|8' 'oval|850|1385|イヅル、お前はクビだ|26|6' >/dev/null && put 1 03 ep01_p03_final.png
