@@ -71,7 +71,7 @@ def _panel_of(cx, cy):
 def _extent(kind, w, h, fs, pad=14):
     # 中心から見た半幅・半高(吹き出しの外形)
     if kind == 'balloon': return w / 2 + fs * 1.4, h / 2 + fs * 1.4
-    if kind == 'oval': return (w / 2 + fs * 0.6) * 1.42, (h / 2 + fs * 0.6) * 1.42
+    if kind in ('oval', 'dark'): return (w / 2 + fs * 0.6) * 1.42, (h / 2 + fs * 0.6) * 1.42
     if kind == 'think': return (w / 2 + fs * 0.6) * 1.38, (h / 2 + fs * 0.6) * 1.38
     return (w + pad * 2) / 2, (h + pad * 2) / 2
 def _overlap(a, b):
@@ -82,18 +82,18 @@ for it in items:
     p = it.split('|'); kind, x, y, text = p[0], float(p[1]), float(p[2]), p[3]
     fs = int(p[4]) if len(p) > 4 else 30; per = int(p[5]) if len(p) > 5 else 8
     _fsT = AUTOFS if kind != 'box' else int(os.environ.get('AUTOFS_BOX', 22))   # 囲み・ナレーションの四角は22
-    _raised = AUTOFS and fs < _fsT and kind in ('balloon', 'oval', 'think', 'box')
+    _raised = AUTOFS and fs < _fsT and kind in ('balloon', 'oval', 'think', 'box', 'dark')
     if _raised:
         fs = _fsT
-    f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fs)
+    f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
     cols, w, h = pc.text_box_size(text, f, per)
-    if _raised and AUTOPLACE and kind in ('balloon', 'oval', 'think', 'box'):
+    if _raised and AUTOPLACE and kind in ('balloon', 'oval', 'think', 'box', 'dark'):
         # 元の位置の近くで、線(顔・髪・服)が少なく、同じコマの中に収まり、ほかの吹き出しと重ならない所を探す
         best = None
         for relax in (0, 1):   # 1回目: 同じコマの中だけ / 2回目(収まらないとき): コマをまたいでもよい(ページの中なら)
             for fsx in (_fsT, _fsT - 2, _fsT - 4, _fsT - 6):
                 for perx in sorted({max(4, per + k) for k in (-6, -4, -2, 0, 2, 4, 6)}):
-                    fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fsx)
+                    fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fsx)
                     cx_, wx, hx = pc.text_box_size(text, fx, perx)
                     rw_, rh_ = _extent(kind, wx, hx, fsx)
                     ox, oy = (x, y) if kind not in ('think', 'box') else (x + (wx + 28) / 2, y + (hx + 28) / 2)
@@ -112,7 +112,7 @@ for it in items:
             open('/tmp/autoplace_fail.log', 'a').write(src + ' ' + text[:20] + '\n')
         if best:
             _, fs, per, cx, cy, r = best
-            f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval') else pc.FONT, fs)
+            f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
             cols, w, h = pc.text_box_size(text, f, per)
             if kind in ('think', 'box'): x, y = cx - (w + 28) / 2, cy - (h + 28) / 2
             else: x, y = cx, cy
@@ -122,7 +122,7 @@ for it in items:
         # 囲み・ナレーションは、元の位置から動かさず、はみ出す分だけ中へ寄せる
         bw, bh = w + 28, h + 28
         x = min(max(x, 8), 1024 - bw - 8); y = min(max(y, 8), 1536 - bh - 8)
-    if kind in ('balloon', 'oval') and not (_raised and AUTOPLACE):
+    if kind in ('balloon', 'oval', 'dark') and not (_raised and AUTOPLACE):
         pass
     if kind == 'sfx':  # 効果音: 太い字を白でふちどって、絵の上に直接置く(縦書き)
         f = ImageFont.truetype(pc.FONT_B, fs); cols = pc.vcols(text, per); lay = Image.new('L', im.size, 0); dl = ImageDraw.Draw(lay)
@@ -130,7 +130,14 @@ for it in items:
         from PIL import ImageFilter
         halo = lay.filter(ImageFilter.MaxFilter(9)); im.paste(255, (0, 0), halo); im.paste(0, (0, 0), lay); d = ImageDraw.Draw(im)
         print(kind, int(x), int(y)); continue
-    if kind in ('balloon', 'oval'):
+    if kind == 'dark':
+        rw, rh = (w / 2 + fs * 0.7) * 1.42, (h / 2 + fs * 0.7) * 1.42
+        import math, random
+        random.seed(int(x) + int(y))
+        pts = [(x + (rw + random.uniform(0, fs * 0.45) * (1 if k % 2 else 0)) * math.cos(2 * math.pi * k / 40), y + (rh + random.uniform(0, fs * 0.45) * (1 if k % 2 else 0)) * math.sin(2 * math.pi * k / 40)) for k in range(40)]
+        d.polygon(pts, fill=0)
+        pc.draw_vtext(d, cols, x + w / 2, y - h / 2, f, fill=255); print(kind, int(x - rw), int(y - rh), int(x + rw), int(y + rh))
+    elif kind in ('balloon', 'oval'):
         # oval: 文字の四すみまでだ円の内側に収まる大きさ(長いセリフ用)
         rw, rh = (w / 2 + fs * 1.4, h / 2 + fs * 1.4) if kind == 'balloon' else ((w / 2 + fs * 0.6) * 1.42, (h / 2 + fs * 0.6) * 1.42)
         d.ellipse([x - rw, y - rh, x + rw, y + rh], fill=255, outline=0, width=3)
