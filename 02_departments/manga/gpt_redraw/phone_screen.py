@@ -130,6 +130,13 @@ if kind=='p19':  # 第5話19ページ 1段目: OBからのメッセージ(縦長
     t=['去年は春のうちに','第3層まで行ったのに、','今年はまだ第1層だって?','公式SNSも、全然','更新されてないぞ。','部長として、','しっかりしろよ']
     for k,x in enumerate(t): d.text((22,top+k*gap),x,font=B(fs),fill=0)
 
+if kind=='p09':  # 第1話9ページ 4コマ目: 退出の通知(縦長の画面)
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.rectangle([0,0,W,int(H*0.09)],fill=40); d.text((16,int(H*0.012)),'メッセージ',font=B(max(14,int(H*0.05))),fill=255)
+    fs=max(14,int(H*0.058)); top=int(H*0.22)
+    d.rounded_rectangle([12,top-12,W-12,top+int(fs*4.6)],radius=14,outline=0,width=3)
+    for k,t in enumerate(['勇者サークル','(グループ)から','退出させられ','ました']): d.text((26,top+k*int(fs*1.1)),t,font=B(fs),fill=0)
+
 CRED='企画・制作:イヅル'
 if kind=='p16a':  # 第5話16ページ 画面2: 履修登録の投稿
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=26; cy=74
