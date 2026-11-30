@@ -9,7 +9,7 @@ import glob, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SC = os.path.join(HERE, "..", "scenarios")
-TITLE = "勇者サークルを追放されたけど、CAPSの人たちが温かく迎え入れてくれたのでそのまま幸せになります。ついでに強いガクチカも作ります"
+TITLE = "勇者サークルを追放されたけど、新しく入ったSNSサークルが楽し過ぎたのでそのまま幸せになります!ついでに強いガクチカも作ります"
 
 eps = []
 for p in sorted(glob.glob(os.path.join(SC, "ep[0-9][0-9]_script.md"))):

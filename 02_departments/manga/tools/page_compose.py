@@ -94,10 +94,14 @@ def vcols(text, per_col):
 def draw_vtext(d, cols, x_right, y_top, font, fill=0, gap=6):
     fs = font.size; rubies = getattr(vcols, "rubies", {})
     rf = ImageFont.truetype(FONT_B, max(11, int(fs * 0.58)))   # ルビは太い字で少し大きく(網点に負けないように。2026-11-30)
-    _shift = 0   # ルビのある列があれば、それより左の列を、ルビの幅(約 fs*0.6)だけ左にずらす
+    # ルビは、親文字の右側に出る。ルビを持つ列の右には、ルビの幅(fs*0.62)の空きが要る。
+    # 列は右から左へ並ぶので、「ルビを持つ列」の1つ前(右隣)の列とのあいだに、その幅を足す。
+    _x = x_right
     for ci, col in enumerate(cols):
-        if ci > 0 and any(g is not None for (_, g) in cols[ci-1]): _shift += int(fs * 0.75)
-        x = x_right - (ci+1)*(fs+gap) - _shift
+        _has = any(g is not None for (_, g) in col)
+        if _has: _x -= int(fs * 0.62)                 # この列のルビ置き場(親文字の右)
+        x = _x - (fs + gap)
+        _x = x
         spans = {}
         for ri, (ch, gid) in enumerate(col):
             dx, dy = (fs*0.55, -fs*0.45) if ch in PUNCT_SHIFT else (0, 0)
@@ -126,7 +130,7 @@ def draw_vtext(d, cols, x_right, y_top, font, fill=0, gap=6):
 
 def text_box_size(text, font, per_col, gap=6):
     cols = vcols(text, per_col); fs = font.size
-    ruby_cols = sum(1 for i in range(len(cols) - 1) if any(g is not None for (_, g) in cols[i]))   # ルビの右側に空ける幅
+    ruby_cols = sum(1 for i in range(len(cols)) if any(g is not None for (_, g) in cols[i]))   # ルビの右側に空ける幅
     return cols, len(cols)*(fs+gap) + ruby_cols*int(fs*0.75), max(len(c) for c in cols)*(fs+2)
 
 def parse(line):
