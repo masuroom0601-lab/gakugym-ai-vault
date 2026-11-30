@@ -78,6 +78,9 @@ def vcols(text, per_col):
     cols = []; cur = []
     for t in toks:
         c = t[0]
+        if c == "¶":   # 強制改行の印(「¶」を入れると、そこで列を変える。囲み・ナレーション用)
+            if cur: cols.append(cur); cur = []
+            continue
         if not cur and cols and c in "、。!?！？﹂︶︙":
             cols[-1].append(t); continue  # 行頭禁則: 句読点・感嘆符は前の列にぶら下げる
         cur.append(t)

@@ -98,8 +98,9 @@ for it in items:
                     rw_, rh_ = _extent(kind, wx, hx, fsx)
                     ox, oy = (x, y) if kind not in ('think', 'box') else (x + (wx + 28) / 2, y + (hx + 28) / 2)
                     pl, pt, pr, pb = _panel_of(ox, oy) if not relax else (0, 0, 1024, 1536)
-                    for dy in range(-360, 361, 16):
-                        for dx in range(-360, 361, 16):
+                    _rg = 360 if kind != 'box' else 90   # 囲み・ナレーションは、元の位置の近くだけで探す
+                    for dy in range(-_rg, _rg + 1, 16):
+                        for dx in range(-_rg, _rg + 1, 16):
                             cx, cy = ox + dx, oy + dy
                             r = (cx - rw_, cy - rh_, cx + rw_, cy + rh_)
                             if r[0] < pl + 6 or r[1] < pt + 6 or r[2] > pr - 6 or r[3] > pb - 6: continue
