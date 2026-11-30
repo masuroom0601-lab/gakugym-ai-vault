@@ -7,9 +7,10 @@ HERE = sys.path[0]; sys.path.insert(0, HERE + '/../tools')
 import page_compose as pc
 from manga_finish import xdog, halftone
 from PIL import Image, ImageDraw, ImageFont
+import os
 src, out, items = sys.argv[1], sys.argv[2], sys.argv[3:]
 im = Image.open(src).convert('RGB').resize((1024, 1536), Image.LANCZOS)
-def finish_gpt(gray, cell=4, black=40, white=215):
+def finish_gpt(gray, cell=4, black=40, white=int(os.environ.get('WHITE', 215))):
     """今の原稿と同じ網点の仕上げ。GPTの絵は灰色が細かく揺れるので、濃さを段に分けると境目がまだらになる。
     そこで段に分けず、灰色の濃さに比例した大きさの網点にする(白っぽい所は白、真っ黒な所はベタ)"""
     lines = xdog(gray) < 0.97
