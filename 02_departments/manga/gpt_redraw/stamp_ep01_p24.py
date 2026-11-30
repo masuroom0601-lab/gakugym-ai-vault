@@ -4,7 +4,7 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import sys
 sys.path.insert(0, '../tools'); import page_compose as pc
-QUAD = [(840, 1198), (962, 1160), (962, 1267), (841, 1286)]
+QUAD = [(836, 1090), (972, 1070), (972, 1184), (836, 1186)]
 W, H = 600, 300
 s = Image.new('L', (W, H), 255); d = ImageDraw.Draw(s)
 f1 = ImageFont.truetype(pc.FONT_B, 92); f2 = ImageFont.truetype(pc.FONT_B, 118)

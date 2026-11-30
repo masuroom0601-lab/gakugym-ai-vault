@@ -130,5 +130,6 @@ WHITE=245 AUTOFS=0 $F ep01_p19_raw.png ep01_p19_final.png 'oval|395|630|助け�
 WHITE=245 AUTOFS=0 $F ep01_p20_raw.png ep01_p20_final.png 'oval|215|170|でも凄いね!¶普通あんなの咄嗟に¶思いつけないよ|19|10' 'oval|870|620|昔から、アイデアを考えるのだけは¶好きなんだ。いくらでも浮かぶんだけど|19|10' 'oval|910|1215|でも、俺のアイデアは¶どれも使えないって。¶さっき、それで¶サークルをクビに¶なったばっかりで|17|12' >/dev/null && put 1 20 ep01_p20_final.png
 WHITE=245 AUTOFS=0 $F ep01_p21_raw.png ep01_p21_final.png 'oval|240|150|使えないなんて、¶そんなことない!|22|8' 'oval|170|580|想像できる人にしか、¶新しいものは作れないんだよ。¶それって、ものすごく¶貴重な力だよ!|20|12' >/dev/null && put 1 21 ep01_p21_final.png
 WHITE=245 AUTOFS=0 $F ep01_p22_raw.png ep01_p22_final.png 'think|75|120|怖い人たちを、戦わずに追い返す発想力。¶それも、あんな瞬時に……|19|11' 'think|880|600|この人となら、¶何か凄いものを¶一緒に作れる気がする|19|8' >/dev/null && put 1 22 ep01_p22_final.png
-WHITE=245 AUTOFS=0 $F ep01_p24_raw.png ep01_p24_final.png 'think|60|880|会ってほしい人がいるって、¶どういうことだ……?|17|8' >/dev/null && python3 stamp_ep01_p24.py && put 1 24 ep01_p24_final.png
 WHITE=245 AUTOFS=0 $F ep01_p25_raw.png ep01_p25_final.png 'oval|840|230|ただいま!¶すごい人、連れてきたよ!|22|8' >/dev/null && put 1 25 ep01_p25_final.png
+WHITE=245 AUTOFS=0 $F ep01_p24_raw.png ep01_p24_final.png 'think|50|745|会ってほしい人が¶いるって、¶どういうことだ……?|15|8' >/dev/null && python3 stamp_ep01_p24.py && put 1 24 ep01_p24_final.png
+WHITE=245 AUTOFS=0 $F ep01_p27_raw.png ep01_p27_final.png 'oval|860|150|まあまあ、¶まずは温まって¶いくとええ|20|9' 'box|40|45|部室の料理番¶鍋さん|16|6' 'oval|215|470|……ようこそ|22|5' 'box|440|390|無口な飾りつけ¶担当ハニワ君|15|7' 'oval|850|880|細かいことは¶いいっすよ!¶椎菜ちゃんが¶連れてきたなら、¶絶対おもしろい人っす!|16|11' 'box|60|750|音響担当¶ヒサ|16|5' >/dev/null && put 1 27 ep01_p27_final.png
