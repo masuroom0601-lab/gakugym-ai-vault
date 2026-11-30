@@ -110,6 +110,31 @@ if kind=='cnavi':  # CAPSナビ リリースのスマホ画面
     d.rounded_rectangle([20,90,W-20,200],radius=12,outline=0,width=3); d.text((36,108),'リリースしました',font=B(24),fill=0); d.text((36,150),'時間割・空きコマ・イベント',font=R(17),fill=0)
     for k in range(3): d.rectangle([20,230+k*46,W-20,266+k*46],outline=0,width=2)
     d.rounded_rectangle([W//2-60,H-70,W//2+60,H-26],radius=10,fill=40); d.text((W//2-44,H-62),'はじめる',font=B(20),fill=255)
+
+CRED='企画・制作:イヅル'
+if kind=='p16a':  # 第5話16ページ 画面2: 履修登録の投稿(画面の見える範囲は上の約200)
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=30; cy=62
+    d.ellipse([L,12,L+30,42],outline=0,width=2); d.text((L+38,16),'CAPS 公式',font=B(20),fill=0); d.line([0,52,W,52],fill=0,width=2)
+    d.rectangle([L,82,W-16,196],outline=0,width=3)
+    d.text((L+10,90),'履修登録で',font=B(20),fill=0); d.text((L+10,116),'失敗しない',font=B(20),fill=0); d.text((L+10,142),'5つのコツ',font=B(24),fill=0)
+if kind=='p16b':  # 画面3: 〇〇大生の1日に密着してみた
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=44; cy=48; credx=44
+    d.ellipse([L,10,L+26,36],outline=0,width=2); d.text((L+34,12),'CAPS 公式',font=B(16),fill=0); d.line([0,44,W,44],fill=0,width=2)
+    d.rectangle([L,68,W-L,132],outline=0,width=2); d.polygon([(W//2-10,86),(W//2-10,114),(W//2+14,100)],fill=0)
+    d.text((L,138),'〇〇大生の1日に',font=B(19),fill=0); d.text((L,162),'密着してみた',font=B(19),fill=0)
+if kind=='p16c':  # 画面4: フェスの告知
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=22; cy=56
+    d.rectangle([5,5,W-6,H-6],outline=0,width=3)
+    d.text((L,14),'告知',font=B(18),fill=0); d.line([L,48,W-L,48],fill=0,width=2)
+    for k,t in enumerate(['CAPS','ENTERTAINMENT','FES']):
+        d.text((L,82+k*34),t,font=B(28 if k!=1 else 20),fill=0)
+if kind=='p16d':  # 画面5: アプリ「CAPSナビ」の紹介
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); cy=58
+    d.rectangle([0,0,W,52],fill=40); d.text((16,12),'CAPSナビ',font=B(24),fill=255)
+    d.rounded_rectangle([18,86,W-18,178],radius=12,outline=0,width=3); d.text((32,98),'アプリ紹介',font=B(22),fill=0); d.text((32,134),'時間割・空きコマ・イベント',font=R(15),fill=0)
+if kind in ('p16a','p16b','p16c','p16d'):
+    d=ImageDraw.Draw(s); f=B(12); bb=d.textbbox((0,0),CRED,font=f)
+    d.text((credx if 'credx' in dir() else W-(bb[2]-bb[0])-14,cy),CRED,font=f,fill=0)
 dst=(np.c_[np.float32([tl,tr,br,bl]),np.ones(4)]@A.T).astype(np.float32)
 Mx=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),dst)
 w=cv2.warpPerspective(np.array(s),Mx,(W0,H0),flags=cv2.INTER_AREA,borderValue=255)
