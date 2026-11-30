@@ -122,6 +122,14 @@ if kind=='p17':  # 第5話17ページ 2段目: シロが奪い取ったスマホ
     d.text((10,60),'企画・制作:イヅル',font=B(15),fill=0)
     d.text((10,84),'いいね 481  シェア 120',font=R(13),fill=0)
 
+if kind=='p19':  # 第5話19ページ 1段目: OBからのメッセージ(縦長の画面)
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.rectangle([0,0,W,int(H*0.1)],fill=40); d.text((14,int(H*0.012)),'勇者サークル OB',font=B(max(14,int(H*0.06))),fill=255)
+    top=int(H*0.14); fs=max(13,int(H*0.058)); gap=int((H-top-int(H*0.05))/7)
+    d.rounded_rectangle([10,top-8,W-10,H-int(H*0.03)],radius=12,outline=0,width=3)
+    t=['去年は春のうちに','第3層まで行ったのに、','今年はまだ第1層だって?','公式SNSも、全然','更新されてないぞ。','部長として、','しっかりしろよ']
+    for k,x in enumerate(t): d.text((22,top+k*gap),x,font=B(fs),fill=0)
+
 CRED='企画・制作:イヅル'
 if kind=='p16a':  # 第5話16ページ 画面2: 履修登録の投稿
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=26; cy=74
