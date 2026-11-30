@@ -104,6 +104,12 @@ if kind=='banner':  # ステージの横断幕(横書きの大きな文字)。QU
     d.text(((W-(bb[2]-bb[0]))//2-bb[0],(H-(bb[3]-bb[1]))//2-bb[1]),t,font=f1,fill=0)
     q=list(map(float,os.environ['QUAD'].split(','))); tl,tr,br,bl=[np.float32(q[i:i+2]) for i in (0,2,4,6)]
     m=np.zeros(raw.shape,np.uint8); cv2.fillPoly(m,[np.int32([tl,tr,br,bl])],255)
+if kind=='cnavi':  # CAPSナビ リリースのスマホ画面
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.rectangle([0,0,W,60],fill=40); d.text((18,16),'CAPSナビ',font=B(26),fill=255)
+    d.rounded_rectangle([20,90,W-20,200],radius=12,outline=0,width=3); d.text((36,108),'リリースしました',font=B(24),fill=0); d.text((36,150),'時間割・空きコマ・イベント',font=R(17),fill=0)
+    for k in range(3): d.rectangle([20,230+k*46,W-20,266+k*46],outline=0,width=2)
+    d.rounded_rectangle([W//2-60,H-70,W//2+60,H-26],radius=10,fill=40); d.text((W//2-44,H-62),'はじめる',font=B(20),fill=255)
 dst=(np.c_[np.float32([tl,tr,br,bl]),np.ones(4)]@A.T).astype(np.float32)
 Mx=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),dst)
 w=cv2.warpPerspective(np.array(s),Mx,(W0,H0),flags=cv2.INTER_AREA,borderValue=255)
