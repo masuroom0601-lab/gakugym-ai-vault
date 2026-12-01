@@ -75,14 +75,14 @@ if kind=='cpost':  # スマホの投稿画面(CAPS公式)。左のふちが斜�
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=44
     d.ellipse([L,14,L+34,48],outline=0,width=2); d.text((L+42,18),'CAPS 公式',font=B(20),fill=0); d.line([0,62,W,62],fill=0,width=2)
     d.text((L,84),'〇〇大生の1日に',font=B(21),fill=0); d.text((L,112),'密着してみた',font=B(21),fill=0)
-    d.text((L,152),'書き出し完了',font=R(16),fill=0)
-    d.rounded_rectangle([W-150,H-80,W-18,H-30],radius=12,fill=40); d.text((W-132,H-72),'投稿する',font=B(22),fill=255)
+    d.text((L,148),'書き出し完了',font=R(15),fill=0)
+    d.rounded_rectangle([L+90,H-52,L+190,H-20],radius=9,fill=40); d.text((L+104,H-48),'投稿する',font=B(17),fill=255)
 if kind=='cvideo':  # 動画の再生画面(再生数とコメント)。下は指で隠れるので、コメントは上に詰める
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=26
     d.ellipse([L,10,L+26,36],outline=0,width=2); d.text((L+34,12),'CAPS 公式',font=B(16),fill=0); d.line([0,44,W,44],fill=0,width=2)
     d.rectangle([L,54,W-L,128],outline=0,width=2); d.polygon([(W//2-11,76),(W//2-11,106),(W//2+15,91)],fill=0)
     d.text((L,134),'〇〇大生の1日に密着してみた',font=B(12),fill=0)
-    d.text((L,154),'再生数  2.4万回',font=B(17),fill=0); d.line([L,180,W-L,180],fill=0,width=1)
+    d.text((L,154),'再生数  240万回',font=B(17),fill=0); d.line([L,180,W-L,180],fill=0,width=1)
     for i,t in enumerate(['大学生活、楽しみになった','次は理系の人も見たい','出てみたい!']):
         y=188+i*26; d.ellipse([L,y,L+18,y+18],outline=0,width=2); d.text((L+26,y),t,font=R(13),fill=0)
 if kind=='status':  # ステータス表示の窓(ゲーム画面風)。QUAD環境変数で四隅(左上,右上,右下,左下)を指定する
