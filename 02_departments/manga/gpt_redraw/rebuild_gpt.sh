@@ -141,3 +141,6 @@ WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p30_raw.png ep01_p30_final.png 'oval|880|
 WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p31_raw.png ep01_p31_final.png 'oval|885|180|イヅル君、君は間違いなく¶CAPSにとって逸材だ!|16|8' 'oval|775|130|是非ともCAPSで¶君のやりたいこと、¶形にしてみないか?|16|9' 'oval|540|80|CAPSは全力でその後押しを¶すると約束しよう!|15|8' 'think|800|1270|ここでなら——もう一度、¶頑張れるかもしれない|20|10' >/dev/null && put 1 31 ep01_p31_final.png
 WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p32_raw.png ep01_p32_final.png 'oval|830|140|よろしくお願いします!|22|10' 'oval|880|480|ようこそ、¶CAPSへ!|24|7' 'oval|885|1330|これからよろしくね、¶イヅルくん|20|8' >/dev/null && put 1 32 ep01_p32_final.png
 WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p33_raw.png ep01_p33_final.png 'oval|480|75|また明日ね、¶イヅルくん!|16|6' 'think|190|560|明日から、¶ここで頑張ろう|22|8' 'box|855|1075|その頃、¶勇者サークル¶では——|16|8' >/dev/null && WHITE=220 AUTOPLACE=0 AUTOFS=0 NOAUTO=1 GAMMA=1.1 BLACK=40 $F ep01_p33_raw.png ep01_p33_dark.png 'box|855|1075|その頃、¶勇者サークル¶では——|16|8' >/dev/null && python3 paste_dark.py ep01_p33_final.png ep01_p33_dark.png 1152 && put 1 33 ep01_p33_final.png
+
+# ep02 (GPT版)
+WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep02_p01_raw.png ep02_p01_final.png 'think|830|60|今日から、¶CAPSの一員だ|20|9' 'oval|900|580|お、おはようございます!|20|9' 'oval|740|1015|やあ、イヅル君!¶よく来たね!|18|7' 'oval|500|1030|いらっしゃい。¶ちょうどお茶を¶いれたところよ|18|8' >/dev/null && put 2 01 ep02_p01_final.png
