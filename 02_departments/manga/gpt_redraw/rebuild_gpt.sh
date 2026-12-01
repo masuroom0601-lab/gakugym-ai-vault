@@ -151,3 +151,4 @@ bash ep02_p05_finish.sh && put 2 05 ep02_p05_final.png
 bash ep02_p06_finish.sh && put 2 06 ep02_p06_final.png
 bash ep02_p07_finish.sh && put 2 07 ep02_p07_final.png
 bash ep02_p09_finish.sh && put 2 09 ep02_p09_final.png
+bash ep02_p08_finish.sh && put 2 08 ep02_p08_final.png
