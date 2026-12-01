@@ -8,7 +8,6 @@ BLACK=95 $F ep01_p11_raw.png ep01_p11_final.png 'balloon|770|745|やめてくだ
 WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p12_raw.png ep01_p12_final.png 'balloon|575|900|いいじゃん、¶ちょっとお茶¶するだけだって|18|8' 'balloon|70|1000|お断りだって¶言ってるでしょ!|18|8' >/dev/null && put 1 12 ep01_p12_final.png
 WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep01_p18_gpt_raw.png ep01_p18_final.png 'think|230|25|……今になって、¶震えがきた|17|6' 'think|885|240|法学部に所属し¶てよかった……|17|7' 'balloon|330|545|だ、大丈夫!?|20|6' >/dev/null && put 1 18 ep01_p18_final.png
 WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep01_p23_raw_b.png ep01_p23_final.png 'balloon|480|420|え、あ、はい……?|18|6' 'balloon|955|430|イヅルくん、¶今から時間ある?|18|7' 'balloon|955|1010|会ってほしい人たちがいるの!|20|8' >/dev/null && put 1 23 ep01_p23_final.png
-BLACK=70 GAMMA=0.75 $F ep02_p20_raw.webp ep02_p20_final.png 'balloon|665|790|……で、次の冒険の作戦は? 誰が立てるんだよ' 'box|30|1070|一方その頃、勇者サークルでは——ある“穴”が、静かに広がり始めていた' >/dev/null && put 2 20 ep02_p20_final.png
 GAMMA=0.75 $F ep03_p03_raw_fix.png ep03_p03_final.png 'balloon|930|185|勇者サークルさん。冒険許可書を見せてください' 'balloon|880|480|許可書? いつも顔パスだっただろ' 'balloon|920|875|いいえ。毎回、イヅルさんが前の週に申請してくれていましたよ' 'balloon|420|1112|ところでイヅルさんは本日どちらに?' >/dev/null && put 3 03 ep03_p03_final.png
 GAMMA=0.75 $F ep03_p04_raw2.webp ep03_p04_final.png 'balloon|925|440|当日の申請だと、入れるのは第1層までですね' 'balloon|592|900|……チッ。第1層なんか、一瞬だ' 'box|35|1062|冒険許可書の申請も、これまでは誰かが黙ってやっていた' >/dev/null && put 3 04 ep03_p04_final.png
 GAMMA=0.5 BLACK=50 $F ep04_p17_raw.png ep04_p17_final.png 'think|125|830|……どいつもこいつも、CAPS、CAPSって|15|7' 'box|220|1140|あの冒険から、半年。勇者サークルに入部した新入生は、まだ一人もいない|16|15' >/dev/null && put 4 17 ep04_p17_final.png
@@ -162,3 +161,6 @@ bash ep02_p16_finish.sh && put 2 16 ep02_p16_final.png
 bash ep02_p17_finish.sh && put 2 17 ep02_p17_final.png
 bash ep02_p18_finish.sh && put 2 18 ep02_p18_final.png
 bash ep02_p16_finish.sh && put 2 16 ep02_p16_final.png
+
+bash ep02_p19_finish.sh && put 2 19 ep02_p19_final.png
+bash ep02_p20_finish.sh && put 2 20 ep02_p20_final.png

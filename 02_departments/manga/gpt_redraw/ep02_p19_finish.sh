@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/user/gakugym-ai-vault/02_departments/manga/gpt_redraw
+WHITE=220 AUTOFS=0 AUTOPLACE=0 python3 finish_page.py ep02_p19_raw.png ep02_p19_final.png 'oval|560|130|なあ、イヅル。¶次は動画、¶やってみねえか?|17|8' 'oval|880|430|お、いいね!¶動画は今凄く人気だから、¶多くの大学生に¶届くんじゃないか?|15|10' 'oval|630|770|動画……|20|3' 'oval|900|1130|——やってみたいです!|20|9' >/dev/null
