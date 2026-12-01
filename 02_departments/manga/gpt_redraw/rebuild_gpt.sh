@@ -147,3 +147,4 @@ WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep02_p01_raw.png ep02_p01_final.png 'think|830
 WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep02_p02_raw.png ep02_p02_final.png 'oval|330|120|イヅルくん!¶来てくれたんだ|20|7' 'oval|420|500|ここ、空いてるよ|16|6' 'think|870|1150|昨日会ったばかりなのに、¶こんなに自然に迎えて¶くれるんだな|17|10' >/dev/null && put 2 02 ep02_p02_final.png
 bash ep02_p03_finish.sh && put 2 03 ep02_p03_final.png
 bash ep02_p04_finish.sh && put 2 04 ep02_p04_final.png
+bash ep02_p05_finish.sh && put 2 05 ep02_p05_final.png
