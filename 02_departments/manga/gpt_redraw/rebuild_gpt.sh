@@ -148,3 +148,4 @@ WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep02_p02_raw.png ep02_p02_final.png 'oval|330|
 bash ep02_p03_finish.sh && put 2 03 ep02_p03_final.png
 bash ep02_p04_finish.sh && put 2 04 ep02_p04_final.png
 bash ep02_p05_finish.sh && put 2 05 ep02_p05_final.png
+bash ep02_p06_finish.sh && put 2 06 ep02_p06_final.png
