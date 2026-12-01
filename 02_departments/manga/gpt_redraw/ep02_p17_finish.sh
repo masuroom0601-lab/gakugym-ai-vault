@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/user/gakugym-ai-vault/02_departments/manga/gpt_redraw
+WHITE=220 AUTOFS=0 AUTOPLACE=0 python3 finish_page.py ep02_p17_raw.png ep02_p17_final.png 'oval|930|230|イヅル君。これが、¶君の“創造”の力だ|17|9' 'think|470|1180|俺のアイデアが……¶届いたんだ|20|7' >/dev/null
