@@ -41,8 +41,8 @@ if kind=='selfie':  # シロの個人アカウントの投稿(元の絵の1コ�
     d.text((156,60),'第1層、',font=B(17),fill=0); d.text((156,82),'余裕だった',font=B(17),fill=0)
     d.text((156,140),'♡ 2',font=B(18),fill=0)
     d.line([0,182,W,182],fill=0,width=1)
-    d.text((60,190),'髪、なんかついてない?',font=R(15),fill=0)
-    d.text((70,214),'第1層で?',font=R(15),fill=0)
+    d.text((70,186),'【コメント】',font=R(13),fill=0); d.text((70,205),'いつも19時にアップしているのに',font=R(13),fill=0)
+    d.text((70,224),'早くない? もしかして第1層コケた?w',font=R(13),fill=0)
 if kind=='caps':  # CAPS公式の履修登録の投稿。作った人の名前は、下のほう(アイミの指の下)に置いて隠す。左の画面のふちで切れないよう、左を広めにあける
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s); L=34
     d.ellipse([L,12,L+36,48],outline=0,width=2); d.text((L+46,16),'CAPS 公式',font=B(22),fill=0); d.line([0,60,W,60],fill=0,width=2)
