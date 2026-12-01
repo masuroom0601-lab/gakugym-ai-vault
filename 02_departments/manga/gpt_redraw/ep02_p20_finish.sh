@@ -1,3 +1,3 @@
 #!/bin/bash
 cd /home/user/gakugym-ai-vault/02_departments/manga/gpt_redraw
-NOAUTO=1 GAMMA=0.9 BLACK=40 WHITE=220 AUTOFS=0 AUTOPLACE=0 python3 finish_page.py ep02_p20_raw.png ep02_p20_final.png 'oval|240|490|……で、次の冒険の作戦は?¶誰が立てるんだよ|18|9' 'box|860|1090|一方その頃、勇者サークルでは——¶ある“穴”が、静かに広がり始めていた|17|14' >/dev/null
+NOAUTO=1 GAMMA=0.4 BLACK=25 WHITE=200 AUTOFS=0 AUTOPLACE=0 python3 finish_page.py ep02_p20_raw.png ep02_p20_final.png 'oval|240|490|……で、次の冒険の作戦は?¶誰が立てるんだよ|18|9' 'box|860|1090|一方その頃、勇者サークルでは——¶ある“穴”が、静かに広がり始めていた|17|14' >/dev/null
