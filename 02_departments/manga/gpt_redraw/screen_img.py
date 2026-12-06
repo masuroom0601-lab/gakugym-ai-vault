@@ -6,14 +6,18 @@ import sys, os, cv2, numpy as np
 from PIL import Image
 fin, raw = sys.argv[1], sys.argv[2]; x0, y0, x1, y1 = map(int, sys.argv[3:7]); thr = int(sys.argv[7]); imgf = sys.argv[8]
 R = np.array(Image.open(raw).convert('L').resize((1024, 1536)))
-b = (R[y0:y1, x0:x1] > thr).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(b, 4)
-i = 1 + np.argmax(st[1:, 4]); m = (lab == i).astype(np.uint8)
-cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); c = max(cs, key=cv2.contourArea)
-ap = cv2.approxPolyDP(c, 0.03 * cv2.arcLength(c, True), True).reshape(-1, 2)
-q = ap.astype(np.float32) if len(ap) == 4 else cv2.boxPoints(cv2.minAreaRect(c))
-q = q + np.float32([x0, y0])
-q = q[np.argsort(q[:, 1])]; top = q[:2][np.argsort(q[:2, 0])]; bot = q[2:][np.argsort(q[2:, 0])[::-1]]
-quad = np.vstack([top, bot]); quad = np.roll(quad, -(int(os.environ.get('ROT', 0)) // 90), axis=0)
+if os.environ.get('QUAD'):
+    quad = np.float32(os.environ['QUAD'].split(',')).reshape(4, 2)
+else:
+    b = (R[y0:y1, x0:x1] > thr).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(b, 4)
+    i = 1 + np.argmax(st[1:, 4]); m = (lab == i).astype(np.uint8)
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); c = max(cs, key=cv2.contourArea)
+    ap = cv2.approxPolyDP(c, 0.03 * cv2.arcLength(c, True), True).reshape(-1, 2)
+    q = ap.astype(np.float32) if len(ap) == 4 else cv2.boxPoints(cv2.minAreaRect(c))
+    q = q + np.float32([x0, y0])
+    q = q[np.argsort(q[:, 1])]; top = q[:2][np.argsort(q[:2, 0])]; bot = q[2:][np.argsort(q[2:, 0])[::-1]]
+    quad = np.vstack([top, bot])
+quad = np.roll(quad, -(int(os.environ.get('ROT', 0)) // 90), axis=0)
 k = 889 / 1024; Q = np.float32([[56 + p[0] * k, 40 + p[1] * k] for p in quad]); print('quad', quad.round().tolist())
 w = (np.linalg.norm(Q[1] - Q[0]) + np.linalg.norm(Q[2] - Q[3])) / 2; h = (np.linalg.norm(Q[3] - Q[0]) + np.linalg.norm(Q[2] - Q[1])) / 2
 src = Image.open(imgf).convert('L')
