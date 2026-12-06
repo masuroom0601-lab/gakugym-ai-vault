@@ -22,6 +22,10 @@ if len(sys.argv) > 9 and sys.argv[9].startswith('top:'):
     src = src.crop((0, y0, sw, min(sh, y0 + hh)))
 elif len(sys.argv) > 9:
     fx0, fy0, fx1, fy1 = map(float, sys.argv[9].split(',')); src = src.crop((int(fx0 * src.width), int(fy0 * src.height), int(fx1 * src.width), int(fy1 * src.height)))
+elif os.environ.get('FIT')=='1':
+    sw, sh = src.size; ar = w / h
+    if sw / sh > ar: nh = int(sw / ar); c = Image.new('L', (sw, nh), 255); c.paste(src, (0, (nh - sh) // 2)); src = c
+    else: nw = int(sh * ar); c = Image.new('L', (nw, sh), 255); c.paste(src, ((nw - sw) // 2, 0)); src = c
 else:
     ar = w / h; sw, sh = src.size
     if sw / sh > ar: src = src.crop((0, 0, int(sh * ar), sh))
