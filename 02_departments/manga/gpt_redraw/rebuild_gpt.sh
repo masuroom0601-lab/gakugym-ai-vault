@@ -135,7 +135,7 @@ WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p26_raw.png ep01_p26_final.png 'oval|270|
 WHITE=220 AUTOFS=0 $F ep01_p27_raw.png ep01_p27_final.png 'oval|860|150|まあまあ、¶まずは温まって¶いくとええ|20|9' 'box|40|45|部室の料理番¶お鍋さん|16|6' 'oval|215|470|……ようこそ|22|5' 'box|440|390|無口な飾りつけ¶担当ハニワ君|15|7' 'oval|850|880|細かいことは¶いいっすよ!¶椎菜ちゃんが¶連れてきたなら、¶絶対おもしろい人っす!|16|11' 'box|60|750|音楽担当¶ヒサ|16|5' >/dev/null && put 1 28 ep01_p27_final.png
 WHITE=220 AUTOFS=0 $F ep01_p28_raw.png ep01_p28_final.png 'oval|240|120|はい、どうぞ。¶疲れた顔してるわね|21|8' 'box|40|40|SNS担当¶美央《みお》|17|7' 'think|180|1160|そんなふうに、気にかけて¶もらえたの、初めてだ|20|8' >/dev/null && put 1 29 ep01_p28_final.png
 # ep01 新規ページ(21と22の間。2026-12-06追加)
-WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p22b_raw.png ep01_p22b_final.png 'oval|870|300|買いかぶりすぎだよ。¶俺はそんな¶すごい奴じゃないって|17|8' 'think|70|1000|そんなに自分を¶卑下しなくても¶いいのに……|19|8' >/dev/null && put 1 22 ep01_p22b_final.png
+WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p22b_raw.png ep01_p22b_final.png 'oval|870|300|買いかぶりすぎだよ。¶俺はそんな¶すごい奴じゃないって|17|8' 'think|930|940|そんなに自分を¶卑下しなくても¶いいのに……|19|8' >/dev/null && put 1 22 ep01_p22b_final.png
 # ep01 p29-33 (2026-11-30)
 WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p29_raw.png ep01_p29_final.png 'oval|360|105|……ってことが¶あって、¶連れてきたの!|17|8' 'oval|135|790|なるほど……。¶そういうことだったのか|20|8' 'oval|125|1150|イヅル君。君が勇者サークルで¶やってきたこと、¶聞かせてくれるかい?|19|9' >/dev/null && put 1 30 ep01_p29_final.png
 WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p30_raw.png ep01_p30_final.png 'oval|880|770|それ、全部¶一人で!?|22|6' 'oval|398|995|別に大したことないですよ。¶実際使えないって言われて、¶クビにされちゃったんで|15|11' 'oval|585|1300|いや、使えないどころか、¶うちが一番ほしい力っすよ!|15|13' 'oval|440|1345|CAPSはSNS運用を中心に、¶「みんなの作りたいものを¶形にして届ける」団体だ。|15|14' 'oval|150|1385|君みたいに、やりたいことが¶明確にある人には¶ぴったりのサークルだよ|15|10' >/dev/null && put 1 31 ep01_p30_final.png
