@@ -144,6 +144,14 @@ for it in items:
         pc.draw_vtext(d, cols, x + w / 2, y - h / 2, f); print(kind, int(x - rw), int(y - rh), int(x + rw), int(y + rh))
     else:
         pad = 14
+        if kind == 'think' and os.environ.get('THINK_BALLOON') != '1':
+            # 心の声(モノローグ)は、吹き出しなし。白いふちどりの太い字を、絵の上に直接置く(2026-12-06 益田さん指定)
+            from PIL import ImageFilter
+            fb = ImageFont.truetype(pc.FONT_B, fs); cb, wb, hb = pc.text_box_size(text, fb, per)
+            lay = Image.new('L', im.size, 0); dl = ImageDraw.Draw(lay)
+            pc.draw_vtext(dl, cb, x + wb + pad, y + pad, fb, fill=255)
+            halo = lay.filter(ImageFilter.MaxFilter(9)); im.paste(255, (0, 0), halo); im.paste(0, (0, 0), lay); d = ImageDraw.Draw(im)
+            print('think', int(x), int(y), int(x + wb + pad * 2), int(y + hb + pad * 2)); continue
         if kind == 'think':
             # 心の声: 丸い(だ円の)吹き出し(しっぽなし)
             import math
