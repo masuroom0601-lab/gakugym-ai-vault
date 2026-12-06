@@ -1,5 +1,5 @@
 """第3話18p 3コマ目: ノートのぐちゃぐちゃを消して「ネタリスト」のチェックリストを書く"""
-import sys; sys.path.insert(0,'../tools'); import page_compose as pc
+import sys, os; sys.path.insert(0,'../tools'); import page_compose as pc
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 a=Image.open('ep03_p18_final.png').convert('L')
 poly=[(165,778),(310,726),(600,726),(704,868),(704,916),(232,916)]
@@ -14,8 +14,13 @@ for t,c in items:
     d.rectangle([14,y+3,32,y+21],outline=40,width=2)
     if c: d.line([17,y+12,23,y+19],fill=20,width=3); d.line([23,y+19,36,y-2],fill=20,width=3)
     d.text((46,y),t,font=F(19),fill=45); y+=26
-r=lay.rotate(8,expand=True,fillcolor=255,resample=Image.BICUBIC)
-pos=(265,736)
+import numpy as np, cv2, math
+th=math.radians(10); sh=0.45   # 行の向き(右上がり12度)と、ノートの綴じ側に沿った縦方向の傾き
+M=np.float32([[math.cos(th),sh,0],[-math.sin(th),1,0]])
+Wd,Hd=W+int(H*sh)+20,H+int(W*math.sin(th))+20
+M[0,2]=0; M[1,2]=W*math.sin(th)+5
+r=Image.fromarray(cv2.warpAffine(np.array(lay),M,(Wd,Hd),flags=cv2.INTER_CUBIC,borderValue=255))
+pos=(int(os.environ.get('PX',250)),int(os.environ.get('PY',715)))
 reg=a.crop((pos[0],pos[1],pos[0]+r.width,pos[1]+r.height))
 mk=m.crop((pos[0],pos[1],pos[0]+r.width,pos[1]+r.height))
 out=ImageChops.darker(reg,r); reg.paste(out,(0,0),mk); a.paste(reg,pos)
