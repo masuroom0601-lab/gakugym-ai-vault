@@ -38,7 +38,7 @@ def first_page(ep, im):
     im = im.convert("L"); d = ImageDraw.Draw(im)
     if ep == 1:
         y = box(d, 80, 525, LOGO, pad=22, gap=10, border=8)  # 扉の大ゴマの下のほうに題名ロゴ
-        box(d, 80, y + 12, [("第1話  サークルを追放されました", 24)], pad=12)
+        box(d, 80, 1290, [("第1話  サークルを追放されました", 24)], pad=12)
     else:
         box(d, *POS.get(ep, (75, 75)), [(f"第{ep}話", 40), (TITLES[ep], 30)], pad=16)
     return im
