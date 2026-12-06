@@ -12,7 +12,7 @@ if not os.path.exists(FB): FB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold
 def F(n): return ImageFont.truetype(FB, n)
 
 TITLES = {
-    1: "アイデアが使えないと言われたので、サークルを辞めました",
+    1: "アイデアが使えないと言われたので、サークルを追放されました",
     2: "想像を、形にする",
     3: "一方、その頃……",
     4: "あなたの“想像”を形に",
@@ -38,7 +38,7 @@ def first_page(ep, im):
     im = im.convert("L"); d = ImageDraw.Draw(im)
     if ep == 1:
         y = box(d, 80, 560, LOGO, pad=22, gap=10, border=8)  # 扉の大ゴマの下のほうに題名ロゴ
-        box(d, 80, y + 12, [(f"第1話  {TITLES[1]}", 24)], pad=12)
+        box(d, 715, 565, [("第1話", 22), ("アイデアが使えない", 18), ("と言われたので、", 18), ("サークルを追放", 18), ("されました", 18)], pad=12, gap=3)
     else:
         box(d, *POS.get(ep, (75, 75)), [(f"第{ep}話", 40), (TITLES[ep], 30)], pad=16)
     return im
