@@ -6,7 +6,7 @@ a=np.array(Image.open('ep05_p18_raw_fix.png').convert('L')).astype(float)
 reg=a[1130:1536]; lo,hi=np.percentile(reg,1),np.percentile(reg,99.5)
 a[1130:1536]=np.clip((reg-lo)/(hi-lo),0,1)**0.75*255
 w=a[1140:1400,300:870]; l2,h2=np.percentile(w,2),np.percentile(w,99.5); a[1140:1400,300:870]=np.clip((w-l2)/(h2-l2),0,1)**0.6*255
-Image.fromarray(a.astype('uint8')).convert('RGB').save('ep05_p18_raw_fix2.png')" && WHITE=245 GAMMA=0.8 BLACK=35 $F ep05_p18_raw_fix.png ep05_p18_final.png 'oval|250|180|……っていうかさ、部長があのとき、イヅルくんを追い出したからじゃん!|17|10' 'oval|955|600|は!?　お前だって「足引っ張ってる」って笑ってただろ!|16|11' 'oval|440|540|わたくしは、最初から反対でしたよ?|16|8' 'oval|115|930|……追い出すと決めたのは部長だろう|16|9' >/dev/null && WHITE=245 GAMMA=0.8 BLACK=18 $F ep05_p18_raw_fix2.png ep05_p18_bot.png 'box|930|1190|責任のなすりつけ合いが、部室に響く|16|9' >/dev/null && python3 -c "
+Image.fromarray(a.astype('uint8')).convert('RGB').save('ep05_p18_raw_fix2.png')" && AUTOPLACE=0 AUTOFS=0 WHITE=245 GAMMA=0.8 BLACK=35 $F ep05_p18_raw_fix.png ep05_p18_final.png 'oval|250|180|……っていうかさ、シロが¶あのとき、イヅルくんを¶追い出したからじゃん!|17|10' 'oval|920|720|は!?¶お前だって「足引っ張ってる」¶って笑ってただろ!|16|9' 'oval|62|745|わたくしは、¶最初から¶反対でしたよ?|16|7' 'oval|115|930|……追い出すと決めたのは部長だろう|16|9' >/dev/null && AUTOPLACE=0 AUTOFS=0 WHITE=245 GAMMA=0.8 BLACK=18 $F ep05_p18_raw_fix2.png ep05_p18_bot.png 'box|930|1190|責任のなすりつけ合いが、部室に響く|16|9' >/dev/null && python3 -c "
 from PIL import Image
 a=Image.open('ep05_p18_final.png').convert('L'); b=Image.open('ep05_p18_bot.png').convert('L')
 a.paste(b.crop((0,1024,1000,1414)),(0,1024)); a.save('ep05_p18_final.png')"

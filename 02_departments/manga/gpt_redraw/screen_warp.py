@@ -8,14 +8,19 @@ from PIL import Image, ImageDraw, ImageFont
 fin, raw = sys.argv[1], sys.argv[2]; x0, y0, x1, y1 = map(int, sys.argv[3:7]); thr = int(sys.argv[7]); specs = sys.argv[8:]
 R = np.array(Image.open(raw).convert('L').resize((1024, 1536)))
 b = (R[y0:y1, x0:x1] > thr).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(b, 4)
-i = 1 + np.argmax(st[1:, 4]); m = (lab == i).astype(np.uint8)
-cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); c = max(cs, key=cv2.contourArea)
-ap = cv2.approxPolyDP(c, 0.03 * cv2.arcLength(c, True), True).reshape(-1, 2)
-q = ap.astype(np.float32) if len(ap) == 4 else cv2.boxPoints(cv2.minAreaRect(c))
-q = q + np.float32([x0, y0])
-# 並べ替え: 上の2点(左,右)→下の2点(右,左)
-q = q[np.argsort(q[:, 1])]; top = q[:2][np.argsort(q[:2, 0])]; bot = q[2:][np.argsort(q[2:, 0])[::-1]]
-quad = np.vstack([top, bot])                      # TL,TR,BR,BL
+if os.environ.get('QUAD'):
+    _q = np.float32(os.environ['QUAD'].split(',')).reshape(4, 2); m = None
+else:
+    i = 1 + np.argmax(st[1:, 4]); m = (lab == i).astype(np.uint8)
+if m is not None:
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); c = max(cs, key=cv2.contourArea)
+    ap = cv2.approxPolyDP(c, 0.03 * cv2.arcLength(c, True), True).reshape(-1, 2)
+    q = ap.astype(np.float32) if len(ap) == 4 else cv2.boxPoints(cv2.minAreaRect(c))
+    q = q + np.float32([x0, y0])
+    q = q[np.argsort(q[:, 1])]; top = q[:2][np.argsort(q[:2, 0])]; bot = q[2:][np.argsort(q[2:, 0])[::-1]]
+    quad = np.vstack([top, bot])
+else:
+    quad = _q                      # TL,TR,BR,BL
 rot = int(os.environ.get('ROT', 0)) // 90
 quad = np.roll(quad, -rot, axis=0)
 k = 889 / 1024; A = lambda p: np.float32([56 + p[0] * k, 40 + p[1] * k])

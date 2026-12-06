@@ -13,8 +13,8 @@ def white_mask(x0,y0,x1,y1):
     return cv2.erode(cv2.warpAffine(m,A,(W0,H0)),np.ones((3,3),np.uint8))
 # 貼り紙は、手前に向いた斜めの四角(上の辺は右上がり、下の辺は右下がり)。平らな紙に文字を書いてから、その四角にはめこむ
 PW,PH=180,360; pl=Image.new('L',(PW,PH),255); d=ImageDraw.Draw(pl)
-f=ImageFont.truetype(pc.FONT_B,44); pc.vcols.rubies={}
-pc.draw_vtext(d,[[(c,None) for c in '目指せ'],[(c,None) for c in '魔王討伐!']],PW-22,70,f,gap=10)
+f=ImageFont.truetype(pc.FONT_B,34); pc.vcols.rubies={}
+pc.draw_vtext(d,[[(c,None) for c in '目指せ'],[(c,None) for c in 'ダンジョン攻略!']],PW-18,48,f,gap=6)
 q=np.float32([[882,85],[974,27],[975,270],[882,251]]); q=(np.c_[q,np.ones(4)]@A.T).astype(np.float32)
 Mp=cv2.getPerspectiveTransform(np.float32([[0,0],[PW,0],[PW,PH],[0,PH]]),q)
 L=cv2.warpPerspective(np.array(pl),Mp,(W0,H0),flags=cv2.INTER_AREA,borderValue=255)
