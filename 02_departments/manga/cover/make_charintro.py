@@ -17,19 +17,20 @@ for _ in range(35):
     d.ellipse((x-r,y-r,x+r,y+r),fill=(255,255,255,45))
 bgi=bgi.convert('RGB')
 # (名前, 読み, 紹介文, 切り出し(x,y,w), 名札色)
+RUBY={'東浜 生弦':'ひがしはま いづる','片倉 椎菜':'かたくら しいな','涼森 出井介':'すずもり でいすけ','才川 美央':'さいかわ みお','赤川 久満':'あかがわ ひさみつ'}
 CH=[
 ('イヅル','東浜 生弦','法学部の2年生。ここぞという時には思いっきりの良いタイプ',(360,520,400),(60,110,220)),
 ('椎菜','片倉 椎菜','芯のある強い女性。思い立ったらすぐ行動するタイプ',(0,540,430),(130,90,200)),
-('D助','涼森 D助','人間メンバーの中では最も統率力に優れる。自力で移動できないセーター・お鍋さん・ハニワ君の代わりに、交渉ごとや手続き関係は全て一任されている',(340,262,300),(40,150,120)),
+('D助','涼森 出井介','イベント担当\n人間メンバーの中では最も統率力に優れる。自力で移動できないセーター・お鍋さん・ハニワ君の代わりに、交渉ごとや手続き関係は全て一任されている',(340,262,300),(40,150,120)),
 ('セーターさん','','表情豊かなCAPSのリーダー。ラルフローレン出身。意外に涙もろい',(680,100,376),(235,130,60)),
-('美央','才川 美央','ド天然なCAPSの癒し枠',(720,600,336),(235,110,150)),
-('ヒサ','赤川 久満','ノリが良い音楽好き。口癖で後輩口調だが実は上級生',(20,215,400),(80,80,110)),
-('お鍋さん','ホット〇ック','大手国内メーカーが社運をかけて開発した喋る全自動調理器。材料さえあれば基本何でも作れる',(0,1179,370),(110,130,150)),
-('ハニワ君','','D助が公園で拾ってきた喋る埴輪。みんなのマスコット枠。嬉しくなったら背が伸びる',(690,1183,366),(225,150,40)),
+('美央','才川 美央','SNS担当。ド天然な癒し枠',(720,600,336),(235,110,150)),
+('ヒサ','赤川 久満','音楽担当\nノリが良い音楽好き。口癖で後輩口調だが実は上級生',(20,215,400),(80,80,110)),
+('お鍋さん','ホット〇ック','料理担当\n大手国内メーカーが社運をかけて開発した喋る全自動調理器。材料さえあれば基本何でも作れる',(0,1179,370),(110,130,150)),
+('ハニワ君','','装飾担当\nD助が公園で拾ってきた喋る埴輪。みんなのマスコット枠。嬉しくなったら背が伸びる',(690,1183,366),(225,150,40)),
 ]
 CW=430; IH=int(CW/1.19)
 xs=[50,520,1050,1520]  # 左ページ2列, 右ページ2列
-ys=[150,790]
+ys=[150,815]
 def rounded(im,r):
     m=Image.new('L',im.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,im.size[0]-1,im.size[1]-1),r,fill=255); return m
 canvas=bgi.convert('RGBA')
@@ -56,23 +57,30 @@ for i,(nm,yomi,desc,(cx,cy,cw),col) in enumerate(CH):
     canvas.paste(crop,(x,y),rounded(crop,18))
     # 名札
     nf=ImageFont.truetype(BLK,44); ny=y+IH-30
-    plate=Image.new('RGBA',(CW-40,64),(0,0,0,0)); pd=ImageDraw.Draw(plate)
-    pd.rounded_rectangle((0,0,CW-41,63),16,fill=col+(255,),outline=(255,255,255,255),width=4)
+    plate=Image.new('RGBA',(CW-40,78),(0,0,0,0)); pd=ImageDraw.Draw(plate)
+    pd.rounded_rectangle((0,0,CW-41,63+14),16,fill=col+(255,),outline=(255,255,255,255),width=4)
     canvas.alpha_composite(plate,(x+20,ny))
     nw=dr.textlength(nm,font=nf)
     sub=f'（{yomi}）' if yomi else ''
     sf=ImageFont.truetype(BLD,22); sw=dr.textlength(sub,font=sf) if sub else 0
     tx=x+20+(CW-40-nw-sw)/2
     dr.text((tx,ny+6),nm,font=nf,fill=(255,255,255))
-    if sub: dr.text((tx+nw+4,ny+30),sub,font=sf,fill=(255,255,255))
+    if sub:
+        dr.text((tx+nw+4,ny+44),sub,font=sf,fill=(255,255,255))
+        rf=ImageFont.truetype(BLD,14); rt=RUBY.get(yomi,''); rw=dr.textlength(rt,font=rf)
+        # ルビ: フルネームの文字(括弧を除く)の真上に中央そろえ
+        fw=dr.textlength(yomi,font=sf); fx=tx+nw+4+dr.textlength('（',font=sf)
+        dr.text((fx+(fw-rw)/2,ny+27),rt,font=rf,fill=(255,255,255))
     # 紹介文
     df=ImageFont.truetype(MED,24)
-    lines=[];cur=''
-    for chh in desc:
-        if dr.textlength(cur+chh,font=df)>CW-20: lines.append(cur);cur=chh
-        else: cur+=chh
-    lines.append(cur)
-    ty=ny+78
+    lines=[]
+    for seg in desc.split('\n'):
+        cur=''
+        for chh in seg:
+            if dr.textlength(cur+chh,font=df)>CW-20: lines.append(cur);cur=chh
+            else: cur+=chh
+        lines.append(cur)
+    ty=ny+90
     for ln in lines: dr.text((x+10,ty),ln,font=df,fill=(30,40,80)); ty+=33
 canvas.convert('RGB').save('charintro_spread.png')
 sp=canvas.convert('RGB')
