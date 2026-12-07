@@ -52,11 +52,12 @@ def build(ep):
     g = os.path.join(ROOT, "names", f"ep{ep:02d}", "gpt")
     fs = [os.path.join(g, os.path.basename(f)) if os.path.exists(os.path.join(g, os.path.basename(f))) else f for f in fs]
     ims = [Image.open(f).convert("L") for f in fs]
-    ims[0] = first_page(ep, ims[0])
+    k = 2 if ep == 1 else 0  # 第1話は最初の2ページがキャラ紹介、3ページ目が扉
+    ims[k] = first_page(ep, ims[k])
     ims = [i.convert("RGB") for i in ims]
     out = os.path.join(d, f"ep{ep:02d}.pdf")
     ims[0].save(out, save_all=True, append_images=ims[1:], resolution=150)
-    ims[0].save(os.path.join(d, "_cover.png"))
+    ims[k].save(os.path.join(d, "_cover.png"))
     print(f"第{ep}話 {len(fs)}ページ → {out}")
 
 if __name__ == "__main__":
