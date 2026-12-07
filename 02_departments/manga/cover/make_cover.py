@@ -41,22 +41,36 @@ def title_text(txt,font,size,fill,outlines,tracking=0,shear=0.14,shadow=True):
     w,h=im.size
     return im.transform((w+int(h*shear),h),Image.AFFINE,(1,shear,-shear*h,0,1,0),Image.BICUBIC)
 NAVY=(22,40,100); WHITE=(255,255,255); DARK=(12,24,64)
+
+# 背景の光の筋(題名の後ろ)
+import math as _m
+ry=Image.new('RGBA',(W,H),(0,0,0,0)); rdw=ImageDraw.Draw(ry)
+cx,cy=W*0.45,250
+for i in range(24):
+    a0=_m.radians(i*15); a1=a0+_m.radians(6.5); R=1600
+    rdw.polygon([(cx,cy),(cx+R*_m.cos(a0),cy+R*_m.sin(a0)),(cx+R*_m.cos(a1),cy+R*_m.sin(a1))],fill=(255,248,200,95))
+ry=ry.filter(ImageFilter.GaussianBlur(3))
+mk=Image.new('L',(W,H),0); ImageDraw.Draw(mk).rectangle((0,0,W,260),fill=255)
+for yy in range(260,420):
+    ImageDraw.Draw(mk).line((0,yy,W,yy),fill=int(255*(420-yy)/160))
+ry.putalpha(Image.composite(ry.getchannel('A'),Image.new('L',(W,H),0),mk))
+base.alpha_composite(ry)
 layer=Image.new('RGBA',(W,H),(0,0,0,0))
 def place(im,x,y): layer.alpha_composite(im,(max(0,x),max(0,y))) if x>=0 and y>=0 else None
 # 1行目(小)
-a=title_text('勇者サークルを追放されたけど、',SANS,36,NAVY,[(5,WHITE),(8,DARK)],tracking=1)
+a=title_text('勇者サークルを追放されたけど、',SANS,36,NAVY,[(7,WHITE),(11,DARK)],tracking=1)
 # 2行目(中)
-b=title_text('新しく入ったサークルが',SANS,64,((40,70,170),(18,32,96)),[(7,WHITE),(11,DARK)],tracking=0)
+b=title_text('新しく入ったサークルが',SANS,64,((70,140,255),(20,50,180)),[(9,WHITE),(15,DARK)],tracking=0)
 # 3行目(特大)
-c=title_text('楽し過ぎる',SANS,150,((255,244,120),(255,150,30)),[(8,(170,40,20)),(15,WHITE),(20,DARK)],tracking=-4)
+c=title_text('楽し過ぎる',SANS,134,((255,250,90),(255,120,0)),[(10,(150,25,15)),(20,WHITE),(28,DARK)],tracking=-4)
 # 4行目
 d=title_text('のでそのまま',SANS,42,NAVY,[(6,WHITE),(9,DARK)],tracking=1)
-e=title_text('幸せ',SANS,64,((255,130,170),(235,50,100)),[(7,WHITE),(11,DARK)])
+e=title_text('幸せ',SANS,64,((255,110,170),(240,20,90)),[(7,WHITE),(11,DARK)])
 f=title_text('になります！',SANS,42,NAVY,[(6,WHITE),(9,DARK)],tracking=1)
 def crop(im):
     bb=im.getbbox(); return im.crop(bb)
 a,b,c,d,e,f=[crop(im) for im in (a,b,c,d,e,f)]
-x0=40; y=12
+x0=44; y=34
 layer.alpha_composite(a,(x0,y)); y+=a.size[1]-4
 layer.alpha_composite(b,(x0,y)); y+=b.size[1]-6
 layer.alpha_composite(c,(x0,y)); y+=c.size[1]-10
@@ -65,7 +79,7 @@ for im in (d,e,f):
     layer.alpha_composite(im,(xx,y+(hh-im.size[1])//2)); xx+=im.size[0]-12
 print('block bottom',y+hh,'right',xx, c.size, b.size)
 # ブロック全体をほんの少し傾ける
-layer=layer.rotate(1.5,resample=Image.BICUBIC,center=(0,0))
+layer=layer.rotate(4,resample=Image.BICUBIC,center=(0,0))
 base.alpha_composite(layer)
 # きらきら
 dr=ImageDraw.Draw(base)
