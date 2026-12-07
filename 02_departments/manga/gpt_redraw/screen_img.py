@@ -17,6 +17,9 @@ else:
     q = q + np.float32([x0, y0])
     q = q[np.argsort(q[:, 1])]; top = q[:2][np.argsort(q[:2, 0])]; bot = q[2:][np.argsort(q[2:, 0])[::-1]]
     quad = np.vstack([top, bot])
+if os.environ.get('QROT') or os.environ.get('QSCALE'):  # 四角を、反時計回りにQROT度回し、QSCALE倍にする(はみ出しは白い部分でカット)
+    th = np.radians(float(os.environ.get('QROT', 0))); sc = float(os.environ.get('QSCALE', 1)); c0 = quad.mean(0); dd = quad - c0
+    quad = np.float32([[c0[0] + sc * (p[0] * np.cos(th) + p[1] * np.sin(th)), c0[1] + sc * (-p[0] * np.sin(th) + p[1] * np.cos(th))] for p in dd])
 quad = np.roll(quad, -(int(os.environ.get('ROT', 0)) // 90), axis=0)
 k = 889 / 1024; Q = np.float32([[56 + p[0] * k, 40 + p[1] * k] for p in quad]); print('quad', quad.round().tolist())
 w = (np.linalg.norm(Q[1] - Q[0]) + np.linalg.norm(Q[2] - Q[3])) / 2; h = (np.linalg.norm(Q[3] - Q[0]) + np.linalg.norm(Q[2] - Q[1])) / 2
