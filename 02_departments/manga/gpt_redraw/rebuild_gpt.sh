@@ -4,7 +4,7 @@ cd /home/user/gakugym-ai-vault/02_departments/manga/gpt_redraw
 put() { mkdir -p ../names/ep0$1/gpt; cp $3 ../names/ep0$1/gpt/p$2.png; cp $3 ../names/ep0$1/pages/p$2.png; }
 F="python3 finish_page.py"
 GAMMA=0.7 $F ep01_p01_raw_clean.png ep01_p01_final.png 'box|790|30|ガクチカ。それは大学生にとって、就活の運命を決定づける重要な要素だ' 'box|28|30|バイト、サークル、留学、資格、研究——学生たちはキャンパスライフを謳歌しながらも、着々と、企業にアピールできる経験を積んでいく' >/dev/null && put 1 01 ep01_p01_final.png
-BLACK=95 $F ep01_p11_raw.png ep01_p11_final.png 'balloon|770|745|やめてください!' >/dev/null && put 1 11 ep01_p11_final.png
+BLACK=95 $F ep01_p11_raw.png ep01_p11_final.png 'balloon|230|760|やめてください!' >/dev/null && put 1 11 ep01_p11_final.png
 WHITE=220 AUTOPLACE=0 AUTOFS=0 $F ep01_p12_raw.png ep01_p12_final.png 'balloon|575|900|いいじゃん、¶ちょっとお茶¶するだけだって|18|8' 'balloon|70|1000|お断りだって¶言ってるでしょ!|18|8' >/dev/null && put 1 12 ep01_p12_final.png
 WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep01_p18_gpt_raw.png ep01_p18_final.png 'think|230|25|……今になって、¶震えがきた|17|6' 'think|885|240|法学部に¶入っててよかった……|17|7' 'balloon|330|545|あ、あのっ……|20|6' >/dev/null && put 1 18 ep01_p18_final.png
 WHITE=220 AUTOFS=0 AUTOPLACE=0 $F ep01_p23_raw_b.png ep01_p23_final.png 'balloon|480|420|え、あ、はい……?|18|6' 'balloon|955|430|イヅルくん、¶今から時間ある?|18|7' 'balloon|955|1010|会ってほしい人たちがいるの!|20|8' >/dev/null && put 1 24 ep01_p23_final.png
