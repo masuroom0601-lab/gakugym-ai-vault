@@ -51,9 +51,10 @@ def build(ep):
     # GPTで描き直したページ(names/epNN/gpt/pXX.png)があれば、そちらを使う(組み直しで上書きされても戻らないように)
     g = os.path.join(ROOT, "names", f"ep{ep:02d}", "gpt")
     fs = [os.path.join(g, os.path.basename(f)) if os.path.exists(os.path.join(g, os.path.basename(f))) else f for f in fs]
-    ims = [Image.open(f).convert("L") for f in fs]
+    COLOR = {(7, 26), (7, 27)}  # 付録の見開きはカラーのまま
+    ims = [Image.open(f).convert("RGB" if (ep, int(os.path.basename(f)[1:3])) in COLOR else "L") for f in fs]
     k = 2 if ep == 1 else 0  # 第1話は最初の2ページがキャラ紹介、3ページ目が扉
-    ims[k] = first_page(ep, ims[k])
+    ims[k] = first_page(ep, ims[k].convert("L") if ims[k].mode != "L" else ims[k])
     ims = [i.convert("RGB") for i in ims]
     out = os.path.join(d, f"ep{ep:02d}.pdf")
     ims[0].save(out, save_all=True, append_images=ims[1:], resolution=150)
