@@ -12,7 +12,7 @@ for doc, v in edits.items():
     final = next(re.search(r'put %s %s (\S+)' % (ep, pg), l).group(1) for l in rb if re.search(r'put %s %s ' % (ep, pg), l) and not l.lstrip().startswith('#'))
     pat = re.compile(r'(\$F|finish_page\.py)\s+\S+\s+' + re.escape(final) + r'\s')
     hit = None
-    for fn in ['rebuild_gpt.sh'] + sorted(glob.glob('ep0%s_p%s_*.sh' % (ep, pg))):
+    for fn in ['rebuild_gpt.sh'] + sorted(glob.glob('*.sh')):
         txt = todo.get(fn) or open(fn).read().split('\n')
         for li, ln in enumerate(txt):
             if pat.search(ln) and not ln.lstrip().startswith('#'): hit = (fn, txt, li); break
