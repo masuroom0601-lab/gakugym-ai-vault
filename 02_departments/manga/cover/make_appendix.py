@@ -1,4 +1,4 @@
-"""【付録】椎菜のコーデ3種類(カラーの見開き)。見本は gpt_redraw/ep07_app_shiina_3coord.webp → ep07_app_L.png(p26) / ep07_app_R.png(p27)"""
+"""【付録】椎菜のコーデ3種類(カラーの見開き)。見本は gpt_redraw/ep07_app_shiina_3coord.webp → ep07_app_R.png(p26) / ep07_app_L.png(p27)"""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 BLK='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'; BLD='/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
@@ -22,12 +22,12 @@ pos=[(500,'A','やわらかカーディガン'),(1750,'B','きれいめワイド
 # 1枚目は大きめのタイトルの下、2枚目は2人並ぶ
 cardH=ch+100
 for (cx,key,name),box in zip(pos,crops):
-    cyy=cy+ (150 if key=='A' else 0)
+    cyy=cy+150
     card(cx,cyy,cw+60,cardH)
     im=src.crop(box).resize((cw,ch),Image.LANCZOS).convert('RGBA')
     bg.alpha_composite(im,(cx-cw//2,cyy-cardH//2+14))
-    f=ImageFont.truetype(BLK,36); tw=d.textlength(f'{key}  {name}',font=f)
-    d=ImageDraw.Draw(bg); d.text((cx-tw/2,cyy+cardH//2-62),f'{key}  {name}',font=f,fill=(70,70,120))
+    f=ImageFont.truetype(BLK,36); tw=d.textlength(name,font=f)
+    d=ImageDraw.Draw(bg); d.text((cx-tw/2,cyy+cardH//2-62),name,font=f,fill=(70,70,120))
 # タイトル(左ページ左上)
 d=ImageDraw.Draw(bg)
 ft=ImageFont.truetype(BLK,92); fs=ImageFont.truetype(BLK,60); fn=ImageFont.truetype(BLD,28)
