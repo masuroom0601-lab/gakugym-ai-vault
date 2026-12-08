@@ -100,14 +100,15 @@ for it in items:
     fs = int(p[4]) if len(p) > 4 else 30; per = int(p[5]) if len(p) > 5 else 8
     _fsT = AUTOFS if kind != 'box' else int(os.environ.get('AUTOFS_BOX', 22))
     _fs0 = fs
-    if kind != 'sfx':
+    _xx = len(p) > 6 and p[6] == 'xx'   # xx: 位置も文字の大きさも、書いたとおり(位置エディタ用)
+    if kind != 'sfx' and not _xx:
         fs = max(int(round(fs * FSCALE)), {'balloon': 26, 'oval': 26, 'dark': 26, 'think': 24, 'box': 22}.get(kind, 0)); _fsT = int(round(_fsT * FSCALE))   # 最小サイズも確保   # 囲み・ナレーションの四角は22
-    _raised = AUTOFS and fs < _fsT and not (len(p) > 6 and p[6] == 'x') and kind in ('balloon', 'oval', 'think', 'box', 'dark')
+    _raised = AUTOFS and fs < _fsT and not (len(p) > 6 and p[6] in ('x', 'xx')) and kind in ('balloon', 'oval', 'think', 'box', 'dark')
     if _raised:
         fs = _fsT
     f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
     cols, w, h = pc.text_box_size(text, f, per)
-    _nofit = len(p) > 6 and p[6] == 'x'   # 7番目が x のものは、位置・大きさを自動調整しない
+    _nofit = len(p) > 6 and p[6] in ('x', 'xx')   # 7番目が x のものは、位置・大きさを自動調整しない
     _fit = AUTOFIT and not _nofit and kind in ('balloon', 'oval', 'think', 'box', 'dark')
     if _fit: _fsT = fs   # (引き上げ済みのfs)
     if ((_raised and AUTOPLACE) or _fit) and kind in ('balloon', 'oval', 'think', 'box', 'dark'):
