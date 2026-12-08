@@ -50,6 +50,7 @@ im = Image.fromarray(finish_gpt(_src_gray, black=int(os.environ.get('BLACK', 40)
 # ---- 文字の自動拡大と位置さがし(第5話14ページ=文字30を基準にそろえる。2026-11-30 益田さん指定) ----
 AUTOFS = int(os.environ.get('AUTOFS', 28))      # これより小さい文字は、この大きさに引き上げる(0で無効)
 AUTOPLACE = os.environ.get('AUTOPLACE', '1') == '1'
+AUTOFIT = os.environ.get('AUTOFIT', '1') == '1'   # 拡大後、顔・ほかの吹き出しを避けて位置と大きさを自動調整
 FSCALE = float(os.environ.get('FSCALE', 1.25))   # 吹き出し・モノローグ全体の文字拡大率(2026-12-08 益田さん指定: 読みにくいので大きく)
 _ln = (xdog(_src_gray) < 0.97).astype(np.float32)
 _ln = cv2.GaussianBlur(_ln, (0, 0), 2.0)
@@ -60,6 +61,8 @@ _white = (_src_gray > 244).astype(np.uint8)
 _nw = cv2.erode(1 - _white, np.ones((5, 5), np.uint8))
 _ncomp, _lab, _st, _ = cv2.connectedComponentsWithStats(_nw, 4)
 _placed = []   # すでに置いた吹き出しの外接長方形
+for _r in os.environ.get('AVOID', '').split(';'):   # 後から画面(スマホ・PC)の絵が重なる領域は、吹き出しを避ける
+    if _r.strip(): _placed.append(tuple(float(v) for v in _r.split(',')))
 def _rect_cost(x0, y0, x1, y1):
     x0, y0, x1, y1 = max(0, int(x0)), max(0, int(y0)), min(1024, int(x1)), min(1536, int(y1))
     if x1 <= x0 or y1 <= y0: return 1e9
@@ -69,6 +72,9 @@ def _panel_of(cx, cy):
     if l == 0:
         return (0, 0, 1024, 1536)
     return (_st[l, 0], _st[l, 1], _st[l, 0] + _st[l, 2], _st[l, 1] + _st[l, 3])
+def _shr0(r, k=0.85):
+    cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2; hw, hh = (r[2] - r[0]) / 2 * k, (r[3] - r[1]) / 2 * k
+    return (cx - hw, cy - hh, cx + hw, cy + hh)
 def _extent(kind, w, h, fs, pad=14):
     # 中心から見た半幅・半高(吹き出しの外形)
     if kind == 'balloon': return w / 2 + fs * 1.4, h / 2 + fs * 1.4
@@ -83,18 +89,21 @@ for it in items:
     p = it.split('|'); kind, x, y, text = p[0], float(p[1]), float(p[2]), p[3]; _ap_done = False
     fs = int(p[4]) if len(p) > 4 else 30; per = int(p[5]) if len(p) > 5 else 8
     _fsT = AUTOFS if kind != 'box' else int(os.environ.get('AUTOFS_BOX', 22))
+    _fs0 = fs
     if kind != 'sfx':
-        fs = int(round(fs * FSCALE)); _fsT = int(round(_fsT * FSCALE))   # 囲み・ナレーションの四角は22
+        fs = max(int(round(fs * FSCALE)), {'balloon': 26, 'oval': 26, 'dark': 26, 'think': 24, 'box': 22}.get(kind, 0)); _fsT = int(round(_fsT * FSCALE))   # 最小サイズも確保   # 囲み・ナレーションの四角は22
     _raised = AUTOFS and fs < _fsT and kind in ('balloon', 'oval', 'think', 'box', 'dark')
     if _raised:
         fs = _fsT
     f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
     cols, w, h = pc.text_box_size(text, f, per)
-    if _raised and AUTOPLACE and kind in ('balloon', 'oval', 'think', 'box', 'dark'):
+    _fit = AUTOFIT and kind in ('balloon', 'oval', 'think', 'box', 'dark')
+    if _fit: _fsT = fs   # (引き上げ済みのfs)
+    if ((_raised and AUTOPLACE) or _fit) and kind in ('balloon', 'oval', 'think', 'box', 'dark'):
         # 元の位置の近くで、線(顔・髪・服)が少なく、同じコマの中に収まり、ほかの吹き出しと重ならない所を探す
         best = None
         for relax in (0, 1):   # 1回目: 同じコマの中だけ / 2回目(収まらないとき): コマをまたいでもよい(ページの中なら)
-            for fsx in (_fsT, _fsT - 2, _fsT - 4, _fsT - 6):
+            for fsx in ([_fsT, _fsT - 2, _fsT - 4, _fsT - 6] if not _fit else sorted({max(10, v) for v in range(_fsT, max(14, int(_fsT * 0.72)) - 1, -2)}, reverse=True)):
                 for perx in sorted({max(4, per + k) for k in (-6, -4, -2, 0, 2, 4, 6)}):
                     fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fsx)
                     cx_, wx, hx = pc.text_box_size(text, fx, perx)
@@ -107,8 +116,8 @@ for it in items:
                             cx, cy = ox + dx, oy + dy
                             r = (cx - rw_, cy - rh_, cx + rw_, cy + rh_)
                             if r[0] < pl + 6 or r[1] < pt + 6 or r[2] > pr - 6 or r[3] > pb - 6: continue
-                            c = _rect_cost(*r) * 100 + (abs(dx) + abs(dy)) * 0.012 + (_fsT - fsx) * 1.2 + abs(perx - per) * 0.3 + (relax * 6)
-                            c += sum(_overlap(r, q) for q in _placed) / 400.0
+                            c = _rect_cost(*r) * (500 if _fit else 100) + (abs(dx) + abs(dy)) * (0.03 if _fit else 0.012) + (_fsT - fsx) * (1.5 if _fit else 1.2) + abs(perx - per) * 0.3 + (relax * 6)
+                            c += sum(_overlap(_shr0(r), _shr0(q)) for q in _placed) / (4.0 if _fit else 400.0)
                             if best is None or c < best[0]: best = (c, fsx, perx, cx, cy, r)
             if best: break
         if not best:
