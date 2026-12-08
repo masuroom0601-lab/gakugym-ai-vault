@@ -94,6 +94,7 @@ def _overlap(a, b):
     w = min(a[2], b[2]) - max(a[0], b[0]); h = min(a[3], b[3]) - max(a[1], b[1])
     return max(0, w) * max(0, h)
 d = ImageDraw.Draw(im)
+_LAY = []
 for it in items:
     p = it.split('|'); kind, x, y, text = p[0], float(p[1]), float(p[2]), p[3]; _ap_done = False
     fs = int(p[4]) if len(p) > 4 else 30; per = int(p[5]) if len(p) > 5 else 8
@@ -183,8 +184,11 @@ for it in items:
             if bestn and _ovl(_rect_of(x + bestn[1], y + bestn[2])) < _ovl(r0):
                 x += bestn[1]; y += bestn[2]; print('  ずらし', kind, bestn[1], bestn[2])
         _placed.append(_rect_of(x, y))
-    if kind in ('balloon', 'oval', 'dark') and not (_raised and AUTOPLACE):
-        pass
+    if os.environ.get('LAYOUT_OUT'):   # 位置調整ページ用: 実際に置いた位置・大きさを書き出す
+        _rec = dict(i=len(_LAY), kind=kind, x=round(x, 1), y=round(y, 1), fs=fs, per=per, text=text, cols=pc.vcols(text, per), w=round(w, 1), h=round(h, 1))
+        if kind in ('balloon', 'oval', 'dark'):
+            _a, _b = (_extent(kind, w, h, fs) if kind != 'dark' else ((w / 2 + fs * 0.7) * 1.42, (h / 2 + fs * 0.7) * 1.42)); _rec.update(rw=round(_a, 1), rh=round(_b, 1))
+        _LAY.append(_rec)
     if kind == 'sfx':  # 効果音: 太い字を白でふちどって、絵の上に直接置く(縦書き)
         f = ImageFont.truetype(pc.FONT_B, fs); cols = pc.vcols(text, per); lay = Image.new('L', im.size, 0); dl = ImageDraw.Draw(lay)
         pc.draw_vtext(dl, cols, x, y, f, fill=255)
@@ -226,3 +230,5 @@ for it in items:
         pc.draw_vtext(d, cols, x + w + pad, y + pad, f); print(kind, int(x), int(y), int(x + w + pad * 2), int(y + h + pad * 2))
 # 今の原稿と同じく、まわりに白い余白(約40px)を残す
 pg = Image.new('L', (1000, 1414), 255); pg.paste(im.resize((889, 1334), Image.LANCZOS), (56, 40)); pg.save(out)
+if os.environ.get('LAYOUT_OUT'):
+    import json; json.dump(_LAY, open(os.environ['LAYOUT_OUT'], 'w'), ensure_ascii=False)
