@@ -45,7 +45,8 @@ def first_page(ep, im):
         box(d, *POS.get(ep, (75, 75)), [(f"第{ep}話", 40), (TITLES[ep], 30)], pad=16)
     return im
 
-def build(ep):
+def load_pages(ep):
+    """第ep話のページ画像(PIL, RGB)のリスト。1ページ目(第1話は3ページ目)に話数・題名を重ねる。付録はカラーのまま"""
     d = os.path.join(ROOT, "names", f"ep{ep:02d}", "pages")
     fs = sorted(glob.glob(os.path.join(d, "p[0-9][0-9].png")))
     # GPTで描き直したページ(names/epNN/gpt/pXX.png)があれば、そちらを使う(組み直しで上書きされても戻らないように)
@@ -55,11 +56,15 @@ def build(ep):
     ims = [Image.open(f).convert("RGB" if (ep, int(os.path.basename(f)[1:3])) in COLOR else "L") for f in fs]
     k = 2 if ep == 1 else 0  # 第1話は最初の2ページがキャラ紹介、3ページ目が扉
     ims[k] = first_page(ep, ims[k].convert("L") if ims[k].mode != "L" else ims[k])
-    ims = [i.convert("RGB") for i in ims]
+    return [i.convert("RGB") for i in ims], k
+
+def build(ep):
+    d = os.path.join(ROOT, "names", f"ep{ep:02d}", "pages")
+    ims, k = load_pages(ep)
     out = os.path.join(d, f"ep{ep:02d}.pdf")
     ims[0].save(out, save_all=True, append_images=ims[1:], resolution=150)
     ims[k].save(os.path.join(d, "_cover.png"))
-    print(f"第{ep}話 {len(fs)}ページ → {out}")
+    print(f"第{ep}話 {len(ims)}ページ → {out}")
 
 if __name__ == "__main__":
     for ep in [int(a) for a in sys.argv[1:]] or range(1, 8): build(ep)
