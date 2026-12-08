@@ -231,4 +231,4 @@ for it in items:
 # 今の原稿と同じく、まわりに白い余白(約40px)を残す
 pg = Image.new('L', (1000, 1414), 255); pg.paste(im.resize((889, 1334), Image.LANCZOS), (56, 40)); pg.save(out)
 if os.environ.get('LAYOUT_OUT'):
-    import json; json.dump(_LAY, open(os.environ['LAYOUT_OUT'], 'w'), ensure_ascii=False)
+    import json; os.makedirs(os.environ['LAYOUT_OUT'], exist_ok=True); json.dump(dict(raw=src, items=_LAY), open(os.path.join(os.environ['LAYOUT_OUT'], os.path.basename(out) + '.json'), 'w'), ensure_ascii=False)
