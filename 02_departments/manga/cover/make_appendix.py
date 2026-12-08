@@ -18,12 +18,12 @@ crops=[(170,15,580,1015),(575,15,985,1015),(985,15,1395,1015)]
 S=1.0; cw,ch=int(410*S),int(1000*S)
 cards=[(500,300+ch//2+90,'A','やわらかカーディガン'),(1260,0,'B','きれいめワイドパンツ'),(1740,0,'C','シャツワンピース')]
 cy=720
-pos=[(500,'A','やわらかカーディガン'),(1587,'B','きれいめワイドパンツ'),(1201,'C','シャツワンピース')]
+pos=[(500,'A','やわらかカーディガン'),(1557,'B','きれいめワイドパンツ'),(1191,'C','シャツワンピース')]
 # 1枚目は大きめのタイトルの下、2枚目は2人並ぶ
 cardH=ch+100
 for (cx,key,name),box in zip(pos,crops):
     cyy=cy+150
-    cwid=cw+60 if key=='A' else 370
+    cwid=cw+60 if key=='A' else 350
     card(cx,cyy,cwid,cardH)
     im=src.crop(box).resize((cw,ch),Image.LANCZOS).convert('RGBA')
     x0=cx-cw//2; cl=max(0,(cw-(cwid-20))//2)
@@ -32,7 +32,7 @@ for (cx,key,name),box in zip(pos,crops):
     d=ImageDraw.Draw(bg); d.text((cx-tw/2,cyy+cardH//2-62),name,font=f,fill=(70,70,120))
 # タイトル(26ページ=右ページの右側に縦書き)
 d=ImageDraw.Draw(bg)
-ft=ImageFont.truetype(BLK,80); fs=ImageFont.truetype(BLK,54); fn=ImageFont.truetype(BLD,26)
+ft=ImageFont.truetype(BLK,74); fs=ImageFont.truetype(BLK,48); fn=ImageFont.truetype(BLD,26)
 def vtxt(txt,font,cx,y,fill,oc=None,w=0):
     for ch_ in txt:
         ch_={'【':'︻','】':'︼','、':'︑'}.get(ch_,ch_)
@@ -46,12 +46,12 @@ def vtxt(txt,font,cx,y,fill,oc=None,w=0):
             im=im.rotate(-90,center=(sz,sz))
         ox=int(0.25*sz) if ch_=='ー' else 0
         bg.alpha_composite(im,(int(cx-sz)+ox,int(y-sz//2)))
-        y+=sz*(0.85 if ch_=='ー' else 1.02)
+        y+=sz*(0.92 if ch_=='ー' else 1.12)
     return y
 PINK=(200,80,130)
-vtxt('【付録】',fs,1952,45,(255,255,255,255),PINK+(255,),5)
-vtxt('椎菜のコーデ',ft,1868,60,(255,255,255,255),PINK+(255,),7)
-vtxt('大学生活の、椎菜の私服３種類',fn,1805,70,(120,70,110,255))
+vtxt('【付録】',fs,1946,50,(255,255,255,255),PINK+(255,),5)
+vtxt('椎菜のコーデ',ft,1858,70,(255,255,255,255),PINK+(255,),7)
+vtxt('大学生活の、椎菜の私服３種類',fn,1776,80,(120,70,110,255))
 sp=bg.convert('RGB'); sp.save('ep07_app_spread.png')
 sp.crop((0,0,1000,H)).save('ep07_app_L.png'); sp.crop((1000,0,2000,H)).save('ep07_app_R.png')
 sp.resize((1000,707)).save('/tmp/app.png')
