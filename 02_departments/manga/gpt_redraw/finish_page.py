@@ -50,6 +50,7 @@ im = Image.fromarray(finish_gpt(_src_gray, black=int(os.environ.get('BLACK', 40)
 # ---- 文字の自動拡大と位置さがし(第5話14ページ=文字30を基準にそろえる。2026-11-30 益田さん指定) ----
 AUTOFS = int(os.environ.get('AUTOFS', 28))      # これより小さい文字は、この大きさに引き上げる(0で無効)
 AUTOPLACE = os.environ.get('AUTOPLACE', '1') == '1'
+FSCALE = float(os.environ.get('FSCALE', 1.25))   # 吹き出し・モノローグ全体の文字拡大率(2026-12-08 益田さん指定: 読みにくいので大きく)
 _ln = (xdog(_src_gray) < 0.97).astype(np.float32)
 _ln = cv2.GaussianBlur(_ln, (0, 0), 2.0)
 _dk = (1 - cv2.GaussianBlur(_src_gray.astype(np.float32) / 255, (0, 0), 4)) * 0.25
@@ -79,9 +80,11 @@ def _overlap(a, b):
     return max(0, w) * max(0, h)
 d = ImageDraw.Draw(im)
 for it in items:
-    p = it.split('|'); kind, x, y, text = p[0], float(p[1]), float(p[2]), p[3]
+    p = it.split('|'); kind, x, y, text = p[0], float(p[1]), float(p[2]), p[3]; _ap_done = False
     fs = int(p[4]) if len(p) > 4 else 30; per = int(p[5]) if len(p) > 5 else 8
-    _fsT = AUTOFS if kind != 'box' else int(os.environ.get('AUTOFS_BOX', 22))   # 囲み・ナレーションの四角は22
+    _fsT = AUTOFS if kind != 'box' else int(os.environ.get('AUTOFS_BOX', 22))
+    if kind != 'sfx':
+        fs = int(round(fs * FSCALE)); _fsT = int(round(_fsT * FSCALE))   # 囲み・ナレーションの四角は22
     _raised = AUTOFS and fs < _fsT and kind in ('balloon', 'oval', 'think', 'box', 'dark')
     if _raised:
         fs = _fsT
@@ -117,11 +120,49 @@ for it in items:
             if kind in ('think', 'box'): x, y = cx - (w + 28) / 2, cy - (h + 28) / 2
             else: x, y = cx, cy
             print('  自動配置', kind, 'fs', fs, 'per', per, '位置', int(cx), int(cy), '線の多さ', round(_rect_cost(*r), 3))
-            _placed.append(r)
+            _placed.append(r); _ap_done = True
     elif False and kind == 'box':
         # 囲み・ナレーションは、元の位置から動かさず、はみ出す分だけ中へ寄せる
         bw, bh = w + 28, h + 28
         x = min(max(x, 8), 1024 - bw - 8); y = min(max(y, 8), 1536 - bh - 8)
+    if kind != 'sfx':
+        # 拡大でページの外にはみ出す場合は、中へ寄せる(入りきらないときは文字を少し小さく)
+        _M = 12
+        def _ext_now():
+            if kind in ('think', 'box'): return (w + 28) / 2, (h + 28) / 2
+            return _extent(kind, w, h, fs)
+        while True:
+            _rw, _rh = _ext_now()
+            if (_rw * 2 <= 1024 - 2 * _M and _rh * 2 <= 1536 - 2 * _M) or fs <= 12: break
+            fs -= 1
+            f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
+            cols, w, h = pc.text_box_size(text, f, per)
+        _rw, _rh = _ext_now()
+        if kind in ('think', 'box'):
+            x = min(max(x, _M), 1024 - _M - 2 * _rw); y = min(max(y, _M), 1536 - _M - 2 * _rh)
+        else:
+            x = min(max(x, _M + _rw), 1024 - _M - _rw); y = min(max(y, _M + _rh), 1536 - _M - _rh)
+    if kind != 'sfx' and not _ap_done:
+        # ほかの吹き出し・モノローグと重なるときは、近くの空いた所へずらす(拡大で重なるのを防ぐ)
+        def _rect_of(px, py):
+            if kind in ('think', 'box'): return (px, py, px + w + 28, py + h + 28)
+            _a, _b = _ext_now(); return (px - _a, py - _b, px + _a, py + _b)
+        def _shr(r, k=0.82):
+            cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2; hw, hh = (r[2] - r[0]) / 2 * k, (r[3] - r[1]) / 2 * k
+            return (cx - hw, cy - hh, cx + hw, cy + hh)
+        def _ovl(r): return sum(_overlap(_shr(r), _shr(q)) for q in _placed)
+        r0 = _rect_of(x, y)
+        if _ovl(r0) > 100:
+            bestn = None
+            for dy in range(-160, 161, 10):
+                for dx in range(-160, 161, 10):
+                    rr = _rect_of(x + dx, y + dy)
+                    if rr[0] < _M or rr[1] < _M or rr[2] > 1024 - _M or rr[3] > 1536 - _M: continue
+                    c = _ovl(rr) / 50.0 + _rect_cost(*rr) * 100 + (abs(dx) + abs(dy)) * 0.06
+                    if bestn is None or c < bestn[0]: bestn = (c, dx, dy)
+            if bestn and _ovl(_rect_of(x + bestn[1], y + bestn[2])) < _ovl(r0):
+                x += bestn[1]; y += bestn[2]; print('  ずらし', kind, bestn[1], bestn[2])
+        _placed.append(_rect_of(x, y))
     if kind in ('balloon', 'oval', 'dark') and not (_raised and AUTOPLACE):
         pass
     if kind == 'sfx':  # 効果音: 太い字を白でふちどって、絵の上に直接置く(縦書き)
