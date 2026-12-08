@@ -61,6 +61,15 @@ _white = (_src_gray > 244).astype(np.uint8)
 _nw = cv2.erode(1 - _white, np.ones((5, 5), np.uint8))
 _ncomp, _lab, _st, _ = cv2.connectedComponentsWithStats(_nw, 4)
 _placed = []   # すでに置いた吹き出しの外接長方形
+_faces = []    # アニメ顔検出(lbpcascade_animeface, MIT)で見つけた顔の外接長方形
+try:
+    _cc = cv2.CascadeClassifier(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lbpcascade_animeface.xml'))
+    _gg = cv2.equalizeHist(_src_gray.astype(np.uint8))
+    for _fx, _fy, _fw, _fh in _cc.detectMultiScale(_gg, 1.05, 2, minSize=(50, 50)):
+        _m = 0.08 * _fw
+        _faces.append((_fx + _m, _fy + _m, _fx + _fw - _m, _fy + _fh - _m))
+except Exception as _e:
+    print('顔検出なし', _e)
 for _r in os.environ.get('AVOID', '').split(';'):   # 後から画面(スマホ・PC)の絵が重なる領域は、吹き出しを避ける
     if _r.strip(): _placed.append(tuple(float(v) for v in _r.split(',')))
 def _rect_cost(x0, y0, x1, y1):
@@ -92,12 +101,13 @@ for it in items:
     _fs0 = fs
     if kind != 'sfx':
         fs = max(int(round(fs * FSCALE)), {'balloon': 26, 'oval': 26, 'dark': 26, 'think': 24, 'box': 22}.get(kind, 0)); _fsT = int(round(_fsT * FSCALE))   # 最小サイズも確保   # 囲み・ナレーションの四角は22
-    _raised = AUTOFS and fs < _fsT and kind in ('balloon', 'oval', 'think', 'box', 'dark')
+    _raised = AUTOFS and fs < _fsT and not (len(p) > 6 and p[6] == 'x') and kind in ('balloon', 'oval', 'think', 'box', 'dark')
     if _raised:
         fs = _fsT
     f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
     cols, w, h = pc.text_box_size(text, f, per)
-    _fit = AUTOFIT and kind in ('balloon', 'oval', 'think', 'box', 'dark')
+    _nofit = len(p) > 6 and p[6] == 'x'   # 7番目が x のものは、位置・大きさを自動調整しない
+    _fit = AUTOFIT and not _nofit and kind in ('balloon', 'oval', 'think', 'box', 'dark')
     if _fit: _fsT = fs   # (引き上げ済みのfs)
     if ((_raised and AUTOPLACE) or _fit) and kind in ('balloon', 'oval', 'think', 'box', 'dark'):
         # 元の位置の近くで、線(顔・髪・服)が少なく、同じコマの中に収まり、ほかの吹き出しと重ならない所を探す
@@ -118,6 +128,7 @@ for it in items:
                             if r[0] < pl + 6 or r[1] < pt + 6 or r[2] > pr - 6 or r[3] > pb - 6: continue
                             c = _rect_cost(*r) * (500 if _fit else 100) + (abs(dx) + abs(dy)) * (0.03 if _fit else 0.012) + (_fsT - fsx) * (1.5 if _fit else 1.2) + abs(perx - per) * 0.3 + (relax * 6)
                             c += sum(_overlap(_shr0(r), _shr0(q)) for q in _placed) / (4.0 if _fit else 400.0)
+                            if _fit: c += sum(_overlap(r, q) for q in _faces) / 20.0
                             if best is None or c < best[0]: best = (c, fsx, perx, cx, cy, r)
             if best: break
         if not best:
