@@ -147,7 +147,9 @@
    "university": "法政大学",
    "short": "法政",
    "type": "private",
-   "kind": "sougou"
+   "kind": "sougou",
+   "done": true,
+   "skipped": "2026-12-08 益田さん判断で見送り(非公開扱い)。法政の公式サイトに総合型(自己推薦・公募推薦)の志願者数・合格者数の結果が掲載されていないため"
   },
   {
    "slug": "gakushuin",
