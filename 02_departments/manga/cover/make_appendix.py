@@ -47,7 +47,7 @@ def vtxt(txt,font,cx,y,fill,oc=None,w=0):
         if ch_=='ー': y+=0.16*sz
         ox=int(0.25*sz) if ch_=='ー' else 0
         bg.alpha_composite(im,(int(cx-sz)+ox,int(y-sz//2)))
-        y+=sz*(1.02 if ch_=='ー' else 1.12)
+        y+=sz*(0.8 if ch_=='ー' else 1.12)
     return y
 PINK=(200,80,130)
 vtxt('【付録】',fs,1946,50,(255,255,255,255),PINK+(255,),5)
