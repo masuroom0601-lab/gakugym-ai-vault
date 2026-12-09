@@ -1,4 +1,4 @@
-"""【付録】椎菜のコーデ3種類(カラーの見開き)。見本は gpt_redraw/ep07_app_shiina_3coord.webp → ep07_app_R.png(p26) / ep07_app_L.png(p27)"""
+"""【付録】椎菜のコーデ3種類(カラーの見開き)。見本は gpt_redraw/ep07_app_shiina_3coord.webp → ep07_app_L.png(p26=右ページ:A+タイトル) / ep07_app_R.png(p27=左ページ:B,C)"""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 BLK='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'; BLD='/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
@@ -18,7 +18,7 @@ crops=[(170,15,580,1015),(575,15,985,1015),(985,15,1395,1015)]
 S=1.0; cw,ch=int(410*S),int(1000*S)
 cards=[(500,300+ch//2+90,'A','やわらかカーディガン'),(1260,0,'B','きれいめワイドパンツ'),(1740,0,'C','シャツワンピース')]
 cy=720
-pos=[(500,'A','やわらかカーディガン'),(1557,'B','きれいめワイドパンツ'),(1191,'C','シャツワンピース')]
+pos=[(370,'A','やわらかカーディガン'),(1690,'B','きれいめワイドパンツ'),(1310,'C','シャツワンピース')]
 # 1枚目は大きめのタイトルの下、2枚目は2人並ぶ
 cardH=ch+100
 for (cx,key,name),box in zip(pos,crops):
@@ -50,9 +50,9 @@ def vtxt(txt,font,cx,y,fill,oc=None,w=0):
         y+=sz*(0.8 if ch_=='ー' else 1.12)
     return y
 PINK=(200,80,130)
-vtxt('【付録】',fs,1946,50,(255,255,255,255),PINK+(255,),5)
-vtxt('椎菜のコーデ',ft,1858,70,(255,255,255,255),PINK+(255,),7)
-vtxt('大学生活の、椎菜の私服３種類',fn,1776,80,(120,70,110,255))
+vtxt('【付録】',fs,946,50,(255,255,255,255),PINK+(255,),5)
+vtxt('椎菜のコーデ',ft,858,70,(255,255,255,255),PINK+(255,),7)
+vtxt('大学生活の、椎菜の私服３種類',fn,776,80,(120,70,110,255))
 sp=bg.convert('RGB'); sp.save('ep07_app_spread.png')
 sp.crop((0,0,1000,H)).save('ep07_app_L.png'); sp.crop((1000,0,2000,H)).save('ep07_app_R.png')
 sp.resize((1000,707)).save('/tmp/app.png')
