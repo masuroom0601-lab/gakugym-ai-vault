@@ -51,7 +51,7 @@ def vtxt(txt,font,cx,y,fill,oc=None,w=0):
     return y
 PINK=(200,80,130)
 vtxt('【付録】',fs,946,50,(255,255,255,255),PINK+(255,),5)
-vtxt('椎菜のコーデ',ft,858,70,(255,255,255,255),PINK+(255,),7)
+vtxt('私のコーデ',ft,858,70,(255,255,255,255),PINK+(255,),7)
 vtxt('大学生活の、椎菜の私服３種類',fn,776,80,(120,70,110,255))
 sp=bg.convert('RGB'); sp.save('ep07_app_spread.png')
 sp.crop((0,0,1000,H)).save('ep07_app_L.png'); sp.crop((1000,0,2000,H)).save('ep07_app_R.png')
