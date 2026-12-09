@@ -22,13 +22,13 @@ pos=[(500,'A','やわらかカーディガン'),(1557,'B','きれいめワイド
 # 1枚目は大きめのタイトルの下、2枚目は2人並ぶ
 cardH=ch+100
 for (cx,key,name),box in zip(pos,crops):
-    cyy=cy+150
-    cwid=cw+60 if key=='A' else 350
+    cyy=cy
+    cwid=350
     card(cx,cyy,cwid,cardH)
     im=src.crop(box).resize((cw,ch),Image.LANCZOS).convert('RGBA')
     x0=cx-cw//2; cl=max(0,(cw-(cwid-20))//2)
     im=im.crop((cl,0,cw-cl,ch)); bg.alpha_composite(im,(x0+cl,cyy-cardH//2+14))
-    f=ImageFont.truetype(BLK,36 if key=='A' else 31); tw=d.textlength(name,font=f)
+    f=ImageFont.truetype(BLK,31); tw=d.textlength(name,font=f)
     d=ImageDraw.Draw(bg); d.text((cx-tw/2,cyy+cardH//2-62),name,font=f,fill=(70,70,120))
 # タイトル(26ページ=右ページの右側に縦書き)
 d=ImageDraw.Draw(bg)
