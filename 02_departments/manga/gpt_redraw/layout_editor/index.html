@@ -39,6 +39,10 @@ button:disabled{opacity:.45;cursor:default}
 .it.sfx{border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
 .it.sfx .t{font-weight:700}
 .it.balloon .t,.it.oval .t,.it.dark .t{font-weight:700}
+.it.del{opacity:.35;outline:2px dashed #b91c1c}
+.it.del .t{text-decoration:line-through}
+.it.new{outline:2px solid var(--ok)}
+textarea{font:inherit;font-family:var(--font-jp);width:100%;min-height:84px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
 .it.changed{outline:2px dotted var(--accent);outline-offset:2px}
 .it.sel{outline:3px solid var(--sel);outline-offset:2px;cursor:grabbing;z-index:5}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:10px}
@@ -68,7 +72,14 @@ label.chk{display:flex;gap:6px;align-items:center}
   <div class="scroller"><div id="page"></div></div>
   <div class="panel" id="ctl">
     <h2 id="ctl-h">吹き出し・モノローグを選んでください</h2>
-    <div class="sel-text" id="sel-text">ページ上の吹き出しをドラッグして動かします。変えた箇所は点線で囲まれ、自動で保存されます。</div>
+    <div class="sel-text" id="sel-text">ページ上の吹き出しをドラッグして動かします。文字の変更・削除・追加もできます。変えた箇所は点線(追加は緑の線)で囲まれ、自動で保存されます。</div>
+    <div id="txtbox" style="display:grid;gap:6px">
+      <label for="txt" style="font-size:.85rem;color:var(--muted)">文字(改行すると、そこで列が変わります)</label>
+      <textarea id="txt" rows="3" disabled></textarea>
+      <div class="row"><span>1列の文字数</span><button id="perm" aria-label="減らす">−</button><b id="perv">–</b><button id="perp" aria-label="増やす">＋</button>
+        <button id="del">この吹き出しを削除</button></div>
+    </div>
+    <div class="row"><select id="addk" aria-label="追加する種類"></select><button id="add" class="primary">＋ このページに追加</button></div>
     <div class="row">
       <div class="pad" aria-label="微調整">
         <span></span><button data-n="0,-1" aria-label="上へ">↑</button><span></span>
@@ -86,23 +97,61 @@ label.chk{display:flex;gap:6px;align-items:center}
 </div>
 
 <script>
-const S = { data:null, key:null, edits:{}, sel:null, step:2, db:null, timer:null };
+const S = { data:null, key:null, edits:{}, adds:[], sel:null, step:2, db:null, timer:null, lastSel:undefined };
 const $ = id => document.getElementById(id);
 const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音' };
 const stat = (t,c) => { const e=$('status'); e.textContent=t; e.className=c||''; };
+const EKEYS = ['x','y','fs','text','per','del'];
 
-function geo(it, ed){
-  const fs = ed?.fs ?? it.fs, k = fs/it.fs, w = it.w*k, h = it.h*k;
-  const x = ed?.x ?? it.x, y = ed?.y ?? it.y;
-  let r;  // 矩形(原寸 1024x1536 座標)
-  if (it.kind==='balloon'){ const a=w/2+fs*1.4,b=h/2+fs*1.4; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
-  else if (it.kind==='oval'){ const a=(w/2+fs*.6)*1.42,b=(h/2+fs*.6)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
-  else if (it.kind==='dark'){ const a=(w/2+fs*.7)*1.42,b=(h/2+fs*.7)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
-  else if (it.kind==='sfx'){ r={l:x-w,t:y,w:w,h:h}; }
-  else { r={l:x,t:y,w:w+28,h:h+28}; }
-  return {fs,r};
+/* 文字を縦の列に分ける(finish_page / page_compose.vcols と同じ決まり) */
+function tokens(text){
+  const out=[]; let pos=0; const re=/([一-龥々〆ヶ]+)《([^》]+)》/g; let m;
+  const plain=t=>{ for(const c of t) if(c!==' ') out.push({c,r:false}); };
+  while((m=re.exec(text))){ plain(text.slice(pos,m.index)); for(const c of m[1]) out.push({c,r:true}); pos=m.index+m[0].length; }
+  plain(text.slice(pos));
+  const isd=t=>!t.r&&t.c.length===1&&/[0-9]/.test(t.c); const mg=[]; let i=0;
+  while(i<out.length){ const t=out[i];
+    if(isd(t)){ let j=i; while(j<out.length&&isd(out[j])) j++; if(j-i===2) mg.push({c:out[i].c+out[i+1].c,r:false}); else for(let k=i;k<j;k++) mg.push(out[k]); i=j; continue; }
+    if(mg.length&&!t.r&&!mg[mg.length-1].r&&['！？','？！','！！'].includes(mg[mg.length-1].c+t.c)){ mg[mg.length-1]={c:mg[mg.length-1].c+t.c,r:false}; i++; continue; }
+    mg.push(t); i++; }
+  return mg;
 }
-const changed = (i) => { const e=S.edits[i]; return !!e && (e.x!==undefined||e.fs!==undefined); };
+function vcols(text, per){
+  text=(text||'').replace(/\n/g,'¶'); const toks=tokens(text), cols=[]; let cur=[];
+  for(const t of toks){ const c=t.c;
+    if(c==='¶'){ if(cur.length){cols.push(cur);cur=[];} continue; }
+    if(!cur.length&&cols.length&&'、。!?！？﹂︶︙'.includes(c)){ cols[cols.length-1].push(t); continue; }
+    cur.push(t);
+    if(cur.length>=per||('、。!?！？'.includes(c)&&cur.length>=per*0.5)){ cols.push(cur); cur=[]; } }
+  if(cur.length) cols.push(cur);
+  return cols.length?cols:[[{c:'　',r:false}]];
+}
+function boxSize(text, fs, per){
+  const cols=vcols(text,per), rc=cols.filter(c=>c.some(t=>t.r)).length;
+  return {cols, w:cols.length*(fs+6)+rc*Math.floor(fs*.75), h:Math.max(...cols.map(c=>c.length))*(fs+2)};
+}
+
+/* 項目の今の状態(元の値+編集、または追加分) */
+function allItems(){ const p=S.data[S.key]; return p.items.concat(S.adds); }
+function eff(it){
+  if(it.isNew) return it;
+  const e=S.edits[it.i]||{};
+  return {kind:it.kind,x:e.x??it.x,y:e.y??it.y,fs:e.fs??it.fs,per:e.per??it.per,text:e.text??it.text,del:!!e.del};
+}
+function geo(it){
+  const c=eff(it), fs=c.fs;
+  let w,h;
+  if(!it.isNew && c.text===it.text && c.per===it.per){ const k=fs/it.fs; w=it.w*k; h=it.h*k; }
+  else { const b=boxSize(c.text,fs,c.per); w=b.w; h=b.h; }
+  const x=c.x,y=c.y; let r;
+  if (c.kind==='balloon'){ const a=w/2+fs*1.4,b=h/2+fs*1.4; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
+  else if (c.kind==='oval'){ const a=(w/2+fs*.6)*1.42,b=(h/2+fs*.6)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
+  else if (c.kind==='dark'){ const a=(w/2+fs*.7)*1.42,b=(h/2+fs*.7)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
+  else if (c.kind==='sfx'){ r={l:x-w,t:y,w:w,h:h}; }
+  else { r={l:x,t:y,w:w+28,h:h+28}; }
+  return {fs,r,c};
+}
+const changed = it => { if(it.isNew) return false; const e=S.edits[it.i]; return !!e && EKEYS.some(k=>e[k]!==undefined); };
 
 function render(){
   const p = S.data[S.key], box = $('page');
@@ -111,32 +160,44 @@ function render(){
   const s = W/1024; box.style.width = W+'px'; box.style.height = (1536*s)+'px';
   box.innerHTML = '<img alt="" src="'+p.img+'">';
   const show = $('showall').checked;
-  p.items.forEach(it => {
-    const ed = S.edits[it.i], {fs,r} = geo(it, ed), d = document.createElement('div');
-    d.className = 'it '+it.kind+(changed(it.i)?' changed':'')+(S.sel===it.i?' sel':'');
+  allItems().forEach(it => {
+    const {fs,r,c} = geo(it), d = document.createElement('div');
+    d.className = 'it '+c.kind+(changed(it)?' changed':'')+(it.isNew?' new':'')+(c.del?' del':'')+(S.sel===it.i?' sel':'');
     d.dataset.i = it.i; d.style.cssText = `left:${r.l*s}px;top:${r.t*s}px;width:${r.w*s}px;height:${r.h*s}px;${show?'':'display:none'}`;
-    const t = document.createElement('div'); t.className='t'; t.style.fontSize = (fs*s)+'px'; t.textContent = it.cols.join('\n');
-    if (it.kind==='box'||it.kind==='think'){ t.style.fontWeight = it.kind==='think'?'700':'400'; }
+    const t = document.createElement('div'); t.className='t'; t.style.fontSize = (fs*s)+'px';
+    t.textContent = vcols(c.text,c.per).map(col=>col.map(k=>k.c).join('')).join('\n');
+    if (c.kind==='box'||c.kind==='think'){ t.style.fontWeight = c.kind==='think'?'700':'400'; }
     d.appendChild(t); box.appendChild(d);
   });
   updatePanel();
 }
 
+function selItem(){ return allItems().find(v=>v.i===S.sel); }
 function updatePanel(){
-  const p = S.data[S.key], it = p.items.find(v=>v.i===S.sel);
-  $('ctl-h').textContent = it ? '選択中: '+KIND[it.kind] : '吹き出し・モノローグを選んでください';
-  $('sel-text').textContent = it ? it.text.replace(/¶/g,'') : 'ページ上の吹き出しをドラッグして動かします。変えた箇所は点線で囲まれ、自動で保存されます。';
-  $('fsv').textContent = it ? geo(it,S.edits[it.i]).fs : '–';
-  ['fsm','fsp','reset'].forEach(id => $(id).disabled = !it);
+  const it = selItem();
+  const c = it?eff(it):null;
+  $('ctl-h').textContent = it ? '選択中: '+KIND[c.kind]+(it.isNew?'(追加)':'')+(c.del?'(削除予定)':'') : '吹き出し・モノローグを選んでください';
+  $('sel-text').style.display = it ? 'none' : '';
+  const ta=$('txt');
+  if (S.lastSel!==S.sel || document.activeElement!==ta){ ta.value = it ? c.text.replace(/¶/g,'\n') : ''; }
+  S.lastSel=S.sel;
+  ta.disabled=!it;
+  $('fsv').textContent = it ? c.fs : '–'; $('perv').textContent = it ? c.per : '–';
+  ['fsm','fsp','perm','perp','del'].forEach(id => $(id).disabled = !it);
+  $('reset').disabled = !it || it.isNew;
+  $('del').textContent = it && it.isNew ? 'この追加を取り消す' : (c&&c.del ? '削除を取り消す' : 'この吹き出しを削除');
   document.querySelectorAll('.pad button[data-n]').forEach(b => b.disabled = !it);
-  $('resetall').disabled = !Object.keys(S.edits).some(k=>changed(+k));
+  $('resetall').disabled = !(Object.keys(S.edits).length || S.adds.length);
 }
 
 function edit(it, patch){
-  const cur = S.edits[it.i] || {};
-  const e = Object.assign({}, cur, patch);
+  if (it.isNew){ Object.assign(it,patch); render(); queueSave(); return; }
+  const e = Object.assign({}, S.edits[it.i]||{}, patch);
   if (e.x!==undefined && Math.abs(e.x-it.x)<.05 && Math.abs(e.y-it.y)<.05){ delete e.x; delete e.y; }
   if (e.fs!==undefined && e.fs===it.fs) delete e.fs;
+  if (e.per!==undefined && e.per===it.per) delete e.per;
+  if (e.text!==undefined && e.text===it.text) delete e.text;
+  if (!e.del) delete e.del;
   if (Object.keys(e).length) S.edits[it.i]=e; else delete S.edits[it.i];
   render(); queueSave();
 }
@@ -147,34 +208,46 @@ function edit(it, patch){
   const box=$('page');
   box.addEventListener('pointerdown', ev=>{
     const el = ev.target.closest('.it'); if(!el) { S.sel=null; render(); return; }
-    const p=S.data[S.key], it=p.items.find(v=>v.i===+el.dataset.i); S.sel=it.i;
-    const g=geo(it,S.edits[it.i]); const s=box.clientWidth/1024;
-    drag={it,sx:ev.clientX,sy:ev.clientY,ox:S.edits[it.i]?.x??it.x,oy:S.edits[it.i]?.y??it.y,s,moved:false,id:ev.pointerId};
+    const it=allItems().find(v=>String(v.i)===el.dataset.i); S.sel=it.i;
+    const c=eff(it), s=box.clientWidth/1024;
+    drag={it,sx:ev.clientX,sy:ev.clientY,ox:c.x,oy:c.y,s,moved:false,id:ev.pointerId};
     el.setPointerCapture(ev.pointerId); render(); ev.preventDefault();
   });
   box.addEventListener('pointermove', ev=>{
     if(!drag||ev.pointerId!==drag.id) return;
     const dx=(ev.clientX-drag.sx)/drag.s, dy=(ev.clientY-drag.sy)/drag.s;
     if(!drag.moved && Math.hypot(dx,dy)<2) return; drag.moved=true;
-    const cur=S.edits[drag.it.i]||{}; S.edits[drag.it.i]=Object.assign({},cur,{x:Math.round((drag.ox+dx)*10)/10,y:Math.round((drag.oy+dy)*10)/10});
-    const el=box.querySelector('.it[data-i="'+drag.it.i+'"]'), {r}=geo(drag.it,S.edits[drag.it.i]);
-    el.style.left=r.l*drag.s+'px'; el.style.top=r.t*drag.s+'px'; el.classList.add('changed');
+    const nx=Math.round((drag.ox+dx)*10)/10, ny=Math.round((drag.oy+dy)*10)/10;
+    if(drag.it.isNew){ drag.it.x=nx; drag.it.y=ny; } else { S.edits[drag.it.i]=Object.assign({},S.edits[drag.it.i]||{},{x:nx,y:ny}); }
+    const el=box.querySelector('.it[data-i="'+drag.it.i+'"]'), {r}=geo(drag.it);
+    el.style.left=r.l*drag.s+'px'; el.style.top=r.t*drag.s+'px'; if(!drag.it.isNew) el.classList.add('changed');
   });
   const end=ev=>{ if(!drag||ev.pointerId!==drag.id) return; const m=drag.moved, it=drag.it; drag=null;
     if(m){ edit(it,{}); } };
   box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
 })();
 
-function selItem(){ return S.data[S.key].items.find(v=>v.i===S.sel); }
-function nudge(dx,dy){ const it=selItem(); if(!it) return; const e=S.edits[it.i]; edit(it,{x:(e?.x??it.x)+dx*S.step,y:(e?.y??it.y)+dy*S.step}); }
+function nudge(dx,dy){ const it=selItem(); if(!it) return; const c=eff(it); edit(it,{x:c.x+dx*S.step,y:c.y+dy*S.step}); }
 document.querySelectorAll('.pad button[data-n]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.n.split(',').map(Number); nudge(a,c);});
 $('step').onclick=()=>{ S.step = S.step===2?8:(S.step===8?1:2); $('step').textContent=S.step; };
-$('fsm').onclick=()=>{const it=selItem(); if(it) edit(it,{fs:geo(it,S.edits[it.i]).fs-1});};
-$('fsp').onclick=()=>{const it=selItem(); if(it) edit(it,{fs:geo(it,S.edits[it.i]).fs+1});};
-$('reset').onclick=()=>{const it=selItem(); if(it){delete S.edits[it.i]; render(); queueSave();}};
-$('resetall').onclick=()=>{S.edits={}; render(); queueSave();};
+$('fsm').onclick=()=>{const it=selItem(); if(it) edit(it,{fs:Math.max(8,eff(it).fs-1)});};
+$('fsp').onclick=()=>{const it=selItem(); if(it) edit(it,{fs:eff(it).fs+1});};
+$('perm').onclick=()=>{const it=selItem(); if(it) edit(it,{per:Math.max(1,eff(it).per-1)});};
+$('perp').onclick=()=>{const it=selItem(); if(it) edit(it,{per:eff(it).per+1});};
+$('reset').onclick=()=>{const it=selItem(); if(it&&!it.isNew){delete S.edits[it.i]; S.lastSel=undefined; render(); queueSave();}};
+$('resetall').onclick=()=>{ if(!confirm('このページの変更を全部元に戻します。追加した吹き出しも消えます。よいですか?')) return; S.edits={}; S.adds=[]; S.sel=null; S.lastSel=undefined; render(); queueSave();};
+$('del').onclick=()=>{ const it=selItem(); if(!it) return;
+  if(it.isNew){ S.adds=S.adds.filter(v=>v!==it); S.sel=null; render(); queueSave(); return; }
+  edit(it,{del:!eff(it).del}); };
+$('txt').oninput=()=>{ const it=selItem(); if(!it) return; edit(it,{text:$('txt').value.replace(/\r?\n/g,'¶').replace(/'/g,'’').replace(/\|/g,'｜')}); };
+$('addk').innerHTML=Object.keys(KIND).map(k=>`<option value="${k}">${KIND[k]}</option>`).join('');
+$('add').onclick=()=>{
+  const kind=$('addk').value, n=S.adds.reduce((m,a)=>Math.max(m,+a.i.slice(1)+1),0);
+  const d={balloon:{fs:30,per:8,x:512,y:700},oval:{fs:30,per:6,x:512,y:700},dark:{fs:30,per:8,x:512,y:700},think:{fs:26,per:8,x:420,y:600},box:{fs:24,per:8,x:420,y:600},sfx:{fs:64,per:4,x:600,y:500}}[kind];
+  const it=Object.assign({i:'a'+n,isNew:true,kind,text:'ここに文字'},d); S.adds.push(it); S.sel=it.i; S.lastSel=undefined; render(); queueSave();
+  $('txt').focus(); $('txt').select(); };
 document.addEventListener('keydown',ev=>{
-  if(ev.target.closest('select,input')) return;
+  if(ev.target.closest('select,input,textarea')) return;
   const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[ev.key];
   if(m && S.sel!==null){ ev.preventDefault(); nudge(m[0],m[1]); }
 });
@@ -182,21 +255,24 @@ $('showall').onchange=render; $('zoom').onchange=render; window.addEventListener
 
 /* 保存・読み込み(db があれば共有保存、なければこのブラウザだけ) */
 const docId = k => 'e'+S.data[k].ep+'_p'+S.data[k].page;
-function queueSave(){ stat('保存中…'); clearTimeout(S.timer); const k=S.key, ed=JSON.parse(JSON.stringify(S.edits)); S.timer=setTimeout(()=>save(k,ed),700); }
-async function save(k,ed){
-  const clean={}; Object.keys(ed).forEach(i=>{ if(ed[i].x!==undefined||ed[i].fs!==undefined) clean[i]=ed[i]; });
-  try{ localStorage.setItem('lay_'+docId(k),JSON.stringify(clean)); }catch(e){}
+function snapshot(){ return {edits:JSON.parse(JSON.stringify(S.edits)), adds:S.adds.map(a=>({kind:a.kind,x:a.x,y:a.y,fs:a.fs,per:a.per,text:a.text}))}; }
+function queueSave(){ stat('保存中…'); clearTimeout(S.timer); const k=S.key, sn=snapshot(); S.timer=setTimeout(()=>save(k,sn),700); }
+async function save(k,sn){
+  const clean={}; Object.keys(sn.edits).forEach(i=>{ const e={}; EKEYS.forEach(f=>{ if(sn.edits[i][f]!==undefined) e[f]=sn.edits[i][f]; }); if(Object.keys(e).length) clean[i]=e; });
+  const body={edits:clean,adds:sn.adds};
+  try{ localStorage.setItem('lay2_'+docId(k),JSON.stringify(body)); }catch(e){}
   if(!S.db){ stat('この端末にだけ保存しました(共有保存は使えません)','warn'); return; }
-  try{ await S.db.doc('layout/'+docId(k)).set({ep:S.data[k].ep,page:S.data[k].page,edits:clean,updated:new Date().toISOString()}); stat('保存しました','ok'); }
+  try{ await S.db.doc('layout/'+docId(k)).set({ep:S.data[k].ep,page:S.data[k].page,edits:clean,adds:sn.adds,updated:new Date().toISOString()}); stat('保存しました','ok'); }
   catch(e){ stat('保存できませんでした: '+(e.code||e.message||''),'warn'); }
 }
 async function load(k){
-  S.key=k; S.sel=null; S.edits={};
+  S.key=k; S.sel=null; S.edits={}; S.adds=[]; S.lastSel=undefined;
   let got=null;
-  if(S.db){ try{ const sn=await S.db.doc('layout/'+docId(k)).get(); if(sn.exists) got=sn.data().edits; }catch(e){} }
-  if(!got){ try{ const v=localStorage.getItem('lay_'+docId(k)); if(v) got=JSON.parse(v); }catch(e){} }
+  if(S.db){ try{ const sn=await S.db.doc('layout/'+docId(k)).get(); if(sn.exists){ const d=sn.data(); got={edits:d.edits||{},adds:d.adds||[]}; } }catch(e){} }
+  if(!got){ try{ const v=localStorage.getItem('lay2_'+docId(k)); if(v) got=JSON.parse(v); }catch(e){} }
   if(S.key!==k) return;
-  S.edits=got?JSON.parse(JSON.stringify(got)):{}; $('pick').value=k; render();
+  if(got){ S.edits=JSON.parse(JSON.stringify(got.edits||{})); S.adds=(got.adds||[]).map((a,n)=>Object.assign({isNew:true,i:'a'+n},a)); }
+  $('pick').value=k; render();
   stat(S.db?'準備できました':'共有保存は使えません','ok');
 }
 const EPS=[1,2,3,4,5,6,7];
