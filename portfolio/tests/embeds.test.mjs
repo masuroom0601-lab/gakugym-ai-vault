@@ -81,3 +81,18 @@ test('manga: works listed, Amazon link, no buy button for 勇者サークル, no
   assert.equal(await page.locator('img[alt*="第1話"]').count(), 2, 'sample pages');
   await page.close();
 });
+
+// ---- Task 4: web ----
+test('web: three numbered works linking to the live sites', async () => {
+  const { page } = await renderEmbed('web', WIDTHS.pc);
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  for (const s of ['WEB', '01', '02', '03', 'CAPSENTERTAINMENTFES', 'オンライン個別指導塾「学ジム」', '学ジム（英語）LP']) assert.ok(text.includes(s), s);
+  const hrefs = await page.locator('a.work').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert.deepEqual(hrefs, [
+    'https://campanion.jp/event/fes/2027-winter/',
+    'https://readdy.cc/preview/c9f71243-45d6-4dcc-bba3-084d11f4fe39/11751732',
+    'https://england-mdtjig.manus.space/',
+  ]);
+  assert.equal(await page.locator('a.work img[alt]:not([alt=""])').count(), 3);
+  await page.close();
+});
