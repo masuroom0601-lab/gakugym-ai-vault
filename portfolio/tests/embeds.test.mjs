@@ -1,0 +1,56 @@
+import test, { after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+const WIDTHS = { pc: 1280, sp: 390 };
+const FORBIDDEN = ['日本で最も売れた', 'Gritters', '僕を壊した', '勇者サークル②', '1,700', '1700', 'アニメ', 'ASMR'];
+const MAX_BYTES = 1.5 * 1024 * 1024;
+
+const embeds = () => fs.existsSync(DIST) ? fs.readdirSync(DIST).filter(f => f.endsWith('.embed.html')).map(f => f.replace('.embed.html', '')) : [];
+const sizes = {};
+let browser;
+
+async function renderEmbed(name, width) {
+  browser ??= await chromium.launch();
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.goto('file://' + path.join(DIST, `${name}.embed.html`));
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForLoadState('load');
+  const height = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight) + 8);
+  return { page, height };
+}
+
+after(async () => {
+  await browser?.close();
+  if (fs.existsSync(DIST)) fs.writeFileSync(path.join(DIST, 'sizes.json'), JSON.stringify(sizes, null, 2));
+});
+
+test('build produces the hero embed', () => {
+  assert.ok(embeds().includes('hero'), 'dist/hero.embed.html missing; run node portfolio/build.mjs');
+});
+
+for (const name of embeds()) {
+  for (const [label, width] of Object.entries(WIDTHS)) {
+    test(`${name} @${width}: no horizontal overflow, images load, no forbidden text`, async () => {
+      const { page, height } = await renderEmbed(name, width);
+      sizes[name] = { ...sizes[name], [label]: height };
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert.ok(overflow <= 0, `horizontal overflow ${overflow}px`);
+      const broken = await page.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.alt || i.src.slice(0, 40)));
+      assert.deepEqual(broken, []);
+      const text = (await page.innerText('body')) + (await page.content()).replace(/data:[^"')]+/g, '');
+      for (const w of FORBIDDEN) assert.ok(!text.includes(w), `forbidden text: ${w}`);
+      const bad = await page.evaluate(() => [...document.querySelectorAll('a[target=_blank]')].filter(a => !/noopener/.test(a.rel)).map(a => a.href));
+      assert.deepEqual(bad, [], 'target=_blank without rel=noopener');
+      await page.close();
+    });
+  }
+  test(`${name}: file size within budget`, () => {
+    assert.ok(fs.statSync(path.join(DIST, `${name}.embed.html`)).size <= MAX_BYTES);
+  });
+}
