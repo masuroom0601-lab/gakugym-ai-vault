@@ -96,7 +96,7 @@ rd.rectangle((0,10,W,82),fill=(24,44,110,235)); rd.rectangle((0,10,W,15),fill=(2
 base.alpha_composite(rib,(0,H-92))
 sub=title_text('ついでに強いガクチカも作ります',SANS,38,(255,246,200),[(3,(24,44,110))],shear=0.10,shadow=False)
 base.alpha_composite(sub,(26,H-96))
-au=ImageFont.truetype(SANS,26); t='masupica ／ 学生団体CAPS'; dr=ImageDraw.Draw(base); w=dr.textlength(t,font=au)
+au=ImageFont.truetype(SANS,26); t='maspica ／ 学生団体CAPS'; dr=ImageDraw.Draw(base); w=dr.textlength(t,font=au)
 dr.text((W-w-28,H-62),t,font=au,fill=(255,255,255,255))
 base.convert('RGB').save('cover_v3_title.png')
 base.convert('RGB').resize((528,745)).save('/tmp/cvt.png')

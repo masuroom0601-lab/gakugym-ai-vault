@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as td:
 r = PdfReader(tmp); w = PdfWriter(); w.append(r)
 w._root_object[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/Direction"): NameObject("/R2L")})  # 右開き
 w._root_object[NameObject("/PageLayout")] = NameObject("/TwoPageRight")  # 見開き表示(1ページ目は単独)
-w.add_metadata({"/Title": "勇者サークルを追放されたけど、新しく入ったSNSサークルが楽し過ぎるのでそのまま幸せになります!", "/Author": "masupica / 学生団体CAPS"})
+w.add_metadata({"/Title": "勇者サークルを追放されたけど、新しく入ったSNSサークルが楽し過ぎるのでそのまま幸せになります!", "/Author": "maspica / 学生団体CAPS"})
 with open(out, "wb") as f: w.write(f)
 os.remove(tmp)
 print(f"{len(pages)}ページ → {out} ({os.path.getsize(out)/1e6:.1f}MB)")

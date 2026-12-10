@@ -23,6 +23,6 @@ with tempfile.TemporaryDirectory() as td:
 w = PdfWriter(); w.append(PdfReader(tmp))
 w._root_object[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/Direction"): NameObject("/R2L")})
 w._root_object[NameObject("/PageLayout")] = NameObject("/TwoPageRight")
-w.add_metadata({"/Title": "勇者サークルを追放されたけど、新しく入ったSNSサークルが楽し過ぎるのでそのまま幸せになります!(第1話 試し読み版)", "/Author": "masupica / 学生団体CAPS"})
+w.add_metadata({"/Title": "勇者サークルを追放されたけど、新しく入ったSNSサークルが楽し過ぎるのでそのまま幸せになります!(第1話 試し読み版)", "/Author": "maspica / 学生団体CAPS"})
 with open(out, "wb") as f: w.write(f)
 os.remove(tmp); print(f"{len(pages)}ページ → {out} ({os.path.getsize(out)/1e6:.1f}MB)")
