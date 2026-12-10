@@ -21,7 +21,7 @@ async function renderEmbed(name, width) {
   await page.goto('file://' + path.join(DIST, `${name}.embed.html`));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForLoadState('load');
-  const height = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight) + 8);
+  const height = await page.evaluate(() => Math.ceil(document.body.scrollHeight) + 8);
   return { page, height };
 }
 
@@ -54,3 +54,18 @@ for (const name of embeds()) {
     assert.ok(fs.statSync(path.join(DIST, `${name}.embed.html`)).size <= MAX_BYTES);
   });
 }
+
+// ---- Task 2: hero ----
+test('hero: title, tagline and two top-targeted CTAs', async () => {
+  const { page } = await renderEmbed('hero', WIDTHS.pc);
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  assert.ok(text.includes('“AI感”を省き“人間らしさ”を表現するオールラウンドクリエイター'));
+  assert.ok(text.includes('伝えたいを、物語に。'));
+  for (const [label, href] of [['PR漫画を依頼したい', '#manga'], ['Webページを依頼したい', '#web']]) {
+    const a = page.locator(`.cta a[href="${href}"]`);
+    assert.equal(await a.count(), 1, href);
+    assert.ok((await a.innerText()).includes(label));
+    assert.equal(await a.getAttribute('target'), '_top');
+  }
+  await page.close();
+});
