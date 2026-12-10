@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SNS</title><style>:root{--dark:#18171e;--paper:#f4f0e9;--white:#fffcf5;--acid:#e2fb85;--ink:#1b191f;--muted:#c1bdc7;--rule:#34323d;--pad:clamp(20px,5.4vw,88px)}
+*{box-sizing:border-box}
+html{background:var(--dark)}
+body{margin:0;color:var(--white);background:var(--dark);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.8;overflow-wrap:anywhere;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,figure{margin:0;padding:0;list-style:none}
+.wrap{padding:clamp(48px,7vw,110px) var(--pad)}
+.big{font-size:clamp(3.2rem,12vw,10rem);font-weight:950;line-height:.9;letter-spacing:-.08em}
+.btn{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:8px 22px;border:1px solid currentColor;border-radius:100px;font-weight:800;font-size:.95rem;transition:background .25s,color .25s}
+.btn.primary{background:var(--acid);color:var(--dark);border-color:transparent}
+.btn:hover{background:var(--white);color:var(--dark)}
+a:focus-visible,button:focus-visible{outline:3px solid #7965e8;outline-offset:4px}
+.reveal{animation:enter .7s both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+html,body{background:var(--paper);color:var(--ink)}
+.head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 32px;margin-bottom:clamp(24px,4vw,56px)}
+.head p{font-weight:800}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);border-top:2px solid var(--ink);padding-top:20px}
+.stat span{display:block;font-weight:800;font-size:.95rem}
+.stat b{display:block;font-size:clamp(2.6rem,7.4vw,6.6rem);font-weight:950;line-height:1.05;letter-spacing:-.07em}
+.stat small{font-size:.5em;letter-spacing:-.03em;margin-left:.1em}
+.note{margin-top:.6rem;font-size:.85rem;color:#55505d}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(32px,5vw,64px);padding:clamp(18px,3vw,32px);background:var(--dark);color:var(--white);transition:background .3s}
+.acct:hover{background:#2b2933}
+.acct h2{font-size:clamp(1.1rem,2vw,1.6rem);font-weight:900;line-height:1.4}
+.acct p{margin-top:.4rem;color:var(--muted);font-size:.9rem;max-width:36rem}
+.acct .go{font-weight:800;border-bottom:2px solid var(--acid);white-space:nowrap}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+</style></head>
+<body><section class="wrap" id="sns">
+<div class="head"><h1 class="big">SNS</h1><p>SNS運用の実績</p></div>
+<div class="stats">
+<div class="stat"><span>総フォロワー</span><b>2,000<small>人以上</small></b></div>
+<div class="stat"><span>最高閲覧数</span><b>12.9<small>万ビュー</small></b></div>
+</div>
+<p class="note">いずれも自主運用のアカウントの実績です。</p>
+<a class="acct" href="https://www.instagram.com/Massuenglish5/" target="_blank" rel="noopener"><div><h2>まっすーの1日1問英検対策道場@学ジム</h2><p>英検3級〜準1級の問題を、1日1問・解説つきで出題するInstagramアカウント。</p></div><span class="go">Instagramを見る ↗</span></a>
+</section></body></html>

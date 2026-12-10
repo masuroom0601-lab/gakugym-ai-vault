@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OTHERS</title><!--@base-->
+<style>
+.head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 32px;margin-bottom:clamp(24px,4vw,56px)}
+.head p{font-weight:800;color:var(--muted)}
+.grp{border-top:1px solid var(--rule);padding:clamp(24px,4vw,48px) 0;display:grid;grid-template-columns:minmax(120px,.5fr) 2fr;gap:clamp(16px,4vw,56px)}
+.grp>h2{font-size:.95rem;letter-spacing:.08em;color:var(--acid);font-weight:950}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,3vw,40px)}
+.item{display:block}
+.item .shot{display:block;overflow:hidden;background:#000;margin-bottom:12px}
+.item img{aspect-ratio:3/4;object-fit:cover;object-position:top;transition:transform .6s}
+a.item:hover img{transform:scale(1.05)}
+.item h3{font-size:clamp(1.05rem,1.7vw,1.45rem);font-weight:900;line-height:1.4;letter-spacing:-.02em}
+.item .by{margin-top:.25rem;color:var(--muted);font-size:.88rem}
+.go{display:inline-block;margin-top:.7rem;font-weight:800;font-size:.88rem;border-bottom:2px solid var(--acid)}
+a.item:hover .go{background:var(--acid);color:var(--dark)}
+.text{padding:16px 0;border-top:1px solid var(--rule)}
+.text:first-child{border-top:0;padding-top:0}
+@media(max-width:760px){.grp{grid-template-columns:1fr}.items{grid-template-columns:1fr}}
+</style></head>
+<body><section class="wrap" id="others">
+<div class="head"><h1 class="big">OTHERS</h1><p>ポスター・リーフレット・動画</p></div>
+<div class="grp"><h2>PRINT</h2><div>
+<div class="items">
+<a class="item" href="{{poster}}" target="_blank" rel="noopener"><span class="shot"><img src="assets/poster-crimeito.webp" width="846" height="1197" alt="創作同盟くりめいと 新歓用ポスター"></span><h3>くりめいと 新歓用ポスター</h3><p class="by">創作同盟くりめいと様</p><span class="go">ポスターを見る ↗</span></a>
+<div class="item"><span class="shot"><img src="assets/caps-flyer.webp" width="1200" height="1697" alt="夏休み理科実験教室のポスター"></span><h3>夏休み理科実験教室ポスター</h3><p class="by">学生団体CAPS様</p></div>
+</div>
+<div class="text" style="margin-top:clamp(18px,3vw,40px)"><h3 class="item" style="font-size:1.1rem;font-weight:900">きゃっぷす塾ポスター</h3><p class="item by">学生団体CAPS様</p></div>
+<a class="item text" href="{{leaflet}}" target="_blank" rel="noopener"><h3>くりめいと紹介用冊子（リーフレット）</h3><p class="by">創作同盟くりめいと様</p><span class="go">冊子を見る ↗</span></a>
+</div></div>
+<div class="grp"><h2>VIDEO</h2><div>
+<a class="item text" href="{{scienceVideo}}" target="_blank" rel="noopener"><h3>【PR動画】夏休み理科実験教室</h3><p class="by">学生団体CAPS様</p><span class="go">Instagramで見る ↗</span></a>
+<a class="item text" href="{{missconVideo}}" target="_blank" rel="noopener"><h3>【MISSCON KING】お前ミスコンやらすぎ</h3><p class="by">学生団体CAPS様</p><span class="go">Instagramで見る ↗</span></a>
+</div></div>
+</section></body></html>

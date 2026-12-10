@@ -96,3 +96,26 @@ test('web: three numbered works linking to the live sites', async () => {
   assert.equal(await page.locator('a.work img[alt]:not([alt=""])').count(), 3);
   await page.close();
 });
+
+// ---- Task 5: others + sns ----
+test('others: posters, leaflet and videos link to their sources', async () => {
+  const { page } = await renderEmbed('others', WIDTHS.pc);
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  for (const s of ['OTHERS', 'ポスター', 'リーフレット', '動画', 'MISSCONKING', '夏休み理科実験教室']) assert.ok(text.includes(s), s);
+  const hrefs = await page.locator('a[href^="http"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert.ok(hrefs.includes('https://drive.google.com/file/d/17iXK9w2PzjmmPxKNamDlizUoi-yVii_r/view'));
+  assert.ok(hrefs.some(h => h.startsWith('https://onedrive.live.com/')));
+  assert.ok(hrefs.includes('https://www.instagram.com/reel/Dgr3cqjTOd0/'));
+  assert.ok(hrefs.includes('https://www.instagram.com/reel/DcGklzFTyZC/'));
+  assert.equal(await page.locator('a[href=""], a[href="#"]').count(), 0);
+  await page.close();
+});
+
+test('sns: numbers shown, only the Instagram English account is linked', async () => {
+  const { page } = await renderEmbed('sns', WIDTHS.pc);
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  for (const s of ['SNS', '総フォロワー2,000人以上', '最高閲覧数12.9万ビュー', '自主運用']) assert.ok(text.includes(s), s);
+  const hrefs = await page.locator('a[href]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert.deepEqual(hrefs, ['https://www.instagram.com/Massuenglish5/']);
+  await page.close();
+});
