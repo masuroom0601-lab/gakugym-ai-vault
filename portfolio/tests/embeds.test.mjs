@@ -69,3 +69,15 @@ test('hero: title, tagline and two top-targeted CTAs', async () => {
   }
   await page.close();
 });
+
+// ---- Task 3: manga ----
+test('manga: works listed, Amazon link, no buy button for 勇者サークル, no empty links', async () => {
+  const { page } = await renderEmbed('manga', WIDTHS.pc);
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  for (const s of ['MANGA', '01', '02', '勇者サークル', '受験生へ、「頑張る」のをやめましょう']) assert.ok(text.includes(s), s);
+  assert.equal(await page.locator('a[href^="https://www.amazon.co.jp/dp/B0HVHG7JF5"]').count(), 1);
+  assert.equal(await page.locator('#yusha a').count(), 0, '勇者サークルに購入ボタンは置かない（試し読みPDF未設定の間はリンクなし）');
+  assert.equal(await page.locator('a[href=""], a[href="#"]').count(), 0, 'empty links');
+  assert.equal(await page.locator('img[alt*="第1話"]').count(), 2, 'sample pages');
+  await page.close();
+});

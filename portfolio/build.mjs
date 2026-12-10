@@ -17,6 +17,7 @@ const dataUri = rel => {
 
 export function build(html) {
   return html
+    .replace(/<a\b[^>]*\bdata-if="(\w+)"[^>]*>[\s\S]*?<\/a>\s*/g, (m, k) => (links[k] ? m : '')) // drop buttons whose link is not set yet
     .replace('<!--@base-->', `<style>${baseCss}</style>`)
     .replace(/\{\{(\w+)\}\}/g, (_, k) => {
       if (!(k in links)) throw new Error(`unknown link key: ${k}`);
