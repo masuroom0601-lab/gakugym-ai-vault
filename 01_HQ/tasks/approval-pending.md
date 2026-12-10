@@ -4,7 +4,7 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 
 # 承認待ちリスト
 
-## 2026-12-09時点の承認待ち
+## 2026-12-10時点の承認待ち
 
 ### instagram_tiktok(57件)
 - 02_departments/instagram_tiktok/drafts/task-2026-09-14-ig-001.md
@@ -65,7 +65,7 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 - 02_departments/instagram_tiktok/drafts/task-2026-11-09-ig-001.md
 - 02_departments/instagram_tiktok/drafts/task-2026-11-15-ig-001.md
 
-### x_threads(52件)
+### x_threads(53件)
 - 02_departments/x_threads/drafts/task-2026-09-12-x-001.md
 - 02_departments/x_threads/drafts/task-2026-09-12-x-002.md
 - 02_departments/x_threads/drafts/task-2026-09-14-x-001.md
@@ -118,6 +118,7 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 - 02_departments/x_threads/drafts/task-2026-11-29-vocab-001.md
 - 02_departments/x_threads/drafts/task-2026-12-07-vocab-001.md
 - 02_departments/x_threads/drafts/task-2026-12-09-vocab-001.md
+- 02_departments/x_threads/drafts/task-2026-12-10-quiz-001.md
 
 ### note_ameba(13件)
 - 02_departments/note_ameba/drafts/task-2026-09-12-note-001.md
@@ -136,4 +137,3 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 
 ### line(0件)
 - なし
-
