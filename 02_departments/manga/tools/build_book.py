@@ -1,7 +1,7 @@
 """表紙→第1話〜第7話(付録まで)を1冊のPDFにする。右開き(日本の漫画の読み順)で、横にめくって読める。
 使い方: python3 tools/build_book.py   → published/勇者サークル_全話.pdf
  - 1ページ目=表紙(右ページに単独)。2ページ目以降は見開きが(2,3)(4,5)…になる。
- - 第1話の最初の2ページ(キャラ紹介)と、第7話の付録の2ページが、それぞれ見開きになるよう、必要なら白紙を1枚入れる。
+ - 第1話の最初の2ページ(キャラ紹介)と、第7話の付録の2ページが、それぞれ見開きになるよう、必要なら白紙を1枚入れる(付録は第7話の本編のあと、付録の直前に入れる)。
 """
 import os, sys
 from PIL import Image
@@ -16,10 +16,9 @@ pages = [("表紙", cover)]
 blank = lambda: Image.new("RGB", (W, H), "white")
 for ep in range(1, 8):
     ims, k = load_pages(ep)
-    if ep == 7:  # 付録(最後の2ページ)の先頭が見開きの右ページ(=偶数ページ)に来るように
-        if (len(pages) + len(ims) - 2 + 1) % 2 == 1:
-            pages.append(("白紙", blank()))
     for n, im in enumerate(ims, 1):
+        if ep == 7 and n == len(ims) - 1 and len(pages) % 2 == 0:  # 付録の先頭が見開きの右ページ(=偶数ページ)に来るよう、付録の直前に白紙を1枚入れる
+            pages.append(("白紙", blank()))
         if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
         if not (ep == 7 and n >= len(ims) - 1): im = im.convert("L")  # 白黒ページはグレーで保存(容量を減らす)。付録だけカラー
         pages.append((f"第{ep}話 p{n}", im))
@@ -37,7 +36,7 @@ with tempfile.TemporaryDirectory() as td:
 r = PdfReader(tmp); w = PdfWriter(); w.append(r)
 w._root_object[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/Direction"): NameObject("/R2L")})  # 右開き
 w._root_object[NameObject("/PageLayout")] = NameObject("/TwoPageRight")  # 見開き表示(1ページ目は単独)
-w.add_metadata({"/Title": "勇者サークルを追放されたけど、新しく入ったサークルが楽し過ぎるのでそのまま幸せになります!", "/Author": "masupica / 学生団体CAPS"})
+w.add_metadata({"/Title": "勇者サークルを追放されたけど、新しく入ったSNSサークルが楽し過ぎるのでそのまま幸せになります!", "/Author": "masupica / 学生団体CAPS"})
 with open(out, "wb") as f: w.write(f)
 os.remove(tmp)
 print(f"{len(pages)}ページ → {out} ({os.path.getsize(out)/1e6:.1f}MB)")

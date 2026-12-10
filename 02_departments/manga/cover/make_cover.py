@@ -60,7 +60,7 @@ def place(im,x,y): layer.alpha_composite(im,(max(0,x),max(0,y))) if x>=0 and y>=
 # 1行目(小)
 a=title_text('勇者サークルを追放されたけど、',SANS,36,NAVY,[(7,WHITE),(11,DARK)],tracking=1)
 # 2行目(中)
-b=title_text('新しく入ったサークルが',SANS,64,((70,140,255),(20,50,180)),[(9,WHITE),(15,DARK)],tracking=0)
+b=title_text('新しく入ったSNSサークルが',SANS,64,((70,140,255),(20,50,180)),[(9,WHITE),(15,DARK)],tracking=0)
 # 3行目(特大)
 c=title_text('楽し過ぎる',SANS,134,((255,250,90),(255,120,0)),[(10,(150,25,15)),(20,WHITE),(28,DARK)],tracking=-4)
 # 4行目
