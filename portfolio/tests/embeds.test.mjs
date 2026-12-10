@@ -119,3 +119,14 @@ test('sns: numbers shown, only the Instagram English account is linked', async (
   assert.deepEqual(hrefs, ['https://www.instagram.com/Massuenglish5/']);
   await page.close();
 });
+
+// ---- Task 6: contact ----
+test('contact: mailto link with the subject, address visible', async () => {
+  const { page } = await renderEmbed('contact', WIDTHS.pc);
+  const a = page.locator('a[href^="mailto:maspica74maspica@gmail.com?subject="]');
+  assert.equal(await a.count(), 1);
+  assert.ok((await a.getAttribute('href')).endsWith('subject=PR%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87'));
+  assert.ok((await page.innerText('body')).includes('maspica74maspica@gmail.com'));
+  assert.ok((await page.innerText('body')).replace(/\s+/g, '').includes('相談する'));
+  await page.close();
+});

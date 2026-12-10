@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CONTACT</title><!--@base-->
+<style>
+html,body{background:var(--acid);color:var(--dark)}
+.c{display:block;padding:clamp(48px,7vw,110px) var(--pad)}
+.lead{font-weight:800;margin-bottom:1rem}
+.giant{display:block;font-size:clamp(3.6rem,15vw,13rem);font-weight:950;line-height:.95;letter-spacing:-.08em}
+.giant span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.c:hover .giant span:nth-child(odd){transform:translateY(-.08em)}
+.c:hover .giant span:nth-child(even){transform:translateY(.08em)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(24px,4vw,56px);border-top:2px solid var(--dark);padding-top:20px}
+.row p{max-width:34rem;font-weight:700}
+.mail{font-weight:900;font-size:clamp(1rem,2.2vw,1.6rem);overflow-wrap:anywhere;border-bottom:3px solid var(--dark)}
+@media(prefers-reduced-motion:reduce){.giant span{transform:none!important}}
+</style></head>
+<body><a class="c" href="{{mail}}" target="_top"><p class="lead">PR漫画・Webページ（HP・LP）のご依頼</p>
+<span class="giant" aria-label="相談する"><span>相</span><span>談</span><span>す</span><span>る</span></span>
+<span class="row"><p>PRしたい商品・活動や、届けたい相手についてお聞かせください。</p><span class="mail">maspica74maspica@gmail.com</span></span></a></body></html>
