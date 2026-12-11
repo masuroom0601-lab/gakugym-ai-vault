@@ -1,0 +1,45 @@
+:root{--night:#0a0e24;--night2:#141b45;--star:#f5f7ff;--spica:#9fc2ff;--gold:#ffe9a8;--paper:#eef1fb;--ink:#0a0e24;--muted:#b9c2e0;--rule:#2a3363;--pad:clamp(20px,5.4vw,88px)}
+*{box-sizing:border-box}
+html{background:var(--night);scroll-behavior:smooth}
+body{margin:0;color:var(--star);background:transparent;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;line-height:1.85;overflow-wrap:anywhere;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0;list-style:none}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+/* night sky */
+.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 60% at 75% 0,#1a2563 0,transparent 62%),radial-gradient(ellipse 60% 50% at 0 100%,#121a4a 0,transparent 60%),var(--night)}
+.sky::before,.sky::after{content:"";position:absolute;inset:0;animation:twinkle 7s ease-in-out infinite alternate}
+.sky::before{background-image:radial-gradient(1.8px 1.8px at 20px 30px,#fff,transparent 70%),radial-gradient(2.4px 2.4px at 90px 120px,#cfe0ff,transparent 70%),radial-gradient(1.6px 1.6px at 160px 60px,#fff,transparent 70%),radial-gradient(2px 2px at 210px 190px,var(--gold),transparent 70%);background-size:240px 220px}
+.sky::after{background-image:radial-gradient(1px 1px at 60px 80px,#fff,transparent 60%),radial-gradient(1.4px 1.4px at 190px 40px,var(--spica),transparent 60%),radial-gradient(1px 1px at 270px 230px,#fff,transparent 60%);background-size:320px 300px;animation-delay:-3.5s;animation-duration:9s}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+/* header / footer */
+.site-header,.site-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px var(--pad)}
+.site-header{position:sticky;top:0;z-index:5;background:#0a0e24d9;backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.logo{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;letter-spacing:-.06em;line-height:1}
+.logo-star{color:var(--spica);margin-right:.25em;font-size:.8em}
+.dot{color:var(--spica)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(12px,2vw,28px)}
+nav a:not(.btn){font-size:.875rem;font-weight:700;white-space:nowrap;color:var(--muted)}
+nav a:not(.btn):hover,nav a[aria-current=page]{color:var(--star)}
+.site-footer{border-top:1px solid var(--rule);min-height:80px;color:var(--muted)}
+/* type & parts */
+.wrap{padding:clamp(48px,7vw,110px) var(--pad)}
+.big{font-size:clamp(3rem,11vw,9.5rem);font-weight:950;line-height:1.08;letter-spacing:-.05em}
+.lead{color:var(--muted);font-size:1.02rem}
+.num::before{content:"✦ ";color:var(--spica)}
+.num{font-weight:900;letter-spacing:.08em;font-size:.95rem}
+.btn{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:8px 22px;border:1px solid currentColor;border-radius:100px;font-weight:800;font-size:.95rem;transition:background .25s,color .25s,box-shadow .25s}
+.btn.small{min-height:36px;padding:4px 16px;font-size:.85rem;border-color:var(--spica);color:var(--spica)}
+.btn.primary{background:var(--spica);color:var(--night);border-color:transparent}
+.btn:hover{background:var(--star);color:var(--night);box-shadow:0 0 24px #9fc2ff88}
+.light{background:var(--paper);color:var(--ink)}
+.light .lead{color:#3a4170}
+/* Spica star: cross-shaped sparkle with halo */
+.spica{position:relative;width:var(--s,120px);aspect-ratio:1;filter:drop-shadow(0 0 16px #9fc2ffaa);animation:pulse 4s ease-in-out infinite}
+.spica::before{content:"";position:absolute;inset:0;background:var(--spica);clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%)}
+.spica::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--star);box-shadow:0 0 24px 8px #9fc2ff99}
+@keyframes pulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(6deg)}}
+.reveal{animation:enter .8s both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.site-header{padding:10px var(--pad)}nav{gap:4px 12px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

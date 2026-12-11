@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}<link rel="canonical" href="{{canonical}}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+<style>{{css}}</style>
+{{jsonld}}</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<header class="site-header">
+<a class="logo" href="/"><span class="logo-star" aria-hidden="true">✦</span>{{siteName}}<span class="dot">.</span></a>
+<nav aria-label="メインナビゲーション">{{nav}}</nav>
+</header>
+<main>
+{{content}}
+</main>
+<footer class="site-footer">
+<a class="logo" href="/"><span class="logo-star" aria-hidden="true">✦</span>{{siteName}}<span class="dot">.</span></a>
+<small>© {{siteName}}</small>
+</footer>
+</body>
+</html>
