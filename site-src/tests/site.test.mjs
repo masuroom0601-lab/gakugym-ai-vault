@@ -156,3 +156,18 @@ test('pr-manga page: keyword coverage, works, links', async () => {
   for (const h of ['/contact/', '/flow-faq/']) assert.ok((await page.locator(`a[href="${h}"]`).count()) >= 1, h);
   await page.close();
 });
+
+// ---- Task 4: /web/ ----
+test('web page: numbered works linking to the live sites', async () => {
+  const p = pages().find(x => x.path === '/web/');
+  assert.equal(p.title, 'HP・LP制作を依頼｜maspica');
+  const { page } = await render('/web/');
+  assert.equal((await page.locator('h1').innerText()).trim(), 'Webページ（HP・LP）の制作を依頼したい方へ');
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  for (const s of ['01', '02', '03', 'HP', 'LP', '依頼', 'CAPSENTERTAINMENTFES', 'オンライン個別指導塾「学ジム」', '学ジム（英語）LP']) assert.ok(text.includes(s), s);
+  const hrefs = await page.locator('a.work').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert.deepEqual(hrefs, ['https://campanion.jp/event/fes/2027-winter/', 'https://readdy.cc/preview/c9f71243-45d6-4dcc-bba3-084d11f4fe39/11751732', 'https://england-mdtjig.manus.space/']);
+  assert.equal(await page.locator('a.work img[alt]:not([alt=""])').count(), 3);
+  assert.ok((await page.locator('a[href="/contact/"]').count()) >= 1);
+  await page.close();
+});
