@@ -1,155 +1,158 @@
 {
- "university": "学習院大学",
- "short": "学習院",
- "selection": "公募制推薦",
- "year": 2026,
- "count_key": "applicants",
- "source": {
-  "publisher": "学習院大学",
-  "title": "学部・学科、研究科における志願者・合格者・入学者数の推移(表3)2026年度欄",
-  "url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf",
-  "index_url": "https://www.univ.gakushuin.ac.jp/admissions/past-exam-data/",
-  "published": "2026-08",
-  "fetched": "2026-12-11",
-  "year_evidence": "PDFの表の列見出し「2026年度」(志願者・合格者・入学者)。2026年度欄の数字のみ使用。大学公式『過去の入学試験データ』ページに掲載。公表日の明記なし(PDF作成日2026-08-03)。2027年度の総合型選抜(AO)は選考中で最終結果が未公表のため2026年度を使用",
-  "footer": "出典:学習院大学「学部・学科…志願者・合格者・入学者数の推移」2026年度欄(2026/8公表)",
-  "items": "総合型選抜(AO)を2026年度に実施した国際社会科学部・国際文化交流学部英語コミュニケーション学科は総合型の行、他は学校推薦型選抜(公募制)で代用。法律・日本語日本文学・心理は公募制の実施なし、他学科にAOなし。非公開行は無し"
- },
- "formula": "志願者数÷合格者数(受験者数は公表されていないため。合格者数は公式表の「合格者」)。総合型が無い学科は公募制推薦で代用",
- "rows": [
-  {
-   "name": "国際文化交流 英語コミュニケーション 総合型(AO)",
-   "applicants": 117,
-   "passers": 9,
-   "ratio": 13.0,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+  "university": "学習院大学",
+  "short": "学習院",
+  "selection": "公募制推薦",
+  "year": 2026,
+  "count_key": "applicants",
+  "source": {
+    "publisher": "学習院大学",
+    "title": "学部・学科、研究科における志願者・合格者・入学者数の推移(表3)2026年度欄",
+    "url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf",
+    "index_url": "https://www.univ.gakushuin.ac.jp/admissions/past-exam-data/",
+    "published": "2026-08",
+    "fetched": "2026-12-11",
+    "year_evidence": "PDFの表の列見出し「2026年度」(志願者・合格者・入学者)。2026年度欄の数字のみ使用。大学公式『過去の入学試験データ』ページに掲載。公表日の明記なし(PDF作成日2026-08-03)。2027年度の総合型選抜(AO)は選考中で最終結果が未公表のため2026年度を使用",
+    "footer": "出典:学習院大学「学部・学科…志願者・合格者・入学者数の推移」2026年度欄(2026/8公表)",
+    "items": "総合型選抜(AO)を2026年度に実施した国際社会科学部・国際文化交流学部英語コミュニケーション学科は総合型の行、他は学校推薦型選抜(公募制)で代用。法律・日本語日本文学・心理は公募制の実施なし、他学科にAOなし。非公開行は無し"
   },
-  {
-   "name": "国際文化交流 国際コミュニケーション 公募制",
-   "applicants": 89,
-   "passers": 11,
-   "ratio": 8.1,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+  "formula": "志願者数÷合格者数(受験者数は公表されていないため。合格者数は公式表の「合格者」)。総合型が無い学科は公募制推薦で代用",
+  "rows": [
+    {
+      "name": "国際文化交流 英語コミュニケーション 総合型(AO)",
+      "applicants": 117,
+      "passers": 9,
+      "ratio": 13.0,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "国際文化交流 国際コミュニケーション 公募制",
+      "applicants": 89,
+      "passers": 11,
+      "ratio": 8.1,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "文 史 公募制",
+      "applicants": 39,
+      "passers": 5,
+      "ratio": 7.8,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "国際文化交流 日本文化 公募制",
+      "applicants": 46,
+      "passers": 10,
+      "ratio": 4.6,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "経済 経営 公募制",
+      "applicants": 29,
+      "passers": 9,
+      "ratio": 3.2,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "文 教育 公募制",
+      "applicants": 8,
+      "passers": 3,
+      "ratio": 2.7,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "経済 経済 公募制",
+      "applicants": 20,
+      "passers": 8,
+      "ratio": 2.5,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "国際社会科学 総合型(AO)",
+      "applicants": 130,
+      "passers": 57,
+      "ratio": 2.3,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "文 フランス語圏文化 公募制",
+      "applicants": 33,
+      "passers": 16,
+      "ratio": 2.1,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "文 英語英米文化 公募制",
+      "applicants": 8,
+      "passers": 4,
+      "ratio": 2.0,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "文 哲 公募制",
+      "applicants": 29,
+      "passers": 17,
+      "ratio": 1.7,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "理 生命科学 公募制",
+      "applicants": 10,
+      "passers": 6,
+      "ratio": 1.7,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "理 化学 公募制",
+      "applicants": 8,
+      "passers": 6,
+      "ratio": 1.3,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "理 数理科学 公募制",
+      "applicants": 13,
+      "passers": 10,
+      "ratio": 1.3,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "理 物理 公募制",
+      "applicants": 6,
+      "passers": 5,
+      "ratio": 1.2,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "文 ドイツ語圏文化 公募制",
+      "applicants": 19,
+      "passers": 17,
+      "ratio": 1.1,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    },
+    {
+      "name": "法 政治 公募制",
+      "applicants": 1,
+      "passers": 1,
+      "ratio": 1.0,
+      "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+    }
+  ],
+  "campus_photo": {
+    "path": "assets/campus_gakushuin.jpg",
+    "credit": "写真:momoishi / Wikimedia Commons(CC0)",
+    "source": "https://commons.wikimedia.org/wiki/File:GakusyuinUniversity_Tyuoukyouiku-kennkyuu-tou.JPG",
+    "license": "CC0"
   },
-  {
-   "name": "文 史 公募制",
-   "applicants": 39,
-   "passers": 5,
-   "ratio": 7.8,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+  "school_color": {
+    "hex": "#004a98",
+    "name": "学習院ブルー",
+    "note": "学習院大学公式「大学ロゴのVIガイド」(https://www.univ.gakushuin.ac.jp/about/docs/viguide_uni.pdf)1-02「大学ロゴの色指定」の学習院ブルー(PANTONE 287C、RGB R0/G74/B152)"
   },
-  {
-   "name": "国際文化交流 日本文化 公募制",
-   "applicants": 46,
-   "passers": 10,
-   "ratio": 4.6,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "経済 経営 公募制",
-   "applicants": 29,
-   "passers": 9,
-   "ratio": 3.2,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "文 教育 公募制",
-   "applicants": 8,
-   "passers": 3,
-   "ratio": 2.7,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "経済 経済 公募制",
-   "applicants": 20,
-   "passers": 8,
-   "ratio": 2.5,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "国際社会科学 総合型(AO)",
-   "applicants": 130,
-   "passers": 57,
-   "ratio": 2.3,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "文 フランス語圏文化 公募制",
-   "applicants": 33,
-   "passers": 16,
-   "ratio": 2.1,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "文 英語英米文化 公募制",
-   "applicants": 8,
-   "passers": 4,
-   "ratio": 2.0,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "文 哲 公募制",
-   "applicants": 29,
-   "passers": 17,
-   "ratio": 1.7,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "理 生命科学 公募制",
-   "applicants": 10,
-   "passers": 6,
-   "ratio": 1.7,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "理 化学 公募制",
-   "applicants": 8,
-   "passers": 6,
-   "ratio": 1.3,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "理 数理科学 公募制",
-   "applicants": 13,
-   "passers": 10,
-   "ratio": 1.3,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "理 物理 公募制",
-   "applicants": 6,
-   "passers": 5,
-   "ratio": 1.2,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "文 ドイツ語圏文化 公募制",
-   "applicants": 19,
-   "passers": 17,
-   "ratio": 1.1,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
-  },
-  {
-   "name": "法 政治 公募制",
-   "applicants": 1,
-   "passers": 1,
-   "ratio": 1.0,
-   "source_url": "https://www.univ.gakushuin.ac.jp/about/siganngoukakunyuugakusya.pdf"
+  "caption": "学習院で一番倍率が高い入試、知ってる?\n\n2026年度の総合型選抜・公募制推薦で倍率が高かったのはこの3つ。\n1位 国際文化交流 英語コミュニケーション 総合型(AO) 13.0倍\n2位 国際文化交流 国際コミュニケーション 公募制 8.1倍\n3位 文 史 公募制 7.8倍\n(倍率=志願者数÷合格者数。受験者数は非公表のため志願者数で計算。総合型が無い学科は公募制推薦で代用、指定校推薦は除く)\n\n出典:学習院大学公式発表(2026年度「学部・学科…志願者・合格者・入学者数の推移」)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #学習院大学 #公募制推薦 #受験生",
+  "factcheck": {
+    "status": "ok",
+    "checked_at": "2026-12-11",
+    "checker": "校正担当",
+    "notes": "機械チェック17行すべてOK。出典PDF表3の2026年度欄(5列目の志願者・合格者)と上位行(英語コミュニケーションAO 117/9、国際コミュニケーション 89/11、史 39/5、日本文化 46/10、国際社会科学AO 130/57)を目視照合し、行・列・年度に取り違えなし。count_key=applicantsで定義も合う。非公開行なし、出典・写真クレジットあり。"
   }
- ],
- "campus_photo": {
-  "path": "assets/campus_gakushuin.jpg",
-  "credit": "写真:momoishi / Wikimedia Commons(CC0)",
-  "source": "https://commons.wikimedia.org/wiki/File:GakusyuinUniversity_Tyuoukyouiku-kennkyuu-tou.JPG",
-  "license": "CC0"
- },
- "school_color": {
-  "hex": "#004a98",
-  "name": "学習院ブルー",
-  "note": "学習院大学公式「大学ロゴのVIガイド」(https://www.univ.gakushuin.ac.jp/about/docs/viguide_uni.pdf)1-02「大学ロゴの色指定」の学習院ブルー(PANTONE 287C、RGB R0/G74/B152)"
- },
- "caption": "学習院で一番倍率が高い入試、知ってる?\n\n2026年度の総合型選抜・公募制推薦で倍率が高かったのはこの3つ。\n1位 国際文化交流 英語コミュニケーション 総合型(AO) 13.0倍\n2位 国際文化交流 国際コミュニケーション 公募制 8.1倍\n3位 文 史 公募制 7.8倍\n(倍率=志願者数÷合格者数。受験者数は非公表のため志願者数で計算。総合型が無い学科は公募制推薦で代用、指定校推薦は除く)\n\n出典:学習院大学公式発表(2026年度「学部・学科…志願者・合格者・入学者数の推移」)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #学習院大学 #公募制推薦 #受験生",
- "factcheck": {
-  "status": "pending"
- }
 }
