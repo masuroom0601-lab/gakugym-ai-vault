@@ -171,3 +171,19 @@ test('web page: numbered works linking to the live sites', async () => {
   assert.ok((await page.locator('a[href="/contact/"]').count()) >= 1);
   await page.close();
 });
+
+// ---- Task 5: /works/ ----
+test('works page: categories, links, no empty hrefs', async () => {
+  const { page } = await render('/works/');
+  assert.equal((await page.locator('h1').innerText()).trim(), '制作実績一覧');
+  const heads = (await page.locator('h2').allInnerTexts()).join('|').replace(/\s+/g, '');
+  for (const s of ['漫画・書籍', 'Webページ', 'ポスター・リーフレット', '動画', 'SNS運用']) assert.ok(heads.includes(s), s);
+  const hrefs = await page.locator('main a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  for (const h of ['https://drive.google.com/file/d/17iXK9w2PzjmmPxKNamDlizUoi-yVii_r/view', 'https://www.instagram.com/reel/Dgr3cqjTOd0/', 'https://www.instagram.com/reel/DcGklzFTyZC/', 'https://www.instagram.com/Massuenglish5/']) assert.ok(hrefs.includes(h), h);
+  assert.ok(hrefs.some(h => h.startsWith('https://onedrive.live.com/')), 'leaflet');
+  assert.equal(hrefs.filter(h => !h || h === '#').length, 0);
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  assert.ok(text.includes('きゃっぷす塾ポスター'));
+  assert.ok(!text.includes('記事執筆'));
+  await page.close();
+});
