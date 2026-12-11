@@ -123,3 +123,19 @@ for (const width of WIDTHS) {
     }
   });
 }
+
+// ---- Task 2: top page ----
+test('top page: copy, numbers, links, structured data and star decoration', async () => {
+  const { page } = await render('/');
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  for (const s of ['“AI感”を省き“人間らしさ”を表現するオールラウンドクリエイター', '伝えたいを、物語に。', '総フォロワー2,000人以上', '最高12.9万ビュー', '屋号「maspica」は、おとめ座の一等星「スピカ」にちなんでいます。']) assert.ok(text.includes(s), s);
+  const hrefs = await page.locator('a[href^="/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  for (const h of ['/pr-manga/', '/web/', '/works/', '/contact/']) assert.ok(hrefs.includes(h), h);
+  assert.ok((await page.locator('svg[aria-hidden="true"]').count()) >= 1, 'constellation svg');
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().innerHTML());
+  const types = ld['@graph'].map(n => n['@type']);
+  assert.ok(types.includes('Person') && types.includes('Service'));
+  for (const n of ld['@graph']) assert.ok((n.url ?? n['@id']).startsWith(config.siteUrl));
+  assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1);
+  await page.close();
+});

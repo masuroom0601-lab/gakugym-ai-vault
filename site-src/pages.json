@@ -3,7 +3,43 @@
     "path": "/",
     "file": "index.html",
     "nav": "トップ",
+    "jsonld": true,
     "title": "maspica｜PR漫画・Webページ制作",
     "description": "企業・商品・団体の魅力を、読みたくなる漫画に。PR漫画の企画・脚本・作画・編集から、HP・LP制作まで。“AI感”を省き“人間らしさ”を表現するクリエイター maspica のポートフォリオ。"
+  },
+  {
+    "path": "/pr-manga/",
+    "file": "pr-manga.html",
+    "nav": "PR漫画制作",
+    "title": "PR漫画の制作を依頼｜企画・脚本・作画まで｜maspica",
+    "description": "企業・商品・団体のPR漫画の制作を依頼したい方へ。企画・原作・脚本・ネーム・AI作画・写植・編集・公開まで一貫して担当します。学生団体CAPSの『勇者サークル』などの実績を紹介します。"
+  },
+  {
+    "path": "/web/",
+    "file": "web.html",
+    "nav": "Web制作",
+    "title": "HP・LP制作を依頼｜maspica",
+    "description": "HP・LP制作の依頼をご検討の方へ。企画・構成・デザイン・公開まで対応します。CAPS ENTERTAINMENT FES、オンライン個別指導塾「学ジム」、英語LPなどの制作実績を紹介します。"
+  },
+  {
+    "path": "/works/",
+    "file": "works.html",
+    "nav": "実績",
+    "title": "制作実績一覧｜maspica",
+    "description": "PR漫画、書籍、Webページ（HP・LP）、ポスター、リーフレット、PR動画、SNS運用の制作実績の一覧です。学生団体CAPSや個別指導サービス「学ジム」などの案件を掲載しています。"
+  },
+  {
+    "path": "/flow-faq/",
+    "file": "flow-faq.html",
+    "nav": "流れ・FAQ",
+    "title": "PR漫画・Web制作の流れとよくある質問｜maspica",
+    "description": "PR漫画・Webページ制作のご相談から納品までの流れと、よくある質問をまとめました。料金・納期は内容に応じたお見積りです。まずはお気軽にご相談ください。"
+  },
+  {
+    "path": "/contact/",
+    "file": "contact.html",
+    "nav": "お問い合わせ",
+    "title": "制作のご相談・お問い合わせ｜maspica",
+    "description": "PR漫画・Webページ（HP・LP）制作のご相談・お問い合わせはこちら。PRしたい商品・活動や、届けたい相手についてお聞かせください。メールでお受けしています。"
   }
 ]

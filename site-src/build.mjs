@@ -14,11 +14,18 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 const nav = () => pages.map(p => `<a href="${p.path}">${p.nav}</a>`).join('')
   + (pages.some(p => p.path === '/contact/') ? '<a class="btn small" href="/contact/">相談する</a>' : ''); // CTA only once /contact/ exists
 
+function jsonLd() {
+  const person = { '@type': 'Person', '@id': `${config.siteUrl}/#person`, name: config.siteName, url: `${config.siteUrl}/`, jobTitle: 'クリエイター（PR漫画・Webページ制作）' };
+  const service = (name, type, p) => ({ '@type': 'Service', name, serviceType: type, url: `${config.siteUrl}${p}`, provider: { '@id': person['@id'] }, areaServed: 'JP' });
+  const graph = { '@context': 'https://schema.org', '@graph': [person, service('PR漫画の制作', 'PR漫画制作', '/pr-manga/'), service('Webページ（HP・LP）の制作', 'Webページ制作', '/web/')] };
+  return `<script type="application/ld+json">${JSON.stringify(graph)}</script>\n`;
+}
+
 function render(page, content, { robots = '' } = {}) {
   const vars = {
     title: esc(page.title), description: esc(page.description), canonical: config.siteUrl + page.path,
     ogImage: config.siteUrl + (page.ogImage ?? '/assets/ogp.jpg'), siteName: config.siteName,
-    robots, jsonld: '', css, nav: nav(), content,
+    robots, jsonld: page.jsonld ? jsonLd() : '', css, nav: nav(), content,
   };
   return layout.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : (() => { throw new Error(`unknown placeholder ${k}`); })()));
 }
