@@ -139,3 +139,20 @@ test('top page: copy, numbers, links, structured data and star decoration', asyn
   assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1);
   await page.close();
 });
+
+// ---- Task 3: /pr-manga/ ----
+test('pr-manga page: keyword coverage, works, links', async () => {
+  const p = pages().find(x => x.path === '/pr-manga/');
+  assert.equal(p.title, 'PR漫画の制作を依頼｜企画・脚本・作画まで｜maspica');
+  const { page } = await render('/pr-manga/');
+  assert.equal((await page.locator('h1').innerText()).trim(), 'PR漫画の制作を依頼したい方へ');
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  assert.ok((text.match(/PR漫画/g) || []).length >= 5, 'PR漫画 count');
+  for (const w of ['依頼', '企画', '脚本', 'ネーム', '写植', '編集', 'お見積り']) assert.ok(text.includes(w), w);
+  assert.ok((await page.locator('h2').count()) >= 4, 'h2 count');
+  for (const f of ['cover', 'sample-02', 'sample-03']) assert.equal(await page.locator(`img[src*="${f}"][alt*="勇者サークル"]`).count(), 1, f);
+  assert.equal(await page.locator('a[href^="https://www.amazon.co.jp/dp/B0HVHG7JF5"]').count(), 1);
+  assert.equal(await page.locator('#yusha a').count(), 0, '勇者サークルに購入ボタンは置かない');
+  for (const h of ['/contact/', '/flow-faq/']) assert.ok((await page.locator(`a[href="${h}"]`).count()) >= 1, h);
+  await page.close();
+});
