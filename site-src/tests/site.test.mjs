@@ -216,3 +216,21 @@ test('contact page: mailto with subject, visible address, nav state', async () =
   assert.equal(await page.locator('header nav a[aria-current="page"]').getAttribute('href'), '/contact/');
   await page.close();
 });
+
+// ---- Task 8: release-check ----
+test('release-check fails on the placeholder domain and passes with a real one', async () => {
+  const { execFileSync, spawnSync } = await import('node:child_process');
+  const os = await import('node:os');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rc-'));
+  const base = JSON.parse(fs.readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
+  const run = siteUrl => {
+    const cfg = path.join(dir, 'c.json'); const out = path.join(dir, 'out');
+    fs.writeFileSync(cfg, JSON.stringify({ ...base, siteUrl }));
+    execFileSync('node', ['site-src/build.mjs', '--out', out, '--config', cfg]);
+    return spawnSync('node', ['site-src/release-check.mjs', '--out', out, '--config', cfg], { encoding: 'utf8' });
+  };
+  const bad = run('https://example.com');
+  assert.equal(bad.status, 1); assert.match(bad.stderr, /example\.com/);
+  const good = run('https://masupica.com');
+  assert.equal(good.status, 0, good.stderr);
+});

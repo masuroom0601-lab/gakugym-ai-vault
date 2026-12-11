@@ -1,11 +1,12 @@
-// Usage: node site-src/build.mjs  -> ../site/ (generated; commit it)
+// Usage: node site-src/build.mjs [--out DIR] [--config FILE]  -> ../site/ (generated; commit it)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(SRC, '..', 'site');
-const config = JSON.parse(fs.readFileSync(path.join(SRC, 'site.config.json'), 'utf8'));
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? path.resolve(process.argv[i + 1]) : d; };
+const OUT = arg('--out', path.join(SRC, '..', 'site'));
+const config = JSON.parse(fs.readFileSync(arg('--config', path.join(SRC, 'site.config.json')), 'utf8'));
 const pages = JSON.parse(fs.readFileSync(path.join(SRC, 'pages.json'), 'utf8'));
 const layout = fs.readFileSync(path.join(SRC, 'layout.html'), 'utf8');
 const css = fs.readFileSync(path.join(SRC, 'style.css'), 'utf8');
