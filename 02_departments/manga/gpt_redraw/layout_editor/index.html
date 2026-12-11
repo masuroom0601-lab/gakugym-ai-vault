@@ -97,7 +97,7 @@ label.chk{display:flex;gap:6px;align-items:center}
 </div>
 
 <script>
-const S = { data:null, key:null, edits:{}, adds:[], sel:null, step:2, db:null, timer:null, lastSel:undefined };
+const S = { ks:[], data:null, key:null, edits:{}, adds:[], sel:null, step:2, db:null, timer:null, lastSel:undefined };
 const $ = id => document.getElementById(id);
 const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音' };
 const stat = (t,c) => { const e=$('status'); e.textContent=t; e.className=c||''; };
@@ -253,23 +253,30 @@ document.addEventListener('keydown',ev=>{
 });
 $('showall').onchange=render; $('zoom').onchange=render; window.addEventListener('resize',()=>S.data&&render());
 
+/* このページの元データの指紋(元の吹き出しが変わったら、古い保存は使わない) */
+function baseOf(k){ const t=JSON.stringify(S.data[k].items.map(i=>[i.kind,i.x,i.y,i.fs,i.per,i.text])); let h=5381; for(let n=0;n<t.length;n++) h=((h*33)^t.charCodeAt(n))>>>0; return h.toString(36); }
 /* 保存・読み込み(db があれば共有保存、なければこのブラウザだけ) */
 const docId = k => 'e'+S.data[k].ep+'_p'+S.data[k].page;
 function snapshot(){ return {edits:JSON.parse(JSON.stringify(S.edits)), adds:S.adds.map(a=>({kind:a.kind,x:a.x,y:a.y,fs:a.fs,per:a.per,text:a.text}))}; }
 function queueSave(){ stat('保存中…'); clearTimeout(S.timer); const k=S.key, sn=snapshot(); S.timer=setTimeout(()=>save(k,sn),700); }
 async function save(k,sn){
   const clean={}; Object.keys(sn.edits).forEach(i=>{ const e={}; EKEYS.forEach(f=>{ if(sn.edits[i][f]!==undefined) e[f]=sn.edits[i][f]; }); if(Object.keys(e).length) clean[i]=e; });
-  const body={edits:clean,adds:sn.adds};
+  const body={edits:clean,adds:sn.adds,base:baseOf(k)};
   try{ localStorage.setItem('lay2_'+docId(k),JSON.stringify(body)); }catch(e){}
   if(!S.db){ stat('この端末にだけ保存しました(共有保存は使えません)','warn'); return; }
-  try{ await S.db.doc('layout/'+docId(k)).set({ep:S.data[k].ep,page:S.data[k].page,edits:clean,adds:sn.adds,updated:new Date().toISOString()}); stat('保存しました','ok'); }
+  try{ await S.db.doc('layout/'+docId(k)).set({ep:S.data[k].ep,page:S.data[k].page,edits:clean,adds:sn.adds,base:body.base,updated:new Date().toISOString()}); stat('保存しました','ok'); }
   catch(e){ stat('保存できませんでした: '+(e.code||e.message||''),'warn'); }
 }
 async function load(k){
   S.key=k; S.sel=null; S.edits={}; S.adds=[]; S.lastSel=undefined;
   let got=null;
-  if(S.db){ try{ const sn=await S.db.doc('layout/'+docId(k)).get(); if(sn.exists){ const d=sn.data(); got={edits:d.edits||{},adds:d.adds||[]}; } }catch(e){} }
-  if(!got){ try{ const v=localStorage.getItem('lay2_'+docId(k)); if(v) got=JSON.parse(v); }catch(e){} }
+  let dbOk=false;
+  if(S.db){ try{ const sn=await S.db.doc('layout/'+docId(k)).get(); dbOk=true; if(sn.exists){ const d=sn.data(); got={edits:d.edits||{},adds:d.adds||[],base:d.base}; } }catch(e){} }
+  /* 共有保存が使えて「無い」と分かったときは、この端末の古い控えを捨てる(処理済みなのに残って二重に出るのを防ぐ) */
+  if(!got && dbOk){ try{ localStorage.removeItem('lay2_'+docId(k)); }catch(e){} }
+  if(!got && !dbOk){ try{ const v=localStorage.getItem('lay2_'+docId(k)); if(v) got=JSON.parse(v); }catch(e){} }
+  /* 元の吹き出しが作り直されている(base が違う)なら、古い編集は番号がずれるので使わない */
+  if(got && got.base && got.base!==baseOf(k)){ got=null; try{ localStorage.removeItem('lay2_'+docId(k)); }catch(e){} }
   if(S.key!==k) return;
   if(got){ S.edits=JSON.parse(JSON.stringify(got.edits||{})); S.adds=(got.adds||[]).map((a,n)=>Object.assign({isNew:true,i:'a'+n},a)); }
   $('pick').value=k; render();
@@ -277,10 +284,10 @@ async function load(k){
 }
 const EPS=[1,2,3,4,5,6,7];
 async function loadEp(ep){ const r=await fetch('layout_ep'+ep+'.json'); const j=await r.json(); S.data=j; S.ep=ep;
-  const ks=Object.keys(j).sort(); S.data=Object.fromEntries(ks.map(k=>[k,j[k]]));
+  const ks=Object.keys(j).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})); S.ks=ks;
   $('pick').innerHTML=ks.map(k=>`<option value="${k}">${+k}ページ</option>`).join(''); }
 function hashOf(){ const m=location.hash.match(/^#e(\d+)p(\d+)$/); return m?{ep:+m[1],pg:m[2]}:null; }
-function go(d){ const ks=Object.keys(S.data), i=ks.indexOf(S.key)+d;
+function go(d){ const ks=S.ks, i=ks.indexOf(S.key)+d;
   if(i>=0&&i<ks.length){ location.hash='e'+S.ep+'p'+ks[i]; }
   else if(i<0&&S.ep>1){ location.hash='e'+(S.ep-1)+'p'+'last'; }
   else if(i>=ks.length&&S.ep<7){ location.hash='e'+(S.ep+1)+'p'+'first'; } }
@@ -290,7 +297,7 @@ $('epk').onchange=()=>{location.hash='e'+$('epk').value+'pfirst';};
 async function route(){
   const h=location.hash.match(/^#e(\d+)p(\w+)$/); let ep=h?+h[1]:1, pg=h?h[2]:'first';
   try{ if(S.ep!==ep||!S.data) await loadEp(ep); }catch(e){ stat('第'+ep+'話のデータを読み込めませんでした','warn'); return; }
-  const ks=Object.keys(S.data); if(pg==='first') pg=ks[0]; if(pg==='last') pg=ks[ks.length-1]; if(!S.data[pg]) pg=ks[0];
+  const ks=S.ks; if(pg==='first') pg=ks[0]; if(pg==='last') pg=ks[ks.length-1]; if(!S.data[pg]) pg=ks[0];
   $('epk').value=ep; await load(pg);
 }
 window.addEventListener('hashchange',route);
