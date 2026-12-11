@@ -13,15 +13,16 @@
 ## Global Constraints
 
 - ページと狙う言葉: `/` トップ、`/pr-manga/` PR漫画の制作を依頼したい方へ（主力SEO）、`/web/` Webページ（HP・LP）制作を依頼したい方へ、`/works/` 実績一覧、`/flow-faq/` 制作の流れ・よくある質問、`/contact/` 相談する。
+- 屋号表記: 「maspica」（サイト名・ロゴ・title）。
 - 肩書: 「“AI感”を省き“人間らしさ”を表現するオールラウンドクリエイター」。キャッチ: 「伝えたいを、物語に。」
 - 載せない文言: `日本で最も売れた` `Gritters` `僕を壊した` `勇者サークル②` `1,700` `1700` `アニメ` `ASMR`。料金・納期の数値は書かない（「お見積り（ご相談ください）」）。
 - 載せる数値: `総フォロワー2,000人以上` `最高12.9万ビュー`（自主運用）。SNSは `https://www.instagram.com/Massuenglish5/` のみ。
 - 連絡先: `maspica74maspica@gmail.com`、mailto件名 `PR制作のご相談`（`subject=PR%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87`）。
-- 配色: ダーク `#18171e` / 蛍光グリーン `#e2fb85` / ペーパー `#f4f0e9`。巨大英字見出し・番号つき実績・巨大CONTACT。
+- 星のデザイン（おとめ座スピカ）: 夜空 `#0a0e24` / 星の白 `#f5f7ff` / スピカの青白 `#9fc2ff` / 星の金 `#ffe9a8` / 明るい面 `#eef1fb`。CSSのみの星空背景（まばたきアニメ）、ページ先頭の大きなスピカ（十字の輝き）、おとめ座の星座線SVG（`aria-hidden`、トップとCONTACT）、番号は `✦ 01`。巨大英字見出し・番号つき実績・巨大CONTACT・ホバー拡大は参考サイト踏襲。アニメは `prefers-reduced-motion` で停止、本文コントラスト比 4.5:1 以上。
 - 各ページ: 固有の `<title>`(≤45字)・`meta description`(50〜160字)・`h1`が1つ・`canonical`・OGP(`og:title/description/image/url`)・`<html lang="ja">`。本文は通常のHTMLテキスト（iframe・画像内文字だけにしない）。
 - 内部リンクは必ず末尾 `/` つきの絶対パス（例 `/pr-manga/`）。外部リンクは `target="_blank" rel="noopener"`。
 - 画像はwebp、1枚 ≤ 250KB、`width`/`height`/`alt` 必須。ページHTML+CSSは各 ≤ 100KB。JSは使わない。
-- 設定は `site-src/site.config.json`（`siteUrl` 仮値 `https://example.com`、`siteName` `masupica`、`email`、`instagram`）。canonical・sitemap・OGPのURLは全て `siteUrl` から生成。
+- 設定は `site-src/site.config.json`（`siteUrl` 仮値 `https://example.com`、`siteName` `maspica`、`email`、`instagram`）。canonical・sitemap・OGPのURLは全て `siteUrl` から生成。
 - コミットメッセージ末尾に `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` と `Claude-Session: https://claude.ai/code/session_019pMkaYnuKJ1HvdX1TY3ZUU`。ブランチは `claude/sharp-brown-rtsits`。
 
 ## Review Focus
@@ -49,9 +50,9 @@
 - Produces: テスト内ヘルパー `pages(): {path, html, file}[]`（`pages.json`と`site/`から）、`render(path, width): Promise<{page}>`（`file://`で開く）。
 
 - [ ] **Step 1:** `portfolio/assets/` の `cover caps-art sample-02 sample-03 book-ganbaru poster-crimeito caps-flyer web-fes web-gakugym web-english-lp` を `site-src/assets/` にコピー（各 ≤ 250KB に再圧縮）。ファビコン `site-src/assets/favicon.svg`（蛍光グリーン地に「m」）を作る。
-- [ ] **Step 2: 失敗するテストを書く**（`site.test.mjs`、全ページ共通）: (a) `pages.json` の全 `path` に `site/<path>/index.html` が存在、(b) 各ページで `<title>` ≤45字・`meta description` 50〜160字・`h1`がちょうど1つ・`<html lang="ja">`、(c) 全ページの title と description が互いに重複しない、(d) `link[rel=canonical]` が `siteUrl + path`、`og:title/og:description/og:image/og:url` が揃う、(e) 全 `img` に非空 `alt`・`width`・`height`、(f) 内部リンク（`href` が `/` 始まり）は `site/` に実在し末尾が `/`（ファイル拡張子つきを除く）、(g) 外部リンクの `target=_blank` に `rel` `noopener`、(h) 禁止文言が本文・alt・metaに無い、(i) `sitemap.xml` が全 `path` を `siteUrl` つきで列挙、`robots.txt` が `Sitemap: <siteUrl>/sitemap.xml` を含む、(j) `404.html` が `noindex`、(k) 1280/390px で `scrollWidth <= innerWidth`・全画像 `naturalWidth>0`、(l) 各ページHTML ≤100KB、各画像 ≤250KB、`<script` が無い。
+- [ ] **Step 2: 失敗するテストを書く**（`site.test.mjs`、全ページ共通）: (a) `pages.json` の全 `path` に `site/<path>/index.html` が存在、(b) 各ページで `<title>` ≤45字・`meta description` 50〜160字・`h1`がちょうど1つ・`<html lang="ja">`、(c) 全ページの title と description が互いに重複しない、(d) `link[rel=canonical]` が `siteUrl + path`、`og:title/og:description/og:image/og:url` が揃う、(e) 全 `img` に非空 `alt`・`width`・`height`、(f) 内部リンク（`href` が `/` 始まり）は `site/` に実在し末尾が `/`（ファイル拡張子つきを除く）、(g) 外部リンクの `target=_blank` に `rel` `noopener`、(h) 禁止文言が本文・alt・metaに無い、(i) `sitemap.xml` が全 `path` を `siteUrl` つきで列挙、`robots.txt` が `Sitemap: <siteUrl>/sitemap.xml` を含む、(j) `404.html` が `noindex`、(k) 配色トークン `--night #0a0e24` `--star #f5f7ff` `--spica #9fc2ff` が `style.css` に定義され、旧配色 `#e2fb85` `#18171e` が残っていない、`@media (prefers-reduced-motion: reduce)` が存在、(m) 1280/390px で `scrollWidth <= innerWidth`・全画像 `naturalWidth>0`、(l) 各ページHTML ≤100KB、各画像 ≤250KB、`<script` が無い。
 - [ ] **Step 3:** `node --test site-src/tests/site.test.mjs` → FAIL（`site/` 無し）。
-- [ ] **Step 4:** 実装: `build.mjs`（レイアウトに差し込み、`style.css` を `<style>` にインライン、`siteUrl`起点のURL生成、sitemap/robots/404、assetsコピー）、`layout.html`（共通ヘッダー: ロゴ「masupica.」＋ナビ6本＋「相談する」ボタン、フッター）、`style.css`（`portfolio/src/base.css` の変数・巨大タイポ・ボタンを踏襲、レスポンシブ）。`pages.json` は `/` のみで、`pages/index.html` は h1 とキャッチだけの最小本文。
+- [ ] **Step 4:** 実装: `build.mjs`（レイアウトに差し込み、`style.css` を `<style>` にインライン、`siteUrl`起点のURL生成、sitemap/robots/404、assetsコピー）、`layout.html`（共通ヘッダー: ロゴ「maspica.」＋ナビ6本＋「相談する」ボタン、フッター）、`style.css`（星空背景・スピカ・巨大タイポ・ボタン・星印の番号、レスポンシブ。`portfolio/src/base.css` の構造を踏襲し配色は星のデザインに置換）。`pages.json` は `/` のみで、`pages/index.html` は h1 とキャッチだけの最小本文。
 - [ ] **Step 5:** build+test → PASS。
 - [ ] **Step 6: Commit** `feat(site): static site build pipeline and shared SEO tests`
 
@@ -61,8 +62,8 @@
 
 **Interfaces:** Consumes `pages.json` の `jsonld: true` フラグ。Produces: トップに `<script type="application/ld+json">`（Person＋Service の`@graph`、`siteUrl`起点）。※ 「JSは使わない」制約の例外はJSON-LDのみで、テストの `<script` 検査は `type="application/ld+json"` を除く。
 
-- [ ] **Step 1: テスト追加** 本文に肩書全文・「伝えたいを、物語に。」・`総フォロワー2,000人以上`・`最高12.9万ビュー`を含む。`/pr-manga/` `/web/` `/works/` `/contact/` へのリンクがある。JSON-LDがJSONとして解釈でき `@graph` に `Person` と `Service` を含み、`url` が `siteUrl` で始まる。title は `masupica｜PR漫画・Webページ制作`。
-- [ ] **Step 2:** FAIL確認 → 実装: ヒーロー（キャッチ、肩書、2つのCTA「PR漫画を依頼したい」→`/pr-manga/`、「Webページを依頼したい」→`/web/`）、実績の抜粋（勇者サークル・学ジムHP・書籍）、SNS実績の数値2つ、巨大「相談する」帯 → `/contact/`。meta descriptionは「企業・商品・団体の魅力を読みたくなる漫画に」を含め50〜160字。
+- [ ] **Step 1: テスト追加** 本文に肩書全文・「伝えたいを、物語に。」・`総フォロワー2,000人以上`・`最高12.9万ビュー`を含む。`/pr-manga/` `/web/` `/works/` `/contact/` へのリンクがある。JSON-LDがJSONとして解釈でき `@graph` に `Person` と `Service` を含み、`url` が `siteUrl` で始まる。title は `maspica｜PR漫画・Webページ制作`。
+- [ ] **Step 2:** FAIL確認 → 実装: ヒーロー（星空とスピカ、キャッチ、肩書、2つのCTA「PR漫画を依頼したい」→`/pr-manga/`、「Webページを依頼したい」→`/web/`）、実績の抜粋（勇者サークル・学ジムHP・書籍）、SNS実績の数値2つ、星座線SVGと屋号の由来（「屋号「maspica」は、おとめ座の一等星「スピカ」にちなんでいます。」）、巨大「相談する」帯 → `/contact/`。テストに `svg[aria-hidden=true]` の存在と由来文を追加。meta descriptionは「企業・商品・団体の魅力を読みたくなる漫画に」を含め50〜160字。
 - [ ] **Step 3:** build+test → PASS。Playwrightで1280/390のスクリーンショットを `site/_preview/`（コミットしない）に保存して目視確認。
 - [ ] **Step 4: Commit** `feat(site): top page with structured data`
 
@@ -70,7 +71,7 @@
 
 **Files:** Create `site-src/pages/pr-manga.html`; Modify `pages.json`; extend test
 
-- [ ] **Step 1: テスト追加** h1 が `PR漫画の制作を依頼したい方へ`。title が `PR漫画の制作を依頼｜企画・脚本・作画まで｜masupica`。本文に `PR漫画` が5回以上、`依頼` `企画` `脚本` `ネーム` `写植` `編集` を含む。`h2` が4つ以上。勇者サークル①の画像（`cover` と本文2枚、alt に「勇者サークル」）と書籍のAmazonリンク `https://www.amazon.co.jp/dp/B0HVHG7JF5` がある。`/contact/` と `/flow-faq/` へのリンクがある。購入ボタンは勇者サークルに無い。
+- [ ] **Step 1: テスト追加** h1 が `PR漫画の制作を依頼したい方へ`。title が `PR漫画の制作を依頼｜企画・脚本・作画まで｜maspica`。本文に `PR漫画` が5回以上、`依頼` `企画` `脚本` `ネーム` `写植` `編集` を含む。`h2` が4つ以上。勇者サークル①の画像（`cover` と本文2枚、alt に「勇者サークル」）と書籍のAmazonリンク `https://www.amazon.co.jp/dp/B0HVHG7JF5` がある。`/contact/` と `/flow-faq/` へのリンクがある。購入ボタンは勇者サークルに無い。
 - [ ] **Step 2:** FAIL確認 → 実装。構成: 課題（広報を「読んでもらう」難しさ）→ PR漫画で解決 → 担当範囲（企画・原作・脚本・ネーム・AI作画・画像修正・写植・編集・公開）→ 実績（勇者サークル①: 目的「学生団体CAPSを知ってもらい、書籍版の購入やSNSフォローにつなげる」、書籍）→ 向いている依頼（商品・サービス紹介、団体・イベント告知、採用広報）→ 流れの要約と「お見積り（ご相談ください）」→ 相談CTA。事実でない成果の数値は書かない。
 - [ ] **Step 3:** build+test → PASS、スクリーンショット目視。
 - [ ] **Step 4: Commit** `feat(site): PR manga service page`
@@ -79,7 +80,7 @@
 
 **Files:** Create `site-src/pages/web.html`; Modify `pages.json`; extend test
 
-- [ ] **Step 1: テスト追加** h1 が `Webページ（HP・LP）の制作を依頼したい方へ`。title が `HP・LP制作を依頼｜masupica`。3件の実績が番号 `01/02/03` で並び、外部リンクが `https://campanion.jp/event/fes/2027-winter/`、`https://readdy.cc/preview/c9f71243-45d6-4dcc-bba3-084d11f4fe39/11751732`、`https://england-mdtjig.manus.space/` に一致（`rel=noopener`）、画像に alt。本文に `HP` `LP` `依頼` を含む。
+- [ ] **Step 1: テスト追加** h1 が `Webページ（HP・LP）の制作を依頼したい方へ`。title が `HP・LP制作を依頼｜maspica`。3件の実績が番号 `01/02/03` で並び、外部リンクが `https://campanion.jp/event/fes/2027-winter/`、`https://readdy.cc/preview/c9f71243-45d6-4dcc-bba3-084d11f4fe39/11751732`、`https://england-mdtjig.manus.space/` に一致（`rel=noopener`）、画像に alt。本文に `HP` `LP` `依頼` を含む。
 - [ ] **Step 2:** FAIL確認 → 実装: 提供範囲（企画・構成・デザイン・公開）、実績3件（CAPS ENTERTAINMENT FES／オンライン個別指導塾「学ジム」／学ジム（英語）LP、いずれも「個別指導サービス「学ジム」様」）、向いている依頼、相談CTA。
 - [ ] **Step 3:** build+test → PASS。
 - [ ] **Step 4: Commit** `feat(site): web production page`
