@@ -133,6 +133,15 @@ nav a:not(.btn):hover,nav a[aria-current=page]{color:var(--star)}
 .work .by{margin-top:.3rem;font-size:.88rem;color:var(--muted)}
 .work:hover .go{background:var(--spica);color:var(--night)}
 @media(max-width:860px){.works3{grid-template-columns:1fr}}
+/* flow + faq */
+.flow{list-style:none;counter-reset:f;display:grid;gap:0}
+.flow li{counter-increment:f;display:grid;grid-template-columns:4.2rem 1fr;gap:6px 18px;padding:18px 0;border-top:1px solid var(--rule)}
+.flow li::before{content:"✦ " counter(f,decimal-leading-zero);font-weight:900;color:var(--spica);white-space:nowrap}
+.flow li b{display:block;font-size:1.15rem;font-weight:900}
+.flow li span{color:var(--muted)}
+.faq h3{font-size:1.15rem;font-weight:900;margin-top:1.6rem}
+.faq h3::before{content:"Q. ";color:var(--spica)}
+.faq p{margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -142,7 +151,44 @@ nav a:not(.btn):hover,nav a[aria-current=page]{color:var(--star)}
 <nav aria-label="メインナビゲーション"><a href="/">トップ</a><a href="/pr-manga/">PR漫画制作</a><a href="/web/">Web制作</a><a href="/works/">実績</a><a href="/flow-faq/">流れ・FAQ</a><a href="/contact/">お問い合わせ</a><a class="btn small" href="/contact/">相談する</a></nav>
 </header>
 <main>
-<section class="wrap"><h1 class="big">制作の流れとよくある質問</h1><p class="lead">stub</p></section>
+<!-- 流れ・FAQの文面はたたき台です。実際の対応に合わせてご確認ください。 -->
+<section class="page-hero reveal">
+<p class="eyebrow">✦ FLOW &amp; FAQ</p>
+<h1>制作の流れとよくある質問</h1>
+<p class="lead">ご相談から納品・公開までの流れと、よくいただくご質問をまとめました。</p>
+</section>
+
+<section class="sec">
+<h2>制作の流れ</h2>
+<ol class="flow">
+<li><div><b>ご相談</b><span>お問い合わせフォームではなく、メールでご連絡ください。目的と届けたい相手を教えていただければ十分です。</span></div></li>
+<li><div><b>ヒアリング</b><span>商品・サービスの強み、伝えたいこと、ご希望の雰囲気をうかがいます。</span></div></li>
+<li><div><b>企画・構成</b><span>読み手が最後まで読みたくなる物語と全体の構成を提案します。</span></div></li>
+<li><div><b>ネーム</b><span>コマ割りとセリフの下書きをご確認いただきます。</span></div></li>
+<li><div><b>作画・仕上げ</b><span>キャラクターと背景を描き、読みやすく仕上げます。</span></div></li>
+<li><div><b>確認・修正</b><span>内容を確認していただき、必要な修正を行います。</span></div></li>
+<li><div><b>納品・公開</b><span>データをお渡しし、Webページの場合は公開まで行います。</span></div></li>
+</ol>
+</section>
+
+<section class="sec faq">
+<h2>よくある質問</h2>
+<h3>どんな漫画に向いていますか？</h3>
+<p>商品・サービス紹介、企業や団体のPR、イベントの告知など、「伝えたいこと」を物語にして届けたい場面に向いています。</p>
+<h3>AIで作画していますか？</h3>
+<p>作画にはAIを活用しています。そのうえで、AIらしさが出ないよう、人間らしい表情や空気感を重視した調整と修正を行っています。</p>
+<h3>料金と納期はどのくらいですか？</h3>
+<p>内容やページ数によって異なるため、お見積りとなります。まずはご相談ください。</p>
+<h3>修正はできますか？</h3>
+<p>修正の範囲や回数は、ご相談のうえで決めさせてください。</p>
+<h3>Webページだけの依頼もできますか？</h3>
+<p>もちろんです。HP・LPのみのご依頼も承ります。詳しくは<a href="/web/">Webページ制作のページ</a>をご覧ください。</p>
+</section>
+
+<section class="sec">
+<h2>まずはお気軽にご相談ください</h2>
+<div class="cta-row"><a class="btn primary" href="/contact/">制作を相談する</a></div>
+</section>
 
 </main>
 <footer class="site-footer">

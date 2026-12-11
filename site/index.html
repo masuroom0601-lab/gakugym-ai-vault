@@ -133,6 +133,15 @@ nav a:not(.btn):hover,nav a[aria-current=page]{color:var(--star)}
 .work .by{margin-top:.3rem;font-size:.88rem;color:var(--muted)}
 .work:hover .go{background:var(--spica);color:var(--night)}
 @media(max-width:860px){.works3{grid-template-columns:1fr}}
+/* flow + faq */
+.flow{list-style:none;counter-reset:f;display:grid;gap:0}
+.flow li{counter-increment:f;display:grid;grid-template-columns:4.2rem 1fr;gap:6px 18px;padding:18px 0;border-top:1px solid var(--rule)}
+.flow li::before{content:"✦ " counter(f,decimal-leading-zero);font-weight:900;color:var(--spica);white-space:nowrap}
+.flow li b{display:block;font-size:1.15rem;font-weight:900}
+.flow li span{color:var(--muted)}
+.faq h3{font-size:1.15rem;font-weight:900;margin-top:1.6rem}
+.faq h3::before{content:"Q. ";color:var(--spica)}
+.faq p{margin-top:.5rem}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://example.com/#person","name":"maspica","url":"https://example.com/","jobTitle":"クリエイター（PR漫画・Webページ制作）"},{"@type":"Service","name":"PR漫画の制作","serviceType":"PR漫画制作","url":"https://example.com/pr-manga/","provider":{"@id":"https://example.com/#person"},"areaServed":"JP"},{"@type":"Service","name":"Webページ（HP・LP）の制作","serviceType":"Webページ制作","url":"https://example.com/web/","provider":{"@id":"https://example.com/#person"},"areaServed":"JP"}]}</script>
 </head>

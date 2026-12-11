@@ -187,3 +187,16 @@ test('works page: categories, links, no empty hrefs', async () => {
   assert.ok(!text.includes('記事執筆'));
   await page.close();
 });
+
+// ---- Task 6: /flow-faq/ ----
+test('flow-faq page: numbered flow, plain-text FAQ, no concrete price or lead time', async () => {
+  const { page } = await render('/flow-faq/');
+  assert.equal((await page.locator('h1').innerText()).trim(), '制作の流れとよくある質問');
+  assert.ok((await page.locator('ol.flow > li').count()) >= 5, 'flow steps');
+  assert.ok((await page.locator('.faq h3').count()) >= 3, 'faq h3');
+  assert.equal(await page.locator('details').count(), 0);
+  const text = (await page.innerText('body')).replace(/\s+/g, '');
+  for (const s of ['円', '日以内', '営業日']) assert.ok(!text.includes(s), 'must not include ' + s);
+  assert.ok(text.includes('お見積り'));
+  await page.close();
+});
