@@ -126,3 +126,7 @@ nav a:not(.btn):hover,nav a[aria-current=page]{color:var(--star)}
 .faq h3{font-size:1.15rem;font-weight:900;margin-top:1.6rem}
 .faq h3::before{content:"Q. ";color:var(--spica)}
 .faq p{margin-top:.5rem}
+/* contact */
+.contact-big{font-size:clamp(3.4rem,15vw,13rem);font-weight:950;line-height:1;letter-spacing:-.06em;margin:.2em 0 .3em}
+.mail-line{font-size:clamp(1.1rem,2.4vw,1.8rem);font-weight:900;word-break:break-all}
+header nav a[aria-current="page"]{color:var(--spica)}

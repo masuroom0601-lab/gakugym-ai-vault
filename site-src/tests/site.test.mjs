@@ -200,3 +200,19 @@ test('flow-faq page: numbered flow, plain-text FAQ, no concrete price or lead ti
   assert.ok(text.includes('お見積り'));
   await page.close();
 });
+
+// ---- Task 7: /contact/ ----
+test('contact page: mailto with subject, visible address, nav state', async () => {
+  const { page } = await render('/contact/');
+  assert.equal((await page.locator('h1').innerText()).trim(), '制作のご相談・お問い合わせ');
+  const mail = page.locator('a[href^="mailto:maspica74maspica@gmail.com?subject="]');
+  assert.equal(await mail.count(), 1);
+  const href = await mail.getAttribute('href');
+  assert.equal(decodeURIComponent(href.split('subject=')[1]), 'PR制作のご相談');
+  assert.ok((await page.innerText('body')).includes('maspica74maspica@gmail.com'));
+  const navHrefs = await page.locator('header nav a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  for (const p of pages()) assert.ok(navHrefs.includes(p.path), p.path);
+  assert.equal(await page.locator('header nav a[aria-current="page"]').count(), 1);
+  assert.equal(await page.locator('header nav a[aria-current="page"]').getAttribute('href'), '/contact/');
+  await page.close();
+});

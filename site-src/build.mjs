@@ -11,7 +11,7 @@ const layout = fs.readFileSync(path.join(SRC, 'layout.html'), 'utf8');
 const css = fs.readFileSync(path.join(SRC, 'style.css'), 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const nav = () => pages.map(p => `<a href="${p.path}">${p.nav}</a>`).join('')
+const nav = cur => pages.map(p => `<a href="${p.path}"${p.path === cur ? ' aria-current="page"' : ''}>${p.nav}</a>`).join('')
   + (pages.some(p => p.path === '/contact/') ? '<a class="btn small" href="/contact/">相談する</a>' : ''); // CTA only once /contact/ exists
 
 function jsonLd() {
@@ -25,7 +25,7 @@ function render(page, content, { robots = '' } = {}) {
   const vars = {
     title: esc(page.title), description: esc(page.description), canonical: config.siteUrl + page.path,
     ogImage: config.siteUrl + (page.ogImage ?? '/assets/ogp.jpg'), siteName: config.siteName,
-    robots, jsonld: page.jsonld ? jsonLd() : '', css, nav: nav(), content,
+    robots, jsonld: page.jsonld ? jsonLd() : '', css, nav: nav(page.path), content,
   };
   return layout.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : (() => { throw new Error(`unknown placeholder ${k}`); })()));
 }

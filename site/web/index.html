@@ -142,13 +142,17 @@ nav a:not(.btn):hover,nav a[aria-current=page]{color:var(--star)}
 .faq h3{font-size:1.15rem;font-weight:900;margin-top:1.6rem}
 .faq h3::before{content:"Q. ";color:var(--spica)}
 .faq p{margin-top:.5rem}
+/* contact */
+.contact-big{font-size:clamp(3.4rem,15vw,13rem);font-weight:950;line-height:1;letter-spacing:-.06em;margin:.2em 0 .3em}
+.mail-line{font-size:clamp(1.1rem,2.4vw,1.8rem);font-weight:900;word-break:break-all}
+header nav a[aria-current="page"]{color:var(--spica)}
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
 <header class="site-header">
 <a class="logo" href="/"><span class="logo-star" aria-hidden="true">✦</span>maspica<span class="dot">.</span></a>
-<nav aria-label="メインナビゲーション"><a href="/">トップ</a><a href="/pr-manga/">PR漫画制作</a><a href="/web/">Web制作</a><a href="/works/">実績</a><a href="/flow-faq/">流れ・FAQ</a><a href="/contact/">お問い合わせ</a><a class="btn small" href="/contact/">相談する</a></nav>
+<nav aria-label="メインナビゲーション"><a href="/">トップ</a><a href="/pr-manga/">PR漫画制作</a><a href="/web/" aria-current="page">Web制作</a><a href="/works/">実績</a><a href="/flow-faq/">流れ・FAQ</a><a href="/contact/">お問い合わせ</a><a class="btn small" href="/contact/">相談する</a></nav>
 </header>
 <main>
 <section class="page-hero reveal">
