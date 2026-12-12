@@ -7,7 +7,7 @@ F="python3 finish_page.py"
 put 1 01 ep07_charintro_R.png
 put 1 02 ep07_charintro_L.png
 GAMMA=0.7 $F ep01_p01_raw_clean.png ep01_p01_final.png 'box|736|40|それは大学生にとって、¶就活の運命を決定づける¶重要な要素だ|28|11|xx' 'box|838|692|バイト、サークル、留学、資格、研究——|28|8|xx' 'box|22|1207|学生たちはキャンパスライフを謳歌しながらも、着々と、企業にアピールできる経験を積んでいく|24|8|xx' 'box|913|34|ガクチカ|24|8|xx' >/dev/null && put 1 03 ep01_p01_final.png
-BLACK=95 $F ep01_p11_raw.png ep01_p11_final.png 'balloon|217|1157|やめてください!|38|10|xx' >/dev/null && put 1 13 ep01_p11_final.png
+BLACK=50 $F ep01_p11_raw.png ep01_p11_final.png 'balloon|217|1157|やめてください!|38|10|xx' >/dev/null && put 1 13 ep01_p11_final.png
 WHITE=220 SOFT=0.8 TARGET=215 AUTOPLACE=0 AUTOFS=0 $F ep01_p12_raw.png ep01_p12_final.png 'balloon|575|900|いいじゃん、¶ちょっとお茶¶するだけだって|18|8' 'balloon|146|1028|お断りだって¶言ってるでしょ!|26|8|xx' 'balloon|250|1220|いや、¶離して!|24|5' >/dev/null && put 1 14 ep01_p12_final.png
 WHITE=220 SOFT=0.8 TARGET=215 AUTOFS=0 AUTOPLACE=0 $F ep01_p18_gpt_raw.png ep01_p18_final.png 'think|687|36|……今になって、¶震えがきた|20|6|xx' 'think|842|258|ちゃんと¶退散してくれてよかった……|24|7|xx' 'balloon|631|889|あ、あのっ……|26|7|xx' >/dev/null && put 1 20 ep01_p18_final.png
 WHITE=220 SOFT=0.8 TARGET=215 AUTOFS=0 AUTOPLACE=0 $F ep01_p23_raw_b.png ep01_p23_final.png 'balloon|426|724|え、あ、はい……?|26|6|xx' 'balloon|939|436|イヅルくん、¶今から時間ある?|26|7|xx' 'balloon|886|1014|会ってほしい人たちがいるの!|24|7|xx' 'sfx|441|31|ギュッ|40|4|xx' >/dev/null && put 1 26 ep01_p23_final.png
