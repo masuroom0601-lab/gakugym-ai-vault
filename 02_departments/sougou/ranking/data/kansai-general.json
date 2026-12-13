@@ -1,373 +1,376 @@
 {
- "university": "関西大学",
- "short": "関西",
- "selection": "一般選抜",
- "year": 2026,
- "count_key": "applicants",
- "source": {
-  "publisher": "関西大学",
-  "title": "2026年度 一般入試(全学日程1・学部独自日程・全学日程2)の合格者発表(2026.3.25付、第2次補欠合格反映)",
-  "url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf",
-  "index_url": "https://www.nyusi.kansai-u.ac.jp/admission/2026_result/",
-  "year_page": "https://www.nyusi.kansai-u.ac.jp/admission/2026_result/",
-  "published": "2026-03-25",
-  "fetched": "2026-12-13",
-  "year_evidence": "PDF本文に「2026年度」の記載なし(「2026.3.25」「一般入試(全学日程1・学部独自日程・全学日程2)の合格者発表」のみ)。大学公式の入試結果2026年度ページ(year_page)の同じ欄に「2026年度一般入試の合格者数は以下のPDFよりご確認ください」「2026年3月25日の第2次補欠合格者発表により…変更」とあり、このPDFへのリンクが付く",
-  "footer": "出典:関西大学「2026年度 一般入試 合格者数」(2026/3/25公表)",
-  "items": "受験者数は非公表のため全行 志願者数。共通テスト利用は除外。総合情報学部は方式別の数字が公表されず全日程合計の1行。"
- },
- "formula": "志願者数÷合格者数(受験者数は公表されていないため。合格者数は2026/3/25付の表の「合格者数」=補欠合格者を含む最終)",
- "rows": [
-  {
-   "name": "文 総合人文 英語外部(全学1)",
-   "applicants": 272,
-   "passers": 31,
-   "ratio": 8.8,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+  "university": "関西大学",
+  "short": "関西",
+  "selection": "一般選抜",
+  "year": 2026,
+  "count_key": "applicants",
+  "source": {
+    "publisher": "関西大学",
+    "title": "2026年度 一般入試(全学日程1・学部独自日程・全学日程2)の合格者発表(2026.3.25付、第2次補欠合格反映)",
+    "url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf",
+    "index_url": "https://www.nyusi.kansai-u.ac.jp/admission/2026_result/",
+    "year_page": "https://www.nyusi.kansai-u.ac.jp/admission/2026_result/",
+    "published": "2026-03-25",
+    "fetched": "2026-12-13",
+    "year_evidence": "PDF本文に「2026年度」の記載なし(「2026.3.25」「一般入試(全学日程1・学部独自日程・全学日程2)の合格者発表」のみ)。大学公式の入試結果2026年度ページ(year_page)の同じ欄に「2026年度一般入試の合格者数は以下のPDFよりご確認ください」「2026年3月25日の第2次補欠合格者発表により…変更」とあり、このPDFへのリンクが付く",
+    "footer": "出典:関西大学「2026年度 一般入試 合格者数」(2026/3/25公表)",
+    "items": "受験者数は非公表のため全行 志願者数。共通テスト利用は除外。総合情報学部は方式別の数字が公表されず全日程合計の1行。"
   },
-  {
-   "name": "社会安全 社会安全 英語外部(全学1)",
-   "applicants": 192,
-   "passers": 23,
-   "ratio": 8.3,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+  "formula": "志願者数÷合格者数(受験者数は公表されていないため。合格者数は2026/3/25付の表の「合格者数」=補欠合格者を含む最終)",
+  "rows": [
+    {
+      "name": "文 総合人文 英語外部(全学1)",
+      "applicants": 272,
+      "passers": 31,
+      "ratio": 8.8,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "社会安全 社会安全 英語外部(全学1)",
+      "applicants": 192,
+      "passers": 23,
+      "ratio": 8.3,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "社会安全 社会安全 3教科型(全学1・2)",
+      "applicants": 2919,
+      "passers": 373,
+      "ratio": 7.8,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "社会 社会 同一配点(全学2)",
+      "applicants": 1307,
+      "passers": 171,
+      "ratio": 7.6,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "経済 経済 英語外部(全学1)",
+      "applicants": 529,
+      "passers": 72,
+      "ratio": 7.3,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "政策創造 政策 全学2",
+      "applicants": 1180,
+      "passers": 168,
+      "ratio": 7.0,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "政策創造 国際アジア 全学2",
+      "applicants": 395,
+      "passers": 57,
+      "ratio": 6.9,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "政策創造 政策 英語外部(全学1)",
+      "applicants": 242,
+      "passers": 37,
+      "ratio": 6.5,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "人間健康 人間健康 全学1",
+      "applicants": 945,
+      "passers": 145,
+      "ratio": 6.5,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "文 初等教育学専修 3教科型(全学1・2)",
+      "applicants": 740,
+      "passers": 115,
+      "ratio": 6.4,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "BDS データサイエンス 英数方式",
+      "applicants": 1012,
+      "passers": 163,
+      "ratio": 6.2,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "政策創造 政策 3教科型(全学1)",
+      "applicants": 948,
+      "passers": 158,
+      "ratio": 6.0,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "経済 経済 3教科型(全学1・2)",
+      "applicants": 5324,
+      "passers": 892,
+      "ratio": 6.0,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "商 商 全学1・2",
+      "applicants": 6066,
+      "passers": 1064,
+      "ratio": 5.7,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "環境都市 建築 全学2",
+      "applicants": 908,
+      "passers": 164,
+      "ratio": 5.5,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "人間健康 人間健康 全学2",
+      "applicants": 1391,
+      "passers": 252,
+      "ratio": 5.5,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "社会安全 社会安全 英数方式",
+      "applicants": 391,
+      "passers": 72,
+      "ratio": 5.4,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "環境都市 建築 全学1",
+      "applicants": 633,
+      "passers": 123,
+      "ratio": 5.1,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "BDS データサイエンス 3教科型(全学1・2)",
+      "applicants": 1504,
+      "passers": 293,
+      "ratio": 5.1,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "社会 社会 全学1・2",
+      "applicants": 5566,
+      "passers": 1093,
+      "ratio": 5.1,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "政策創造 国際アジア 英語外部(全学1)",
+      "applicants": 110,
+      "passers": 22,
+      "ratio": 5.0,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "人間健康 人間健康 英語外部(全学1)",
+      "applicants": 139,
+      "passers": 28,
+      "ratio": 5.0,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "政策創造 国際アジア 3教科型(全学1)",
+      "applicants": 371,
+      "passers": 76,
+      "ratio": 4.9,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "法 法律 3教科型(全学1・2)",
+      "applicants": 4386,
+      "passers": 930,
+      "ratio": 4.7,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "文 総合人文 3教科型(全学1・2)",
+      "applicants": 5411,
+      "passers": 1159,
+      "ratio": 4.7,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "化学生命 生命・生物工 全学2",
+      "applicants": 841,
+      "passers": 181,
+      "ratio": 4.6,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "外国語 外国語 全学2",
+      "applicants": 868,
+      "passers": 196,
+      "ratio": 4.4,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 電気電子情報工 全学2",
+      "applicants": 1279,
+      "passers": 292,
+      "ratio": 4.4,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "外国語 外国語 全学1",
+      "applicants": 879,
+      "passers": 207,
+      "ratio": 4.2,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "化学生命 生命・生物工 全学1",
+      "applicants": 696,
+      "passers": 167,
+      "ratio": 4.2,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "総合情報 総合情報 全日程合計",
+      "applicants": 3243,
+      "passers": 780,
+      "ratio": 4.2,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 電気電子情報工 全学1",
+      "applicants": 760,
+      "passers": 185,
+      "ratio": 4.1,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 数学 全学1",
+      "applicants": 156,
+      "passers": 41,
+      "ratio": 3.8,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "環境都市 都市システム工 全学1",
+      "applicants": 417,
+      "passers": 113,
+      "ratio": 3.7,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "環境都市 都市システム工 全学2",
+      "applicants": 677,
+      "passers": 185,
+      "ratio": 3.7,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "法 法律 英語外部(全学1)",
+      "applicants": 519,
+      "passers": 143,
+      "ratio": 3.6,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 数学 全学2",
+      "applicants": 198,
+      "passers": 58,
+      "ratio": 3.4,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "社会安全 社会安全 英数・数学重視(全学2)",
+      "applicants": 63,
+      "passers": 19,
+      "ratio": 3.3,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 機械工 全学2",
+      "applicants": 1377,
+      "passers": 418,
+      "ratio": 3.3,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "化学生命 化学・物質工 全学1",
+      "applicants": 698,
+      "passers": 229,
+      "ratio": 3.0,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "化学生命 化学・物質工 全学2",
+      "applicants": 1074,
+      "passers": 371,
+      "ratio": 2.9,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 機械工 全学1",
+      "applicants": 908,
+      "passers": 325,
+      "ratio": 2.8,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 グリーンエレクトロニクス工 全学1",
+      "applicants": 113,
+      "passers": 41,
+      "ratio": 2.8,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 物理・応用物理 全学1",
+      "applicants": 196,
+      "passers": 75,
+      "ratio": 2.6,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "環境都市 エネルギー環境・化学工 全学1",
+      "applicants": 290,
+      "passers": 116,
+      "ratio": 2.5,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 物理・応用物理 全学2",
+      "applicants": 355,
+      "passers": 146,
+      "ratio": 2.4,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "システム理工 グリーンエレクトロニクス工 全学2",
+      "applicants": 225,
+      "passers": 99,
+      "ratio": 2.3,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    },
+    {
+      "name": "環境都市 エネルギー環境・化学工 全学2",
+      "applicants": 483,
+      "passers": 225,
+      "ratio": 2.1,
+      "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+    }
+  ],
+  "campus_photo": {
+    "path": "assets/campus_kansai.jpg",
+    "credit": "写真:Tokumeigakarinoaoshima / Wikimedia Commons(CC BY-SA 4.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:KANSAI_UNIVERSITY_Senriyama_Campus_on_13th_April_2020.jpg",
+    "license": "CC BY-SA 4.0"
   },
-  {
-   "name": "社会安全 社会安全 3教科型(全学1・2)",
-   "applicants": 2919,
-   "passers": 373,
-   "ratio": 7.8,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+  "school_color": {
+    "hex": "#003c8f",
+    "name": "関大の青(ロゴ・サイトの基調色)",
+    "note": "公式のスクールカラー表記は見つからず、ロゴ・サイトの基調の青を採用"
   },
-  {
-   "name": "社会 社会 同一配点(全学2)",
-   "applicants": 1307,
-   "passers": 171,
-   "ratio": 7.6,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "経済 経済 英語外部(全学1)",
-   "applicants": 529,
-   "passers": 72,
-   "ratio": 7.3,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "政策創造 政策 全学2",
-   "applicants": 1180,
-   "passers": 168,
-   "ratio": 7.0,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "政策創造 国際アジア 全学2",
-   "applicants": 395,
-   "passers": 57,
-   "ratio": 6.9,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "政策創造 政策 英語外部(全学1)",
-   "applicants": 242,
-   "passers": 37,
-   "ratio": 6.5,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "人間健康 人間健康 全学1",
-   "applicants": 945,
-   "passers": 145,
-   "ratio": 6.5,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "文 初等教育学専修 3教科型(全学1・2)",
-   "applicants": 740,
-   "passers": 115,
-   "ratio": 6.4,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "BDS データサイエンス 英数方式",
-   "applicants": 1012,
-   "passers": 163,
-   "ratio": 6.2,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "政策創造 政策 3教科型(全学1)",
-   "applicants": 948,
-   "passers": 158,
-   "ratio": 6.0,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "経済 経済 3教科型(全学1・2)",
-   "applicants": 5324,
-   "passers": 892,
-   "ratio": 6.0,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "商 商 全学1・2",
-   "applicants": 6066,
-   "passers": 1064,
-   "ratio": 5.7,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "環境都市 建築 全学2",
-   "applicants": 908,
-   "passers": 164,
-   "ratio": 5.5,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "人間健康 人間健康 全学2",
-   "applicants": 1391,
-   "passers": 252,
-   "ratio": 5.5,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "社会安全 社会安全 英数方式",
-   "applicants": 391,
-   "passers": 72,
-   "ratio": 5.4,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "環境都市 建築 全学1",
-   "applicants": 633,
-   "passers": 123,
-   "ratio": 5.1,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "BDS データサイエンス 3教科型(全学1・2)",
-   "applicants": 1504,
-   "passers": 293,
-   "ratio": 5.1,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "社会 社会 全学1・2",
-   "applicants": 5566,
-   "passers": 1093,
-   "ratio": 5.1,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "政策創造 国際アジア 英語外部(全学1)",
-   "applicants": 110,
-   "passers": 22,
-   "ratio": 5.0,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "人間健康 人間健康 英語外部(全学1)",
-   "applicants": 139,
-   "passers": 28,
-   "ratio": 5.0,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "政策創造 国際アジア 3教科型(全学1)",
-   "applicants": 371,
-   "passers": 76,
-   "ratio": 4.9,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "法 法律 3教科型(全学1・2)",
-   "applicants": 4386,
-   "passers": 930,
-   "ratio": 4.7,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "文 総合人文 3教科型(全学1・2)",
-   "applicants": 5411,
-   "passers": 1159,
-   "ratio": 4.7,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "化学生命 生命・生物工 全学2",
-   "applicants": 841,
-   "passers": 181,
-   "ratio": 4.6,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "外国語 外国語 全学2",
-   "applicants": 868,
-   "passers": 196,
-   "ratio": 4.4,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 電気電子情報工 全学2",
-   "applicants": 1279,
-   "passers": 292,
-   "ratio": 4.4,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "外国語 外国語 全学1",
-   "applicants": 879,
-   "passers": 207,
-   "ratio": 4.2,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "化学生命 生命・生物工 全学1",
-   "applicants": 696,
-   "passers": 167,
-   "ratio": 4.2,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "総合情報 総合情報 全日程合計",
-   "applicants": 3243,
-   "passers": 780,
-   "ratio": 4.2,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 電気電子情報工 全学1",
-   "applicants": 760,
-   "passers": 185,
-   "ratio": 4.1,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 数学 全学1",
-   "applicants": 156,
-   "passers": 41,
-   "ratio": 3.8,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "環境都市 都市システム工 全学1",
-   "applicants": 417,
-   "passers": 113,
-   "ratio": 3.7,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "環境都市 都市システム工 全学2",
-   "applicants": 677,
-   "passers": 185,
-   "ratio": 3.7,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "法 法律 英語外部(全学1)",
-   "applicants": 519,
-   "passers": 143,
-   "ratio": 3.6,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 数学 全学2",
-   "applicants": 198,
-   "passers": 58,
-   "ratio": 3.4,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "社会安全 社会安全 英数・数学重視(全学2)",
-   "applicants": 63,
-   "passers": 19,
-   "ratio": 3.3,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 機械工 全学2",
-   "applicants": 1377,
-   "passers": 418,
-   "ratio": 3.3,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "化学生命 化学・物質工 全学1",
-   "applicants": 698,
-   "passers": 229,
-   "ratio": 3.0,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "化学生命 化学・物質工 全学2",
-   "applicants": 1074,
-   "passers": 371,
-   "ratio": 2.9,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 機械工 全学1",
-   "applicants": 908,
-   "passers": 325,
-   "ratio": 2.8,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 グリーンエレクトロニクス工 全学1",
-   "applicants": 113,
-   "passers": 41,
-   "ratio": 2.8,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 物理・応用物理 全学1",
-   "applicants": 196,
-   "passers": 75,
-   "ratio": 2.6,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "環境都市 エネルギー環境・化学工 全学1",
-   "applicants": 290,
-   "passers": 116,
-   "ratio": 2.5,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 物理・応用物理 全学2",
-   "applicants": 355,
-   "passers": 146,
-   "ratio": 2.4,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "システム理工 グリーンエレクトロニクス工 全学2",
-   "applicants": 225,
-   "passers": 99,
-   "ratio": 2.3,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
-  },
-  {
-   "name": "環境都市 エネルギー環境・化学工 全学2",
-   "applicants": 483,
-   "passers": 225,
-   "ratio": 2.1,
-   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/aa63ba65852b471cb559a92d60e7e0cd/20260325_ippannyushi.pdf"
+  "caption": "関西大学で一番倍率が高いのはどの学部・学科か、知ってる?\n\n2026年度の一般入試(全学日程・学部独自日程)で倍率が高かったのはこの3つ。\n1位 文 総合人文 英語外部(全学1) 8.8倍\n2位 社会安全 社会安全 英語外部(全学1) 8.3倍\n3位 社会安全 社会安全 3教科型(全学1・2) 7.8倍\n(倍率=志願者数÷合格者数。受験者数は非公表。補欠合格者を含む)\n\n出典:関西大学公式発表(2026年度 一般入試 合格者数)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #関西大学 #一般入試 #受験生",
+  "factcheck": {
+    "status": "ng",
+    "checked_at": "2026-12-13",
+    "checker": "校正担当",
+    "notes": "機械チェックNG: 全48行で year_page(www.nyusi.kansai-u.ac.jp)が出典PDFのドメイン(files.microcms-assets.io)と別と判定され、志願者数・合格者数も出典に無いと判定。出典PDFの本文は文字化けで(factcheck-sources/3.txt)数字を目視でも照合できず、行・列(第2次補欠反映後の合格者数か)・年度を確認できない。年度はPDFに記載が無く year_page の同じ欄での確認が必要だが、機械で担保できていない。データ作成側は照合可能な出典・year_pageの根拠を整えて再作成すること。数字は書き換えていない。"
   }
- ],
- "campus_photo": {
-  "path": "assets/campus_kansai.jpg",
-  "credit": "写真:Tokumeigakarinoaoshima / Wikimedia Commons(CC BY-SA 4.0)",
-  "source": "https://commons.wikimedia.org/wiki/File:KANSAI_UNIVERSITY_Senriyama_Campus_on_13th_April_2020.jpg",
-  "license": "CC BY-SA 4.0"
- },
- "school_color": {
-  "hex": "#003c8f",
-  "name": "関大の青(ロゴ・サイトの基調色)",
-  "note": "公式のスクールカラー表記は見つからず、ロゴ・サイトの基調の青を採用"
- },
- "caption": "関西大学で一番倍率が高いのはどの学部・学科か、知ってる?\n\n2026年度の一般入試(全学日程・学部独自日程)で倍率が高かったのはこの3つ。\n1位 文 総合人文 英語外部(全学1) 8.8倍\n2位 社会安全 社会安全 英語外部(全学1) 8.3倍\n3位 社会安全 社会安全 3教科型(全学1・2) 7.8倍\n(倍率=志願者数÷合格者数。受験者数は非公表。補欠合格者を含む)\n\n出典:関西大学公式発表(2026年度 一般入試 合格者数)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #関西大学 #一般入試 #受験生",
- "factcheck": {
-  "status": "pending"
- }
 }
