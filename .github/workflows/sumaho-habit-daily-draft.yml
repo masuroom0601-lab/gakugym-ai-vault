@@ -47,19 +47,25 @@ jobs:
           fi
           # 2026-11-23追加(益田さん指示): 偶数日に「ルーレットシリーズ」を週2本まで(月〜日で数える)。
           # 名言ルーレット(roulette_quote)と止まったことをするルーレット(roulette_action)を交互に作る
-          # 2026-12-14 益田さん指示: 名言ルーレットは伸びが悪いため廃止。止まったことをするルーレットだけ作る
+          # 2026-12-14 益田さん指示: ルーレットシリーズは名言・止まったことをする とも廃止。枠はカード型7選に置き換え
           if [ "$FMT" = checkup ]; then
             WS=$(date -d "$D -$(( $(date +%u) - 1 )) days" +%F)
             CNT=0; LASTK=""
             for f in $(ls 02_departments/sumaho_habit/drafts/task-*-sumaho-001.md 2>/dev/null | sort); do
               FD=$(basename "$f" | cut -c6-15); K=$(grep -m1 "^reel_format:" "$f" | awk '{print $2}')
               [ "$FD" = "$D" ] && continue
-              case "$K" in roulette_*) LASTK=$K; if [[ ! "$FD" < "$WS" ]]; then CNT=$((CNT+1)); fi;; esac
+              # 2026-12-14: ルーレット枠は7選に置き換えたので、偶数日の7選も枠の本数に数える
+              FDAY=$((10#$(echo "$FD" | cut -c9-10)))
+              case "$K" in
+                roulette_*) LASTK=$K; if [[ ! "$FD" < "$WS" ]]; then CNT=$((CNT+1)); fi;;
+                canva_7rules) if [ $((FDAY % 2)) -eq 0 ] && [[ ! "$FD" < "$WS" ]]; then CNT=$((CNT+1)); fi;;
+              esac
             done
             if [ $CNT -lt 2 ]; then
-              FMT=roulette_action
+              # 2026-12-14 益田さん指示: ルーレットシリーズは全廃止。偶数日の枠(週2本まで)はカード型7選にする
+              FMT=canva_7rules
             fi
-            echo "今週($WS〜)のルーレット: ${CNT}本 / 直前: ${LASTK:-なし} → 今日: $FMT"
+            echo "今週($WS〜)の偶数日枠: ${CNT}本 / 直前ルーレット: ${LASTK:-なし} → 今日: $FMT"
           fi
           echo "date=$D" >> "$GITHUB_OUTPUT"
           echo "format=$FMT" >> "$GITHUB_OUTPUT"
