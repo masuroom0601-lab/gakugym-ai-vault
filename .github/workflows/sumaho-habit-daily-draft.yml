@@ -47,6 +47,7 @@ jobs:
           fi
           # 2026-11-23追加(益田さん指示): 偶数日に「ルーレットシリーズ」を週2本まで(月〜日で数える)。
           # 名言ルーレット(roulette_quote)と止まったことをするルーレット(roulette_action)を交互に作る
+          # 2026-12-14 益田さん指示: 名言ルーレットは伸びが悪いため廃止。止まったことをするルーレットだけ作る
           if [ "$FMT" = checkup ]; then
             WS=$(date -d "$D -$(( $(date +%u) - 1 )) days" +%F)
             CNT=0; LASTK=""
@@ -56,7 +57,7 @@ jobs:
               case "$K" in roulette_*) LASTK=$K; if [[ ! "$FD" < "$WS" ]]; then CNT=$((CNT+1)); fi;; esac
             done
             if [ $CNT -lt 2 ]; then
-              if [ "$LASTK" = roulette_quote ]; then FMT=roulette_action; else FMT=roulette_quote; fi
+              FMT=roulette_action
             fi
             echo "今週($WS〜)のルーレット: ${CNT}本 / 直前: ${LASTK:-なし} → 今日: $FMT"
           fi
