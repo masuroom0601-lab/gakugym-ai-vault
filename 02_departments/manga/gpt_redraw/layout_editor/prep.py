@@ -16,4 +16,10 @@ for ep in sys.argv[1:]:
         j = json.load(open(f)); im = Image.open(j['raw']).convert('L').resize((1024, 1536))
         im.resize((480, 720)).convert('RGB').save('%s/img/e%s_p%s.jpg' % (here, ep, nn), quality=58)
         out[nn] = dict(ep=ep, page=nn, img='img/e%s_p%s.jpg' % (ep, nn), items=j['items'])
+    # 各話の1ページ目に、PDFを作るときだけ重ねる題名の箱(tools/title_boxes.json)も直せるように入れる。座標は完成ページ(1000x1414)→元絵(1024x1536)に直す
+    tb = json.load(open('../tools/title_boxes.json')).get(ep, []); tp = '03' if ep == '1' else '01'; K = 889 / 1024
+    if tb and tp in out:
+        out[tp]['titles'] = [dict(i='t%d' % n, x=round((b['x'] - 56) / K, 1), y=round((b['y'] - 40) / K, 1), pad=round(b['pad'] / K, 1), gap=round(b['gap'] / K, 1),
+                                  border=round(b['border'] / K, 1), lines=[[t, round(sz / K, 1)] for t, sz in b['lines']]) for n, b in enumerate(tb)]
+    elif tb: print('題名の箱を置くページがない', ep, tp)
     json.dump(out, open('%s/layout_ep%s.json' % (here, ep), 'w'), ensure_ascii=False); print('第%s話' % ep, len(out), 'ページ')

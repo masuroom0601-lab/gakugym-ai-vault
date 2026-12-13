@@ -7,8 +7,23 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 FS = 1.25; ITEM = re.compile(r"'((?:balloon|oval|think|box|sfx|dark)\|[^']*)'")
 edits = json.load(open(sys.argv[1])); n = 0; todo = {}
 rb = open('rebuild_gpt.sh').read().split('\n')
+K = 889 / 1024
 for doc, v in edits.items():
     ep, pg = re.match(r'e(\d+)_p(\d+)', doc).groups()
+    # 題名の箱(tools/title_boxes.json): {"t0": {"x":..,"y":..,"sc":..,"text":"1行ごとに改行"}} 座標は元絵(1024x1536)の値で来るので、完成ページの値に直して書く
+    if v.get('titles'):
+        tf = '../tools/title_boxes.json'; tj = json.load(open(tf))
+        for tid, e in v['titles'].items():
+            b = tj[ep][int(tid[1:])]; sc = e.get('sc', 1)
+            if 'x' in e: b['x'] = round(56 + e['x'] * K, 1)
+            if 'y' in e: b['y'] = round(40 + e['y'] * K, 1)
+            if 'text' in e or 'sc' in e:
+                tx = e['text'].split('\n') if 'text' in e else [l[0] for l in b['lines']]
+                old = [l[1] for l in b['lines']]
+                b['lines'] = [[t, round(((old[i] if i < len(old) else old[-1]) * sc), 1)] for i, t in enumerate(tx) if t != '']
+            n += 1
+        json.dump(tj, open(tf, 'w'), ensure_ascii=False, indent=1)
+    if not (v.get('edits') or v.get('adds')): continue
     lay = json.load(open('layout_editor/layout_ep%s.json' % ep))[pg]['items']
     final = next(re.search(r'put %s %s (\S+)' % (ep, pg), l).group(1) for l in rb if re.search(r'put %s %s ' % (ep, pg), l) and not l.lstrip().startswith('#'))
     pat = re.compile(r'(\$F|finish_page\.py)\s+\S+\s+' + re.escape(final) + r'\s')

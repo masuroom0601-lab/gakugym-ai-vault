@@ -3,7 +3,7 @@
 
 使い方: python3 tools/build_pdf.py 1 2 3 ...(省略で全話)
 """
-import glob, os, sys
+import glob, json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
@@ -35,14 +35,10 @@ def box(d, x0, y0, lines, pad=18, gap=8, border=6):
     return y0 + h
 
 def first_page(ep, im):
+    """題名の箱は tools/title_boxes.json から読む(文字位置エディタで直せる)"""
     im = im.convert("L"); d = ImageDraw.Draw(im)
-    if ep == 1:
-        y = box(d, 80, 525, LOGO, pad=22, gap=10, border=8)  # 扉の大ゴマの下のほうに題名ロゴ
-        box(d, 80, 1290, [("第1話  サークルを追放されました", 24)], pad=12)
-    elif ep == 5:  # 人物の顔・髪にかからないよう小さく、左上の本棚の上に置く
-        box(d, 62, 48, [(f"第{ep}話", 30), (TITLES[ep], 22)], pad=10, border=5)
-    else:
-        box(d, *POS.get(ep, (75, 75)), [(f"第{ep}話", 40), (TITLES[ep], 30)], pad=16)
+    for b in json.load(open(os.path.join(HERE, "title_boxes.json")))[str(ep)]:
+        box(d, b["x"], b["y"], [(t, s) for t, s in b["lines"]], pad=b["pad"], gap=b["gap"], border=b["border"])
     return im
 
 def load_pages(ep):
