@@ -55,8 +55,10 @@ if kind=='caps':  # CAPS公式の履修登録の投稿。作った人の名前�
 if kind=='apply':  # 理科実験教室の申し込み一覧(ノートPCの画面。横長。W=300,Hは縦横比で決まる)
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
     d.rectangle([0,0,W,30],fill=40); d.text((10,5),'夏休み 親子理科実験教室 申し込み',font=B(15),fill=255)
-    y0=38; step=max(18,(H-y0-56)//4)
-    for i,(nm,st) in enumerate([('申し込み 1','受付済'),('申し込み 2','受付済'),('……',''),('申し込み 19','受付済')]):
+    rows=[('申し込み 1','受付済'),('申し込み 2','受付済'),('……',''),('申し込み 19','受付済')]
+    if H<190: rows=rows[:3]  # 低い画面では行数を減らして、下の囲みと重ならないようにする
+    y0=38; step=max(17,(H-y0-56)//len(rows))
+    for i,(nm,st) in enumerate(rows):
         y=y0+i*step-2; d.text((14,y),nm,font=R(13),fill=0); d.text((W-70,y),st,font=R(13),fill=0)
     d.rectangle([8,H-50,W-8,H-6],outline=0,width=2)
     d.text((14,H-46),'申し込み',font=B(13),fill=0); d.text((14,H-26),'目標30人',font=R(12),fill=0); d.text((110,H-52),'19人',font=B(32),fill=0)
