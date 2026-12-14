@@ -19,6 +19,7 @@ env:
 permissions:
   contents: write
   id-token: write
+  actions: write   # 2026-12-14: 自動見送りの後に同じ日の作り直しを起動するため
 
 concurrency:
   group: ranking-daily
@@ -136,6 +137,17 @@ jobs:
             5. 保存・フォローを促す一文
             6. ハッシュタグ5個以内(#大学受験 #倍率 #<大学名> など。#学ジム は付けない)
 
+            ## 公式データが無い・読めない場合(2026-12-14 益田さん採用: 1回で自動見送り)
+            公式サイトに結果が掲載されていない、または公式PDFの文字が壊れていて数字を読み取れず
+            別の公式出典も見つからない場合は、データJSONを作らずに見送る。手順:
+            - 調査メモ(<同じ名前>.research.md)に、確認したURLと見送りの理由を書く
+            - 02_departments/sougou/ranking/queue.json の該当項目(slug: ${{ steps.next.outputs.slug }}、
+              kind: ${{ steps.next.outputs.kind }})に "done": true と
+              "skipped": "<今日の日付> 自動見送り: <理由を1行>" を追加する(他の項目は変えない)
+            - 第三者サイトの数字で埋めたり、推測で作ったりは絶対にしない
+            - 下の「最後に」と同じ手順で、git add に 02_departments/sougou/ranking/queue.json も加えてコミット・プッシュする
+              (同じ日の作り直しは render の段階で自動で起動される)
+
             ## 最後に
             調査メモを ${{ steps.next.outputs.data }} と同じ場所に <同じ名前>.research.md として書く
             (使った出典URL・年度の根拠・非公開の理由・集計の判断)。そして:
@@ -162,12 +174,47 @@ jobs:
           ref: main
       - name: Render if fact-checked
         id: r
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           D=$(date +%F)
           python3 02_departments/creative/ranking/next_item.py > next.txt; cat next.txt
           SLUG=$(sed -n 's/^slug=//p' next.txt); KIND=$(sed -n 's/^kind=//p' next.txt); DATA=$(sed -n 's/^data=//p' next.txt)
-          [ -f "$DATA" ] || { echo "データがありません"; exit 1; }
+          git config user.name "gakugym-ai-bot"
+          git config user.email "bot@example.com"
+          # 2026-12-14(益田さん採用): 公式データが無い・読めない大学は1回で自動見送りし、同じ日に次の大学で作り直す(1日2校まで)
+          NSKIP=$(python3 -c "import json,sys; print(sum(1 for i in json.load(open('02_departments/sougou/ranking/queue.json'))['items'] if str(i.get('skipped','')).startswith(sys.argv[1]+' 自動見送り')))" "$D")
+          redo() {
+            if [ "$NSKIP" -le 2 ] && [ -n "$(python3 02_departments/creative/ranking/next_item.py | sed -n 's/^slug=//p')" ]; then
+              echo "次の大学で作り直します(今日の自動見送り: ${NSKIP}校)"; gh workflow run ranking-daily.yml --ref main
+            else
+              echo "今日の自動見送りが上限に達したか、全大学作成済みのため作り直しはしない"
+            fi
+          }
+          if [ ! -f "$DATA" ]; then
+            if [ "$NSKIP" -ge 1 ]; then redo; exit 0; fi
+            echo "データがありません"; exit 1
+          fi
           ST=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('factcheck',{}).get('status',''))" "$DATA")
+          UNV=$(python3 -c "import json,sys; f=json.load(open(sys.argv[1])).get('factcheck',{}); print(f.get('skip_reason','') if f.get('unverifiable') else '')" "$DATA")
+          if [ "$ST" = "ng" ] && [ -n "$UNV" ]; then
+            python3 - "$SLUG" "$KIND" "$D" "$UNV" <<'PY'
+          import json, sys
+          slug, kind, d, why = sys.argv[1:5]
+          p = "02_departments/sougou/ranking/queue.json"
+          q = json.load(open(p, encoding="utf-8"))
+          for it in q["items"]:
+              if it["slug"] == slug and it["kind"] == kind:
+                  it["done"] = True
+                  it["skipped"] = f"{d} 自動見送り: {why}"
+          json.dump(q, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          open(p, "a").write("\n")
+          PY
+            git add 02_departments/sougou/ranking/queue.json
+            git commit -m "ranking: auto-skip ${SLUG}-${KIND} (official data unverifiable)"
+            git pull --rebase origin main && git push origin HEAD:main
+            NSKIP=$((NSKIP+1)); redo; exit 0
+          fi
           if [ "$ST" != "ok" ]; then
             echo "ファクトチェック不合格/未完了のため動画は作らない(翌日に修正してやり直し): $ST"; exit 0
           fi
@@ -177,8 +224,6 @@ jobs:
           mkdir -p "$(dirname "$OUT")"
           REEL_FONT=/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf python3 02_departments/creative/ranking/render_ranking.py "$DATA" "$OUT"
           SIZE=$(stat -c %s "$OUT"); [ "$SIZE" -gt 200000 ] || { echo "動画サイズが異常"; exit 1; }
-          git config user.name "gakugym-ai-bot"
-          git config user.email "bot@example.com"
           # 2026-11-06: キャプションを読みやすいMarkdownにも書き出す(captions/<日付>-<大学>-<種類>.md)
           CAP="02_departments/creative/ranking/captions/${D}-${SLUG}-${KIND}.md"
           mkdir -p "$(dirname "$CAP")"
