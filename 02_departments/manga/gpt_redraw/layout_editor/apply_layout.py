@@ -4,7 +4,7 @@
 位置を直したものは末尾に |xx を付け(自動調整しない・大きさもそのまま)。"""
 import re, sys, json, os, glob
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-FS = 1.25; ITEM = re.compile(r"'((?:balloon|oval|think|box|sfx|dark|aori)\|[^']*)'")
+FS = 1.25; ITEM = re.compile(r"'((?:balloon|oval|think|box|sfx|dark|spike|aori)\|[^']*)'")
 edits = json.load(open(sys.argv[1])); n = 0; todo = {}
 rb = open('rebuild_gpt.sh').read().split('\n')
 K = 889 / 1024
@@ -23,7 +23,7 @@ for doc, v in edits.items():
                 b['lines'] = [[t, round(((old[i] if i < len(old) else old[-1]) * sc), 1)] for i, t in enumerate(tx) if t != '']
             n += 1
         json.dump(tj, open(tf, 'w'), ensure_ascii=False, indent=1)
-    if not (v.get('edits') or v.get('adds')): continue
+    if not (v.get('edits') or v.get('adds') or v.get('screens')): continue
     lay = json.load(open('layout_editor/layout_ep%s.json' % ep))[pg]['items']
     final = next(re.search(r'put %s %s (\S+)' % (ep, pg), l).group(1) for l in rb if re.search(r'put %s %s ' % (ep, pg), l) and not l.lstrip().startswith('#'))
     pat = re.compile(r'(\$F|finish_page\.py)\s+\S+\s+' + re.escape(final) + r'\s')
@@ -51,6 +51,14 @@ for doc, v in edits.items():
         last = list(ITEM.finditer(new))[-1]
         extra = ''.join(" '%s|%s|%s|%s|%s|%s|xx'" % (a['kind'], round(a['x']), round(a['y']), san(a['text']), a['fs'], a['per']) for a in adds)
         new = new[:last.end(0)] + extra + new[last.end(0):]; n += len(adds)
+    if v.get('screens'):   # スマホ画面の四隅: n番目の phone_screen.py 呼び出しの前に QUAD=... を付ける(あれば置き換える)
+        segs = new.split(' && '); cnt = -1
+        for si, sg in enumerate(segs):
+            if 'phone_screen.py' not in sg: continue
+            cnt += 1; q = v['screens'].get(str(cnt))
+            if not q: continue
+            sg = re.sub(r'QUAD=\S+\s+', '', sg); segs[si] = 'QUAD=' + ','.join(str(round(x, 1)) for x in q) + ' ' + sg.lstrip(); n += 1
+        new = ' && '.join(segs)
     txt[li] = new
     if sum(1 for l in txt if 'finish_page.py' in l or '$F ' in l) > 1: print('注意: 同じ行以外にも仕上げがある(帯など)', fn, doc)
 for fn, txt in todo.items(): open(fn, 'w').write('\n'.join(txt))

@@ -34,6 +34,7 @@ button:disabled{opacity:.45;cursor:default}
 .it .t{writing-mode:vertical-rl;white-space:pre;line-height:1.18;letter-spacing:.02em;pointer-events:none;font-feature-settings:"vert"}
 .it.balloon,.it.oval{background:#fff;border:2px solid #000;border-radius:50%}
 .it.dark{background:#000;color:#fff;border-radius:50%}
+.it.spike{background:#fff;border:2px solid #000;clip-path:polygon(50% 0,58% 8%,70% 3%,76% 14%,90% 12%,90% 26%,100% 34%,94% 46%,100% 58%,90% 66%,92% 80%,78% 82%,72% 96%,58% 90%,50% 100%,42% 90%,28% 96%,22% 82%,8% 80%,10% 66%,0 58%,6% 46%,0 34%,10% 26%,10% 12%,24% 14%,30% 3%,42% 8%)}
 .it.box{background:#fff;border:2px solid #000}
 .it.think .t,.it.sfx .t{text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 5px #fff}
 .it.think{border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
@@ -42,7 +43,7 @@ button:disabled{opacity:.45;cursor:default}
 .it.aori{border:1px dashed color-mix(in srgb,var(--sel) 55%,transparent);background:#fff}
 .it.aori .t{font-weight:900}
 #page{box-sizing:content-box}
-.it.balloon .t,.it.oval .t,.it.dark .t{font-weight:700}
+.it.balloon .t,.it.oval .t,.it.dark .t,.it.spike .t{font-weight:700}
 .it.title{background:#fff;border-style:solid;border-color:#000;display:block;white-space:pre;font-weight:700;line-height:1.15;cursor:grab;color:#000}
 .it.title .ln{display:block;font-family:var(--font-jp);font-weight:900;pointer-events:none}
 .it.del{opacity:.35;outline:2px dashed #b91c1c}
@@ -116,14 +117,14 @@ textarea{font-size:16px}
       </div>
     </div>
     <label class="chk"><input type="checkbox" id="showall" checked> 吹き出しを重ねて表示する</label>
-    <p class="hint">矢印キーでも動かせます。保存は自動です。直したら私に「直したよ」と伝えてください。</p>
+    <p class="hint">矢印キーでも動かせます。保存は自動です。スマホ画面には、赤い点線の枠と4つの丸い点が出ます(表示ONのとき)。点をドラッグして、画面の角度・大きさを直せます。直したら私に「直したよ」と伝えてください。</p>
   </div>
 </div>
 
 <script>
-const S = { ks:[], data:null, key:null, edits:{}, adds:[], tedits:{}, sel:null, step:2, db:null, timer:null, lastSel:undefined };
+const S = { ks:[], data:null, key:null, edits:{}, adds:[], tedits:{}, scr:{}, sel:null, step:2, db:null, timer:null, lastSel:undefined };
 const $ = id => document.getElementById(id);
-const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音', aori:'アオリ文(枠の外の余白)' };
+const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', spike:'ギザギザ吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音', aori:'アオリ文(枠の外の余白)' };
 const stat = (t,c) => { const e=$('status'); e.textContent=t; e.className=c||''; };
 const EKEYS = ['x','y','fs','text','per','del'];
 
@@ -175,7 +176,7 @@ function geo(it){
   const x=c.x,y=c.y; let r;
   if (c.kind==='balloon'){ const a=w/2+fs*1.4,b=h/2+fs*1.4; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='oval'){ const a=(w/2+fs*.6)*1.42,b=(h/2+fs*.6)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
-  else if (c.kind==='dark'){ const a=(w/2+fs*.7)*1.42,b=(h/2+fs*.7)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
+  else if (c.kind==='dark'||c.kind==='spike'){ const a=(w/2+fs*.7)*1.42,b=(h/2+fs*.7)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='sfx'){ r={l:x-w,t:y,w:w,h:h}; }
   else if (c.kind==='aori'){ r={l:x,t:y,w:w,h:h}; }
   else { r={l:x,t:y,w:w+28,h:h+28}; }
@@ -205,7 +206,24 @@ function render(){
     if (c.kind==='box'||c.kind==='think'||c.kind==='aori'){ t.style.fontWeight = (c.kind==='think'||c.kind==='aori')?'700':'400'; }
     d.appendChild(t); box.appendChild(d);
   });
+  drawScreens(box,s);
   updatePanel();
+}
+
+/* スマホ画面(はめこみ画面)の四隅。左上→右上→右下→左下の順。丸い点をドラッグして、画面の角度や大きさを直す */
+const scrQ = i => S.scr[i] || S.data[S.key].screens[i].quad;
+function scrPts(q,s){ return [0,2,4,6].map(k=>(q[k]*s)+','+(q[k+1]*s)).join(' '); }
+function drawScreens(box,s){
+  const sc=(S.data[S.key].screens||[]); if(!sc.length||!$('showall').checked) return;
+  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'); svg.setAttribute('class','scr');
+  svg.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible';
+  sc.forEach((o,i)=>{ const q=scrQ(i), pg=document.createElementNS(ns,'polygon');
+    pg.setAttribute('points',scrPts(q,s)); pg.setAttribute('data-p',i); pg.setAttribute('fill','rgba(225,29,72,.10)'); pg.setAttribute('stroke','#e11d48'); pg.setAttribute('stroke-width','2'); pg.setAttribute('stroke-dasharray','6 4'); svg.appendChild(pg);
+    for(let k=0;k<4;k++){ const c=document.createElementNS(ns,'circle'); c.setAttribute('class','hd'); c.setAttribute('data-s',i); c.setAttribute('data-k',k);
+      c.setAttribute('cx',q[k*2]*s); c.setAttribute('cy',q[k*2+1]*s); c.setAttribute('r',10); c.setAttribute('fill',S.scr[i]?'#e11d48':'#f97316'); c.setAttribute('stroke','#fff'); c.setAttribute('stroke-width','2');
+      c.style.cssText='pointer-events:all;cursor:grab;touch-action:none'; svg.appendChild(c); }
+  });
+  box.appendChild(svg);
 }
 
 function selItem(){ return allItems().find(v=>v.i===S.sel); }
@@ -225,7 +243,7 @@ function updatePanel(){
   if(isT){ $('del').disabled=true; $('del').textContent='(題名の箱は削除できません)'; }
   if(!isT) $('del').textContent = it && it.isNew ? 'この追加を取り消す' : (c&&c.del ? '削除を取り消す' : 'この吹き出しを削除');
   document.querySelectorAll('.pad button[data-n]').forEach(b => b.disabled = !it);
-  $('resetall').disabled = !(Object.keys(S.edits).length || S.adds.length || Object.keys(S.tedits).length);
+  $('resetall').disabled = !(Object.keys(S.edits).length || S.adds.length || Object.keys(S.tedits).length||Object.keys(S.scr).length);
 }
 
 function edit(it, patch){
@@ -249,7 +267,11 @@ function edit(it, patch){
 (function(){
   let drag=null;
   const box=$('page');
+  let sd=null;
   box.addEventListener('pointerdown', ev=>{
+    const hd = ev.target.closest && ev.target.closest('.hd');
+    if(hd){ const i=+hd.getAttribute('data-s'), k=+hd.getAttribute('data-k'), q=scrQ(i).slice(); sd={i,k,q,sx:ev.clientX,sy:ev.clientY,s:box.clientWidth/1024,id:ev.pointerId};
+      try{ hd.setPointerCapture(ev.pointerId); }catch(e){} ev.preventDefault(); return; }
     const el = ev.target.closest('.it'); if(!el) { S.sel=null; render(); return; }
     const it=allItems().find(v=>String(v.i)===el.dataset.i); const prevSel=S.sel; S.sel=it.i;
     const c=eff(it), s=box.clientWidth/1024;
@@ -258,6 +280,9 @@ function edit(it, patch){
     const el2=box.querySelector('.it[data-i="'+it.i+'"]'); if(el2){ try{ el2.setPointerCapture(ev.pointerId); }catch(e){} } ev.preventDefault();
   });
   box.addEventListener('pointermove', ev=>{
+    if(sd&&ev.pointerId===sd.id){ const q=sd.q.slice(); q[sd.k*2]=Math.round((sd.q[sd.k*2]+(ev.clientX-sd.sx)/sd.s)*10)/10; q[sd.k*2+1]=Math.round((sd.q[sd.k*2+1]+(ev.clientY-sd.sy)/sd.s)*10)/10; S.scr[sd.i]=q;
+      const svg=box.querySelector('svg.scr'); svg.querySelector('polygon[data-p="'+sd.i+'"]').setAttribute('points',scrPts(q,sd.s));
+      svg.querySelectorAll('circle[data-s="'+sd.i+'"]').forEach(c=>{ const k=+c.getAttribute('data-k'); c.setAttribute('cx',q[k*2]*sd.s); c.setAttribute('cy',q[k*2+1]*sd.s); c.setAttribute('fill','#e11d48'); }); return; }
     if(!drag||ev.pointerId!==drag.id) return;
     const dx=(ev.clientX-drag.sx)/drag.s, dy=(ev.clientY-drag.sy)/drag.s;
     if(!drag.moved && Math.hypot(dx,dy)<2) return; drag.moved=true;
@@ -267,7 +292,7 @@ function edit(it, patch){
     const el=box.querySelector('.it[data-i="'+drag.it.i+'"]'), {r}=geo(drag.it);
     el.style.left=r.l*drag.s+'px'; el.style.top=r.t*drag.s+'px'; if(!drag.it.isNew) el.classList.add('changed');
   });
-  const end=ev=>{ if(!drag||ev.pointerId!==drag.id) return; const m=drag.moved, it=drag.it; drag=null;
+  const end=ev=>{ if(sd&&ev.pointerId===sd.id){ sd=null; queueSave(); return; } if(!drag||ev.pointerId!==drag.id) return; const m=drag.moved, it=drag.it; drag=null;
     if(m){ edit(it,{}); } };
   box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
 })();
@@ -280,7 +305,7 @@ $('fsp').onclick=()=>{const it=selItem(); if(!it) return; if(it.isTitle) edit(it
 $('perm').onclick=()=>{const it=selItem(); if(it) edit(it,{per:Math.max(1,eff(it).per-1)});};
 $('perp').onclick=()=>{const it=selItem(); if(it) edit(it,{per:eff(it).per+1});};
 $('reset').onclick=()=>{const it=selItem(); if(it&&it.isTitle){delete S.tedits[it.i]; S.lastSel=undefined; render(); queueSave(); return;} if(it&&!it.isNew){delete S.edits[it.i]; S.lastSel=undefined; render(); queueSave();}};
-$('resetall').onclick=()=>{ if(!confirm('このページの変更を全部元に戻します。追加した吹き出しも消えます。よいですか?')) return; S.edits={}; S.adds=[]; S.tedits={}; S.sel=null; S.lastSel=undefined; render(); queueSave();};
+$('resetall').onclick=()=>{ if(!confirm('このページの変更を全部元に戻します。追加した吹き出しも消えます。よいですか?')) return; S.edits={}; S.adds=[]; S.tedits={}; S.scr={}; S.sel=null; S.lastSel=undefined; render(); queueSave();};
 $('del').onclick=()=>{ const it=selItem(); if(!it) return;
   if(it.isNew){ S.adds=S.adds.filter(v=>v!==it); S.sel=null; render(); queueSave(); return; }
   edit(it,{del:!eff(it).del}); };
@@ -288,7 +313,7 @@ $('txt').oninput=()=>{ const it=selItem(); if(!it) return; if(it.isTitle){ edit(
 $('addk').innerHTML=Object.keys(KIND).map(k=>`<option value="${k}">${KIND[k]}</option>`).join('');
 $('add').onclick=()=>{
   const kind=$('addk').value, n=S.adds.reduce((m,a)=>Math.max(m,+a.i.slice(1)+1),0);
-  const d={balloon:{fs:30,per:8,x:512,y:700},oval:{fs:30,per:6,x:512,y:700},dark:{fs:30,per:8,x:512,y:700},think:{fs:26,per:8,x:420,y:600},box:{fs:24,per:8,x:420,y:600},sfx:{fs:64,per:4,x:600,y:500},aori:{fs:30,per:12,x:1034,y:1100}}[kind];
+  const d={balloon:{fs:30,per:8,x:512,y:700},oval:{fs:30,per:6,x:512,y:700},dark:{fs:30,per:8,x:512,y:700},spike:{fs:30,per:8,x:512,y:700},think:{fs:26,per:8,x:420,y:600},box:{fs:24,per:8,x:420,y:600},sfx:{fs:64,per:4,x:600,y:500},aori:{fs:30,per:12,x:1034,y:1100}}[kind];
   const it=Object.assign({i:'a'+n,isNew:true,kind,text:'ここに文字'},d); S.adds.push(it); S.sel=it.i; S.lastSel=undefined; render(); queueSave();
   $('txt').focus(); $('txt').select(); };
 document.addEventListener('keydown',ev=>{
@@ -305,28 +330,28 @@ $('showall').onchange=render; $('zoom').onchange=render; window.addEventListener
 function baseOf(k){ const t=JSON.stringify([S.data[k].items.map(i=>[i.kind,i.x,i.y,i.fs,i.per,i.text]),(S.data[k].titles||[]).map(i=>[i.x,i.y,i.lines])]); let h=5381; for(let n=0;n<t.length;n++) h=((h*33)^t.charCodeAt(n))>>>0; return h.toString(36); }
 /* 保存・読み込み(db があれば共有保存、なければこのブラウザだけ) */
 const docId = k => 'e'+S.data[k].ep+'_p'+S.data[k].page;
-function snapshot(){ return {titles:JSON.parse(JSON.stringify(S.tedits)),edits:JSON.parse(JSON.stringify(S.edits)), adds:S.adds.map(a=>({kind:a.kind,x:a.x,y:a.y,fs:a.fs,per:a.per,text:a.text}))}; }
+function snapshot(){ return {screens:JSON.parse(JSON.stringify(S.scr)),titles:JSON.parse(JSON.stringify(S.tedits)),edits:JSON.parse(JSON.stringify(S.edits)), adds:S.adds.map(a=>({kind:a.kind,x:a.x,y:a.y,fs:a.fs,per:a.per,text:a.text}))}; }
 function queueSave(){ stat('保存中…'); clearTimeout(S.timer); const k=S.key, sn=snapshot(); S.timer=setTimeout(()=>save(k,sn),700); }
 async function save(k,sn){
   const clean={}; Object.keys(sn.edits).forEach(i=>{ const e={}; EKEYS.forEach(f=>{ if(sn.edits[i][f]!==undefined) e[f]=sn.edits[i][f]; }); if(Object.keys(e).length) clean[i]=e; });
-  const body={edits:clean,adds:sn.adds,titles:sn.titles||{},base:baseOf(k)};
+  const body={edits:clean,adds:sn.adds,titles:sn.titles||{},screens:sn.screens||{},base:baseOf(k)};
   try{ localStorage.setItem('lay2_'+docId(k),JSON.stringify(body)); }catch(e){}
   if(!S.db){ stat('この端末にだけ保存しました(共有保存は使えません)','warn'); return; }
-  try{ await S.db.doc('layout/'+docId(k)).set({ep:S.data[k].ep,page:S.data[k].page,edits:clean,adds:sn.adds,titles:sn.titles||{},base:body.base,updated:new Date().toISOString()}); stat('保存しました','ok'); }
+  try{ await S.db.doc('layout/'+docId(k)).set({ep:S.data[k].ep,page:S.data[k].page,edits:clean,adds:sn.adds,titles:sn.titles||{},screens:sn.screens||{},base:body.base,updated:new Date().toISOString()}); stat('保存しました','ok'); }
   catch(e){ stat('保存できませんでした: '+(e.code||e.message||''),'warn'); }
 }
 async function load(k){
-  S.key=k; S.sel=null; S.edits={}; S.adds=[]; S.tedits={}; S.lastSel=undefined;
+  S.key=k; S.sel=null; S.edits={}; S.adds=[]; S.tedits={}; S.scr={}; S.lastSel=undefined;
   let got=null;
   let dbOk=false;
-  if(S.db){ try{ const sn=await S.db.doc('layout/'+docId(k)).get(); dbOk=true; if(sn.exists){ const d=sn.data(); got={edits:d.edits||{},adds:d.adds||[],titles:d.titles||{},base:d.base}; } }catch(e){} }
+  if(S.db){ try{ const sn=await S.db.doc('layout/'+docId(k)).get(); dbOk=true; if(sn.exists){ const d=sn.data(); got={edits:d.edits||{},adds:d.adds||[],titles:d.titles||{},screens:d.screens||{},base:d.base}; } }catch(e){} }
   /* 共有保存が使えて「無い」と分かったときは、この端末の古い控えを捨てる(処理済みなのに残って二重に出るのを防ぐ) */
   if(!got && dbOk){ try{ localStorage.removeItem('lay2_'+docId(k)); }catch(e){} }
   if(!got && !dbOk){ try{ const v=localStorage.getItem('lay2_'+docId(k)); if(v) got=JSON.parse(v); }catch(e){} }
   /* 元の吹き出しが作り直されている(base が違う)なら、古い編集は番号がずれるので使わない */
   if(got && got.base && got.base!==baseOf(k)){ got=null; try{ localStorage.removeItem('lay2_'+docId(k)); }catch(e){} }
   if(S.key!==k) return;
-  if(got){ S.tedits=JSON.parse(JSON.stringify(got.titles||{})); S.edits=JSON.parse(JSON.stringify(got.edits||{})); S.adds=(got.adds||[]).map((a,n)=>Object.assign({isNew:true,i:'a'+n},a)); }
+  if(got){ S.tedits=JSON.parse(JSON.stringify(got.titles||{})); S.edits=JSON.parse(JSON.stringify(got.edits||{})); S.scr=JSON.parse(JSON.stringify(got.screens||{})); S.adds=(got.adds||[]).map((a,n)=>Object.assign({isNew:true,i:'a'+n},a)); }
   $('pick').value=k; render();
   stat(S.db?'準備できました':'共有保存は使えません','ok');
 }

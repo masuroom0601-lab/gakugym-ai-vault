@@ -87,7 +87,7 @@ def _shr0(r, k=0.85):
 def _extent(kind, w, h, fs, pad=14):
     # 中心から見た半幅・半高(吹き出しの外形)
     if kind == 'balloon': return w / 2 + fs * 1.4, h / 2 + fs * 1.4
-    if kind in ('oval', 'dark'): return (w / 2 + fs * 0.6) * 1.42, (h / 2 + fs * 0.6) * 1.42
+    if kind in ('oval', 'dark', 'spike'): return (w / 2 + fs * 0.6) * 1.42, (h / 2 + fs * 0.6) * 1.42
     if kind == 'think': return (w / 2 + fs * 0.6) * 1.38, (h / 2 + fs * 0.6) * 1.38
     return (w + pad * 2) / 2, (h + pad * 2) / 2
 def _overlap(a, b):
@@ -102,25 +102,25 @@ for it in items:
     _fs0 = fs
     _xx = len(p) > 6 and p[6] == 'xx'   # xx: 位置も文字の大きさも、書いたとおり(位置エディタ用)
     if kind != 'sfx' and not _xx:
-        fs = max(int(round(fs * FSCALE)), {'balloon': 26, 'oval': 26, 'dark': 26, 'think': 24, 'box': 22}.get(kind, 0)); _fsT = int(round(_fsT * FSCALE))   # 最小サイズも確保   # 囲み・ナレーションの四角は22
-    _raised = AUTOFS and fs < _fsT and not (len(p) > 6 and p[6] in ('x', 'xx')) and kind in ('balloon', 'oval', 'think', 'box', 'dark')
+        fs = max(int(round(fs * FSCALE)), {'balloon': 26, 'oval': 26, 'dark': 26, 'spike': 26, 'think': 24, 'box': 22}.get(kind, 0)); _fsT = int(round(_fsT * FSCALE))   # 最小サイズも確保   # 囲み・ナレーションの四角は22
+    _raised = AUTOFS and fs < _fsT and not (len(p) > 6 and p[6] in ('x', 'xx')) and kind in ('balloon', 'oval', 'think', 'box', 'dark', 'spike')
     if _raised:
         fs = _fsT
-    f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
+    f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark', 'spike') else pc.FONT, fs)
     cols, w, h = pc.text_box_size(text, f, per)
     if kind == 'aori':   # アオリ文: 枠の外(ページの余白)に縦書き。x,y は文字ブロックの左上(元絵1024x1536の座標。0より左・1024より右も可)
         if os.environ.get('LAYOUT_OUT'): _LAY.append(dict(i=len(_LAY), kind=kind, x=round(x, 1), y=round(y, 1), fs=fs, per=per, text=text, cols=cols, w=round(w, 1), h=round(h, 1)))
         _AORI.append((x, y, text, fs, per)); print('aori', int(x), int(y)); continue
     _nofit = len(p) > 6 and p[6] in ('x', 'xx')   # 7番目が x のものは、位置・大きさを自動調整しない
-    _fit = AUTOFIT and not _nofit and kind in ('balloon', 'oval', 'think', 'box', 'dark')
+    _fit = AUTOFIT and not _nofit and kind in ('balloon', 'oval', 'think', 'box', 'dark', 'spike')
     if _fit: _fsT = fs   # (引き上げ済みのfs)
-    if ((_raised and AUTOPLACE) or _fit) and kind in ('balloon', 'oval', 'think', 'box', 'dark'):
+    if ((_raised and AUTOPLACE) or _fit) and kind in ('balloon', 'oval', 'think', 'box', 'dark', 'spike'):
         # 元の位置の近くで、線(顔・髪・服)が少なく、同じコマの中に収まり、ほかの吹き出しと重ならない所を探す
         best = None
         for relax in (0, 1):   # 1回目: 同じコマの中だけ / 2回目(収まらないとき): コマをまたいでもよい(ページの中なら)
             for fsx in ([_fsT, _fsT - 2, _fsT - 4, _fsT - 6] if not _fit else sorted({max(10, v) for v in range(_fsT, max(14, int(_fsT * 0.72)) - 1, -2)}, reverse=True)):
                 for perx in sorted({max(4, per + k) for k in (-6, -4, -2, 0, 2, 4, 6)}):
-                    fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fsx)
+                    fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark', 'spike') else pc.FONT, fsx)
                     cx_, wx, hx = pc.text_box_size(text, fx, perx)
                     rw_, rh_ = _extent(kind, wx, hx, fsx)
                     ox, oy = (x, y) if kind not in ('think', 'box') else (x + (wx + 28) / 2, y + (hx + 28) / 2)
@@ -140,7 +140,7 @@ for it in items:
             open('/tmp/autoplace_fail.log', 'a').write(src + ' ' + text[:20] + '\n')
         if best:
             _, fs, per, cx, cy, r = best
-            f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
+            f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark', 'spike') else pc.FONT, fs)
             cols, w, h = pc.text_box_size(text, f, per)
             if kind in ('think', 'box'): x, y = cx - (w + 28) / 2, cy - (h + 28) / 2
             else: x, y = cx, cy
@@ -160,7 +160,7 @@ for it in items:
             _rw, _rh = _ext_now()
             if (_rw * 2 <= 1024 - 2 * _M and _rh * 2 <= 1536 - 2 * _M) or fs <= 12: break
             fs -= 1
-            f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
+            f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark', 'spike') else pc.FONT, fs)
             cols, w, h = pc.text_box_size(text, f, per)
         _rw, _rh = _ext_now()
         if kind in ('think', 'box'):
@@ -190,8 +190,8 @@ for it in items:
         _placed.append(_rect_of(x, y))
     if os.environ.get('LAYOUT_OUT'):   # 位置調整ページ用: 実際に置いた位置・大きさを書き出す
         _rec = dict(i=len(_LAY), kind=kind, x=round(x, 1), y=round(y, 1), fs=fs, per=per, text=text, cols=pc.vcols(text, per), w=round(w, 1), h=round(h, 1))
-        if kind in ('balloon', 'oval', 'dark'):
-            _a, _b = (_extent(kind, w, h, fs) if kind != 'dark' else ((w / 2 + fs * 0.7) * 1.42, (h / 2 + fs * 0.7) * 1.42)); _rec.update(rw=round(_a, 1), rh=round(_b, 1))
+        if kind in ('balloon', 'oval', 'dark', 'spike'):
+            _a, _b = (_extent(kind, w, h, fs) if kind not in ('dark', 'spike') else ((w / 2 + fs * 0.7) * 1.42, (h / 2 + fs * 0.7) * 1.42)); _rec.update(rw=round(_a, 1), rh=round(_b, 1))
         _LAY.append(_rec)
     if kind == 'sfx':  # 効果音: 太い字を白でふちどって、絵の上に直接置く(縦書き)
         f = ImageFont.truetype(pc.FONT_B, fs); cols = pc.vcols(text, per); lay = Image.new('L', im.size, 0); dl = ImageDraw.Draw(lay)
@@ -199,13 +199,15 @@ for it in items:
         from PIL import ImageFilter
         halo = lay.filter(ImageFilter.MaxFilter(9)); im.paste(255, (0, 0), halo); im.paste(0, (0, 0), lay); d = ImageDraw.Draw(im)
         print(kind, int(x), int(y)); continue
-    if kind == 'dark':
+    if kind in ('dark', 'spike'):
         rw, rh = (w / 2 + fs * 0.7) * 1.42, (h / 2 + fs * 0.7) * 1.42
         import math, random
         random.seed(int(x) + int(y))
-        pts = [(x + (rw + random.uniform(0, fs * 0.45) * (1 if k % 2 else 0)) * math.cos(2 * math.pi * k / 40), y + (rh + random.uniform(0, fs * 0.45) * (1 if k % 2 else 0)) * math.sin(2 * math.pi * k / 40)) for k in range(40)]
-        d.polygon(pts, fill=0)
-        pc.draw_vtext(d, cols, x + w / 2, y - h / 2, f, fill=255); print(kind, int(x - rw), int(y - rh), int(x + rw), int(y + rh))
+        _n = 40 if kind == 'dark' else 30; _amp = fs * (0.45 if kind == 'dark' else 1.0)
+        pts = [(x + (rw + (random.uniform(0, _amp) if kind == 'dark' else random.uniform(0.6, 1.0) * _amp) * (1 if k % 2 else 0)) * math.cos(2 * math.pi * k / _n), y + (rh + (random.uniform(0, _amp) if kind == 'dark' else random.uniform(0.6, 1.0) * _amp) * (1 if k % 2 else 0)) * math.sin(2 * math.pi * k / _n)) for k in range(_n)]
+        if kind == 'dark': d.polygon(pts, fill=0)
+        else: d.polygon(pts, fill=255, outline=0); d.line(pts + [pts[0]], fill=0, width=3)   # ギザギザ吹き出し: 白地に黒い枠
+        pc.draw_vtext(d, cols, x + w / 2, y - h / 2, f, fill=255 if kind == 'dark' else 0); print(kind, int(x - rw), int(y - rh), int(x + rw), int(y + rh))
     elif kind in ('balloon', 'oval'):
         # oval: 文字の四すみまでだ円の内側に収まる大きさ(長いセリフ用)
         rw, rh = (w / 2 + fs * 1.4, h / 2 + fs * 1.4) if kind == 'balloon' else ((w / 2 + fs * 0.6) * 1.42, (h / 2 + fs * 0.6) * 1.42)

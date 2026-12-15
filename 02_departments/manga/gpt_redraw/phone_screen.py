@@ -19,6 +19,11 @@ import os
 if os.environ.get('QUAD'):  # 四隅(左上,右上,右下,左下)を元の絵の座標で指定。白い部分との重なりだけに文字を入れる
     q=list(map(float,os.environ['QUAD'].split(','))); tl,tr,br,bl=[np.float32(q[i:i+2]) for i in (0,2,4,6)]
     qm=np.zeros(raw.shape,np.uint8); cv2.fillPoly(qm,[np.int32([tl,tr,br,bl])],255); m=cv2.bitwise_and(m,qm)
+def _scr_out(tl,tr,br,bl):   # エディター用: 使った四隅(元の絵の座標)を書き出す
+    if os.environ.get('SCREEN_OUT'):
+        import json; f=os.environ['SCREEN_OUT']; L=json.load(open(f)) if os.path.exists(f) else []
+        L.append(dict(kind=kind,quad=[round(float(v),1) for p in (tl,tr,br,bl) for v in p])); json.dump(L,open(f,'w'))
+_scr_out(tl,tr,br,bl)
 W,H=300,int(300*np.linalg.norm(bl-tl)/np.linalg.norm(tr-tl))
 s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
 B=lambda n:ImageFont.truetype(pc.FONT_B,n); R=lambda n:ImageFont.truetype(pc.FONT,n)

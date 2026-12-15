@@ -10,12 +10,13 @@ for ep in sys.argv[1:]:
         m = re.search(r'put %s (\d+) (\S+)' % ep, ln)
         if not m or ln.lstrip().startswith('#'): continue
         nn, final = m.group(1), m.group(2); d = '/tmp/lay_%s_%s' % (ep, nn); shutil.rmtree(d, ignore_errors=True)
-        r = subprocess.run(['bash', '-c', head + '\nexport LAYOUT_OUT=%s\n' % d + ln], capture_output=True, text=True)
+        r = subprocess.run(['bash', '-c', head + '\nexport LAYOUT_OUT=%s SCREEN_OUT=%s/screens.json\n' % (d, d) + ln], capture_output=True, text=True)
         f = os.path.join(d, os.path.basename(final) + '.json')
         if not os.path.exists(f): print('skip', ep, nn); continue
         j = json.load(open(f)); im = Image.open(j['raw']).convert('L').resize((1024, 1536))
         im.resize((480, 720)).convert('RGB').save('%s/img/e%s_p%s.jpg' % (here, ep, nn), quality=58)
-        out[nn] = dict(ep=ep, page=nn, img='img/e%s_p%s.jpg' % (ep, nn), items=j['items'])
+        sf = d + '/screens.json'; scr = json.load(open(sf)) if os.path.exists(sf) else []
+        out[nn] = dict(ep=ep, page=nn, img='img/e%s_p%s.jpg' % (ep, nn), items=j['items'], screens=scr)
     # 各話の1ページ目に、PDFを作るときだけ重ねる題名の箱(tools/title_boxes.json)も直せるように入れる。座標は完成ページ(1000x1414)→元絵(1024x1536)に直す
     tb = json.load(open('../tools/title_boxes.json')).get(ep, []); tp = '03' if ep == '1' else '01'; K = 889 / 1024
     if tb and tp in out:
