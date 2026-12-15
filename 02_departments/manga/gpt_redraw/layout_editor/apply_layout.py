@@ -4,7 +4,7 @@
 位置を直したものは末尾に |xx を付け(自動調整しない・大きさもそのまま)。"""
 import re, sys, json, os, glob
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-FS = 1.25; ITEM = re.compile(r"'((?:balloon|oval|think|box|sfx|dark|spike|aori)\|[^']*)'")
+FS = 1.25; ITEM = re.compile(r"'((?:balloon|oval|think|box|sfx|dark|spike|aori|face)\|[^']*)'")
 edits = json.load(open(sys.argv[1])); n = 0; todo = {}
 rb = open('rebuild_gpt.sh').read().split('\n')
 K = 889 / 1024

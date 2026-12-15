@@ -98,6 +98,24 @@ _LAY = []; _AORI = []   # _AORI: コマの枠の外(ページの余白)に置く
 for it in items:
     p = it.split('|'); kind, x, y, text = p[0], float(p[1]), float(p[2]), p[3]; _ap_done = False
     fs = int(p[4]) if len(p) > 4 else 30; per = int(p[5]) if len(p) > 5 else 8
+    if kind == 'face':   # 顔スタンプ(誰のセリフか分かるよう、吹き出しの近くに置く小さな丸い顔)。x,y=中心、fs=直径、text=キャラ名
+        _fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'layout_editor', 'faces', text + '.png')
+        _D = max(20, fs)
+        if os.path.exists(_fp):
+            _fi = Image.open(_fp).convert('L').resize((_D, _D), Image.LANCZOS)
+            _mk = Image.new('L', (_D * 4, _D * 4), 0); ImageDraw.Draw(_mk).ellipse((0, 0, _D * 4 - 1, _D * 4 - 1), fill=255); _mk = _mk.resize((_D, _D), Image.LANCZOS)
+            _R = _D // 2; _ring = Image.new('L', (_D + 14, _D + 14), 0); _dr = ImageDraw.Draw(_ring)
+            _dr.ellipse((0, 0, _D + 13, _D + 13), fill=255); _rm = _ring.copy()
+            _bl = Image.new('L', _ring.size, 0); ImageDraw.Draw(_bl).ellipse((0, 0, _D + 13, _D + 13), fill=255)
+            _w = Image.new('L', _ring.size, 0); ImageDraw.Draw(_w).ellipse((4, 4, _D + 9, _D + 9), fill=255)
+            im.paste(0, (int(x - _D / 2 - 7), int(y - _D / 2 - 7)), _bl)   # 黒い外枠
+            im.paste(255, (int(x - _D / 2 - 7), int(y - _D / 2 - 7)), _w)  # 白いふち
+            im.paste(_fi.convert(im.mode) if im.mode != 'L' else _fi, (int(x - _D / 2), int(y - _D / 2)), _mk)
+            d = ImageDraw.Draw(im)
+        else: print('顔画像なし', text)
+        if os.environ.get('LAYOUT_OUT'):
+            _LAY.append(dict(i=len(_LAY), kind='face', x=round(x, 1), y=round(y, 1), fs=fs, per=per, text=text, cols=[], w=_D, h=_D))
+        print('face', text, int(x), int(y)); continue
     _fsT = AUTOFS if kind != 'box' else int(os.environ.get('AUTOFS_BOX', 22))
     _fs0 = fs
     _xx = len(p) > 6 and p[6] == 'xx'   # xx: 位置も文字の大きさも、書いたとおり(位置エディタ用)

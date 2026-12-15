@@ -40,6 +40,7 @@ button:disabled{opacity:.45;cursor:default}
 .it.think{border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
 .it.sfx{border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
 .it.sfx .t{font-weight:700}
+.it.face{background-size:cover;background-position:center;border:2px solid #000;border-radius:50%;box-shadow:0 0 0 3px #fff}
 .it.aori{border:1px dashed color-mix(in srgb,var(--sel) 55%,transparent);background:#fff}
 .it.aori .t{font-weight:900}
 #page{box-sizing:content-box}
@@ -100,6 +101,7 @@ textarea{font-size:16px}
     <div class="sel-text" id="sel-text">ページ上の吹き出しをドラッグして動かします。文字の変更・削除・追加もできます。変えた箇所は点線(追加は緑の線)で囲まれ、自動で保存されます。</div>
     <div id="txtbox" style="display:grid;gap:6px">
       <label id="txtl" for="txt" style="font-size:.85rem;color:var(--muted)">文字(改行すると、そこで列が変わります)</label>
+      <select id="facesel" style="display:none" aria-label="顔のキャラ"></select>
       <textarea id="txt" rows="3" disabled></textarea>
       <div class="row" id="perrow"><span>1列の文字数</span><button id="perm" aria-label="減らす">−</button><b id="perv">–</b><button id="perp" aria-label="増やす">＋</button>
         <button id="del">この吹き出しを削除</button></div>
@@ -112,7 +114,7 @@ textarea{font-size:16px}
         <span></span><button data-n="0,1" aria-label="下へ">↓</button><span></span>
       </div>
       <div class="row" style="flex-direction:column;align-items:flex-start;gap:8px">
-        <div class="row"><span>文字の大きさ</span><button id="fsm" aria-label="小さく">−</button><b id="fsv">–</b><button id="fsp" aria-label="大きく">＋</button></div>
+        <div class="row"><span id="fsl">文字の大きさ</span><button id="fsm" aria-label="小さく">−</button><b id="fsv">–</b><button id="fsp" aria-label="大きく">＋</button></div>
         <div class="row"><button id="reset">この1つを元に戻す</button><button id="resetall">このページを全部戻す</button></div>
       </div>
     </div>
@@ -124,7 +126,8 @@ textarea{font-size:16px}
 <script>
 const S = { ks:[], data:null, key:null, edits:{}, adds:[], tedits:{}, scr:{}, sel:null, step:2, db:null, timer:null, lastSel:undefined };
 const $ = id => document.getElementById(id);
-const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', spike:'ギザギザ吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音', aori:'アオリ文(枠の外の余白)' };
+const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', spike:'ギザギザ吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音', aori:'アオリ文(枠の外の余白)', face:'顔スタンプ(誰のセリフか)' };
+const FACES=['イヅル','椎菜','D助','美央','ヒサ','セーターさん','お鍋さん','ハニワ君'];
 const stat = (t,c) => { const e=$('status'); e.textContent=t; e.className=c||''; };
 const EKEYS = ['x','y','fs','text','per','del'];
 
@@ -177,6 +180,7 @@ function geo(it){
   if (c.kind==='balloon'){ const a=w/2+fs*1.4,b=h/2+fs*1.4; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='oval'){ const a=(w/2+fs*.6)*1.42,b=(h/2+fs*.6)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='dark'||c.kind==='spike'){ const a=(w/2+fs*.7)*1.42,b=(h/2+fs*.7)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
+  else if (c.kind==='face'){ r={l:x-fs/2,t:y-fs/2,w:fs,h:fs}; }
   else if (c.kind==='sfx'){ r={l:x-w,t:y,w:w,h:h}; }
   else if (c.kind==='aori'){ r={l:x,t:y,w:w,h:h}; }
   else { r={l:x,t:y,w:w+28,h:h+28}; }
@@ -204,6 +208,7 @@ function render(){
     const t = document.createElement('div'); t.className='t'; t.style.fontSize = (fs*s)+'px';
     t.textContent = vcols(c.text,c.per).map(col=>col.map(k=>k.c).join('')).join('\n');
     if (c.kind==='box'||c.kind==='think'||c.kind==='aori'){ t.style.fontWeight = (c.kind==='think'||c.kind==='aori')?'700':'400'; }
+    if (c.kind==='face'){ t.textContent=''; d.style.backgroundImage='url("faces/'+c.text+'.png")'; }
     d.appendChild(t); box.appendChild(d);
   });
   drawScreens(box,s);
@@ -237,6 +242,7 @@ function updatePanel(){
   if (S.lastSel!==S.sel || document.activeElement!==ta){ ta.value = it ? (isT?c.text:c.text.replace(/¶/g,'\n')) : ''; }
   S.lastSel=S.sel;
   ta.disabled=!it;
+  const isF=!!(c&&c.kind==='face'); $('facesel').style.display=isF?'':'none'; ta.style.display=isF?'none':''; $('txtl').textContent=isF?'この顔スタンプのキャラ(吹き出しの斜め上あたりに置きます。＋−で顔の大きさを変えます)':$('txtl').textContent; $('fsl').textContent=isF?'顔の大きさ':'文字の大きさ'; if(isF) $('facesel').value=c.text;
   $('fsv').textContent = it ? c.fs : '–'; $('perv').textContent = it ? c.per : '–';
   ['fsm','fsp','perm','perp','del'].forEach(id => $(id).disabled = !it);
   $('reset').disabled = !it || it.isNew;
@@ -300,8 +306,8 @@ function edit(it, patch){
 function nudge(dx,dy){ const it=selItem(); if(!it) return; const c=eff(it); edit(it,{x:c.x+dx*S.step,y:c.y+dy*S.step}); }
 document.querySelectorAll('.pad button[data-n]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.n.split(',').map(Number); nudge(a,c);});
 $('step').onclick=()=>{ S.step = S.step===2?8:(S.step===8?1:2); $('step').textContent=S.step; };
-$('fsm').onclick=()=>{const it=selItem(); if(!it) return; if(it.isTitle) edit(it,{sc:Math.round(eff(it).sc*95)/100}); else edit(it,{fs:Math.max(8,eff(it).fs-1)});};
-$('fsp').onclick=()=>{const it=selItem(); if(!it) return; if(it.isTitle) edit(it,{sc:Math.round(eff(it).sc*105)/100}); else edit(it,{fs:eff(it).fs+1});};
+$('fsm').onclick=()=>{const it=selItem(); if(!it) return; if(it.isTitle) edit(it,{sc:Math.round(eff(it).sc*95)/100}); else edit(it,{fs:Math.max(8,eff(it).fs-(eff(it).kind==='face'?8:1))});};
+$('fsp').onclick=()=>{const it=selItem(); if(!it) return; if(it.isTitle) edit(it,{sc:Math.round(eff(it).sc*105)/100}); else edit(it,{fs:eff(it).fs+(eff(it).kind==='face'?8:1)});};
 $('perm').onclick=()=>{const it=selItem(); if(it) edit(it,{per:Math.max(1,eff(it).per-1)});};
 $('perp').onclick=()=>{const it=selItem(); if(it) edit(it,{per:eff(it).per+1});};
 $('reset').onclick=()=>{const it=selItem(); if(it&&it.isTitle){delete S.tedits[it.i]; S.lastSel=undefined; render(); queueSave(); return;} if(it&&!it.isNew){delete S.edits[it.i]; S.lastSel=undefined; render(); queueSave();}};
@@ -310,12 +316,14 @@ $('del').onclick=()=>{ const it=selItem(); if(!it) return;
   if(it.isNew){ S.adds=S.adds.filter(v=>v!==it); S.sel=null; render(); queueSave(); return; }
   edit(it,{del:!eff(it).del}); };
 $('txt').oninput=()=>{ const it=selItem(); if(!it) return; if(it.isTitle){ edit(it,{text:$('txt').value.replace(/\r/g,'').replace(/'/g,'’').replace(/\|/g,'｜')}); return; } edit(it,{text:$('txt').value.replace(/\r?\n/g,'¶').replace(/'/g,'’').replace(/\|/g,'｜')}); };
-$('addk').innerHTML=Object.keys(KIND).map(k=>`<option value="${k}">${KIND[k]}</option>`).join('');
+$('addk').innerHTML=Object.keys(KIND).filter(k=>k!=='face').map(k=>`<option value="${k}">${KIND[k]}</option>`).join('')+FACES.map(n=>`<option value="face:${n}">顔スタンプ: ${n}</option>`).join('');
+$('facesel').innerHTML=FACES.map(n=>`<option value="${n}">${n}</option>`).join('');
+$('facesel').onchange=()=>{ const it=selItem(); if(it) edit(it,{text:$('facesel').value}); };
 $('add').onclick=()=>{
-  const kind=$('addk').value, n=S.adds.reduce((m,a)=>Math.max(m,+a.i.slice(1)+1),0);
-  const d={balloon:{fs:30,per:8,x:512,y:700},oval:{fs:30,per:6,x:512,y:700},dark:{fs:30,per:8,x:512,y:700},spike:{fs:30,per:8,x:512,y:700},think:{fs:26,per:8,x:420,y:600},box:{fs:24,per:8,x:420,y:600},sfx:{fs:64,per:4,x:600,y:500},aori:{fs:30,per:12,x:1034,y:1100}}[kind];
-  const it=Object.assign({i:'a'+n,isNew:true,kind,text:'ここに文字'},d); S.adds.push(it); S.sel=it.i; S.lastSel=undefined; render(); queueSave();
-  $('txt').focus(); $('txt').select(); };
+  const kv=$('addk').value, kind=kv.startsWith('face:')?'face':kv, n=S.adds.reduce((m,a)=>Math.max(m,+a.i.slice(1)+1),0);
+  const d={balloon:{fs:30,per:8,x:512,y:700},oval:{fs:30,per:6,x:512,y:700},dark:{fs:30,per:8,x:512,y:700},spike:{fs:30,per:8,x:512,y:700},think:{fs:26,per:8,x:420,y:600},box:{fs:24,per:8,x:420,y:600},sfx:{fs:64,per:4,x:600,y:500},aori:{fs:30,per:12,x:1034,y:1100},face:{fs:120,per:8,x:512,y:700}}[kind];
+  const it=Object.assign({i:'a'+n,isNew:true,kind,text:kind==='face'?kv.slice(5):'ここに文字'},d); S.adds.push(it); S.sel=it.i; S.lastSel=undefined; render(); queueSave();
+  if(kind!=='face'){ $('txt').focus(); $('txt').select(); } };
 document.addEventListener('keydown',ev=>{
   if(ev.target.closest('select,input,textarea')) return;
   const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[ev.key];
