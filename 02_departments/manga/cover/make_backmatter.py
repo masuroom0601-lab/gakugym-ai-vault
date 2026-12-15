@@ -55,22 +55,37 @@ def qr(url, size):
     q = qrcode.QRCode(border=1, box_size=10); q.add_data(url); q.make()
     return q.make_image(fill_color=NAVY, back_color='white').convert('RGB').resize((size, size), Image.NEAREST)
 
-# ---------- 奥付 ----------
+# ---------- 奥付(書籍風: 著者プロフィール + 書誌情報) ----------
+SER = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc'
+SERB = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
+PROFILE = ('maspica(ますぴか)\n学生団体CAPS。\n\n'
+           'CAPSの活動を、まんがで伝えたいと思い、本作を描く。')  # 仮: 益田さんに確認
 def okuduke():
-    bg = gradient(); d = ImageDraw.Draw(bg)
-    card(bg, (150, 430, 850, 1040))
-    d = ImageDraw.Draw(bg)
-    ctext(d, 500, 490, '奥付', F(BLK, 40), PINK)
-    d.line((250, 560, 750, 560), fill=(200, 205, 230), width=3)
-    y = 600
-    for ln in wrap(d, TITLE, F(BLK, 34), 560):
-        ctext(d, 500, y, ln, F(BLK, 34), NAVY); y += 50
-    y += 36
-    rows = [('著　者', AUTHOR), ('発　行', ISSUER), ('発行日', DATE)]
-    for k, v in rows:
-        d.text((290, y), k, font=F(BLD, 28), fill=(120, 120, 160)); d.text((470, y), v, font=F(BLK, 32), fill=INK); y += 64
-    ctext(d, 500, 985, '©  maspica / 学生団体CAPS', F(MED, 22), (130, 130, 165))
-    return bg.convert('RGB')
+    bg = Image.new('RGB', (W, H), (250, 250, 246)); d = ImageDraw.Draw(bg)
+    ink = (30, 30, 30); x = 130
+    f, fb = F(SER, 29), F(SERB, 31)
+    y = 150
+    d.text((x, y), 'maspica', font=F(SERB, 36), fill=ink); y += 50
+    for ln in ['学生団体CAPS。', '', 'CAPSの活動を、まんがで伝えたいと思い、本作を描く。']:
+        d.text((x, y), ln, font=f, fill=ink); y += 46
+    y = 500
+    for ln in ['勇者サークルを追放されたけど、', '新しく入ったSNSサークルが楽し過ぎる', 'のでそのまま幸せになります!']:
+        d.text((x, y), ln, font=F(SERB, 31), fill=ink); y += 46
+    y += 50
+    d.text((x, y), f'{DATE}　初版発行', font=f, fill=ink); y += 120
+    for k, v in (('著者', AUTHOR), ('発行', ISSUER)):
+        d.text((x, y), f'{k}／{v}', font=F(SERB, 32), fill=ink); y += 62
+    d.text((x, y), URL.replace('https://', 'https://'), font=F(SER, 24), fill=ink); y += 100
+    fs = F(SER, 20)
+    for ln in ['本書の無断複製(コピー、スキャン、デジタル化等)並びに', '無断複製物の譲渡及び配信は、著作権法上での例外を除き禁じられています。']:
+        d.text((x, y), ln, font=fs, fill=ink); y += 32
+    y += 24
+    d.text((x, y), '●お問い合わせ', font=F(SERB, 20), fill=ink); y += 34
+    d.text((x, y), f'{URL}(「その他のお問い合わせ」へお進みください)', font=fs, fill=ink); y += 32
+    d.text((x, y), '※内容によっては、お答えできない場合があります。', font=fs, fill=ink); y += 32
+    d.text((x, y), '※Japanese text only', font=fs, fill=ink); y += 60
+    d.text((x, y), '©maspica / 学生団体CAPS 2026', font=fs, fill=ink)
+    return bg
 
 # ---------- あとがき ----------
 COMMENT = ('最後まで読んでくれて、ありがとうございます!\n'

@@ -25,8 +25,8 @@ for ep in range(1, 9):
         if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
         if not (ep == 7 and n >= len(ims) - 1): im = im.convert("L")  # 白黒ページはグレーで保存(容量を減らす)。付録だけカラー
         pages.append((f"第{ep}話 p{n}", im))
-# 巻末: 奥付 → あとがき → 裏表紙(cover/make_backmatter.py で作る。すべてカラー)
-for nm, fn in (("奥付", "backmatter_okuduke.png"), ("あとがき", "backmatter_atogaki.png"), ("裏表紙", "backmatter_back.png")):
+# 巻末: あとがき → 奥付 → 裏表紙(cover/make_backmatter.py で作る。すべてカラー)
+for nm, fn in (("あとがき", "backmatter_atogaki.png"), ("奥付", "backmatter_okuduke.png"), ("裏表紙", "backmatter_back.png")):
     pages.append((nm, Image.open(os.path.join(ROOT, "cover", fn)).convert("RGB").resize((W, H), Image.LANCZOS)))
 SAMPLE = len(sys.argv) > 1 and sys.argv[1] == "sample"
 out = os.path.join(ROOT, "published", "勇者サークル_全話_サンプル版.pdf" if SAMPLE else "勇者サークル_全話.pdf"); os.makedirs(os.path.dirname(out), exist_ok=True)
