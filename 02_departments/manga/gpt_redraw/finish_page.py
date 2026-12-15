@@ -6,7 +6,7 @@ import sys, cv2, os, numpy as np, cv2
 HERE = sys.path[0]; sys.path.insert(0, HERE + '/../tools')
 import page_compose as pc
 from manga_finish import xdog, halftone
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 src, out, items = sys.argv[1], sys.argv[2], sys.argv[3:]
 im = Image.open(src).convert('RGB').resize((1024, 1536), Image.LANCZOS)
@@ -101,7 +101,14 @@ for it in items:
     if kind == 'face':   # 顔スタンプ(誰のセリフか分かるよう、吹き出しの近くに置く小さな丸い顔)。x,y=中心、fs=直径、text=キャラ名
         _fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'layout_editor', 'faces', text + '.png')
         _D = max(20, fs)
-        if os.path.exists(_fp):
+        if os.path.exists(_fp) and Image.open(_fp).mode == 'LA':   # サングラスのみ(透過): 白ふち付きで貼る
+            _g = Image.open(_fp); _gw = max(20, fs); _gh = _gw // 2; _g = _g.resize((_gw, _gh), Image.LANCZOS)
+            _a = _g.getchannel('A'); _l = _g.getchannel('L')
+            _halo = _a.resize((_gw, _gh)).filter(ImageFilter.MaxFilter(9))
+            _ox, _oy = int(x - _gw / 2), int(y - _gh / 2)
+            im.paste(255, (_ox, _oy), _halo); im.paste(_l, (_ox, _oy), _a); d = ImageDraw.Draw(im)
+            _D = _gw
+        elif os.path.exists(_fp):
             _fi = Image.open(_fp).convert('L').resize((_D, _D), Image.LANCZOS)
             _mk = Image.new('L', (_D * 4, _D * 4), 0); ImageDraw.Draw(_mk).ellipse((0, 0, _D * 4 - 1, _D * 4 - 1), fill=255); _mk = _mk.resize((_D, _D), Image.LANCZOS)
             _R = _D // 2; _ring = Image.new('L', (_D + 14, _D + 14), 0); _dr = ImageDraw.Draw(_ring)

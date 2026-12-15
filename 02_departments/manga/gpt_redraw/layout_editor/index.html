@@ -40,6 +40,7 @@ button:disabled{opacity:.45;cursor:default}
 .it.think{border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
 .it.sfx{border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
 .it.sfx .t{font-weight:700}
+.it.face.sg{background-size:contain;background-repeat:no-repeat;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
 .it.face{background-size:cover;background-position:center;border:2px solid #000;border-radius:50%;box-shadow:0 0 0 3px #fff}
 .it.aori{border:1px dashed color-mix(in srgb,var(--sel) 55%,transparent);background:#fff}
 .it.aori .t{font-weight:900}
@@ -180,7 +181,7 @@ function geo(it){
   if (c.kind==='balloon'){ const a=w/2+fs*1.4,b=h/2+fs*1.4; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='oval'){ const a=(w/2+fs*.6)*1.42,b=(h/2+fs*.6)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='dark'||c.kind==='spike'){ const a=(w/2+fs*.7)*1.42,b=(h/2+fs*.7)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
-  else if (c.kind==='face'){ r={l:x-fs/2,t:y-fs/2,w:fs,h:fs}; }
+  else if (c.kind==='face'){ r=c.text==='D助'?{l:x-fs/2,t:y-fs/4,w:fs,h:fs/2}:{l:x-fs/2,t:y-fs/2,w:fs,h:fs}; }
   else if (c.kind==='sfx'){ r={l:x-w,t:y,w:w,h:h}; }
   else if (c.kind==='aori'){ r={l:x,t:y,w:w,h:h}; }
   else { r={l:x,t:y,w:w+28,h:h+28}; }
@@ -208,7 +209,7 @@ function render(){
     const t = document.createElement('div'); t.className='t'; t.style.fontSize = (fs*s)+'px';
     t.textContent = vcols(c.text,c.per).map(col=>col.map(k=>k.c).join('')).join('\n');
     if (c.kind==='box'||c.kind==='think'||c.kind==='aori'){ t.style.fontWeight = (c.kind==='think'||c.kind==='aori')?'700':'400'; }
-    if (c.kind==='face'){ t.textContent=''; d.style.backgroundImage='url("faces/'+c.text+'.png")'; }
+    if (c.kind==='face'){ t.textContent=''; d.style.backgroundImage='url("faces/'+c.text+'.png")'; d.classList.toggle('sg',c.text==='D助'); }
     d.appendChild(t); box.appendChild(d);
   });
   drawScreens(box,s);
