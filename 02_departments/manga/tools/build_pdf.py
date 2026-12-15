@@ -37,7 +37,7 @@ def box(d, x0, y0, lines, pad=18, gap=8, border=6):
 def first_page(ep, im):
     """題名の箱は tools/title_boxes.json から読む(文字位置エディタで直せる)"""
     im = im.convert("L"); d = ImageDraw.Draw(im)
-    for b in json.load(open(os.path.join(HERE, "title_boxes.json")))[str(ep)]:
+    for b in json.load(open(os.path.join(HERE, "title_boxes.json"))).get(str(ep), []):
         box(d, b["x"], b["y"], [(t, s) for t, s in b["lines"]], pad=b["pad"], gap=b["gap"], border=b["border"])
     return im
 
@@ -63,4 +63,4 @@ def build(ep):
     print(f"第{ep}話 {len(ims)}ページ → {out}")
 
 if __name__ == "__main__":
-    for ep in [int(a) for a in sys.argv[1:]] or range(1, 8): build(ep)
+    for ep in [int(a) for a in sys.argv[1:]] or range(1, 9): build(ep)

@@ -1,4 +1,4 @@
-"""表紙→第1話〜第7話(付録まで)を1冊のPDFにする。右開き(日本の漫画の読み順)で、横にめくって読める。
+"""表紙→第1話〜第7話(付録まで)+D散歩(第8話。付録のあと)を1冊のPDFにする。右開き(日本の漫画の読み順)で、横にめくって読める。
 使い方: python3 tools/build_book.py   → published/勇者サークル_全話.pdf
         python3 tools/build_book.py sample   → 全ページ中央に「maspica」の透かしを入れた published/勇者サークル_全話_サンプル版.pdf
  - 1ページ目=表紙(右ページに単独)。2ページ目以降は見開きが(2,3)(4,5)…になる。
@@ -15,7 +15,7 @@ W, H = 1000, 1414
 cover = Image.open(os.path.join(ROOT, "cover", "cover_v3_title.png")).convert("RGB").resize((W, H), Image.LANCZOS)
 pages = [("表紙", cover)]
 blank = lambda: Image.new("RGB", (W, H), "white")
-for ep in range(1, 8):
+for ep in range(1, 9):
     ims, k = load_pages(ep)
     for n, im in enumerate(ims, 1):
         if ep == 7 and n == len(ims) - 1 and len(pages) % 2 == 0:  # 付録の先頭が見開きの右ページ(=偶数ページ)に来るよう、付録の直前に白紙を1枚入れる
