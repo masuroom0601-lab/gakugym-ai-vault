@@ -17,6 +17,8 @@ pages = [("表紙", cover)]
 blank = lambda: Image.new("RGB", (W, H), "white")
 for ep in range(1, 9):
     ims, k = load_pages(ep)
+    if ep == 8:  # 外伝の表紙(軽い扉)を1ページ挟む
+        pages.append(("外伝表紙", Image.open(os.path.join(ROOT, "names", "ep08", "cover.png")).convert("L")))
     for n, im in enumerate(ims, 1):
         if ep == 7 and n == len(ims) - 1 and len(pages) % 2 == 0:  # 付録の先頭が見開きの右ページ(=偶数ページ)に来るよう、付録の直前に白紙を1枚入れる
             pages.append(("白紙", blank()))

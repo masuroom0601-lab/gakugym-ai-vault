@@ -58,7 +58,8 @@ def build(ep):
     d = os.path.join(ROOT, "names", f"ep{ep:02d}", "pages")
     ims, k = load_pages(ep)
     out = os.path.join(d, f"ep{ep:02d}.pdf")
-    ims[0].save(out, save_all=True, append_images=ims[1:], resolution=150)
+    oi = ([Image.open(os.path.join(ROOT, 'names', 'ep08', 'cover.png')).convert('RGB')] + ims) if ep == 8 else ims  # 外伝は表紙を先頭に
+    oi[0].save(out, save_all=True, append_images=oi[1:], resolution=150)
     ims[k].save(os.path.join(d, "_cover.png"))
     print(f"第{ep}話 {len(ims)}ページ → {out}")
 
