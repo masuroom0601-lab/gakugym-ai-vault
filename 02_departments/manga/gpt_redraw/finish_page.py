@@ -102,7 +102,7 @@ for it in items:
         _fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'layout_editor', 'faces', text + '.png')
         _D = max(20, fs)
         if os.path.exists(_fp) and Image.open(_fp).mode == 'LA':   # サングラスのみ(透過): 白ふち付きで貼る
-            _g = Image.open(_fp); _gw = max(20, fs); _gh = _gw // 2; _g = _g.resize((_gw, _gh), Image.LANCZOS)
+            _g = Image.open(_fp); _gw = max(20, fs); _gh = max(8, round(_gw * _g.height / _g.width)); _g = _g.resize((_gw, _gh), Image.LANCZOS)
             _a = _g.getchannel('A'); _l = _g.getchannel('L')
             _halo = _a.resize((_gw, _gh)).filter(ImageFilter.MaxFilter(9))
             _ox, _oy = int(x - _gw / 2), int(y - _gh / 2)

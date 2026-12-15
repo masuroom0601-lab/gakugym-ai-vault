@@ -127,6 +127,7 @@ textarea{font-size:16px}
 <script>
 const S = { ks:[], data:null, key:null, edits:{}, adds:[], tedits:{}, scr:{}, sel:null, step:2, db:null, timer:null, lastSel:undefined };
 const $ = id => document.getElementById(id);
+const SGA={'D助':0.5,'セーターさん':0.404};
 const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', spike:'ギザギザ吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音', aori:'アオリ文(枠の外の余白)', face:'顔スタンプ(誰のセリフか)' };
 const FACES=['イヅル','椎菜','D助','美央','ヒサ','セーターさん','お鍋さん','ハニワ君'];
 const stat = (t,c) => { const e=$('status'); e.textContent=t; e.className=c||''; };
@@ -181,7 +182,7 @@ function geo(it){
   if (c.kind==='balloon'){ const a=w/2+fs*1.4,b=h/2+fs*1.4; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='oval'){ const a=(w/2+fs*.6)*1.42,b=(h/2+fs*.6)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='dark'||c.kind==='spike'){ const a=(w/2+fs*.7)*1.42,b=(h/2+fs*.7)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
-  else if (c.kind==='face'){ r=c.text==='D助'?{l:x-fs/2,t:y-fs/4,w:fs,h:fs/2}:{l:x-fs/2,t:y-fs/2,w:fs,h:fs}; }
+  else if (c.kind==='face'){ r=SGA[c.text]?{l:x-fs/2,t:y-fs*SGA[c.text]/2,w:fs,h:fs*SGA[c.text]}:{l:x-fs/2,t:y-fs/2,w:fs,h:fs}; }
   else if (c.kind==='sfx'){ r={l:x-w,t:y,w:w,h:h}; }
   else if (c.kind==='aori'){ r={l:x,t:y,w:w,h:h}; }
   else { r={l:x,t:y,w:w+28,h:h+28}; }
@@ -209,7 +210,7 @@ function render(){
     const t = document.createElement('div'); t.className='t'; t.style.fontSize = (fs*s)+'px';
     t.textContent = vcols(c.text,c.per).map(col=>col.map(k=>k.c).join('')).join('\n');
     if (c.kind==='box'||c.kind==='think'||c.kind==='aori'){ t.style.fontWeight = (c.kind==='think'||c.kind==='aori')?'700':'400'; }
-    if (c.kind==='face'){ t.textContent=''; d.style.backgroundImage='url("faces/'+c.text+'.png")'; d.classList.toggle('sg',c.text==='D助'); }
+    if (c.kind==='face'){ t.textContent=''; d.style.backgroundImage='url("faces/'+c.text+'.png")'; d.classList.toggle('sg',!!SGA[c.text]); }
     d.appendChild(t); box.appendChild(d);
   });
   drawScreens(box,s);
