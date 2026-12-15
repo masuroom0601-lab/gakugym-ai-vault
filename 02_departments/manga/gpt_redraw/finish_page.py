@@ -94,7 +94,7 @@ def _overlap(a, b):
     w = min(a[2], b[2]) - max(a[0], b[0]); h = min(a[3], b[3]) - max(a[1], b[1])
     return max(0, w) * max(0, h)
 d = ImageDraw.Draw(im)
-_LAY = []
+_LAY = []; _AORI = []   # _AORI: コマの枠の外(ページの余白)に置くアオリ文。ページに貼ったあとで書く
 for it in items:
     p = it.split('|'); kind, x, y, text = p[0], float(p[1]), float(p[2]), p[3]; _ap_done = False
     fs = int(p[4]) if len(p) > 4 else 30; per = int(p[5]) if len(p) > 5 else 8
@@ -108,6 +108,9 @@ for it in items:
         fs = _fsT
     f = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark') else pc.FONT, fs)
     cols, w, h = pc.text_box_size(text, f, per)
+    if kind == 'aori':   # アオリ文: 枠の外(ページの余白)に縦書き。x,y は文字ブロックの左上(元絵1024x1536の座標。0より左・1024より右も可)
+        if os.environ.get('LAYOUT_OUT'): _LAY.append(dict(i=len(_LAY), kind=kind, x=round(x, 1), y=round(y, 1), fs=fs, per=per, text=text, cols=cols, w=round(w, 1), h=round(h, 1)))
+        _AORI.append((x, y, text, fs, per)); print('aori', int(x), int(y)); continue
     _nofit = len(p) > 6 and p[6] in ('x', 'xx')   # 7番目が x のものは、位置・大きさを自動調整しない
     _fit = AUTOFIT and not _nofit and kind in ('balloon', 'oval', 'think', 'box', 'dark')
     if _fit: _fsT = fs   # (引き上げ済みのfs)
@@ -230,6 +233,11 @@ for it in items:
         else: d.rectangle([x, y, x + w + pad * 2, y + h + pad * 2], fill=255, outline=0, width=3)
         pc.draw_vtext(d, cols, x + w + pad, y + pad, f); print(kind, int(x), int(y), int(x + w + pad * 2), int(y + h + pad * 2))
 # 今の原稿と同じく、まわりに白い余白(約40px)を残す
-pg = Image.new('L', (1000, 1414), 255); pg.paste(im.resize((889, 1334), Image.LANCZOS), (56, 40)); pg.save(out)
+pg = Image.new('L', (1000, 1414), 255); pg.paste(im.resize((889, 1334), Image.LANCZOS), (56, 40))
+_K = 889 / 1024; _dp = ImageDraw.Draw(pg)
+for _x, _y, _t, _fs, _per in _AORI:
+    _f = ImageFont.truetype(pc.FONT_B, max(8, int(round(_fs * _K)))); _c, _w, _h = pc.text_box_size(_t, _f, _per)
+    pc.draw_vtext(_dp, _c, 56 + _x * _K + _w, 40 + _y * _K, _f)
+pg.save(out)
 if os.environ.get('LAYOUT_OUT'):
     import json; os.makedirs(os.environ['LAYOUT_OUT'], exist_ok=True); json.dump(dict(raw=src, items=_LAY), open(os.path.join(os.environ['LAYOUT_OUT'], os.path.basename(out) + '.json'), 'w'), ensure_ascii=False)

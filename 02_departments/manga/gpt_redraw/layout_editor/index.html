@@ -39,6 +39,9 @@ button:disabled{opacity:.45;cursor:default}
 .it.think{border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
 .it.sfx{border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
 .it.sfx .t{font-weight:700}
+.it.aori{border:1px dashed color-mix(in srgb,var(--sel) 55%,transparent);background:#fff}
+.it.aori .t{font-weight:900}
+#page{box-sizing:content-box}
 .it.balloon .t,.it.oval .t,.it.dark .t{font-weight:700}
 .it.title{background:#fff;border-style:solid;border-color:#000;display:block;white-space:pre;font-weight:700;line-height:1.15;cursor:grab;color:#000}
 .it.title .ln{display:block;font-family:var(--font-jp);font-weight:900;pointer-events:none}
@@ -120,7 +123,7 @@ textarea{font-size:16px}
 <script>
 const S = { ks:[], data:null, key:null, edits:{}, adds:[], tedits:{}, sel:null, step:2, db:null, timer:null, lastSel:undefined };
 const $ = id => document.getElementById(id);
-const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音' };
+const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音', aori:'アオリ文(枠の外の余白)' };
 const stat = (t,c) => { const e=$('status'); e.textContent=t; e.className=c||''; };
 const EKEYS = ['x','y','fs','text','per','del'];
 
@@ -174,6 +177,7 @@ function geo(it){
   else if (c.kind==='oval'){ const a=(w/2+fs*.6)*1.42,b=(h/2+fs*.6)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='dark'){ const a=(w/2+fs*.7)*1.42,b=(h/2+fs*.7)*1.42; r={l:x-a,t:y-b,w:a*2,h:b*2}; }
   else if (c.kind==='sfx'){ r={l:x-w,t:y,w:w,h:h}; }
+  else if (c.kind==='aori'){ r={l:x,t:y,w:w,h:h}; }
   else { r={l:x,t:y,w:w+28,h:h+28}; }
   return {fs,r,c};
 }
@@ -182,8 +186,9 @@ const changed = it => { if(it.isTitle) return !!S.tedits[it.i]; if(it.isNew) ret
 function render(){
   const p = S.data[S.key], box = $('page');
   const zoom = $('zoom').value, avail = box.parentElement.clientWidth - 2;
-  const W = zoom==='fit' ? Math.min(avail, 720) : Math.round(Math.min(avail*1.6, 1100));
-  const s = W/1024; box.style.width = W+'px'; box.style.height = (1536*s)+'px';
+  const GUT = 1.17;   /* 左右に、ページの余白(アオリ文を置く所)を見せる */
+  const W = zoom==='fit' ? Math.min(avail/GUT, 720) : Math.round(Math.min(avail*1.6/GUT, 1100));
+  const s = W/1024, G = 64*s; box.style.width = W+'px'; box.style.height = (1536*s)+'px'; box.style.margin = '0 '+G+'px'; box.style.boxShadow = '0 0 0 '+G+'px #fff, 0 0 0 '+(G+1)+'px #9a9a9a';
   box.innerHTML = '<img alt="" src="'+p.img+'">';
   const show = $('showall').checked;
   allItems().forEach(it => {
@@ -197,7 +202,7 @@ function render(){
     d.dataset.i = it.i; d.style.cssText = `left:${r.l*s}px;top:${r.t*s}px;width:${r.w*s}px;height:${r.h*s}px;${show?'':'display:none'}`;
     const t = document.createElement('div'); t.className='t'; t.style.fontSize = (fs*s)+'px';
     t.textContent = vcols(c.text,c.per).map(col=>col.map(k=>k.c).join('')).join('\n');
-    if (c.kind==='box'||c.kind==='think'){ t.style.fontWeight = c.kind==='think'?'700':'400'; }
+    if (c.kind==='box'||c.kind==='think'||c.kind==='aori'){ t.style.fontWeight = (c.kind==='think'||c.kind==='aori')?'700':'400'; }
     d.appendChild(t); box.appendChild(d);
   });
   updatePanel();
@@ -283,7 +288,7 @@ $('txt').oninput=()=>{ const it=selItem(); if(!it) return; if(it.isTitle){ edit(
 $('addk').innerHTML=Object.keys(KIND).map(k=>`<option value="${k}">${KIND[k]}</option>`).join('');
 $('add').onclick=()=>{
   const kind=$('addk').value, n=S.adds.reduce((m,a)=>Math.max(m,+a.i.slice(1)+1),0);
-  const d={balloon:{fs:30,per:8,x:512,y:700},oval:{fs:30,per:6,x:512,y:700},dark:{fs:30,per:8,x:512,y:700},think:{fs:26,per:8,x:420,y:600},box:{fs:24,per:8,x:420,y:600},sfx:{fs:64,per:4,x:600,y:500}}[kind];
+  const d={balloon:{fs:30,per:8,x:512,y:700},oval:{fs:30,per:6,x:512,y:700},dark:{fs:30,per:8,x:512,y:700},think:{fs:26,per:8,x:420,y:600},box:{fs:24,per:8,x:420,y:600},sfx:{fs:64,per:4,x:600,y:500},aori:{fs:30,per:12,x:1034,y:1100}}[kind];
   const it=Object.assign({i:'a'+n,isNew:true,kind,text:'ここに文字'},d); S.adds.push(it); S.sel=it.i; S.lastSel=undefined; render(); queueSave();
   $('txt').focus(); $('txt').select(); };
 document.addEventListener('keydown',ev=>{
@@ -325,7 +330,7 @@ async function load(k){
   $('pick').value=k; render();
   stat(S.db?'準備できました':'共有保存は使えません','ok');
 }
-const EPS=[1,2,3,4,5,6,7];
+const EPS=[1,2,3,4,5,6,7,8];
 async function loadEp(ep){ const r=await fetch('layout_ep'+ep+'.json'); const j=await r.json(); S.data=j; S.ep=ep;
   const ks=Object.keys(j).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})); S.ks=ks;
   $('pick').innerHTML=ks.map(k=>`<option value="${k}">${+k}ページ</option>`).join(''); }
@@ -345,7 +350,7 @@ async function route(){
 }
 window.addEventListener('hashchange',route);
 (async function(){
-  $('epk').innerHTML=EPS.map(e=>`<option value="${e}">第${e}話</option>`).join('');
+  $('epk').innerHTML=EPS.map(e=>`<option value="${e}">${e===8?'D散歩':'第'+e+'話'}</option>`).join('');
   try{ if(window.claude?.use) S.db=await window.claude.use('db'); }catch(e){ S.db=null; }
   route();
 })();
