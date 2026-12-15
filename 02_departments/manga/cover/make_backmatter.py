@@ -15,6 +15,10 @@ F = lambda p, s: ImageFont.truetype(p, s)
 TITLE = '勇者サークルを追放されたけど、新しく入ったSNSサークルが楽し過ぎるのでそのまま幸せになります!'
 ISSUER = '学生団体CAPS'
 AUTHOR = 'maspica'
+COMMENT = ('最後まで読んでくれて、ありがとうございます!\n'
+           '「追放」されても、居場所はまたつくれる。イヅルたちを描きながら、そんな気持ちを込めました。\n'
+           'CAPSには、「あとで」を言い訳にしないで、やりたいことを今やってみる仲間がたくさんいます。'
+           '少しでも気になったら、のぞいてみてください。きっと、同じ熱量の人がいます。')
 DATE = '2026年12月'   # 仮(益田さんに確認)
 URL = 'https://campanion.jp/'
 
@@ -55,92 +59,88 @@ def qr(url, size):
     q = qrcode.QRCode(border=1, box_size=10); q.add_data(url); q.make()
     return q.make_image(fill_color=NAVY, back_color='white').convert('RGB').resize((size, size), Image.NEAREST)
 
-# ---------- 奥付(書籍風: 著者プロフィール + 書誌情報) ----------
-SER = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc'
-SERB = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
-PROFILE = ('maspica(ますぴか)\n学生団体CAPS。\n\n'
-           'CAPSの活動を、まんがで伝えたいと思い、本作を描く。')  # 仮: 益田さんに確認
-def okuduke():
-    bg = Image.new('RGB', (W, H), (250, 250, 246)); d = ImageDraw.Draw(bg)
-    ink = (30, 30, 30); x = 130
-    f, fb = F(SER, 29), F(SERB, 31)
-    y = 150
-    d.text((x, y), 'maspica', font=F(SERB, 36), fill=ink); y += 50
-    for ln in ['学生団体CAPS。', '', 'CAPSの活動を、まんがで伝えたいと思い、本作を描く。']:
-        d.text((x, y), ln, font=f, fill=ink); y += 46
-    y = 500
-    for ln in ['勇者サークルを追放されたけど、', '新しく入ったSNSサークルが楽し過ぎる', 'のでそのまま幸せになります!']:
-        d.text((x, y), ln, font=F(SERB, 31), fill=ink); y += 46
-    y += 50
-    d.text((x, y), f'{DATE}　初版発行', font=f, fill=ink); y += 120
-    for k, v in (('著者', AUTHOR), ('発行', ISSUER)):
-        d.text((x, y), f'{k}／{v}', font=F(SERB, 32), fill=ink); y += 62
-    d.text((x, y), URL.replace('https://', 'https://'), font=F(SER, 24), fill=ink); y += 100
-    fs = F(SER, 20)
-    for ln in ['本書の無断複製(コピー、スキャン、デジタル化等)並びに', '無断複製物の譲渡及び配信は、著作権法上での例外を除き禁じられています。']:
-        d.text((x, y), ln, font=fs, fill=ink); y += 32
-    y += 24
-    d.text((x, y), '●お問い合わせ', font=F(SERB, 20), fill=ink); y += 34
-    d.text((x, y), f'{URL}(「その他のお問い合わせ」へお進みください)', font=fs, fill=ink); y += 32
-    d.text((x, y), '※内容によっては、お答えできない場合があります。', font=fs, fill=ink); y += 32
-    d.text((x, y), '※Japanese text only', font=fs, fill=ink); y += 60
-    d.text((x, y), '©maspica / 学生団体CAPS 2026', font=fs, fill=ink)
-    return bg
+# ============ 文章はすべて backmatter_items.json(エディタの「巻末」で直せる)。背景(カードなど)だけここで描く ============
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__)); ITEMS = os.path.join(HERE, 'backmatter_items.json')
+OFF = (12, 61)   # エディタは1024x1536の座標。完成ページ(1000x1414)を (12,61) に置いた形で表示する
+SER = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc'; SERB = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
+GRAY = (110, 110, 140); PAPER = (250, 250, 246)
+# 種類 → (フォント, 色, 中央か)
+STYLE = {'txt': (MED, INK, 0), 'txth': (BLK, PINK, 0), 'txtn': (BLK, NAVY, 1), 'txtc': (BLD, INK, 1), 'ttl': (BLK, PINK, 1), 'txtg': (MED, GRAY, 0),
+         'stxt': (SER, (30, 30, 30), 0), 'stxtb': (SERB, (30, 30, 30), 0)}
 
-# ---------- あとがき ----------
-COMMENT = ('最後まで読んでくれて、ありがとうございます!\n'
-           '「追放」されても、居場所はまたつくれる。イヅルたちを描きながら、そんな気持ちを込めました。\n'
-           'CAPSには、「あとで」を言い訳にしないで、やりたいことを今やってみる仲間がたくさんいます。'
-           '少しでも気になったら、のぞいてみてください。きっと、同じ熱量の人がいます。')
-def atogaki():
-    bg = gradient(); d = ImageDraw.Draw(bg)
-    # 見出し
-    d = ImageDraw.Draw(bg)
-    ctext(d, 500, 70, 'あとがき', F(BLK, 78), (255, 255, 255), stroke=9, sf=PINK)
-    # 作者コメント
-    card(bg, (70, 200, 930, 590)); d = ImageDraw.Draw(bg)
-    d.text((110, 228), '作者より', font=F(BLK, 32), fill=PINK)
-    para(d, 110, 285, COMMENT, F(MED, 27), 780, INK, 1.62)
-    # CAPS紹介
-    card(bg, (70, 625, 930, 1170)); d = ImageDraw.Draw(bg)
-    d.text((110, 653), '学生団体CAPSって?', font=F(BLK, 32), fill=PINK)
-    y = para(d, 110, 710, '大学の枠を越えた、リアルな学生コミュニティです。就活・インターン・サークル・留学、なんでも話せる場所。参加無料・退会自由。', F(MED, 25), 560, INK, 1.6)
-    stats = [('12万人+', '学生コミュニティ'), ('10万人+', 'LINEオープンチャット'), ('2万人+', 'Instagramフォロワー')]
-    x = 110; y2 = 930
-    for n, l in stats:
-        d.rounded_rectangle((x, y2, x + 250, y2 + 120), 22, fill=(236, 243, 255))
-        ctext(d, x + 125, y2 + 14, n, F(BLK, 40), NAVY); ctext(d, x + 125, y2 + 76, l, F(BLD, 19), INK); x += 270
-    para(d, 110, y2 + 150, '早慶・MARCH・日東駒専・関関同立など、大学ごとのInstagramとLINEオープンチャットがあります。運営メンバーも随時募集中です。', F(MED, 22), 780, INK, 1.55)
-    q = qr(URL, 170); bg.paste(q, (730, 700))
-    ctext(d, 815, 874, 'campanion.jp', F(BLD, 22), INK)
-    # 注意書き
-    para(d, 70, 1200, '※本作はフィクションです。登場する人物・出来事は創作で、実在の人物・団体とは関係ありません(CAPSの紹介部分を除く)。', F(MED, 19), 860, (110, 110, 140), 1.5)
+def bg_atogaki():
+    bg = gradient()
+    ImageDraw.Draw(bg)
+    card(bg, (70, 200, 930, 590)); card(bg, (70, 625, 930, 1170))
+    d = ImageDraw.Draw(bg); x = 110
+    for _ in range(3):
+        d.rounded_rectangle((x, 930, x + 250, 1050), 22, fill=(236, 243, 255)); x += 270
+    bg.paste(qr(URL, 170), (730, 700))
     return bg.convert('RGB')
 
-# ---------- 裏表紙 ----------
+def bg_okuduke():
+    return Image.new('RGB', (W, H), PAPER)
+
+def draw_items(bg, items):
+    d = ImageDraw.Draw(bg)
+    for it in items:
+        fp, col, ctr = STYLE[it['kind']]; f = F(fp, it['fs']); wid = it['per'] * it['fs']
+        x = it['x'] - OFF[0]; y = it['y'] - OFF[1]
+        for ln in wrap(d, it['text'].replace('¶', '\n'), f, wid + it['fs'] * 0.01):
+            if it['kind'] == 'ttl': ctext(d, x, y, ln, f, (255, 255, 255), stroke=9, sf=PINK)
+            elif ctr: ctext(d, x, y, ln, f, col)
+            else: d.text((x, y), ln, font=f, fill=col)
+            y += it['fs'] * 1.6
+
+def default_items():
+    I = lambda kind, x, y, fs, per, text: dict(kind=kind, x=x + OFF[0], y=y + OFF[1], fs=fs, per=per, text=text)
+    ato = [I('ttl', 500, 70, 78, 10, 'あとがき'),
+           I('txth', 110, 228, 32, 20, '作者より'),
+           I('txt', 110, 285, 27, 29, COMMENT.replace('\n', '¶')),
+           I('txth', 110, 653, 32, 20, '学生団体CAPSって?'),
+           I('txt', 110, 710, 25, 22, '大学の枠を越えた、リアルな学生コミュニティです。就活・インターン・サークル・留学、なんでも話せる場所。参加無料・退会自由。'),
+           I('txtn', 235, 944, 40, 8, '12万人+'), I('txtn', 505, 944, 40, 8, '10万人+'), I('txtn', 775, 944, 40, 8, '2万人+'),
+           I('txtc', 235, 1006, 19, 14, '学生コミュニティ'), I('txtc', 505, 1006, 19, 16, 'LINEオープンチャット'), I('txtc', 775, 1006, 19, 16, 'Instagramフォロワー'),
+           I('txt', 110, 1080, 22, 35, '早慶・MARCH・日東駒専・関関同立など、大学ごとのInstagramとLINEオープンチャットがあります。運営メンバーも随時募集中です。'),
+           I('txtc', 815, 874, 22, 12, 'campanion.jp'),
+           I('txtg', 70, 1200, 19, 45, '※本作はフィクションです。登場する人物・出来事は創作で、実在の人物・団体とは関係ありません(CAPSの紹介部分を除く)。')]
+    oku = [I('stxtb', 130, 150, 36, 20, 'maspica'),
+           I('stxt', 130, 200, 29, 28, '学生団体CAPS。¶¶CAPSの活動を、まんがで伝えたいと思い、本作を描く。'),
+           I('stxtb', 130, 500, 31, 24, '勇者サークルを追放されたけど、¶新しく入ったSNSサークルが楽し過ぎる¶のでそのまま幸せになります!'),
+           I('stxt', 130, 688, 29, 25, f'{DATE}　初版発行'),
+           I('stxtb', 130, 808, 32, 20, f'著者／{AUTHOR}'), I('stxtb', 130, 870, 32, 20, f'発行／{ISSUER}'),
+           I('stxt', 130, 932, 24, 30, URL),
+           I('stxt', 130, 1032, 20, 38, '本書の無断複製(コピー、スキャン、デジタル化等)並びに¶無断複製物の譲渡及び配信は、著作権法上での例外を除き禁じられています。'),
+           I('stxtb', 130, 1120, 20, 20, '●お問い合わせ'),
+           I('stxt', 130, 1154, 20, 45, f'{URL}(「その他のお問い合わせ」へお進みください)¶※内容によっては、お答えできない場合があります。¶※Japanese text only'),
+           I('stxt', 130, 1270, 20, 40, '©maspica / 学生団体CAPS 2026')]
+    return {'01': ato, '02': oku}
+
+def load_items():
+    if not os.path.exists(ITEMS): json.dump(default_items(), open(ITEMS, 'w'), ensure_ascii=False, indent=1)
+    return json.load(open(ITEMS))
+
+# ---------- 裏表紙: 絵・タイトル・CAPSの文字はなし。やわらかいグラデーションだけ ----------
 def back():
-    base = Image.open('cover_v3_noText.png').convert('RGB').resize((W, H), Image.LANCZOS)
-    bg = base.filter(ImageFilter.GaussianBlur(5)).convert('RGBA')
-    veil = Image.new('RGBA', (W, H), (255, 255, 255, 120)); bg.alpha_composite(veil)
-    d = ImageDraw.Draw(bg)
-    # あおり
-    ctext(d, 500, 90, '追放された先に、', F(BLK, 64), (255, 255, 255), stroke=8, sf=NAVY)
-    ctext(d, 500, 175, 'もっと楽しい居場所があった。', F(BLK, 64), (255, 255, 255), stroke=8, sf=NAVY)
-    # 絵(表紙の人物を切り抜き表示)
-    pic = base.crop((60, 390, 996, 1330)).resize((760, 763), Image.LANCZOS)
-    card(bg, (110, 290, 890, 1080), r=30, fill=(255, 255, 255, 255))
-    bg.paste(pic.convert('RGBA'), (120, 303))
-    d = ImageDraw.Draw(bg)
-    # 帯
-    d.rectangle((0, 1250, W, 1414), fill=(32, 52, 112, 255)); d.rectangle((0, 1244, W, 1252), fill=(240, 190, 70, 255))
-    ctext(d, 500, 1272, 'ついでに強いガクチカも作ります', F(BLK, 46), (255, 255, 255))
-    ctext(d, 500, 1344, f'{AUTHOR} ／ {ISSUER}', F(BLD, 28), (230, 235, 255))
-    # 紹介ひとこと
-    card(bg, (140, 1100, 860, 1225), r=26); d = ImageDraw.Draw(bg)
-    ctext(d, 500, 1112, 'やりたいことは、やった方がいい。', F(BLK, 40), NAVY)
-    ctext(d, 500, 1168, '12万人の学生コミュニティ「CAPS」　campanion.jp', F(BLD, 26), INK)
+    bg = gradient(); d = ImageDraw.Draw(bg)
+    d.rounded_rectangle((60, 60, W - 60, H - 60), 40, outline=(255, 255, 255, 200), width=6)
     return bg.convert('RGB')
+
+def editor_data():
+    """エディタ用: 背景(文字なし)を1024x1536の中に置いた画像と、文章の位置データ(layout_editor/layout_ep9.json)"""
+    ed = os.path.join(HERE, '..', 'gpt_redraw', 'layout_editor'); out = {}
+    items = load_items()
+    for pg, bg in (('01', bg_atogaki()), ('02', bg_okuduke())):
+        cv = Image.new('RGB', (1024, 1536), (236, 236, 240)); cv.paste(bg, OFF)
+        cv.resize((480, 720)).save(os.path.join(ed, 'img', 'e9_p%s.jpg' % pg), quality=70)
+        out[pg] = dict(ep='9', page=pg, img='img/e9_p%s.jpg' % pg, screens=[],
+                       items=[dict(i=n, kind=it['kind'], x=it['x'], y=it['y'], fs=it['fs'], per=it['per'], text=it['text'], cols=[], w=0, h=0) for n, it in enumerate(items[pg])])
+    json.dump(out, open(os.path.join(ed, 'layout_ep9.json'), 'w'), ensure_ascii=False)
 
 if __name__ == '__main__':
-    okuduke().save('backmatter_okuduke.png'); atogaki().save('backmatter_atogaki.png'); back().save('backmatter_back.png')
-    print('ok')
+    items = load_items()
+    a = bg_atogaki(); draw_items(a, items['01']); a.save(os.path.join(HERE, 'backmatter_atogaki.png'))
+    o = bg_okuduke(); draw_items(o, items['02']); o.save(os.path.join(HERE, 'backmatter_okuduke.png'))
+    back().save(os.path.join(HERE, 'backmatter_back.png'))
+    editor_data(); print('ok')

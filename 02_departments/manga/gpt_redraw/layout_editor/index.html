@@ -46,6 +46,10 @@ button:disabled{opacity:.45;cursor:default}
 .it.aori .t{font-weight:900}
 #page{box-sizing:content-box}
 .it.balloon .t,.it.oval .t,.it.dark .t,.it.spike .t{font-weight:700}
+.it.tx .t{writing-mode:horizontal-tb;white-space:pre-wrap;line-height:1.6;text-align:left;width:100%;font-feature-settings:normal;letter-spacing:0;overflow-wrap:anywhere}
+.it.tx{display:block;background:rgba(255,255,255,.0);border:1px dashed color-mix(in srgb,var(--sel) 45%,transparent)}
+.it.tx.ctr .t{text-align:center}
+.it.tx.ser .t{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif}
 .it.title{background:#fff;border-style:solid;border-color:#000;display:block;white-space:pre;font-weight:700;line-height:1.15;cursor:grab;color:#000}
 .it.title .ln{display:block;font-family:var(--font-jp);font-weight:900;pointer-events:none}
 .it.del{opacity:.35;outline:2px dashed #b91c1c}
@@ -128,7 +132,10 @@ textarea{font-size:16px}
 const S = { ks:[], data:null, key:null, edits:{}, adds:[], tedits:{}, scr:{}, sel:null, step:2, db:null, timer:null, lastSel:undefined };
 const $ = id => document.getElementById(id);
 const SGA={'D助':0.5,'セーターさん':0.404,'ハニワ君':0.442};
-const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', spike:'ギザギザ吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音', aori:'アオリ文(枠の外の余白)', face:'顔スタンプ(誰のセリフか)' };
+const KIND = { balloon:'吹き出し', oval:'吹き出し(長いセリフ)', dark:'黒い吹き出し', spike:'ギザギザ吹き出し', think:'モノローグ', box:'ナレーション', sfx:'効果音', aori:'アオリ文(枠の外の余白)', face:'顔スタンプ(誰のセリフか)', txt:'文章', txth:'見出し(ピンク)', txtn:'数字(中央・紺)', txtc:'小さい中央文字', ttl:'大見出し(中央)', txtg:'注意書き(グレー)', stxt:'奥付の文字', stxtb:'奥付の太字' };
+const TX={txt:{w:500,c:'#3c3c5a'},txth:{w:900,c:'#d65484'},txtn:{w:900,c:'#243a78',ctr:1},txtc:{w:700,c:'#3c3c5a',ctr:1},ttl:{w:900,c:'#d65484',ctr:1},txtg:{w:500,c:'#6e6e8c'},stxt:{w:400,c:'#1e1e1e',ser:1},stxtb:{w:700,c:'#1e1e1e',ser:1}};
+const isTX=k=>!!TX[k];
+function hlines(text,wchars){ let n=0; for(const part of (text||'').replace(/¶/g,'\n').split('\n')){ let cur=0,l=1; for(const ch of part){ const w=/[ -~]/.test(ch)?0.55:1; if(cur+w>wchars+0.01){ l++; cur=0; } cur+=w; } n+=l; } return n; }
 const FACES=['イヅル','椎菜','D助','美央','ヒサ','セーターさん','お鍋さん','ハニワ君'];
 const stat = (t,c) => { const e=$('status'); e.textContent=t; e.className=c||''; };
 const EKEYS = ['x','y','fs','text','per','del'];
@@ -175,6 +182,7 @@ function eff(it){
 }
 function geo(it){
   const c=eff(it), fs=c.fs;
+  if(isTX(c.kind)){ const w=c.per*fs, h=hlines(c.text,c.per)*fs*1.6, l=TX[c.kind].ctr?c.x-w/2:c.x; return {fs,r:{l,t:c.y,w,h},c}; }
   let w,h;
   if(!it.isNew && c.text===it.text && c.per===it.per){ const k=fs/it.fs; w=it.w*k; h=it.h*k; }
   else { const b=boxSize(c.text,fs,c.per); w=b.w; h=b.h; }
@@ -208,6 +216,7 @@ function render(){
     d.className = 'it '+c.kind+(changed(it)?' changed':'')+(it.isNew?' new':'')+(c.del?' del':'')+(S.sel===it.i?' sel':'');
     d.dataset.i = it.i; d.style.cssText = `left:${r.l*s}px;top:${r.t*s}px;width:${r.w*s}px;height:${r.h*s}px;${show?'':'display:none'}`;
     const t = document.createElement('div'); t.className='t'; t.style.fontSize = (fs*s)+'px';
+    if(isTX(c.kind)){ const X=TX[c.kind]; d.classList.add('tx'); if(X.ctr) d.classList.add('ctr'); if(X.ser) d.classList.add('ser'); t.style.fontWeight=X.w; t.style.color=X.c; t.textContent=(c.text||'').replace(/¶/g,'\n'); d.appendChild(t); box.appendChild(d); return; }
     t.textContent = vcols(c.text,c.per).map(col=>col.map(k=>k.c).join('')).join('\n');
     if (c.kind==='box'||c.kind==='think'||c.kind==='aori'){ t.style.fontWeight = (c.kind==='think'||c.kind==='aori')?'700':'400'; }
     if (c.kind==='face'){ t.textContent=''; d.style.backgroundImage='url("faces/'+c.text+'.png")'; d.classList.toggle('sg',!!SGA[c.text]); }
@@ -239,6 +248,7 @@ function updatePanel(){
   const c = it?eff(it):null;
   $('ctl-h').textContent = it ? (isT?'選択中: 題名の箱(PDFの1ページ目に重ねる)':'選択中: '+KIND[c.kind]+(it.isNew?'(追加)':'')+(c.del?'(削除予定)':'')) : '吹き出し・モノローグを選んでください';
   $('perrow').style.display = isT ? 'none' : ''; $('txtl').textContent = isT ? '文字(1行ごとに改行。行の大きさは元のまま)' : '文字(改行すると、そこで列が変わります)';
+  { const ps=$('perrow').querySelector('span'); if(ps) ps.textContent=(c&&isTX(c.kind))?'1行の文字数':'1列の文字数'; }
   $('sel-text').style.display = it ? 'none' : '';
   const ta=$('txt');
   if (S.lastSel!==S.sel || document.activeElement!==ta){ ta.value = it ? (isT?c.text:c.text.replace(/¶/g,'\n')) : ''; }
@@ -318,12 +328,14 @@ $('del').onclick=()=>{ const it=selItem(); if(!it) return;
   if(it.isNew){ S.adds=S.adds.filter(v=>v!==it); S.sel=null; render(); queueSave(); return; }
   edit(it,{del:!eff(it).del}); };
 $('txt').oninput=()=>{ const it=selItem(); if(!it) return; if(it.isTitle){ edit(it,{text:$('txt').value.replace(/\r/g,'').replace(/'/g,'’').replace(/\|/g,'｜')}); return; } edit(it,{text:$('txt').value.replace(/\r?\n/g,'¶').replace(/'/g,'’').replace(/\|/g,'｜')}); };
-$('addk').innerHTML=Object.keys(KIND).filter(k=>k!=='face').map(k=>`<option value="${k}">${KIND[k]}</option>`).join('')+FACES.map(n=>`<option value="face:${n}">顔スタンプ: ${n}</option>`).join('');
+function fillAdd(ep){ $('addk').innerHTML= ep===9 ? Object.keys(KIND).filter(isTX).map(k=>`<option value="${k}">${KIND[k]}</option>`).join('') : Object.keys(KIND).filter(k=>k!=='face'&&!isTX(k)).map(k=>`<option value="${k}">${KIND[k]}</option>`).join('')+FACES.map(n=>`<option value="face:${n}">顔スタンプ: ${n}</option>`).join(''); }
+fillAdd(1);
 $('facesel').innerHTML=FACES.map(n=>`<option value="${n}">${n}</option>`).join('');
 $('facesel').onchange=()=>{ const it=selItem(); if(it) edit(it,{text:$('facesel').value}); };
 $('add').onclick=()=>{
   const kv=$('addk').value, kind=kv.startsWith('face:')?'face':kv, n=S.adds.reduce((m,a)=>Math.max(m,+a.i.slice(1)+1),0);
   const d={balloon:{fs:30,per:8,x:512,y:700},oval:{fs:30,per:6,x:512,y:700},dark:{fs:30,per:8,x:512,y:700},spike:{fs:30,per:8,x:512,y:700},think:{fs:26,per:8,x:420,y:600},box:{fs:24,per:8,x:420,y:600},sfx:{fs:64,per:4,x:600,y:500},aori:{fs:30,per:12,x:1034,y:1100},face:{fs:120,per:8,x:512,y:700}}[kind];
+  if(isTX(kind)) Object.assign(d,{fs:28,per:20,x:TX[kind].ctr?512:120,y:700});
   const it=Object.assign({i:'a'+n,isNew:true,kind,text:kind==='face'?kv.slice(5):'ここに文字'},d); S.adds.push(it); S.sel=it.i; S.lastSel=undefined; render(); queueSave();
   if(kind!=='face'){ $('txt').focus(); $('txt').select(); } };
 document.addEventListener('keydown',ev=>{
@@ -365,8 +377,8 @@ async function load(k){
   $('pick').value=k; render();
   stat(S.db?'準備できました':'共有保存は使えません','ok');
 }
-const EPS=[1,2,3,4,5,6,7,8];
-async function loadEp(ep){ const r=await fetch('layout_ep'+ep+'.json'); const j=await r.json(); S.data=j; S.ep=ep;
+const EPS=[1,2,3,4,5,6,7,8,9];
+async function loadEp(ep){ const r=await fetch('layout_ep'+ep+'.json'); const j=await r.json(); S.data=j; S.ep=ep; fillAdd(ep);
   const ks=Object.keys(j).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})); S.ks=ks;
   $('pick').innerHTML=ks.map(k=>`<option value="${k}">${+k}ページ</option>`).join(''); }
 function hashOf(){ const m=location.hash.match(/^#e(\d+)p(\d+)$/); return m?{ep:+m[1],pg:m[2]}:null; }
@@ -385,7 +397,7 @@ async function route(){
 }
 window.addEventListener('hashchange',route);
 (async function(){
-  $('epk').innerHTML=EPS.map(e=>`<option value="${e}">${e===8?'D散歩':'第'+e+'話'}</option>`).join('');
+  $('epk').innerHTML=EPS.map(e=>`<option value="${e}">${e===9?'巻末(あとがき・奥付)':e===8?'D散歩':'第'+e+'話'}</option>`).join('');
   try{ if(window.claude?.use) S.db=await window.claude.use('db'); }catch(e){ S.db=null; }
   route();
 })();

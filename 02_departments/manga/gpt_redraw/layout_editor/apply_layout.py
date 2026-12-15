@@ -10,6 +10,17 @@ rb = open('rebuild_gpt.sh').read().split('\n')
 K = 889 / 1024
 for doc, v in edits.items():
     ep, pg = re.match(r'e(\d+)_p(\d+)', doc).groups()
+    if ep == '9':   # 巻末(あとがき・奥付): 文章は cover/backmatter_items.json。反映後は cover/make_backmatter.py を実行してページと配置データを作り直す
+        bf = '../cover/backmatter_items.json'; bj = json.load(open(bf)); its = bj[pg]
+        for idx, e in sorted((v.get('edits') or {}).items(), key=lambda kv: -int(kv[0])):
+            if e.get('del'): its.pop(int(idx)); n += 1; continue
+            for k in ('x', 'y', 'fs', 'per'):
+                if e.get(k) is not None: its[int(idx)][k] = round(e[k], 1) if k in ('x', 'y') else e[k]
+            if e.get('text') is not None: its[int(idx)]['text'] = e['text'].replace('\n', '¶'); 
+            n += 1
+        for a in (v.get('adds') or []):
+            its.append(dict(kind=a['kind'], x=round(a['x'], 1), y=round(a['y'], 1), fs=a['fs'], per=a['per'], text=a['text'].replace('\n', '¶'))); n += 1
+        json.dump(bj, open(bf, 'w'), ensure_ascii=False, indent=1); continue
     # 題名の箱(tools/title_boxes.json): {"t0": {"x":..,"y":..,"sc":..,"text":"1行ごとに改行"}} 座標は元絵(1024x1536)の値で来るので、完成ページの値に直して書く
     if v.get('titles'):
         tf = '../tools/title_boxes.json'; tj = json.load(open(tf))
