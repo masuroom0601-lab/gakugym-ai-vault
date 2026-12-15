@@ -170,7 +170,9 @@
    "university": "関西大学",
    "short": "関西",
    "type": "private",
-   "kind": "general"
+   "kind": "general",
+   "done": true,
+   "skipped": "2026-12-15 自動見送り: 公式PDFの文字層が壊れ数字を機械照合できず、別の公式出典も無い(全学日程は全学部統一にあたり個別学部日程の数字も無い)"
   },
   {
    "slug": "kansai",
