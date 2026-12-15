@@ -206,7 +206,7 @@ for it in items:
         _n = 40 if kind == 'dark' else 30; _amp = fs * (0.45 if kind == 'dark' else 1.0)
         pts = [(x + (rw + (random.uniform(0, _amp) if kind == 'dark' else random.uniform(0.6, 1.0) * _amp) * (1 if k % 2 else 0)) * math.cos(2 * math.pi * k / _n), y + (rh + (random.uniform(0, _amp) if kind == 'dark' else random.uniform(0.6, 1.0) * _amp) * (1 if k % 2 else 0)) * math.sin(2 * math.pi * k / _n)) for k in range(_n)]
         if kind == 'dark': d.polygon(pts, fill=0)
-        else: d.polygon(pts, fill=255, outline=0); d.line(pts + [pts[0]], fill=0, width=3)   # ギザギザ吹き出し: 白地に黒い枠
+        else: d.polygon(pts, fill=255, outline=0); d.line(pts + [pts[0]], fill=0, width=4, joint='curve')   # ギザギザ吹き出し: 白地に黒い枠
         pc.draw_vtext(d, cols, x + w / 2, y - h / 2, f, fill=255 if kind == 'dark' else 0); print(kind, int(x - rw), int(y - rh), int(x + rw), int(y + rh))
     elif kind in ('balloon', 'oval'):
         # oval: 文字の四すみまでだ円の内側に収まる大きさ(長いセリフ用)
