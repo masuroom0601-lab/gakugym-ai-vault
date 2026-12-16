@@ -53,7 +53,20 @@ def finish_gpt(gray, cell=4, black=40, white=int(os.environ.get('WHITE', 215))):
 # BLACK: これより暗い所はベタ(黒)にする。イヅルの黒髪が灰色に描かれたときは、上げて黒くする(例: BLACK=90)
 import os
 _src_gray = np.array(im.convert('L'))
-im = Image.fromarray(finish_gpt(_src_gray, black=int(os.environ.get('BLACK', 40)))).convert('L')
+if os.environ.get('MASK') and os.path.exists(os.environ['MASK']):
+    # 人物(マスク内)と背景(マスク外)で、網点のかけ方を変える。人物は色(影)をモノクロの網点で付け、背景はペンの線中心にする(2026-12-16 益田さん指定)
+    _mk = np.array(Image.open(os.environ['MASK']).convert('L').resize((1024, 1536), Image.LANCZOS)).astype(np.float32) / 255
+    _mk = cv2.GaussianBlur(cv2.dilate((_mk > 0.12).astype(np.uint8), np.ones((11, 11), np.uint8)).astype(np.float32), (0, 0), 2.5) > 0.5
+    _fg = finish_gpt(_src_gray, black=int(os.environ.get('BLACK', 75)), white=int(os.environ.get('WHITE', 200)))
+    _save = {k: os.environ.get(k) for k in ('SOFT', 'TARGET')}
+    os.environ['SOFT'] = os.environ.get('BG_SOFT', '0.5'); os.environ['TARGET'] = os.environ.get('BG_TARGET', '240')
+    _bg = finish_gpt(_src_gray, black=int(os.environ.get('BG_BLACK', 45)), white=int(os.environ.get('BG_WHITE', 170)))
+    for k, v in _save.items():
+        if v is None: os.environ.pop(k, None)
+        else: os.environ[k] = v
+    im = Image.fromarray(np.where(_mk, _fg, _bg).astype(np.uint8)).convert('L')
+else:
+    im = Image.fromarray(finish_gpt(_src_gray, black=int(os.environ.get('BLACK', 40)))).convert('L')
 # ---- 文字の自動拡大と位置さがし(第5話14ページ=文字30を基準にそろえる。2026-11-30 益田さん指定) ----
 AUTOFS = int(os.environ.get('AUTOFS', 28))      # これより小さい文字は、この大きさに引き上げる(0で無効)
 AUTOPLACE = os.environ.get('AUTOPLACE', '1') == '1'

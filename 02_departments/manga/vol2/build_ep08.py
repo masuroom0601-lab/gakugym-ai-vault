@@ -5,13 +5,14 @@ import sys, os, re, math, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import ep08_name as N
+MASKS = HERE + '/ep08/mask'   # 人物の切り抜きマスク(rembg isnet-anime で作る。make_masks.py)
 RAW = HERE + '/ep08/raw'; OUT = os.environ.get('EP08_OUT', HERE + '/ep08/final'); os.makedirs(OUT, exist_ok=True)
 FP = ROOT + '/gpt_redraw/finish_page.py'
 # ネームに書かれていない囲み(場所・時間)。ページ: [(囲みの文字, x, y)]  座標は 1024x1536 の絵の上
 EXTRA = {7: [('別の日', 880, 40)], 11: [('翌日・昼', 70, 50)]}
 # ページごとの設定の上書き: {ページ: {'env': {...}}} と、行ごとの指定 {ページ: {行の番号: (x, y)}}
 # 夜のページ・黒い服が多いページは、ベタ(黒)の基準を下げて、黒つぶれを防ぐ
-ENV = {8: {'BLACK': '50'}, 9: {'BLACK': '50'}, 10: {'BLACK': '50'}, 22: {'BLACK': '65'}}
+ENV = {}
 # 位置の手直し: {ページ: {項目の番号: (x, y[, 文字の大きさ, 1列の文字数])}}。項目の番号は、EXTRA → ネームの上から順。balloonは中心、think/boxは左上の座標
 POS = {10: {0: (130, 50, 28, 9), 1: (330, 1010), 2: (150, 1060)}, 11: {1: (800, 100, 24, 7)}, 12: {1: (95, 250, 22, 9)},
        14: {0: (330, 250), 1: (170, 260)}, 15: {0: (925, 300)}, 17: {2: (95, 850)}, 19: {2: (220, 985)}}
@@ -85,7 +86,7 @@ if __name__ == '__main__':
     pages = [int(a) for a in sys.argv[1:]] or [1] + list(range(5, 23))
     for pg in pages:
         raw = f'{RAW}/p{pg:02d}_raw.png'; out = f'{OUT}/p{pg:02d}.png'
-        env = dict(dict(WHITE='185', TARGET='232', SOFT='0.6', BLACK='105'), **os.environ, KEEPCOLS='1', **ENV.get(pg, {}))  # 「ペンの線中心」の仕上げ(2026-12-16 益田さん指定)。環境変数で上書き可
+        env = dict(dict(WHITE='200', TARGET='225', SOFT='0.8', BLACK='75', MASK=f'{MASKS}/mask{pg:02d}.png'), **os.environ, KEEPCOLS='1', **ENV.get(pg, {}))  # 人物は影をモノクロの網点で、背景はペンの線中心(2026-12-16 益田さん指定)。環境変数で上書き可
         items = build(pg); grp = list(GRP); prs = list(PRS); import json, tempfile
         lo = tempfile.mkdtemp(); env1 = dict(env, LAYOUT_OUT=lo)
         r = subprocess.run(['python3', FP, raw, out] + items, env=env1, capture_output=True, text=True, cwd=ROOT + '/gpt_redraw')
