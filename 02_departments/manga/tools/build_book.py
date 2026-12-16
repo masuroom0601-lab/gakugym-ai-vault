@@ -2,7 +2,7 @@
 使い方: python3 tools/build_book.py   → published/勇者サークル_全話.pdf
         python3 tools/build_book.py sample   → 全ページ中央に「maspica」の透かしを入れた published/勇者サークル_全話_サンプル版.pdf
  - 1ページ目=表紙(右ページに単独)。2ページ目以降は見開きが(2,3)(4,5)…になる。
- - 第1話の最初の2ページ(キャラ紹介)と、第7話の付録の2ページが、それぞれ見開きになるよう、必要なら白紙を1枚入れる(付録は第7話の本編のあと、付録の直前に入れる)。
+ - 第1話の最初の2ページ(キャラ紹介)と、第7話の付録の2ページが、それぞれ見開きになるよう、必要なら白紙を1枚入れる(付録はD散歩のあと・あとがきの直前に置く)。
 """
 import os, sys
 from PIL import Image
@@ -15,16 +15,17 @@ W, H = 1000, 1414
 cover = Image.open(os.path.join(ROOT, "cover", "cover_v3_title.png")).convert("RGB").resize((W, H), Image.LANCZOS)
 pages = [("表紙", cover)]
 blank = lambda: Image.new("RGB", (W, H), "white")
+appendix = []  # 第7話の付録(最後の2ページ)は、D散歩のあと・あとがきの直前に置く
 for ep in range(1, 9):
     ims, k = load_pages(ep)
     if ep == 8:  # 外伝の表紙(軽い扉)を1ページ挟む
         pages.append(("外伝表紙", Image.open(os.path.join(ROOT, "names", "ep08", "cover.png")).convert("L")))
     for n, im in enumerate(ims, 1):
-        if ep == 7 and n == len(ims) - 1 and len(pages) % 2 == 0:  # 付録の先頭が見開きの右ページ(=偶数ページ)に来るよう、付録の直前に白紙を1枚入れる
-            pages.append(("白紙", blank()))
         if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
-        if not (ep == 7 and n >= len(ims) - 1): im = im.convert("L")  # 白黒ページはグレーで保存(容量を減らす)。付録だけカラー
-        pages.append((f"第{ep}話 p{n}", im))
+        if ep == 7 and n >= len(ims) - 1: appendix.append((f"第{ep}話 p{n}", im)); continue  # 付録だけカラー
+        pages.append((f"第{ep}話 p{n}", im.convert("L")))  # 白黒ページはグレーで保存(容量を減らす)
+if len(pages) % 2 == 0: pages.append(("白紙", blank()))  # 付録の先頭が見開きの右ページ(=偶数ページ)に来るよう白紙を1枚
+pages += appendix
 # 巻末: あとがき → 奥付 → 裏表紙(cover/make_backmatter.py で作る。すべてカラー)
 for nm, fn in (("あとがき", "backmatter_atogaki.png"), ("奥付", "backmatter_okuduke.png"), ("裏表紙", "backmatter_back.png")):
     pages.append((nm, Image.open(os.path.join(ROOT, "cover", fn)).convert("RGB").resize((W, H), Image.LANCZOS)))

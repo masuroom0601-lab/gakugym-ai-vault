@@ -122,10 +122,41 @@ def load_items():
     return json.load(open(ITEMS))
 
 # ---------- 裏表紙: 絵・タイトル・CAPSの文字はなし。やわらかいグラデーションだけ ----------
+L_ = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011']
+G_ = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111']
+R_ = [''.join('1' if c == '0' else '0' for c in p) for p in L_]
+PAR = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL']
+def ean_check(d12): return str((10 - sum(int(c) * (1 if i % 2 == 0 else 3) for i, c in enumerate(d12)) % 10) % 10)
+def ean13(code, w=3, h=150, guard=30, font_px=26):
+    """EAN-13(書籍JAN)のバーコード画像。数字つき(ダミー番号。読み取っても何にもならない)"""
+    pat = '101' + ''.join((L_ if t == 'L' else G_)[int(c)] for c, t in zip(code[1:7], PAR[int(code[0])])) + '01010' + ''.join(R_[int(c)] for c in code[7:]) + '101'
+    pad = 9 * w; im = Image.new('RGB', (len(pat) * w + pad * 2, h + font_px + 8), 'white'); d = ImageDraw.Draw(im)
+    for i, b in enumerate(pat):
+        if b == '1':
+            x = pad + i * w; ext = i < 3 or 45 <= i < 50 or i >= 92
+            d.rectangle((x, 0, x + w - 1, h + (guard // 2 if ext else 0) - (0 if ext else 0)), fill='black')
+    f = ImageFont.truetype(MED, font_px)
+    d.text((pad - 8 * w // 2 - 4, h + 4), code[0], font=f, fill='black', anchor='ma')
+    d.text((pad + 3 * w + 21 * w, h + 4), code[1:7], font=f, fill='black', anchor='ma')
+    d.text((pad + 50 * w + 21 * w, h + 4), code[7:], font=f, fill='black', anchor='ma')
+    return im
+
 def back():
     bg = gradient(); d = ImageDraw.Draw(bg)
     d.rounded_rectangle((60, 60, W - 60, H - 60), 40, outline=(255, 255, 255, 200), width=6)
-    return bg.convert('RGB')
+    # 商業本の裏表紙ふう: 右下に日本図書コード・ISBN・書籍JANの2段バーコード(すべてダミー)
+    isbn12 = '978499999999'; isbn = isbn12 + ean_check(isbn12)
+    c2 = '192' + '0079' + '00000'; c2 = c2 + ean_check(c2)   # 図書分類0079(コミック)・価格欄は0円
+    bx, by = W - 60 - 40 - 440, H - 60 - 40
+    box = Image.new('RGB', (440, 395), 'white'); bd = ImageDraw.Draw(box)
+    t = ImageFont.truetype(MED, 25)
+    bd.text((20, 14), 'ISBN978-4-99999-999-%s' % isbn[-1], font=t, fill='black')
+    bd.text((20, 46), 'C0079  \u00a50E', font=t, fill='black')
+    b1 = ean13(isbn, w=4, h=110, font_px=22)
+    box.paste(b1.resize((400, int(b1.height * 400 / b1.width))), (20, 82))
+    b2 = ean13(c2, w=4, h=110, font_px=22)
+    box.paste(b2.resize((400, int(b2.height * 400 / b2.width))), (20, 82 + int(b1.height * 400 / b1.width) + 14))
+    bg.paste(box, (bx, by - 395)); return bg.convert('RGB')
 
 def editor_data():
     """エディタ用: 背景(文字なし)を1024x1536の中に置いた画像と、文章の位置データ(layout_editor/layout_ep9.json)"""
