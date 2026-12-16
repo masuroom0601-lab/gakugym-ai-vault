@@ -144,6 +144,13 @@ if kind=='p09':  # 第1話9ページ 4コマ目: 退出の通知(縦長の画面
     d.rounded_rectangle([12,top-12,W-12,top+int(fs*4.6)],radius=14,outline=0,width=3)
     for k,t in enumerate(['勇者サークル','(グループ)から','退出させられ','ました']): d.text((26,top+k*int(fs*1.1)),t,font=B(fs),fill=0)
 
+if kind=='leave':  # 2巻 第8話ダイジェスト: グループLINEの退会通知(縦長の画面)
+    s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
+    d.rectangle([0,0,W,int(H*0.09)],fill=40); d.text((16,int(H*0.012)),'トーク',font=B(max(14,int(H*0.05))),fill=255)
+    fs=max(13,int(H*0.052)); top=int(H*0.24)
+    d.rounded_rectangle([10,top-12,W-10,top+int(fs*5.7)],radius=int(fs*0.9),outline=0,width=3)
+    for k,t in enumerate(['「勇者サークル」','のグループLINE','を退会しました']): d.text((20,top+k*int(fs*1.15)),t,font=B(fs),fill=0)
+
 if kind=='rec':  # スマホの録画画面(白紙の画面に、左上の「●REC」だけ)
     s=Image.new('L',(W,H),255); d=ImageDraw.Draw(s)
     f=B(max(16,int(H*0.16))); d.ellipse([int(W*0.05),int(H*0.10),int(W*0.05)+int(H*0.14),int(H*0.10)+int(H*0.14)],fill=0); d.text((int(W*0.05)+int(H*0.2),int(H*0.07)),'REC',font=f,fill=0)
