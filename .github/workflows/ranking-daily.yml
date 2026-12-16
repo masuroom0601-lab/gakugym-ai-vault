@@ -61,6 +61,7 @@ jobs:
         if: steps.next.outputs.skip != 'true' && steps.next.outputs.state != 'ok'
         uses: anthropics/claude-code-action@v1
         with:
+          allowed_bots: "github-actions"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
           claude_args: |
