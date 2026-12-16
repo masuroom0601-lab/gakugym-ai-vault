@@ -1,0 +1,51 @@
+"""vol2/ep08_name.py から、ChatGPTに貼る指示文を作る: python3 vol2/make_prompts.py  → vol2/ep08/指示文/pNN.md"""
+import importlib.util, os, re
+here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, 'ep08', '指示文')
+spec = importlib.util.spec_from_file_location('n', os.path.join(here, 'ep08_name.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+REFS = [('イヅル', 'ref_izuru.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)'),
+        ('椎菜', 'ref_shiina.jpg', '椎菜(白に近い髪の女の子)'),
+        ('美央', 'ref_caps.jpg', 'CAPSの部室とメンバー(美央・ヒサ・D助)'), ('ヒサ', 'ref_caps.jpg', None), ('D助', 'ref_caps.jpg', None),
+        ('セーター', 'ref_sweater_gpt.jpg', 'セーターさん(椅子の背にかかった服だけの姿。目が2つ。1着だけ)'),
+        ('鍋さん', 'ref_nabe_haniwa_gpt.jpg', '鍋さんとハニワ君'), ('ハニワ', 'ref_nabe_haniwa_gpt.jpg', None),
+        ('UT', 'vol2_ut_ref.png', 'UT(猪川裕翔。キャラデザ指示文で先に描いたもの)')]
+SHOT = {'扉': '扉絵', '大ゴマ': '大きなコマ', 'L': '引きの絵(全身・背景まで)', 'M': '腰から上', 'B': '胸から上', 'UP': '顔や物のアップ', '想像': '想像の絵(淡い囲み)', '回想': '回想の絵(細い枠)', '黒ベタ': '真っ黒なコマ'}
+HEAD = """添付した絵を参考に、日本の漫画の1ページを描いてください。縦長(2:3)の画像にしてください。
+{att}
+1枚目は私が描いている漫画のコマを集めたもので、これと【まったく同じ画風】(細めの線、アニメ調の顔、白っぽい肌、灰色の平坦なトーン)で描いてください。キャラクターの顔・髪型・服は、それぞれの見本のとおりにそろえてください。{extra}
+"""
+TAIL = """
+【守ってほしいこと】
+- 顔と髪は1枚目の見本と同じく線画中心で描く。目の中の細かいハイライト、頬や髪のなめらかなグラデーション、つやのある塗りは使わない(いわゆるAIイラストの「マスターピース顔」にしない)。影は灰色の平坦なトーンだけにする
+- 文字・セリフ・フキダシ・効果音は一切描かない。あとで文字を入れるので、各コマに少し空いたところを残す
+- 墨の飛び散り、しみ、黒い筆の跡を描かない
+- コマの枠線は黒くはっきり、コマの間は白い余白。「裁ち切り」と書いたコマは、ページの端まで絵を広げる
+- 1つのコマに描く人物は、書いてある人数だけ。ほかの人物を足さない
+- 日本の漫画なので、右から左、上から下に読む
+"""
+os.makedirs(out, exist_ok=True)
+for pno in sorted(m.PAGES):
+    if pno in (2, 3, 4): continue
+    rows = m.PAGES[pno]; text = ' '.join(p[2] for r in rows for p in r[1]); atts = []; notes = []
+    for key, f, desc in REFS:
+        if key in text and f not in [a[0] for a in atts]: atts.append((f, desc))
+        elif key in text and desc: atts = [(a, d or desc) if a == f else (a, d) for a, d in atts]
+    if any(w in text for w in ('部室', 'ソファ', 'ドア')): atts.append(('ref_部室.jpg', 'CAPSの部室の背景(窓・ソファ・テーブルの配置はこのとおり)'))
+    atts = [(f, d) for f, d in atts if d]
+    att = '\n'.join('%d枚目(添付%d): %s' % (i + 2, i + 2, d) for i, (f, d) in enumerate(atts))
+    files = ', '.join(['style_ref_ep01.jpg'] + [f for f, _ in atts])
+    lay = []
+    tot = sum(r[0] for r in rows)
+    for ri, r in enumerate(rows, 1):
+        hh = round(r[0] / tot * 10, 1); ps = r[1]; tw = sum(p[0] for p in ps)
+        head = '%d段目(高さ約%s割)' % (ri, hh)
+        if len(ps) > 1: head += ': %d等分ではなく幅の比 ' % len(ps) + ':'.join(str(round(p[0] / tw * 10, 1)) for p in ps) + '(右のコマから)'
+        if r[2:] and r[2].get('tilt'): head += '。この段の下の境目は少し斜め'
+        lay.append(head)
+        for n, p in enumerate(ps, 1):
+            o = p[4] if len(p) > 4 else {}; tag = ''.join(t for t, k in (('・ページの端まで絵を広げる(裁ち切り)', 'bleed'), ('・枠なしで背景にとけこむ', 'noframe'), ('・キャラクターが枠から少しはみ出す', 'breakout')) if o.get(k))
+            sl = '・左の境目を斜めにする' if o.get('slant') else ''
+            lay.append('  - %s[%s]%s%s: %s' % ('右のコマ' if len(ps) > 1 and n == 1 else ('左のコマ' if len(ps) > 1 and n == len(ps) else ('まん中のコマ' if len(ps) > 1 else 'コマ')), SHOT.get(p[1], p[1]), tag, sl, p[2]))
+    extra = ''
+    if pno == 1: extra = '\nこれは第8話の扉絵です。2巻の表紙と同じ構図(将棋盤をはさんで向かい合うイヅルと椎菜)で、夕日の差す部室です。'
+    open(os.path.join(out, 'p%02d.md' % pno), 'w').write('# 第8話 %dページ\n添付する絵(この順): %s\n\n## ChatGPTに貼る文\n' % (pno, files) + HEAD.format(att=att, extra=extra) + '\n【コマ割り】\n' + '\n'.join(lay) + '\n' + TAIL)
+print(len(os.listdir(out)), '個')
