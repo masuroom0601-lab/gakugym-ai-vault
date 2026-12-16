@@ -32,6 +32,7 @@ for pno in sorted(m.PAGES):
         elif key in text and desc: atts = [(a, d or desc) if a == f else (a, d) for a, d in atts]
     if any(w in text for w in ('部室', 'ソファ', 'ドア')): atts.append(('ref_部室.jpg', 'CAPSの部室の背景(窓・ソファ・テーブルの配置はこのとおり)'))
     atts = [(f, d) for f, d in atts if d]
+    if pno == 1: atts.insert(0, ('vol2_cover.png', '2巻の表紙(カラー)。構図・人物の位置・夕方の光はこのとおりに、白黒の漫画の絵にする'))
     att = '\n'.join('%d枚目(添付%d): %s' % (i + 2, i + 2, d) for i, (f, d) in enumerate(atts))
     files = ', '.join(['style_ref_ep01.jpg'] + [f for f, _ in atts])
     lay = []
@@ -47,6 +48,6 @@ for pno in sorted(m.PAGES):
             sl = '・左の境目を斜めにする' if o.get('slant') else ''
             lay.append('  - %s[%s]%s%s: %s' % ('右のコマ' if len(ps) > 1 and n == 1 else ('左のコマ' if len(ps) > 1 and n == len(ps) else ('まん中のコマ' if len(ps) > 1 else 'コマ')), SHOT.get(p[1], p[1]), tag, sl, p[2]))
     extra = ''
-    if pno == 1: extra = '\nこれは第8話の扉絵です。2巻の表紙と同じ構図(将棋盤をはさんで向かい合うイヅルと椎菜)で、夕日の差す部室です。'
+    if pno == 1: extra = '\nこれは第8話の扉絵(白黒)です。2巻の表紙(別に描いたカラーの絵。01_表紙.md)と同じ構図で、白黒の漫画の絵にしてください。表紙ができてから、その絵を2枚目に添付して描く。'
     open(os.path.join(out, 'p%02d.md' % pno), 'w').write('# 第8話 %dページ\n添付する絵(この順): %s\n\n## ChatGPTに貼る文\n' % (pno, files) + HEAD.format(att=att, extra=extra) + '\n【コマ割り】\n' + '\n'.join(lay) + '\n' + TAIL)
 print(len(os.listdir(out)), '個')
