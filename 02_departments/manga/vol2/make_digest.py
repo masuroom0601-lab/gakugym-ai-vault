@@ -54,7 +54,10 @@ if __name__ == '__main__':
     env = dict(os.environ, GAMMA='0.6', BLACK='60')
     for n, rows in PAGES.items():
         tf = {}; pg = page(rows, tf); raw = os.path.join(HERE, 'ep08', f'_digest_p{n}_raw.png'); out = os.path.join(HERE, 'ep08', f'digest_p{n}.png'); pg.save(raw)
-        subprocess.run(['python3', 'finish_page.py', raw, out], cwd=GR, env=env, check=True, stdout=subprocess.DEVNULL)
+        import json; sf = os.path.join(HERE, 'ep08_items.json'); items = (json.load(open(sf)) if os.path.exists(sf) else {}).get(str(n + 1), [])   # エディタで入れた文字(ページ番号=n+1)
+        if os.environ.get('EP08_LAYOUT_DIR'): env = dict(env, LAYOUT_OUT=os.environ['EP08_LAYOUT_DIR'])
+        import shutil; shutil.copy(raw, os.path.join(HERE, 'ep08', 'raw', f'd{n + 1:02d}_raw.png'))
+        subprocess.run(['python3', 'finish_page.py', raw, out] + items, cwd=GR, env=env, check=True, stdout=subprocess.DEVNULL)
         if 'leave' in tf:  # スマホの画面をはめこむ(元の絵の四隅 370,1210 / 572,1176 / 652,1534 / 434,1534 を、組んだページの座標へ)
             s, ox, oy, box = tf['leave']
             q = [(370, 1210), (572, 1176), (652, 1534), (434, 1534)]; q = [(s * (a - box[0]) + ox, s * (b - box[1]) + oy) for a, b in q]

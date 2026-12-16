@@ -82,6 +82,7 @@ def build(pg):
             if who == '囲み': tx = '第8話¶気づいてしまった' if '第8話' in text else text
             items.append(f'{kind}|{x:.0f}|{y:.0f}|{tx}|{fs}|{per}'); GRP.append(pidx); PRS.append((x0, y0, x1, y1)); n += 1
     return items
+STORED_F = HERE + '/ep08_items.json'   # エディタで直した最終の配置(ページ番号→項目の行のリスト)。あればそれを使い、自動配置はしない
 if __name__ == '__main__':
     pages = [int(a) for a in sys.argv[1:]] or [1] + list(range(5, 23))
     for pg in pages:
@@ -113,5 +114,8 @@ if __name__ == '__main__':
             ov = POS.get(pg, {}).get(i); fs_, per_ = l['fs'], l['per']; x_, y_ = pos[i]
             if ov: x_, y_ = ov[0], ov[1]; fs_, per_ = (ov[2], ov[3]) if len(ov) > 2 else (fs_, per_)
             fin.append(f"{l['kind']}|{x_:.0f}|{y_:.0f}|{l['text']}|{fs_}|{per_}|xx")
+        STORED = json.load(open(STORED_F)) if os.path.exists(STORED_F) else {}
+        if str(pg) in STORED: fin = STORED[str(pg)]
+        if os.environ.get('EP08_LAYOUT_DIR'): env = dict(env, LAYOUT_OUT=os.environ['EP08_LAYOUT_DIR'])
         r = subprocess.run(['python3', FP, raw, out] + fin, env=env, capture_output=True, text=True, cwd=ROOT + '/gpt_redraw')
         print(pg, 'OK' if r.returncode == 0 else r.stderr[-300:])

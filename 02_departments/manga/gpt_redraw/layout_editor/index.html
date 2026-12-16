@@ -270,7 +270,7 @@ function updatePanel(){
   if(isT){ $('del').disabled=true; $('del').textContent='(題名の箱は削除できません)'; }
   if(!isT) $('del').textContent = it && it.isNew ? 'この追加を取り消す' : (c&&c.del ? '削除を取り消す' : 'この吹き出しを削除');
   document.querySelectorAll('.pad button[data-n]').forEach(b => b.disabled = !it);
-  $('pcopy').disabled=!(S.rect&&S.rect.k===S.key&&S.rect.w>20&&S.rect.h>20); $('ppaste').disabled=!S.clip||S.ep===9; $('pnlrow').style.display=S.ep===9?'none':'';
+  $('pcopy').disabled=!(S.rect&&S.rect.k===S.key&&S.rect.w>20&&S.rect.h>20); $('ppaste').disabled=!S.clip||S.ep===9||S.ep===28; $('pnlrow').style.display=(S.ep===9||S.ep===28)?'none':'';
   $('pinfo').textContent=S.clip?('コピー中: 第'+S.clip.ep+'話 '+(+S.clip.key)+'ページの一部'):'';
   $('resetall').disabled = !(Object.keys(S.edits).length || S.adds.length || Object.keys(S.tedits).length||Object.keys(S.scr).length);
 }
@@ -400,14 +400,14 @@ async function load(k){
   $('pick').value=k; render();
   stat(S.db?'準備できました':'共有保存は使えません','ok');
 }
-const EPS=[1,2,3,4,5,6,7,8,9];
+const EPS=[1,2,3,4,5,6,7,8,9,28];
 async function loadEp(ep){ const r=await fetch('layout_ep'+ep+'.json'); const j=await r.json(); S.data=j; S.ep=ep; fillAdd(ep);
   const ks=Object.keys(j).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})); S.ks=ks;
   $('pick').innerHTML=ks.map(k=>`<option value="${k}">${+k}ページ</option>`).join(''); }
 function hashOf(){ const m=location.hash.match(/^#e(\d+)p(\d+)$/); return m?{ep:+m[1],pg:m[2]}:null; }
 function go(d){ const ks=S.ks, i=ks.indexOf(S.key)+d;
   if(i>=0&&i<ks.length){ location.hash='e'+S.ep+'p'+ks[i]; }
-  else if(i<0&&S.ep>1){ location.hash='e'+(S.ep-1)+'p'+'last'; }
+  else if(i<0&&S.ep>1&&S.ep<28){ location.hash='e'+(S.ep-1)+'p'+'last'; }
   else if(i>=ks.length&&S.ep<7){ location.hash='e'+(S.ep+1)+'p'+'first'; } }
 $('prev').onclick=()=>go(-1); $('next').onclick=()=>go(1);
 $('pick').onchange=()=>{location.hash='e'+S.ep+'p'+$('pick').value;};
@@ -420,7 +420,7 @@ async function route(){
 }
 window.addEventListener('hashchange',route);
 (async function(){
-  $('epk').innerHTML=EPS.map(e=>`<option value="${e}">${e===9?'巻末(あとがき・奥付)':e===8?'D散歩':'第'+e+'話'}</option>`).join('');
+  $('epk').innerHTML=EPS.map(e=>`<option value="${e}">${e===28?'2巻 第8話(p2〜4は文字なしダイジェスト)':e===9?'巻末(あとがき・奥付)':e===8?'D散歩':'第'+e+'話'}</option>`).join('');
   try{ if(window.claude?.use) S.db=await window.claude.use('db'); }catch(e){ S.db=null; }
   route();
 })();

@@ -10,6 +10,21 @@ rb = open('rebuild_gpt.sh').read().split('\n')
 K = 889 / 1024
 for doc, v in edits.items():
     ep, pg = re.match(r'e(\d+)_p(\d+)', doc).groups()
+    if ep == '28':   # 2巻 第8話: 直したあとの最終の項目を vol2/ep08_items.json に丸ごと保存(あれば自動配置の代わりに使う)。反映後は vol2/build_ep08.py(または make_digest.py)と vol2/prep_editor.py を実行
+        sf = '../vol2/ep08_items.json'; sj = json.load(open(sf)) if os.path.exists(sf) else {}
+        base = json.load(open('layout_editor/layout_ep28.json'))[pg]['items']
+        san2 = lambda s: s.replace("'", '’').replace('|', '｜').replace('\n', '¶')
+        rows = []
+        for idx, it in enumerate(base):
+            e = (v.get('edits') or {}).get(str(idx), {})
+            if e.get('del'): continue
+            txt = san2(e['text']) if e.get('text') is not None else it['text']
+            rows.append('|'.join([it['kind'], str(round(e.get('x', it['x']))), str(round(e.get('y', it['y']))), txt, str(e.get('fs', it['fs'])), str(e['per'] if e.get('per') is not None else it['per']), 'xx']))
+        for a in (v.get('adds') or []):
+            if a.get('kind') == 'pnl': print('2巻ではコマの貼り付けは未対応', doc); continue
+            rows.append('|'.join([a['kind'], str(round(a['x'])), str(round(a['y'])), san2(a['text']), str(a['fs']), str(a['per']), 'xx']))
+        sj[str(int(pg))] = rows; n += 1
+        json.dump(sj, open(sf, 'w'), ensure_ascii=False, indent=1); continue
     if ep == '9':   # 巻末(あとがき・奥付): 文章は cover/backmatter_items.json。反映後は cover/make_backmatter.py を実行してページと配置データを作り直す
         bf = '../cover/backmatter_items.json'; bj = json.load(open(bf)); its = bj[pg]
         for idx, e in sorted((v.get('edits') or {}).items(), key=lambda kv: -int(kv[0])):
