@@ -2,10 +2,10 @@
 import importlib.util, os, re
 here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, 'ep08', '指示文')
 spec = importlib.util.spec_from_file_location('n', os.path.join(here, 'ep08_name.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-REFS = [('イヅル', 'ref_izuru.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)'),
-        ('椎菜', 'ref_shiina.jpg', '椎菜(白に近い髪の女の子)'),
+REFS = [('イヅル', 'ref_izuru_gpt.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)'),
+        ('椎菜', 'ref_shiina_gpt.jpg', '椎菜(白に近い髪の女の子)'),
         ('美央', 'vol2_mio_casual_ref.png', '美央(私服。ゆるく波打つ長い髪とアホ毛、花の髪かざり、ピンクではなく白黒のトーンで、ケーブル編みのニットとフレアスカート)'),
-        ('ヒサ', 'ref_caps.jpg', 'CAPSのメンバーの設定画(左から美央、ヒサ=ツンツン頭にヘッドホン、D助=サングラスの男の子)。このページに出るキャラだけ描く'), ('D助', 'ref_caps.jpg', None),
+        ('ヒサ', 'ref_caps_gpt.jpg', 'CAPSのメンバーの集合絵(ヒサ=ツンツン頭にヘッドホン、D助=サングラスの男の子。右端の花の髪かざりの子は美央、中央の黒髪ボブは別の部員で描かない)。このページに出るキャラだけ描く'), ('D助', 'ref_caps_gpt.jpg', None),
         ('セーター', 'ref_sweater_gpt.jpg', 'セーターさん(椅子の背にかかった服だけの姿。目が2つ。1着だけ)'),
         ('鍋さん', 'ref_nabe_haniwa_gpt.jpg', '鍋さんとハニワ君'), ('ハニワ', 'ref_nabe_haniwa_gpt.jpg', None),
         ('UT', 'vol2_ut_ref.png', 'UT(猪川裕翔。キャラデザ指示文で先に描いたもの)')]
@@ -34,7 +34,7 @@ for pno in sorted(m.PAGES):
     atts = [(f, d) for f, d in atts if d]
     if pno == 1: atts.insert(0, ('vol2_cover.png', '2巻の表紙(カラー)。構図・人物の位置・夕方の光はこのとおりに、白黒の漫画の絵にする'))
     att = '\n'.join('%d枚目(添付%d): %s' % (i + 2, i + 2, d) for i, (f, d) in enumerate(atts))
-    files = ', '.join(['style_ref_ep01.jpg'] + [f for f, _ in atts])
+    files = ', '.join(['style_ref_gpt.jpg'] + [f for f, _ in atts])
     lay = []
     tot = sum(r[0] for r in rows)
     for ri, r in enumerate(rows, 1):
