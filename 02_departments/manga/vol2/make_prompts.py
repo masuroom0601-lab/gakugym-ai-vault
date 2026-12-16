@@ -1,7 +1,7 @@
 """vol2/ep08_name.py から、ChatGPTに貼る指示文を作る: python3 vol2/make_prompts.py  → vol2/ep08/指示文/pNN.md"""
 import importlib.util, os, re
-here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, 'ep08', '指示文')
-spec = importlib.util.spec_from_file_location('n', os.path.join(here, 'ep08_name.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+here = os.path.dirname(os.path.abspath(__file__)); EP = os.environ.get('EP', '08'); out = os.path.join(here, 'ep' + EP, '指示文')
+spec = importlib.util.spec_from_file_location('n', os.path.join(here, 'ep%s_name.py' % EP)); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 R5 = 'refs_ep05/'
 REFS = [('イヅル', [(R5 + 'ref_イヅル.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)')]),
         ('椎菜', [(R5 + 'ref_椎菜_全身.jpg', '椎菜の全身(白に近い髪、前髪ぱっつん、後ろの黒いリボン、黒いチョーカー。白いブラウスに首元の細い黒いリボン、黒いベルト、グレーのワイドパンツ、ローファー。ネクタイとスカートはなし)'), (R5 + 'ref_椎菜_首上.jpg', '椎菜の顔(首から上だけ)')]),
@@ -27,7 +27,7 @@ TAIL = """
 """
 os.makedirs(out, exist_ok=True)
 for pno in sorted(m.PAGES):
-    if pno in (2, 3, 4): continue
+    if EP == '08' and pno in (2, 3, 4): continue
     rows = m.PAGES[pno]; text = ' '.join(p[2] for r in rows for p in r[1]); atts = []
     for key, fl in REFS:
         if key == '美央' and False: pass
@@ -35,7 +35,7 @@ for pno in sorted(m.PAGES):
             for f, d in fl:
                 if f not in [x[0] for x in atts]: atts.append((f, d))
     if any(w in text for w in ('部室', 'ソファ', 'ドア')): atts.append(('ref_部室.jpg', 'CAPSの部室の背景(窓・ソファ・テーブルの配置はこのとおり)'))
-    if pno == 1: atts.insert(0, ('vol2_cover.png', '2巻の表紙(カラー)。構図・人物の位置・夕方の光はこのとおりに、白黒の漫画の絵にする'))
+    if EP == '08' and pno == 1: atts.insert(0, ('vol2_cover.png', '2巻の表紙(カラー)。構図・人物の位置・夕方の光はこのとおりに、白黒の漫画の絵にする'))
     att = '\n'.join('%d枚目(添付%d): %s' % (i + 2, i + 2, d) for i, (f, d) in enumerate(atts))
     files = ', '.join(['style_ref_gpt.jpg'] + [f for f, _ in atts])
     lay = []
@@ -51,6 +51,6 @@ for pno in sorted(m.PAGES):
             sl = '・左の境目を斜めにする' if o.get('slant') else ''
             lay.append('  - %s[%s]%s%s: %s' % ('右のコマ' if len(ps) > 1 and n == 1 else ('左のコマ' if len(ps) > 1 and n == len(ps) else ('まん中のコマ' if len(ps) > 1 else 'コマ')), SHOT.get(p[1], p[1]), tag, sl, p[2]))
     extra = ''
-    if pno == 1: extra = '\nこれは第8話の扉絵(白黒)です。2巻の表紙(別に描いたカラーの絵。01_表紙.md)と同じ構図で、白黒の漫画の絵にしてください。表紙ができてから、その絵を2枚目に添付して描く。'
-    open(os.path.join(out, 'p%02d.md' % pno), 'w').write('# 第8話 %s\n添付する絵(この順): %s\n\n## ChatGPTに貼る文\n' % ('8ページと9ページの間の追加ページ(保存名 p23_raw.png)' if pno == 23 else '%dページ' % pno, files) + HEAD.format(att=att, extra=extra) + '\n【コマ割り】\n' + '\n'.join(lay) + '\n' + TAIL)
+    if EP == '08' and pno == 1: extra = '\nこれは第8話の扉絵(白黒)です。2巻の表紙(別に描いたカラーの絵。01_表紙.md)と同じ構図で、白黒の漫画の絵にしてください。表紙ができてから、その絵を2枚目に添付して描く。'
+    open(os.path.join(out, 'p%02d.md' % pno), 'w').write('# 第%d話 %s\n添付する絵(この順): %s\n\n## ChatGPTに貼る文\n' % (int(EP), '8ページと9ページの間の追加ページ(保存名 p23_raw.png)' if EP == '08' and pno == 23 else '%dページ' % pno, files) + HEAD.format(att=att, extra=extra) + '\n【コマ割り】\n' + '\n'.join(lay) + '\n' + TAIL)
 print(len(os.listdir(out)), '個')
