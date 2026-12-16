@@ -5,7 +5,7 @@ import sys, os, re, math, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import ep08_name as N
-RAW = HERE + '/ep08/raw'; OUT = HERE + '/ep08/final'; os.makedirs(OUT, exist_ok=True)
+RAW = HERE + '/ep08/raw'; OUT = os.environ.get('EP08_OUT', HERE + '/ep08/final'); os.makedirs(OUT, exist_ok=True)
 FP = ROOT + '/gpt_redraw/finish_page.py'
 # ネームに書かれていない囲み(場所・時間)。ページ: [(囲みの文字, x, y)]  座標は 1024x1536 の絵の上
 EXTRA = {7: [('別の日', 880, 40)], 11: [('翌日・昼', 70, 50)]}
