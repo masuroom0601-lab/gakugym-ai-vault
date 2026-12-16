@@ -151,7 +151,7 @@ for it in items:
         best = None
         for relax in (0, 1):   # 1回目: 同じコマの中だけ / 2回目(収まらないとき): コマをまたいでもよい(ページの中なら)
             for fsx in ([_fsT, _fsT - 2, _fsT - 4, _fsT - 6] if not _fit else sorted({max(10, v) for v in range(_fsT, max(14, int(_fsT * 0.72)) - 1, -2)}, reverse=True)):
-                for perx in sorted({max(4, per + k) for k in (-6, -4, -2, 0, 2, 4, 6)}):
+                for perx in (sorted({max(4, per + k) for k in (-6, -4, -2, 0, 2, 4, 6)}) if not (os.environ.get('KEEPCOLS') == '1' and '¶' in text) else [max(len(_s) for _s in text.split('¶'))]):
                     fx = ImageFont.truetype(pc.FONT_B if kind in ('balloon', 'oval', 'dark', 'spike') else pc.FONT, fsx)
                     cx_, wx, hx = pc.text_box_size(text, fx, perx)
                     rw_, rh_ = _extent(kind, wx, hx, fsx)
