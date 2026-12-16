@@ -156,7 +156,7 @@ def back():
     box.paste(b1.resize((400, int(b1.height * 400 / b1.width))), (20, 82))
     b2 = ean13(c2, w=4, h=110, font_px=22)
     box.paste(b2.resize((400, int(b2.height * 400 / b2.width))), (20, 82 + int(b1.height * 400 / b1.width) + 14))
-    bg.paste(box, (bx, by - 395)); return bg.convert('RGB')
+    bg.paste(box, (bx, 60 + 40)); return bg.convert('RGB')
 
 def editor_data():
     """エディタ用: 背景(文字なし)を1024x1536の中に置いた画像と、文章の位置データ(layout_editor/layout_ep9.json)"""
