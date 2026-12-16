@@ -34,6 +34,19 @@ for doc, v in edits.items():
                 b['lines'] = [[t, round(((old[i] if i < len(old) else old[-1]) * sc), 1)] for i, t in enumerate(tx) if t != '']
             n += 1
         json.dump(tj, open(tf, 'w'), ensure_ascii=False, indent=1)
+    # コマの絵の貼り付け(kind=pnl): paste_ops.json に「完成画像名 → 貼る操作」で記録。finish_page.py が元絵に貼ってから網点仕上げをする
+    pn = [a for a in (v.get('adds') or []) if a.get('kind') == 'pnl']
+    if pn:
+        pf = 'paste_ops.json'; pj = json.load(open(pf)) if os.path.exists(pf) else {}
+        fin = next(re.search(r'put %s %s (\S+)' % (ep, pg), l).group(1) for l in rb if re.search(r'put %s %s ' % (ep, pg), l) and not l.lstrip().startswith('#'))
+        for a in pn:
+            se, sp = re.match(r'e(\d+)_p(\d+)', a['src']).groups()
+            sfin = next(re.search(r'put %s %s (\S+)' % (se, sp), l).group(1) for l in rb if re.search(r'put %s %s ' % (se, sp), l) and not l.lstrip().startswith('#'))
+            sraw = next(re.search(r'(?:\$F|finish_page\.py)\s+(\S+)\s+' + re.escape(sfin) + r'\s', l).group(1) for l in rb if re.search(r'(?:\$F|finish_page\.py)\s+\S+\s+' + re.escape(sfin) + r'\s', l) and not l.lstrip().startswith('#'))
+            op = dict(src=sraw, sx=round(a['sx']), sy=round(a['sy']), sw=round(a['sw']), sh=round(a['sh']), x=round(a['x']), y=round(a['y']), w=round(a['w']), h=round(a['h']))
+            if op not in pj.setdefault(fin, []): pj[fin].append(op); n += 1
+        json.dump(pj, open(pf, 'w'), ensure_ascii=False, indent=1)
+        v = dict(v, adds=[a for a in v['adds'] if a.get('kind') != 'pnl'])
     if not (v.get('edits') or v.get('adds') or v.get('screens')): continue
     lay = json.load(open('layout_editor/layout_ep%s.json' % ep))[pg]['items']
     final = next(re.search(r'put %s %s (\S+)' % (ep, pg), l).group(1) for l in rb if re.search(r'put %s %s ' % (ep, pg), l) and not l.lstrip().startswith('#'))

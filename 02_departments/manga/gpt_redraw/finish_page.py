@@ -10,6 +10,13 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 src, out, items = sys.argv[1], sys.argv[2], sys.argv[3:]
 im = Image.open(src).convert('RGB').resize((1024, 1536), Image.LANCZOS)
+# エディタの「コマの絵を貼り付け」: paste_ops.json の操作を、網点仕上げの前に元絵へ反映する
+_pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'paste_ops.json')
+if os.path.exists(_pf):
+    import json as _json
+    for _o in _json.load(open(_pf)).get(os.path.basename(out), []):
+        _s = Image.open(os.path.join(os.path.dirname(_pf), _o['src'])).convert('RGB').resize((1024, 1536), Image.LANCZOS)
+        im.paste(_s.crop((_o['sx'], _o['sy'], _o['sx'] + _o['sw'], _o['sy'] + _o['sh'])).resize((_o['w'], _o['h']), Image.LANCZOS), (_o['x'], _o['y']))
 def finish_gpt(gray, cell=4, black=40, white=int(os.environ.get('WHITE', 215))):
     """今の原稿と同じ網点の仕上げ。GPTの絵は灰色が細かく揺れるので、濃さを段に分けると境目がまだらになる。
     そこで段に分けず、灰色の濃さに比例した大きさの網点にする(白っぽい所は白、真っ黒な所はベタ)"""
