@@ -86,7 +86,7 @@ if __name__ == '__main__':
     pages = [int(a) for a in sys.argv[1:]] or [1] + list(range(5, 23))
     for pg in pages:
         raw = f'{RAW}/p{pg:02d}_raw.png'; out = f'{OUT}/p{pg:02d}.png'
-        env = dict(dict(WHITE='200', TARGET='225', SOFT='0.8', BLACK='75', MASK=f'{MASKS}/mask{pg:02d}.png'), **os.environ, KEEPCOLS='1', **ENV.get(pg, {}))  # 人物は影をモノクロの網点で、背景はペンの線中心(2026-12-16 益田さん指定)。環境変数で上書き可
+        env = dict(os.environ, KEEPCOLS='1', **ENV.get(pg, {}))  # 網点仕上げは finish_page.py の標準設定(2026-12-16 益田さん『この状態が一番いい』)。MASK=... で人物だけ網点にする試験機能もある
         items = build(pg); grp = list(GRP); prs = list(PRS); import json, tempfile
         lo = tempfile.mkdtemp(); env1 = dict(env, LAYOUT_OUT=lo)
         r = subprocess.run(['python3', FP, raw, out] + items, env=env1, capture_output=True, text=True, cwd=ROOT + '/gpt_redraw')
