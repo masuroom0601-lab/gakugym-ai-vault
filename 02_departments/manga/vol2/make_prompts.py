@@ -2,13 +2,15 @@
 import importlib.util, os, re
 here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, 'ep08', '指示文')
 spec = importlib.util.spec_from_file_location('n', os.path.join(here, 'ep08_name.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-REFS = [('イヅル', 'ref_izuru_gpt.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)'),
-        ('椎菜', 'ref_shiina_gpt.jpg', '椎菜(白に近い髪の女の子)'),
-        ('美央', 'vol2_mio_casual_ref.png', '美央(私服。ゆるく波打つ長い髪とアホ毛、花の髪かざり、ピンクではなく白黒のトーンで、ケーブル編みのニットとフレアスカート)'),
-        ('ヒサ', 'ref_caps_gpt.jpg', 'CAPSのメンバーの集合絵(ヒサ=ツンツン頭にヘッドホン、D助=サングラスの男の子。右端の花の髪かざりの子は美央、中央の黒髪ボブは別の部員で描かない)。このページに出るキャラだけ描く'), ('D助', 'ref_caps_gpt.jpg', None),
-        ('セーター', 'ref_sweater_gpt.jpg', 'セーターさん(椅子の背にかかった服だけの姿。目が2つ。1着だけ)'),
-        ('鍋さん', 'ref_nabe_haniwa_gpt.jpg', '鍋さんとハニワ君'), ('ハニワ', 'ref_nabe_haniwa_gpt.jpg', None),
-        ('UT', 'vol2_ut_ref.png', 'UT(猪川裕翔。キャラデザ指示文で先に描いたもの)')]
+R5 = 'refs_ep05/'
+REFS = [('イヅル', [(R5 + 'ref_イヅル.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)')]),
+        ('椎菜', [(R5 + 'ref_椎菜_全身.jpg', '椎菜の全身(白に近い髪、前髪ぱっつん、後ろの黒いリボン、黒いチョーカー。白いブラウスに首元の細い黒いリボン、黒いベルト、グレーのワイドパンツ、ローファー。ネクタイとスカートはなし)'), (R5 + 'ref_椎菜_首上.jpg', '椎菜の顔(首から上だけ)')]),
+        ('美央', [(R5 + 'ref_美央.jpg', '美央の顔(ゆるく波打つ長い髪、アホ毛、花の髪かざり)'), ('vol2_mio_casual_ref.png', '美央の私服(第8話はこの服。白黒のトーンで、ケーブル編みのニットとフレアスカート)')]),
+        ('ヒサ', [(R5 + 'ref_ヒサ_新しい服.jpg', 'ヒサ(ライトグレーのMA-1型ブルゾン+黒いTシャツ、首にヘッドホン)。フード付きの服・パーカー・チェック柄は着ない。ヘッドホンは画面にただ1つ(ヒサだけ)')]),
+        ('D助', [(R5 + 'ref_D助.jpg', 'D助(金髪のツンツン髪、丸いサングラス、明るい上着、白Tシャツ。ヘッドホンはしない)')]),
+        ('セーター', [(R5 + 'ref_セーター笑顔_ep01p26.jpg', 'セーターさん(椅子の背にかかった服だけの姿。笑顔。目が2つ、1着だけ)')]),
+        ('鍋さん', [(R5 + 'ref_鍋さん・ハニワ君.jpg', '鍋さんとハニワ君')]), ('ハニワ', [(R5 + 'ref_鍋さん・ハニワ君.jpg', '鍋さんとハニワ君')]),
+        ('UT', [('vol2_ut_ref.png', 'UT(猪川裕翔。明るい色の外ハネ髪、ピアス、ネックレス、扇子)')])]
 SHOT = {'扉': '扉絵', '大ゴマ': '大きなコマ', 'L': '引きの絵(全身・背景まで)', 'M': '腰から上', 'B': '胸から上', 'UP': '顔や物のアップ', '想像': '想像の絵(淡い囲み)', '回想': '回想の絵(細い枠)', '黒ベタ': '真っ黒なコマ'}
 HEAD = """添付した絵を参考に、日本の漫画の1ページを描いてください。縦長(2:3)の画像にしてください。
 {att}
@@ -26,12 +28,13 @@ TAIL = """
 os.makedirs(out, exist_ok=True)
 for pno in sorted(m.PAGES):
     if pno in (2, 3, 4): continue
-    rows = m.PAGES[pno]; text = ' '.join(p[2] for r in rows for p in r[1]); atts = []; notes = []
-    for key, f, desc in REFS:
-        if key in text and f not in [a[0] for a in atts]: atts.append((f, desc))
-        elif key in text and desc: atts = [(a, d or desc) if a == f else (a, d) for a, d in atts]
+    rows = m.PAGES[pno]; text = ' '.join(p[2] for r in rows for p in r[1]); atts = []
+    for key, fl in REFS:
+        if key == '美央' and False: pass
+        if key in text:
+            for f, d in fl:
+                if f not in [x[0] for x in atts]: atts.append((f, d))
     if any(w in text for w in ('部室', 'ソファ', 'ドア')): atts.append(('ref_部室.jpg', 'CAPSの部室の背景(窓・ソファ・テーブルの配置はこのとおり)'))
-    atts = [(f, d) for f, d in atts if d]
     if pno == 1: atts.insert(0, ('vol2_cover.png', '2巻の表紙(カラー)。構図・人物の位置・夕方の光はこのとおりに、白黒の漫画の絵にする'))
     att = '\n'.join('%d枚目(添付%d): %s' % (i + 2, i + 2, d) for i, (f, d) in enumerate(atts))
     files = ', '.join(['style_ref_gpt.jpg'] + [f for f, _ in atts])
