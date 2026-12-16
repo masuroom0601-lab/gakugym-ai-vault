@@ -4,7 +4,8 @@ here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, 'ep0
 spec = importlib.util.spec_from_file_location('n', os.path.join(here, 'ep08_name.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 REFS = [('イヅル', 'ref_izuru.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)'),
         ('椎菜', 'ref_shiina.jpg', '椎菜(白に近い髪の女の子)'),
-        ('美央', 'ref_caps.jpg', 'CAPSの部室とメンバー(美央・ヒサ・D助)'), ('ヒサ', 'ref_caps.jpg', None), ('D助', 'ref_caps.jpg', None),
+        ('美央', 'vol2_mio_casual_ref.png', '美央(私服。ゆるく波打つ長い髪とアホ毛、花の髪かざり、ピンクではなく白黒のトーンで、ケーブル編みのニットとフレアスカート)'),
+        ('ヒサ', 'ref_caps.jpg', 'CAPSのメンバーの設定画(左から美央、ヒサ=ツンツン頭にヘッドホン、D助=サングラスの男の子)。このページに出るキャラだけ描く'), ('D助', 'ref_caps.jpg', None),
         ('セーター', 'ref_sweater_gpt.jpg', 'セーターさん(椅子の背にかかった服だけの姿。目が2つ。1着だけ)'),
         ('鍋さん', 'ref_nabe_haniwa_gpt.jpg', '鍋さんとハニワ君'), ('ハニワ', 'ref_nabe_haniwa_gpt.jpg', None),
         ('UT', 'vol2_ut_ref.png', 'UT(猪川裕翔。キャラデザ指示文で先に描いたもの)')]
