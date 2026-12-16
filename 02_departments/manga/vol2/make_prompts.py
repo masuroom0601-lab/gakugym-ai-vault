@@ -52,5 +52,5 @@ for pno in sorted(m.PAGES):
             lay.append('  - %s[%s]%s%s: %s' % ('右のコマ' if len(ps) > 1 and n == 1 else ('左のコマ' if len(ps) > 1 and n == len(ps) else ('まん中のコマ' if len(ps) > 1 else 'コマ')), SHOT.get(p[1], p[1]), tag, sl, p[2]))
     extra = ''
     if pno == 1: extra = '\nこれは第8話の扉絵(白黒)です。2巻の表紙(別に描いたカラーの絵。01_表紙.md)と同じ構図で、白黒の漫画の絵にしてください。表紙ができてから、その絵を2枚目に添付して描く。'
-    open(os.path.join(out, 'p%02d.md' % pno), 'w').write('# 第8話 %dページ\n添付する絵(この順): %s\n\n## ChatGPTに貼る文\n' % (pno, files) + HEAD.format(att=att, extra=extra) + '\n【コマ割り】\n' + '\n'.join(lay) + '\n' + TAIL)
+    open(os.path.join(out, 'p%02d.md' % pno), 'w').write('# 第8話 %s\n添付する絵(この順): %s\n\n## ChatGPTに貼る文\n' % ('8ページと9ページの間の追加ページ(保存名 p23_raw.png)' if pno == 23 else '%dページ' % pno, files) + HEAD.format(att=att, extra=extra) + '\n【コマ割り】\n' + '\n'.join(lay) + '\n' + TAIL)
 print(len(os.listdir(out)), '個')

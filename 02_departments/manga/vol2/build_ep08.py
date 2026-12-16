@@ -84,8 +84,9 @@ def build(pg):
     return items
 STORED_F = HERE + '/ep08_items.json'   # エディタで直した最終の配置(ページ番号→項目の行のリスト)。あればそれを使い、自動配置はしない
 if __name__ == '__main__':
-    pages = [int(a) for a in sys.argv[1:]] or [1] + list(range(5, 23))
+    pages = [int(a) for a in sys.argv[1:]] or [1] + list(range(5, 24))
     for pg in pages:
+        if not os.path.exists(f'{RAW}/p{pg:02d}_raw.png'): print(pg, '絵がまだない'); continue
         raw = f'{RAW}/p{pg:02d}_raw.png'; out = f'{OUT}/p{pg:02d}.png'
         env = dict(os.environ, KEEPCOLS='1', **ENV.get(pg, {}))  # 網点仕上げは finish_page.py の標準設定(2026-12-16 益田さん『この状態が一番いい』)。MASK=... で人物だけ網点にする試験機能もある
         items = build(pg); grp = list(GRP); prs = list(PRS); import json, tempfile
