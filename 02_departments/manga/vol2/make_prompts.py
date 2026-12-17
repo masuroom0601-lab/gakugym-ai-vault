@@ -11,6 +11,7 @@ REFS = [('イヅル', [(R5 + 'ref_イヅル.jpg', 'イヅル(少しくせのあ�
         ('セーター', [(R5 + 'ref_セーター笑顔_ep01p26.jpg', 'セーターさん(椅子の背にかかった服だけの姿。笑顔。目が2つ、1着だけ)')]),
         ('鍋さん', [(R5 + 'ref_鍋さん・ハニワ君.jpg', '鍋さんとハニワ君')]), ('ハニワ', [(R5 + 'ref_鍋さん・ハニワ君.jpg', '鍋さんとハニワ君')]),
         ('シロ', [(R5 + 'ref_シロ.jpg', 'シロ(勇者サークルの代表)')]), ('アイミ', [(R5 + 'ref_アイミ.jpg', 'アイミ')]), ('リュウセイ', [(R5 + 'ref_リュウセイ.jpg', 'リュウセイ')]), ('タマキ', [(R5 + 'ref_タマキ.jpg', 'タマキ')]),
+        ('中村仁', [('vol2_nakamura_ref.png', '中村仁(黒に近い短髪、細身、シャツにベスト、鋭い目つき)')]), ('桐谷', [('vol2_kiritani_ref.png', '桐谷(ショートボブの女性。ブラウスにカーディガン)')]),
         ('実春', [('vol2_ut_ref.png', '実春(西城院実春。明るい色の外ハネ髪、ピアス、ネックレス、扇子)')])]
 SHOT = {'扉': '扉絵', '大ゴマ': '大きなコマ', 'L': '引きの絵(全身・背景まで)', 'M': '腰から上', 'B': '胸から上', 'UP': '顔や物のアップ', '想像': '想像の絵(淡い囲み)', '回想': '回想の絵(細い枠)', '黒ベタ': '真っ黒なコマ'}
 HEAD = """添付した絵を参考に、日本の漫画の1ページを描いてください。縦長(2:3)の画像にしてください。
@@ -29,13 +30,14 @@ TAIL = """
 os.makedirs(out, exist_ok=True)
 for pno in sorted(m.PAGES):
     if EP == '08' and pno in (2, 3, 4): continue
-    rows = m.PAGES[pno]; text = ' '.join(p[2] for r in rows for p in r[1]); atts = []
+    rows = m.PAGES[pno]; text = ' '.join(p[2] + ' ' + ' '.join(p[3]) for r in rows for p in r[1]); atts = []
     for key, fl in REFS:
         if key == '美央' and False: pass
         if key in text:
             for f, d in fl:
                 if f not in [x[0] for x in atts]: atts.append((f, d))
-    if any(w in text for w in ('部室', 'ソファ', 'ドア')): atts.append(('ref_部室.jpg', 'CAPSの部室の背景(窓・ソファ・テーブルの配置はこのとおり)'))
+    if 'オフィス' in text or (EP == '11' and pno <= 16): atts.append(('vol2_office_ref.png', 'Maspicaのオフィスの背景(デスクの並び・窓・会議スペースはこのとおり)'))
+    if any(w in text for w in ('部室', 'ソファ', 'ドア')) and 'オフィス' not in text and not (EP == '11' and pno <= 16): atts.append(('ref_部室.jpg', 'CAPSの部室の背景(窓・ソファ・テーブルの配置はこのとおり)'))
     if EP == '08' and pno == 1: atts.insert(0, ('vol2_cover.png', '2巻の表紙(カラー)。構図・人物の位置・夕方の光はこのとおりに、白黒の漫画の絵にする'))
     att = '\n'.join('%d枚目(添付%d): %s' % (i + 2, i + 2, d) for i, (f, d) in enumerate(atts))
     files = ', '.join(['style_ref_gpt.jpg'] + [f for f, _ in atts])

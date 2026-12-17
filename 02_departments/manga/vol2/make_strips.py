@@ -12,7 +12,10 @@ for md in mds:
     names=[x.strip() for x in t.split('\n')[1].split(':',1)[1].split(',')]
     ims=[]
     for i,n in enumerate(names,1):
-        im=Image.open(os.path.join(G,n)).convert('RGB'); w=int(im.width*H/im.height); im=im.resize((w,H)); c=Image.new('RGB',(w,H+50),'white'); c.paste(im,(0,50)); ImageDraw.Draw(c).text((8,4),'添付%d'%i,fill=(220,0,0),font=font); ims.append(c)
+        f=os.path.join(G,n)
+        im=Image.open(f).convert('RGB') if os.path.exists(f) else Image.new('RGB',(300,H),(235,235,235));
+        if not os.path.exists(f): ImageDraw.Draw(im).text((10,H//2-40),'(先に描く見本)\n'+os.path.basename(n),fill=(0,0,0),font=font)
+        w=int(im.width*H/im.height); im=im.resize((w,H)); c=Image.new('RGB',(w,H+50),'white'); c.paste(im,(0,50)); ImageDraw.Draw(c).text((8,4),'添付%d'%i,fill=(220,0,0),font=font); ims.append(c)
     W=sum(i.width for i in ims)+10*len(ims); s=Image.new('RGB',(W,H+50),(200,200,200)); x=0
     for i in ims: s.paste(i,(x,0)); x+=i.width+10
     s.save(os.path.join(out,os.path.basename(md)[:-3]+'.png'))
