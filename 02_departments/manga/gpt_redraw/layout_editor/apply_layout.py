@@ -10,9 +10,9 @@ rb = open('rebuild_gpt.sh').read().split('\n')
 K = 889 / 1024
 for doc, v in edits.items():
     ep, pg = re.match(r'e(\d+)_p(\d+)', doc).groups()
-    if ep == '28':   # 2巻 第8話: 直したあとの最終の項目を vol2/ep08_items.json に丸ごと保存(あれば自動配置の代わりに使う)。反映後は vol2/build_ep08.py(または make_digest.py)と vol2/prep_editor.py を実行
-        sf = '../vol2/ep08_items.json'; sj = json.load(open(sf)) if os.path.exists(sf) else {}
-        base = json.load(open('layout_editor/layout_ep28.json'))[pg]['items']
+    if ep in ('28', '29'):   # 2巻 第8話(28)・第9話(29): 直したあとの最終の項目を vol2/ep08_items.json に丸ごと保存(あれば自動配置の代わりに使う)。反映後は vol2/build_ep08.py(または make_digest.py)と vol2/prep_editor.py を実行
+        sf = '../vol2/ep08_items.json' if ep == '28' else '../vol2/ep09_items.json'; sj = json.load(open(sf)) if os.path.exists(sf) else {}
+        base = json.load(open('layout_editor/layout_ep%s.json' % ep))[pg]['items']
         san2 = lambda s: s.replace("'", '’').replace('|', '｜').replace('\n', '¶')
         rows = []
         for idx, it in enumerate(base):
