@@ -84,7 +84,7 @@ def build(pg):
     return items
 STORED_F = HERE + '/ep08_items.json'   # エディタで直した最終の配置(ページ番号→項目の行のリスト)。あればそれを使い、自動配置はしない
 if __name__ == '__main__':
-    pages = [int(a) for a in sys.argv[1:]] or [p for p in [1] + list(range(5, 24)) if p not in (18, 19)]
+    pages = [int(a) for a in sys.argv[1:]] or [p for p in [1] + list(range(5, 25)) if p not in (18, 19) and os.path.exists(os.path.join(RAW, 'p%02d_raw.png' % p))]
     for pg in pages:
         if not os.path.exists(f'{RAW}/p{pg:02d}_raw.png'): print(pg, '絵がまだない'); continue
         raw = f'{RAW}/p{pg:02d}_raw.png'; out = f'{OUT}/p{pg:02d}.png'
