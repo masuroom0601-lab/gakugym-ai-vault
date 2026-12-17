@@ -1,0 +1,457 @@
+{
+ "university": "関西大学",
+ "short": "関西",
+ "selection": "総合型選抜",
+ "year": 2026,
+ "count_key": "applicants",
+ "rows": [
+  {
+   "name": "法 法律政治 Ⅰ型(英語運用能力重視)",
+   "applicants": 13,
+   "passers": 8,
+   "ratio": 1.6,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "法 法律政治 Ⅱ型(文献読解能力重視)",
+   "applicants": 57,
+   "passers": 19,
+   "ratio": 3.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "法 法律政治 Ⅲ型(法曹志望者特化)",
+   "applicants": 35,
+   "passers": 4,
+   "ratio": 8.8,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "文 総合人文 自己推薦型",
+   "applicants": 40,
+   "passers": 5,
+   "ratio": 8.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "文 総合人文 外国語能力重視型",
+   "applicants": 40,
+   "passers": 5,
+   "ratio": 8.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf",
+   "parts": {
+    "applicants": [
+     29,
+     1,
+     0,
+     10
+    ],
+    "passers": [
+     5,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "文 総合人文 論文評価型",
+   "applicants": 19,
+   "passers": 1,
+   "ratio": 19.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "文 初等教育学 自己推薦型",
+   "applicants": 9,
+   "passers": 2,
+   "ratio": 4.5,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "文 初等教育学 外国語能力重視型",
+   "applicants": 2,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf",
+   "parts": {
+    "applicants": [
+     1,
+     0,
+     0,
+     1
+    ],
+    "passers": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "文 初等教育学 論文評価型",
+   "applicants": 6,
+   "passers": 2,
+   "ratio": 3.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "経済 自己推薦型",
+   "applicants": 37,
+   "passers": 10,
+   "ratio": 3.7,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "経済 グローバルリーダー志向型",
+   "applicants": 34,
+   "passers": 5,
+   "ratio": 6.8,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "経済 データサイエンティスト志向型(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "経済 社会人(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "商 ビジネスプラン実績",
+   "applicants": 3,
+   "passers": 1,
+   "ratio": 3.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "商 高度な資格",
+   "applicants": 19,
+   "passers": 9,
+   "ratio": 2.1,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "商 国際バカロレア資格",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "社会 社会学専攻",
+   "applicants": 12,
+   "passers": 3,
+   "ratio": 4.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "社会 心理学専攻",
+   "applicants": 33,
+   "passers": 3,
+   "ratio": 11.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "社会 メディア専攻",
+   "applicants": 29,
+   "passers": 4,
+   "ratio": 7.3,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "社会 社会システムデザイン専攻",
+   "applicants": 28,
+   "passers": 6,
+   "ratio": 4.7,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "政策創造 政策 地域活動志向型",
+   "applicants": 16,
+   "passers": 2,
+   "ratio": 8.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "政策創造 政策 国際活動志向型",
+   "applicants": 5,
+   "passers": 1,
+   "ratio": 5.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "政策創造 政策 ビジネスリーダー志向型",
+   "applicants": 10,
+   "passers": 2,
+   "ratio": 5.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "政策創造 国際アジア 地域活動志向型",
+   "applicants": 8,
+   "passers": 2,
+   "ratio": 4.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "政策創造 国際アジア 国際活動志向型",
+   "applicants": 7,
+   "passers": 2,
+   "ratio": 3.5,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "政策創造 国際アジア ビジネスリーダー志向型",
+   "applicants": 6,
+   "passers": 1,
+   "ratio": 6.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "外国語 A(中国語)",
+   "applicants": 10,
+   "passers": 3,
+   "ratio": 3.3,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "外国語 B クロス留学",
+   "applicants": 14,
+   "passers": 8,
+   "ratio": 1.8,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf",
+   "parts": {
+    "applicants": [
+     3,
+     4,
+     1,
+     0,
+     6
+    ],
+    "passers": [
+     2,
+     2,
+     1,
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "name": "外国語 C 英語教員",
+   "applicants": 5,
+   "passers": 2,
+   "ratio": 2.5,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "外国語 D 日本語教育(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "外国語 E グローバルキャリア",
+   "applicants": 9,
+   "passers": 4,
+   "ratio": 2.3,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "人間健康 A スポーツ活動実績型",
+   "applicants": 41,
+   "passers": 6,
+   "ratio": 6.8,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "人間健康 B 地域貢献活動評価型",
+   "applicants": 5,
+   "passers": 2,
+   "ratio": 2.5,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "人間健康 C 自己推薦型",
+   "applicants": 57,
+   "passers": 9,
+   "ratio": 6.3,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "総合情報 活動実績評価型",
+   "applicants": 66,
+   "passers": 10,
+   "ratio": 6.6,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "総合情報 情報リテラシー評価型",
+   "applicants": 21,
+   "passers": 9,
+   "ratio": 2.3,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "社会安全 安全マネジメント",
+   "applicants": 22,
+   "passers": 7,
+   "ratio": 3.1,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "BDS ビジネスデータサイエンス",
+   "applicants": 37,
+   "passers": 14,
+   "ratio": 2.6,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "システム理工 数学 活動実績評価型",
+   "applicants": 3,
+   "passers": 2,
+   "ratio": 1.5,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "システム理工 物理・応用物理 活動実績評価型",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "システム理工 機械工学 活動実績評価型",
+   "applicants": 3,
+   "passers": 2,
+   "ratio": 1.5,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "システム理工 電気電子情報 活動実績評価型",
+   "applicants": 6,
+   "passers": 2,
+   "ratio": 3.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "システム理工 グリーンエレクトロニクス 活動実績評価型",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "システム理工 電気電子情報 データサイエンス型",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "環境都市 建築 活動実績評価型",
+   "applicants": 14,
+   "passers": 1,
+   "ratio": 14.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "環境都市 都市システム 活動実績評価型",
+   "applicants": 6,
+   "passers": 2,
+   "ratio": 3.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "環境都市 エネルギー環境・化学工 活動実績評価型(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "環境都市 建築 SDGs型",
+   "applicants": 9,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "環境都市 都市システム SDGs型",
+   "applicants": 6,
+   "passers": 2,
+   "ratio": 3.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "環境都市 エネルギー環境・化学工 SDGs型",
+   "applicants": 3,
+   "passers": 2,
+   "ratio": 1.5,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "化学生命 化学・物質 探究評価型",
+   "applicants": 5,
+   "passers": 3,
+   "ratio": 1.7,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "化学生命 生命・生物 探究評価型",
+   "applicants": 7,
+   "passers": 1,
+   "ratio": 7.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "化学生命 化学・物質 実績評価型",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  },
+  {
+   "name": "化学生命 化学・物質 KUMP型",
+   "applicants": 6,
+   "passers": 2,
+   "ratio": 3.0,
+   "source_url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf"
+  }
+ ],
+ "source": {
+  "publisher": "関西大学",
+  "title": "2027年度 AO入試ガイドブック 内「2026年度AO入学試験 志願者数・合格者数」(各学部の結果と講評)",
+  "url": "https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/f59e2a55cded43f9ad8df993f7a9a9bd/2027_ao_guidebook.pdf",
+  "index_url": "https://www.nyusi.kansai-u.ac.jp/admission/ao/",
+  "published": "公表日の記載なし(入試サイトAO入試ページ更新 2026-11-25)",
+  "fetched": "2026-12-17",
+  "year_evidence": "PDF本文の各学部の表題「2026年度AO入学試験 志願者数・合格者数」(第1次選考志願者・合格者/第2次選考合格者。第2次選考合格者=最終合格者を採用)。2027年度AO入試は実施済みだが結果は未公表(入試結果ページに2027年度は無い)ため2026年度を使用。",
+  "footer": "出典:関西大学「2027年度AO入試ガイドブック」掲載「2026年度AO入学試験 志願者数・合格者数」/志願なし・合格0人は倍率なし"
+ },
+ "formula": "志願者数÷最終合格者数(第2次選考合格者。AO入試の公表資料に受験者数が無いため)",
+ "school_color": {
+  "hex": "#003c8f",
+  "name": "関大ブルー(推定)",
+  "note": "大学公式サイト・ロゴの基調色の青。スクールカラーの公式表記は確認できていない"
+ },
+ "campus_photo": {
+  "path": "assets/campus_kansai.jpg",
+  "credit": "写真:Tokumeigakarinoaoshima / Wikimedia Commons(CC BY-SA 4.0)",
+  "source": "https://commons.wikimedia.org/wiki/File:KANSAI_UNIVERSITY_Senriyama_Campus_on_13th_April_2020.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "factcheck": {
+  "status": "pending"
+ },
+ "caption": "関西大の総合型選抜(AO入試)で一番倍率が高いのはどこ?\n\n2026年度のAO入試で倍率が高かったのはこの3つ。\n1位 文 総合人文 論文評価型 19.0倍\n2位 環境都市 建築 活動実績評価型 14.0倍\n3位 社会 心理学専攻 11.0倍\n(倍率=志願者数÷最終合格者数。受験者数が公表されていないため。志願者がいなかった方式と合格0人の方式は倍率なし)\n\n出典:関西大学公式発表(2027年度AO入試ガイドブック「2026年度AO入学試験 志願者数・合格者数」)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #関西大学 #総合型選抜 #受験生"
+}
