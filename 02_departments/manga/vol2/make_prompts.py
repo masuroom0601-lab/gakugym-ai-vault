@@ -3,7 +3,7 @@ import importlib.util, os, re
 here = os.path.dirname(os.path.abspath(__file__)); EP = os.environ.get('EP', '08'); out = os.path.join(here, 'ep' + EP, '指示文')
 spec = importlib.util.spec_from_file_location('n', os.path.join(here, 'ep%s_name.py' % EP)); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 R5 = 'refs_ep05/'
-REFS = [('イヅル', [(R5 + 'ref_イヅル.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)')]),
+REFS = [('イヅル', [(R5 + 'ref_イヅル.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)')] if EP < '11' else [(R5 + 'ref_イヅル.jpg', 'イヅルの顔(少しくせのある黒髪、前髪あり、穏やかな目。眼鏡なし。※服はこの絵ではなく、次の「スーツ姿」の見本に合わせる)'), ('vol2_izuru_suit_ref.png', 'イヅルのスーツ姿(インターン中はずっとこの服。紺のスーツ、白シャツ、ネクタイ、肩にバッグ)')]),
         ('椎菜', [(R5 + 'ref_椎菜_全身.jpg', '椎菜の全身(白に近い髪、前髪ぱっつん、後ろの黒いリボン、黒いチョーカー。白いブラウスに首元の細い黒いリボン、黒いベルト、グレーのワイドパンツ、ローファー。ネクタイとスカートはなし)'), (R5 + 'ref_椎菜_首上.jpg', '椎菜の顔(首から上だけ)')]),
         ('美央', [(R5 + 'ref_美央.jpg', '美央の顔(ゆるく波打つ長い髪、アホ毛、花の髪かざり)'), ('vol2_mio_casual_ref.png', '美央の私服(第8話はこの服。白黒のトーンで、ケーブル編みのニットとフレアスカート)')]),
         ('ヒサ', [(R5 + 'ref_ヒサ_新しい服.jpg', 'ヒサ(ライトグレーのMA-1型ブルゾン+黒いTシャツ、首にヘッドホン)。フード付きの服・パーカー・チェック柄は着ない。ヘッドホンは画面にただ1つ(ヒサだけ)')]),
