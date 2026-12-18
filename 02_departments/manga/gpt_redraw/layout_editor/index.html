@@ -400,7 +400,7 @@ async function load(k){
   $('pick').value=k; render();
   stat(S.db?'準備できました':'共有保存は使えません','ok');
 }
-const EPS=[1,2,3,4,5,6,7,8,9,28,29,30];
+const EPS=[1,2,3,4,5,6,7,8,9,28,29,30,31];
 async function loadEp(ep){ const r=await fetch('layout_ep'+ep+'.json'); const j=await r.json(); S.data=j; S.ep=ep; fillAdd(ep);
   const ks=Object.keys(j).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})); if((ep===28||ep===29)&&ks.includes('23')){ ks.splice(ks.indexOf('23'),1); ks.splice(ks.indexOf(ep===28?'08':'07')+1,0,'23'); } if(ep===28&&ks.includes('24')){ ks.splice(ks.indexOf('24'),1); ks.splice(ks.indexOf('06')+1,0,'24'); } S.ks=ks;
   $('pick').innerHTML=ks.map((k,n)=>`<option value="${k}">${S.ep>=28?(n+1)+"ページ"+(+k>=23?"(追加ページ)":""):+k+"ページ"}</option>`).join(''); }
@@ -420,7 +420,7 @@ async function route(){
 }
 window.addEventListener('hashchange',route);
 (async function(){
-  $('epk').innerHTML=EPS.map(e=>`<option value="${e}">${e===30?'2巻 第10話 Gritters インターン':e===29?'2巻 第9話 それは、恋だよ':e===28?'2巻 第8話(p2〜4は文字なしダイジェスト)':e===9?'巻末(あとがき・奥付)':e===8?'D散歩':'第'+e+'話'}</option>`).join('');
+  $('epk').innerHTML=EPS.map(e=>`<option value="${e}">${e===31?'2巻 第11話 バズればいいわけじゃない':e===30?'2巻 第10話 Gritters インターン':e===29?'2巻 第9話 それは、恋だよ':e===28?'2巻 第8話(p2〜4は文字なしダイジェスト)':e===9?'巻末(あとがき・奥付)':e===8?'D散歩':'第'+e+'話'}</option>`).join('');
   try{ if(window.claude?.use) S.db=await window.claude.use('db'); }catch(e){ S.db=null; }
   route();
 })();
