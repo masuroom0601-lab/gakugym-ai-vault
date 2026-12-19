@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T08:24:07.871Z",
-  "source": "2026-12-13.json",
+  "generated_at": "2026-12-19T22:48:40.770Z",
+  "source": "2026-12-20.json",
   "method": "1日あたりビュー(とスキ/いいね)をプラットフォーム内の中央値=1.0で相対化。タグ・画像のscoreはサンプルが少ないほど1.0に寄せた平均",
   "articles": [
     {
@@ -133,7 +133,7 @@
       },
       "ameba": null,
       "index": {
-        "note": 1
+        "note": 0.06
       }
     },
     {
@@ -314,7 +314,7 @@
     {
       "file": "task-2026-12-07-note-001.md",
       "title": "共通テスト1か月前、朝「のどが痛い」と言われたら ― 体調管理は「気合」ではなく「仕組み」の問題です",
-      "published_at": "2026-12-07",
+      "published_at": "2026-12-14T09:55:52+09:00",
       "image_source": "03_assets/images/note_ameba/boy-mock-exam.png",
       "hashtags": {
         "note": [
@@ -332,6 +332,39 @@
           "高校生"
         ]
       },
+      "note": {
+        "views": 6,
+        "likes": 0,
+        "comments": 0,
+        "views_per_day": 0.86,
+        "likes_per_day": 0
+      },
+      "ameba": null,
+      "index": {
+        "note": 1.94
+      }
+    },
+    {
+      "file": "task-2026-12-14-note-001.md",
+      "title": "通知表をもらった日の夜、三者面談のあと ― 成績表は「評価」ではなく「次の作戦会議の材料」です",
+      "published_at": "2026-12-14",
+      "image_source": "03_assets/images/note_ameba/teacher-student-consultation.png",
+      "hashtags": {
+        "note": [
+          "保護者",
+          "声かけ",
+          "高校生",
+          "教育",
+          "子育ての悩み"
+        ],
+        "ameba": [
+          "保護者",
+          "声かけ",
+          "高校生",
+          "教育",
+          "子育ての悩み"
+        ]
+      },
       "note": null,
       "ameba": null,
       "index": {}
@@ -340,29 +373,44 @@
   "hashtags": {
     "note": {
       "声かけ": {
-        "samples": 1,
+        "samples": 2,
         "mean": 1,
         "score": 1
       },
       "保護者": {
-        "samples": 1,
+        "samples": 2,
         "mean": 1,
         "score": 1
       },
       "勉強習慣": {
         "samples": 1,
-        "mean": 1,
-        "score": 1
+        "mean": 0.06,
+        "score": 0.687
       },
       "教育": {
         "samples": 1,
-        "mean": 1,
-        "score": 1
+        "mean": 0.06,
+        "score": 0.687
       },
       "コーチング": {
         "samples": 1,
-        "mean": 1,
-        "score": 1
+        "mean": 0.06,
+        "score": 0.687
+      },
+      "大学受験": {
+        "samples": 1,
+        "mean": 1.94,
+        "score": 1.313
+      },
+      "子育ての悩み": {
+        "samples": 1,
+        "mean": 1.94,
+        "score": 1.313
+      },
+      "高校生": {
+        "samples": 1,
+        "mean": 1.94,
+        "score": 1.313
       }
     },
     "ameba": {}
@@ -370,8 +418,13 @@
   "images": {
     "03_assets/images/note_ameba/parent-son-homework.png": {
       "samples": 1,
-      "mean": 1,
-      "score": 1
+      "mean": 0.06,
+      "score": 0.687
+    },
+    "03_assets/images/note_ameba/boy-mock-exam.png": {
+      "samples": 1,
+      "mean": 1.94,
+      "score": 1.313
     }
   },
   "unmatched": {
