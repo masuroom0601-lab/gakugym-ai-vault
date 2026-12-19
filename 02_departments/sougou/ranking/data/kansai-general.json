@@ -371,8 +371,8 @@
     "status": "ng",
     "checked_at": "2026-12-19",
     "checker": "校正担当",
-    "notes": "機械チェック全行NG。出典PDFの文字層が壊れており(3.txt)数字を機械照合できず、PDFに年度記載も無い。year_pageも出典と別ドメインで承認ルールを機械で満たせない。出典表記・クレジットは有。数字は未変更。",
+    "notes": "機械チェックが全行NG(PDFの文字層が壊れており applicants/passers が出典に無い扱い。year_page も出典と別ドメインでNG)。画像化での照合もできなかった。数字は未変更。",
     "unverifiable": true,
-    "skip_reason": "出典PDFの文字層が壊れており数字・年度を公式資料から読めない"
+    "skip_reason": "公式PDFの文字が壊れていて数字を読めない(year_pageも別ドメインで機械照合できない)"
   }
 }
