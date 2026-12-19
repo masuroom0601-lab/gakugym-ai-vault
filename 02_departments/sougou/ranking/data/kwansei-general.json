@@ -1,0 +1,385 @@
+{
+ "university": "関西学院大学",
+ "short": "関西学院",
+ "selection": "一般選抜",
+ "year": 2026,
+ "count_key": "examinees",
+ "source": {
+  "publisher": "関西学院大学",
+  "title": "２０２６年度 一般入学試験(学部個別日程)合格発表について",
+  "url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf",
+  "index_url": "https://www.kwansei.ac.jp/admissions/exam-data/2026.html",
+  "published": "2026-03-22",
+  "fetched": "2026-12-19",
+  "year_evidence": "PDF本文2行目「２０２６年度 一般入学試験(学部個別日程)合格発表について」、1行目「2026年3月22日」/掲載ページ「2026年度 一般入学試験(学部個別日程)入試結果(3月22日更新)」",
+  "footer": "出典:関西学院大学「2026年度 一般入学試験(学部個別日程)合格発表」(2026/3/22公表)"
+ },
+ "formula": "受験者数÷合格者数(合格者数=PDFの「合格者数」。補欠・追加合格者数は内数として含まれる。学部個別日程のみ・専修/コース/方式(傾斜配点型・均等配点型)ごと)",
+ "school_color": {
+  "hex": "#0E2C80",
+  "name": "関学ブルー(入試サイトの基調色)",
+  "note": "大学公式のスクールカラー表記は見つからず、関西学院大学 入試情報サイト(kwansei.ac.jp/admissions)のCSSで基調色として使われている #0E2C80 を採用"
+ },
+ "campus_photo": {
+  "path": "assets/campus_kwansei.jpg",
+  "credit": "写真:UrFliesROpen / Wikimedia Commons(Public domain)",
+  "source": "https://commons.wikimedia.org/wiki/File:Faculty_of_Literature,_Kwansei_Gakuin_University_2010-04-03.jpg",
+  "license": "Public domain"
+ },
+ "factcheck": {
+  "status": "pending"
+ },
+ "rows": [
+  {
+   "name": "教育 初等教育学 均等配点",
+   "examinees": 274,
+   "passers": 39,
+   "ratio": 7.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 フランス文学語学 均等配点",
+   "examinees": 122,
+   "passers": 19,
+   "ratio": 6.4,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "国際 均等配点",
+   "examinees": 241,
+   "passers": 38,
+   "ratio": 6.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 日本文学日本語学 均等配点",
+   "examinees": 85,
+   "passers": 14,
+   "ratio": 6.1,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 フランス文学語学 傾斜配点",
+   "examinees": 141,
+   "passers": 23,
+   "ratio": 6.1,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "神 傾斜配点",
+   "examinees": 88,
+   "passers": 15,
+   "ratio": 5.9,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "教育 教育科学 均等配点",
+   "examinees": 254,
+   "passers": 43,
+   "ratio": 5.9,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 アジア史学 傾斜配点",
+   "examinees": 105,
+   "passers": 18,
+   "ratio": 5.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 ドイツ文学語学 傾斜配点",
+   "examinees": 111,
+   "passers": 19,
+   "ratio": 5.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会起業 傾斜配点",
+   "examinees": 177,
+   "passers": 31,
+   "ratio": 5.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 日本文学日本語学 傾斜配点",
+   "examinees": 123,
+   "passers": 22,
+   "ratio": 5.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "教育 幼児教育学 傾斜配点",
+   "examinees": 101,
+   "passers": 18,
+   "ratio": 5.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "社会 均等配点",
+   "examinees": 1011,
+   "passers": 183,
+   "ratio": 5.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 西洋史学 傾斜配点",
+   "examinees": 59,
+   "passers": 11,
+   "ratio": 5.4,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "国際 傾斜配点",
+   "examinees": 245,
+   "passers": 45,
+   "ratio": 5.4,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会起業 均等配点",
+   "examinees": 205,
+   "passers": 39,
+   "ratio": 5.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "教育 初等教育学 傾斜配点",
+   "examinees": 174,
+   "passers": 33,
+   "ratio": 5.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 ドイツ文学語学 均等配点",
+   "examinees": 97,
+   "passers": 19,
+   "ratio": 5.1,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 哲学倫理学 均等配点",
+   "examinees": 48,
+   "passers": 10,
+   "ratio": 4.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 地理地域文化学 傾斜配点",
+   "examinees": 53,
+   "passers": 11,
+   "ratio": 4.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "教育 幼児教育学 均等配点",
+   "examinees": 170,
+   "passers": 36,
+   "ratio": 4.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "神 均等配点",
+   "examinees": 111,
+   "passers": 24,
+   "ratio": 4.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 地理地域文化学 均等配点",
+   "examinees": 37,
+   "passers": 8,
+   "ratio": 4.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 アジア史学 均等配点",
+   "examinees": 78,
+   "passers": 17,
+   "ratio": 4.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "人間福祉 人間科学 傾斜配点",
+   "examinees": 128,
+   "passers": 28,
+   "ratio": 4.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 哲学倫理学 傾斜配点",
+   "examinees": 79,
+   "passers": 18,
+   "ratio": 4.4,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "社会 傾斜配点",
+   "examinees": 1054,
+   "passers": 239,
+   "ratio": 4.4,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "商 傾斜配点",
+   "examinees": 741,
+   "passers": 171,
+   "ratio": 4.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "人間福祉 人間科学 均等配点",
+   "examinees": 165,
+   "passers": 38,
+   "ratio": 4.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 日本史学 傾斜配点",
+   "examinees": 63,
+   "passers": 15,
+   "ratio": 4.2,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "経済 均等配点",
+   "examinees": 904,
+   "passers": 215,
+   "ratio": 4.2,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "商 均等配点",
+   "examinees": 825,
+   "passers": 198,
+   "ratio": 4.2,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 心理科学 傾斜配点",
+   "examinees": 207,
+   "passers": 51,
+   "ratio": 4.1,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 西洋史学 均等配点",
+   "examinees": 76,
+   "passers": 19,
+   "ratio": 4.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "法 政治 傾斜配点",
+   "examinees": 206,
+   "passers": 53,
+   "ratio": 3.9,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "総合政策 傾斜配点",
+   "examinees": 459,
+   "passers": 121,
+   "ratio": 3.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 美学芸術学 均等配点",
+   "examinees": 48,
+   "passers": 13,
+   "ratio": 3.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "教育 教育科学 傾斜配点",
+   "examinees": 193,
+   "passers": 52,
+   "ratio": 3.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会福祉 傾斜配点",
+   "examinees": 126,
+   "passers": 35,
+   "ratio": 3.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "総合政策 均等配点",
+   "examinees": 672,
+   "passers": 185,
+   "ratio": 3.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 英米文学英語学 均等配点",
+   "examinees": 122,
+   "passers": 35,
+   "ratio": 3.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "法 政治 均等配点",
+   "examinees": 210,
+   "passers": 60,
+   "ratio": 3.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 日本史学 均等配点",
+   "examinees": 77,
+   "passers": 23,
+   "ratio": 3.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "法 法律 均等配点",
+   "examinees": 437,
+   "passers": 131,
+   "ratio": 3.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "経済 傾斜配点",
+   "examinees": 645,
+   "passers": 199,
+   "ratio": 3.2,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 美学芸術学 傾斜配点",
+   "examinees": 87,
+   "passers": 28,
+   "ratio": 3.1,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 心理科学 均等配点",
+   "examinees": 206,
+   "passers": 68,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "法 法律 傾斜配点",
+   "examinees": 302,
+   "passers": 100,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会福祉 均等配点",
+   "examinees": 188,
+   "passers": 68,
+   "ratio": 2.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  },
+  {
+   "name": "文 英米文学英語学 傾斜配点",
+   "examinees": 104,
+   "passers": 42,
+   "ratio": 2.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/common_university_entrance_exam_results_individual_faculty_schedule2026.pdf"
+  }
+ ],
+ "caption": "関西学院で一番倍率が高い学科・方式、知ってる?\n\n2026年度の一般選抜(学部個別日程)で倍率が高かったのはこの3つ。\n1位 教育学部 初等教育学コース 均等配点型 7.0倍\n2位 文学部 フランス文学フランス語学専修 均等配点型 6.4倍\n3位 国際学部 均等配点型 6.3倍\n(倍率=受験者数÷合格者数。補欠・追加合格者を含む)\n\n出典:関西学院大学公式発表(2026年度 一般入学試験(学部個別日程)合格発表)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #関西学院大学 #一般選抜 #受験生"
+}
