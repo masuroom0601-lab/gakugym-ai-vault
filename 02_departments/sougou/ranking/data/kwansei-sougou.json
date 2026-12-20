@@ -1,0 +1,1151 @@
+{
+ "university": "関西学院大学",
+ "short": "関西学院",
+ "selection": "総合型選抜",
+ "year": 2026,
+ "count_key": "applicants",
+ "rows": [
+  {
+   "name": "神学 キリスト教思想・文化 探究評価(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 哲学倫理学 探究評価",
+   "applicants": 3,
+   "passers": 1,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 美学芸術学 探究評価",
+   "applicants": 4,
+   "passers": 3,
+   "ratio": 1.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 地理学地域文化学 探究評価(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 日本史学 探究評価(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 アジア史学 探究評価(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 西洋史学 探究評価",
+   "applicants": 2,
+   "passers": 2,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 心理科学 探究評価",
+   "applicants": 5,
+   "passers": 4,
+   "ratio": 1.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 日本文学日本語学 探究評価",
+   "applicants": 4,
+   "passers": 4,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 英米文学英語学 探究評価",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 フランス文学語学 探究評価(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "文学 ドイツ文学語学 探究評価(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "社会 社会学 探究評価",
+   "applicants": 55,
+   "passers": 17,
+   "ratio": 3.2,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "法 法律 探究評価",
+   "applicants": 7,
+   "passers": 5,
+   "ratio": 1.4,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "法 政治 探究評価",
+   "applicants": 6,
+   "passers": 3,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "経済 探究評価",
+   "applicants": 15,
+   "passers": 9,
+   "ratio": 1.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "商 探究評価",
+   "applicants": 41,
+   "passers": 4,
+   "ratio": 10.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会福祉 探究評価",
+   "applicants": 6,
+   "passers": 2,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会起業 探究評価",
+   "applicants": 7,
+   "passers": 1,
+   "ratio": 7.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 人間科学 探究評価",
+   "applicants": 4,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "国際 探究評価",
+   "applicants": 13,
+   "passers": 8,
+   "ratio": 1.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "教育 幼児教育学 探究評価",
+   "applicants": 5,
+   "passers": 2,
+   "ratio": 2.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "教育 初等教育学 探究評価",
+   "applicants": 3,
+   "passers": 1,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "教育 教育科学 探究評価",
+   "applicants": 10,
+   "passers": 4,
+   "ratio": 2.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "総合政策 探究評価",
+   "applicants": 18,
+   "passers": 4,
+   "ratio": 4.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "理 数理科学 探究評価",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "理 物理・宇宙 探究評価",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "理 化学 探究評価",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "工 物質工学 探究評価(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "工 電気電子応用 探究評価",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "工 情報工学 探究評価",
+   "applicants": 3,
+   "passers": 1,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "工 知能・機械 探究評価",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "生命環境 生物科学 探究評価",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "生命環境 生命医科学 探究評価",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "生命環境 環境応用化学 探究評価(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "建築 探究評価",
+   "applicants": 4,
+   "passers": 3,
+   "ratio": 1.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+  },
+  {
+   "name": "神学 キリスト教伝道者 一般 学部特色",
+   "applicants": 4,
+   "passers": 4,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "神学 キリスト教伝道者 社会人 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "神学 キリスト教伝道者 外国人留学生 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "神学 キリスト教伝道者 帰国生徒 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 哲学倫理学 学部特色",
+   "applicants": 6,
+   "passers": 3,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 美学芸術学 学部特色",
+   "applicants": 3,
+   "passers": 3,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 地理学地域文化学 学部特色",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 日本史学 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 アジア史学 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 西洋史学 学部特色",
+   "applicants": 6,
+   "passers": 3,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 心理科学 学部特色",
+   "applicants": 7,
+   "passers": 4,
+   "ratio": 1.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 日本文学日本語学 学部特色",
+   "applicants": 9,
+   "passers": 3,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 英米文学英語学 学部特色",
+   "applicants": 6,
+   "passers": 2,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 フランス文学語学 学部特色",
+   "applicants": 3,
+   "passers": 2,
+   "ratio": 1.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "文学 ドイツ文学語学 学部特色",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "経済 学部特色",
+   "applicants": 40,
+   "passers": 21,
+   "ratio": 1.9,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "商 高度な資格 一般 学部特色",
+   "applicants": 2,
+   "passers": 2,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "商 高度な資格 社会人 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "商 事業経営 一般 学部特色",
+   "applicants": 33,
+   "passers": 1,
+   "ratio": 33.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "商 事業経営 社会人 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "商 高校商業科 学部特色",
+   "applicants": 19,
+   "passers": 10,
+   "ratio": 1.9,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会福祉 学部特色",
+   "applicants": 15,
+   "passers": 4,
+   "ratio": 3.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会起業 学部特色",
+   "applicants": 16,
+   "passers": 3,
+   "ratio": 5.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 人間科学 学部特色",
+   "applicants": 12,
+   "passers": 3,
+   "ratio": 4.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "国際 学部特色",
+   "applicants": 19,
+   "passers": 5,
+   "ratio": 3.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "教育 幼児教育学 一般 学部特色",
+   "applicants": 55,
+   "passers": 20,
+   "ratio": 2.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "教育 幼児教育学 社会人 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "教育 初等教育学 一般 学部特色",
+   "applicants": 53,
+   "passers": 10,
+   "ratio": 5.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "教育 初等教育学 社会人 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "教育 教育科学 一般 学部特色",
+   "applicants": 57,
+   "passers": 9,
+   "ratio": 6.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "教育 教育科学 社会人 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "総合政策 学部特色",
+   "applicants": 65,
+   "passers": 15,
+   "ratio": 4.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "理 数理科学 学部特色",
+   "applicants": 2,
+   "passers": 2,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "理 物理・宇宙 学部特色",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "理 化学 学部特色",
+   "applicants": 3,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "工 物質工学 学部特色(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "工 電気電子応用 学部特色",
+   "applicants": 2,
+   "passers": 2,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "工 情報工学 学部特色",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "工 知能・機械 学部特色",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "生命環境 生物科学 学部特色",
+   "applicants": 4,
+   "passers": 2,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "生命環境 生命医科学 学部特色",
+   "applicants": 8,
+   "passers": 3,
+   "ratio": 2.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "生命環境 環境応用化学 学部特色",
+   "applicants": 4,
+   "passers": 2,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "建築 学部特色",
+   "applicants": 6,
+   "passers": 3,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+  },
+  {
+   "name": "神学 キリスト教思想・文化 スポーツ",
+   "applicants": 3,
+   "passers": 3,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 哲学倫理学 スポーツ",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 美学芸術学 スポーツ",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 地理学地域文化学 スポーツ",
+   "applicants": 4,
+   "passers": 2,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 日本史学 スポーツ",
+   "applicants": 3,
+   "passers": 2,
+   "ratio": 1.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 アジア史学 スポーツ",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 西洋史学 スポーツ",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 心理科学 スポーツ",
+   "applicants": 6,
+   "passers": 4,
+   "ratio": 1.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 日本文学日本語学 スポーツ",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 英米文学英語学 スポーツ",
+   "applicants": 6,
+   "passers": 4,
+   "ratio": 1.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 フランス文学語学 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "文学 ドイツ文学語学 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "社会 社会学 スポーツ",
+   "applicants": 38,
+   "passers": 30,
+   "ratio": 1.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "法 法律 スポーツ",
+   "applicants": 22,
+   "passers": 19,
+   "ratio": 1.2,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "法 政治 スポーツ",
+   "applicants": 9,
+   "passers": 9,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "経済 スポーツ",
+   "applicants": 31,
+   "passers": 20,
+   "ratio": 1.6,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "商 スポーツ",
+   "applicants": 41,
+   "passers": 30,
+   "ratio": 1.4,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会福祉 スポーツ",
+   "applicants": 7,
+   "passers": 2,
+   "ratio": 3.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 社会起業 スポーツ",
+   "applicants": 7,
+   "passers": 4,
+   "ratio": 1.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 人間科学 スポーツ",
+   "applicants": 32,
+   "passers": 19,
+   "ratio": 1.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "国際 スポーツ",
+   "applicants": 17,
+   "passers": 15,
+   "ratio": 1.1,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "教育 幼児教育学 スポーツ",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "教育 初等教育学 スポーツ",
+   "applicants": 12,
+   "passers": 8,
+   "ratio": 1.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "教育 教育科学 スポーツ",
+   "applicants": 9,
+   "passers": 5,
+   "ratio": 1.8,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "総合政策 スポーツ",
+   "applicants": 11,
+   "passers": 10,
+   "ratio": 1.1,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "理 数理科学 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "理 物理・宇宙 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "理 化学 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "工 物質工学 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "工 電気電子応用 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "工 情報工学 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "工 知能・機械 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "生命環境 生物科学 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "生命環境 生命医科学 スポーツ",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "生命環境 環境応用化学 スポーツ",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "建築 スポーツ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+  },
+  {
+   "name": "神学 グローバルⅠ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "神学 グローバルⅡ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "神学 グローバルⅢ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "文学 グローバルⅠ",
+   "applicants": 10,
+   "passers": 5,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "文学 グローバルⅡ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "文学 グローバルⅢ",
+   "applicants": 5,
+   "passers": 4,
+   "ratio": 1.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "社会 グローバルⅠ",
+   "applicants": 20,
+   "passers": 8,
+   "ratio": 2.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "社会 グローバルⅡ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "社会 グローバルⅢ",
+   "applicants": 6,
+   "passers": 4,
+   "ratio": 1.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "法 グローバルⅠ",
+   "applicants": 7,
+   "passers": 5,
+   "ratio": 1.4,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "法 グローバルⅡ",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "法 グローバルⅢ",
+   "applicants": 6,
+   "passers": 3,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "経済 グローバルⅠ",
+   "applicants": 2,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "経済 グローバルⅡ",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "経済 グローバルⅢ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "商 グローバルⅠ",
+   "applicants": 18,
+   "passers": 3,
+   "ratio": 6.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "商 グローバルⅡ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "商 グローバルⅢ",
+   "applicants": 6,
+   "passers": 1,
+   "ratio": 6.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 グローバルⅠ",
+   "applicants": 10,
+   "passers": 6,
+   "ratio": 1.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 グローバルⅡ",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "人間福祉 グローバルⅢ",
+   "applicants": 2,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "国際 グローバルⅠ",
+   "applicants": 78,
+   "passers": 22,
+   "ratio": 3.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "国際 グローバルⅡ",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "国際 グローバルⅢ",
+   "applicants": 14,
+   "passers": 4,
+   "ratio": 3.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "教育 グローバルⅠ",
+   "applicants": 8,
+   "passers": 3,
+   "ratio": 2.7,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "教育 グローバルⅡ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "教育 グローバルⅢ",
+   "applicants": 3,
+   "passers": 1,
+   "ratio": 3.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "総合政策 グローバルⅠ",
+   "applicants": 18,
+   "passers": 8,
+   "ratio": 2.3,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "総合政策 グローバルⅡ",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "総合政策 グローバルⅢ",
+   "applicants": 10,
+   "passers": 5,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "理 グローバルⅠ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "理 グローバルⅡ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "理 グローバルⅢ",
+   "applicants": 2,
+   "passers": 2,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "工 グローバルⅠ",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "工 グローバルⅡ",
+   "applicants": 1,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "工 グローバルⅢ",
+   "applicants": 5,
+   "passers": 2,
+   "ratio": 2.5,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "生命環境 グローバルⅠ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "生命環境 グローバルⅡ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "生命環境 グローバルⅢ",
+   "applicants": 2,
+   "passers": 1,
+   "ratio": 2.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "建築 グローバルⅠ",
+   "applicants": 2,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "建築 グローバルⅡ(志願なし)",
+   "applicants": 0,
+   "passers": 0,
+   "ratio": null,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  },
+  {
+   "name": "建築 グローバルⅢ",
+   "applicants": 1,
+   "passers": 1,
+   "ratio": 1.0,
+   "source_url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+  }
+ ],
+ "source": {
+  "publisher": "関西学院大学",
+  "title": "2026年度 総合型選抜(探究評価型・学部特色・スポーツ選抜・グローバル入学試験)入試結果",
+  "items": [
+   {
+    "title": "2026年度【2025年度実施】 探究評価型入学試験(入試結果)",
+    "url": "https://www.kwansei.ac.jp/admissions/assets/exploratory_result2026.pdf"
+   },
+   {
+    "title": "2026年度【2025年度実施】 学部特色入学試験(入試結果)",
+    "url": "https://www.kwansei.ac.jp/admissions/assets/faculty_specific_result2026.pdf"
+   },
+   {
+    "title": "2026年度【2025年度実施】 スポーツ選抜入学試験(入試結果)",
+    "url": "https://www.kwansei.ac.jp/admissions/assets/sports_result2026.pdf"
+   },
+   {
+    "title": "2026年度【2025年度実施】 グローバル入学試験(入試結果)",
+    "url": "https://www.kwansei.ac.jp/admissions/assets/global_result2026.pdf"
+   }
+  ],
+  "index_url": "https://www.kwansei.ac.jp/admissions/exam-data/2026.html",
+  "published": "公表日の記載なし(入試データ2026ページに掲載。2027年度の結果ページはまだ無い)",
+  "fetched": "2026-12-21",
+  "year_evidence": "各PDFの表題に「２０２６年度【２０２５年度実施】」と明記。志願者数・第一次審査合格者数・合格者数(最終)の列から、志願者数と最終の合格者数を採用。2027年度入試(2026年実施)の結果は未公表のため2026年度を使用。公式の入試要項ページで、探究評価型・グローバル・学部特色・スポーツ選抜の4つが「総合型選抜」と案内されている。",
+  "footer": "出典:関西学院大学「2026年度 探究評価型/学部特色/スポーツ選抜/グローバル入学試験 入試結果」/志願なし・合格0人は倍率なし"
+ },
+ "formula": "志願者数÷最終合格者数(受験者数が公表されていないため)",
+ "school_color": {
+  "hex": "#0E2C80",
+  "name": "関学ブルー(推定)",
+  "note": "公式の「スクールカラー」表記はサイト内で確認できず、入試情報サイトの基調色を採用"
+ },
+ "campus_photo": {
+  "path": "assets/campus_kwansei.jpg",
+  "credit": "写真:UrFliesROpen / Wikimedia Commons(Public domain)",
+  "source": "https://commons.wikimedia.org/wiki/File:Faculty_of_Literature,_Kwansei_Gakuin_University_2010-04-03.jpg",
+  "license": "Public domain"
+ },
+ "caption": "関西学院で一番倍率が高い総合型選抜はどれ?\n\n2026年度の総合型選抜で倍率が高かったのはこの3つ。\n1位 商 事業経営(学部特色) 33.0倍\n2位 商(探究評価型) 10.3倍\n3位 人間福祉 社会起業(探究評価型) 7.0倍\n(倍率=志願者数÷最終合格者数。受験者数が公表されていないため。探究評価型・学部特色・スポーツ選抜・グローバルの4つの総合型選抜を学科・方式ごとに集計。志願者がいなかった方式と合格0人の方式は倍率なし)\n\n出典:関西学院大学公式発表(2026年度 探究評価型・学部特色・スポーツ選抜・グローバル入学試験 入試結果)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #関西学院大学 #総合型選抜 #受験生",
+ "factcheck": {
+  "status": "pending"
+ }
+}
