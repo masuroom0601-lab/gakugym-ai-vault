@@ -11,7 +11,15 @@ import datetime as dt, sys
 START = dt.date(2026, 11, 14)  # この日は英検クイズ
 
 
+# 2026-12-21 週次提案3(益田さん採用): 2週間だけ爆速英単語を週4本・クイズを週3本にする試行。
+# 月・水・金・日=vocab、火・木・土=quiz。2027-01-05からは元の交互に戻る(1/5はquiz)
+TRIAL_START = dt.date(2026, 12, 22)
+TRIAL_END = dt.date(2027, 1, 4)
+
+
 def kind(day):
+    if TRIAL_START <= day <= TRIAL_END:
+        return "quiz" if day.weekday() in (1, 3, 5) else "vocab"
     return "quiz" if (day - START).days % 2 == 0 else "vocab"
 
 

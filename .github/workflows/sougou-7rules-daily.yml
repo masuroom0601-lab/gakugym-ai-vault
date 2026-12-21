@@ -1,0 +1,158 @@
+name: sougou-7rules-daily
+
+# 2026-12-21追加(益田さん指示): ②総合型(@gakugym_sougougata)に、総合型選抜専用の
+# 「〇選」リール(③と同じカード型・7秒)を毎日投稿する。台本を作り、そのまま
+# render_rules7.py で動画まで作って main にコミットする。
+# ルール: 02_departments/sougou/department.md「総合型専用の『7選』リールを毎日投稿する」節
+
+on:
+  schedule:
+    - cron: '10 21 * * *'   # 毎日06:10 JST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日(YYYY-MM-DD)。空なら今日(JST)'
+        required: false
+
+env:
+  TZ: Asia/Tokyo
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: sougou-7rules-daily
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decide target
+        id: t
+        run: |
+          D="${{ github.event.inputs.date }}"
+          [ -z "$D" ] && D=$(date +%F)
+          DRAFT="02_departments/sougou/drafts/reel7-${D}-001.md"
+          OUT="02_departments/creative/reel_quiz/rules7-sougou-daily/reel-${D}.mp4"
+          echo "date=$D" >> "$GITHUB_OUTPUT"; echo "draft=$DRAFT" >> "$GITHUB_OUTPUT"; echo "out=$OUT" >> "$GITHUB_OUTPUT"
+          if [ -f "$OUT" ]; then echo "生成済み"; echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -f "$DRAFT" ]; then echo "has_draft=true" >> "$GITHUB_OUTPUT"; else echo "has_draft=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Write draft
+        if: steps.t.outputs.skip != 'true' && steps.t.outputs.has_draft != 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Write,Glob,Grep,Bash(ls *),Bash(git *)"
+          prompt: |
+            あなたは「学ジム」の②総合型アカウント(@gakugym_sougougata)のリール台本担当AIです。
+            フォロワーは総合型選抜・学校推薦型選抜を考えている高校生と保護者です。
+            今日(${{ steps.t.outputs.date }})の「〇選」リール(カード型・7秒)の台本を1本作ってください。
+
+            まず次を読むこと:
+            - 02_departments/sougou/department.md(特に「総合型専用の『7選』リールを毎日投稿する」節)
+            - 03_assets/brand-guide.md
+            - 02_departments/sougou/drafts/reel7-*.md(直近30日分。タイトル・項目を重ねないため)
+            - 見本(書式の参考): 02_departments/sumaho_habit/drafts/ の reel_format: canva_7rules の台本を1本
+
+            ## テーマ
+            - 総合型選抜・学校推薦型選抜に関することだけ。例: 志望理由書の書き方、面接で聞かれること・答え方、
+              小論文、自己推薦書、活動実績の作り方・書き方、評定の上げ方、オープンキャンパスで見ること、
+              出願準備のスケジュール、一般選抜との併願、保護者ができること、時期のテーマ(出願直前・面接前日・
+              合格発表後・高1高2のうちにやること など)
+            - 受験勉強一般・スマホ対策・英検だけのテーマは扱わない
+            - 項目は具体的な行動・書き方にする(「頑張る」「意識する」だけは不可)。数字を入れると強い
+            - 特定の大学の入試内容(日程・配点・課題)を断定して書かない(誤情報のリスク)。必要なら
+              「募集要項で必ず確認」と添える
+            - 合格保証・「これで受かる」などの言い切り、大学名を出した批判、学ジムの実績、年齢・大学生であることは書かない
+            - 過去30日の reel7 台本とタイトルを同じにしない。項目も半分以上同じにしない
+
+            ## 書式(この見出し・書式どおりに。動画は機械的にこの節を読む)
+            ```
+            ## リール台本(カード型・7秒)
+
+            **カバー上**: <冒頭0.1秒に出る小見出し。10文字以内。例: 総合型受けるなら>
+            **カバー**: <大きな文字。1行8文字以内×2行まで、「/」で改行。例: 志望理由書の/NGワード>
+            **タイトル**: <カード最上部の太字。数字・強い言葉・絵文字1〜2個。全角22文字以内、長ければ「/」で2行に>
+            **項目**:
+            - <1行、全角22文字以内。キーワードを1か所だけ **…** で囲む。行末に絵文字可(全体で3〜4個まで)>
+            - (7〜8個。タイトルの「〇選」の数字と一致させる)
+            (または見出し型: 「### 🙅絶対やるな」のような見出し2〜3個×各3〜5項目)
+            **まとめ**: <まとめの一言。「/」で2行まで>
+            **締め**: <保存・キャプション・シェアのどれかに誘う一文>
+            ```
+            絵文字は一般的なカラー絵文字だけ(国旗・肌色違いは使わない)。
+
+            台本の下に「## 投稿用キャプション(投稿時にそのままコピペする本文)」節をコードブロックで作る:
+            フック文(1〜2行)→ 各項目の補足・具体例 → 「日程や書式は必ず募集要項で確認してね」→
+            保存・フォローのお願い → ハッシュタグ最大5個(#総合型選抜 など。#学ジム は付けない)。
+
+            frontmatter:
+            ```
+            ---
+            department: sougou
+            date: ${{ steps.t.outputs.date }}
+            status: draft
+            type: reel
+            reel_format: canva_7rules
+            theme: <テーマを一言>
+            title_checked_against: <確認した過去台本の日付をカンマ区切り。無ければ「なし」>
+            ---
+            ```
+
+            ファイル名: ${{ steps.t.outputs.draft }}
+            最後にコミット・プッシュする:
+            git config user.name "gakugym-ai-bot"
+            git config user.email "bot@example.com"
+            git add 02_departments/sougou/drafts/
+            git commit -m "sougou 7rules reel draft ${{ steps.t.outputs.date }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+
+      - name: Pull latest
+        if: steps.t.outputs.skip != 'true'
+        run: git pull --rebase origin main || git pull origin main
+
+      - name: Install dependencies
+        if: steps.t.outputs.skip != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic fonts-noto-cjk fonts-noto-cjk-extra fonts-noto-color-emoji
+          python3 -m pip install -q pillow
+
+      - name: Generate reel
+        if: steps.t.outputs.skip != 'true'
+        run: |
+          [ -f "${{ steps.t.outputs.draft }}" ] || { echo "台本ができていません"; exit 1; }
+          python3 02_departments/creative/reel_quiz/render_rules7.py "${{ steps.t.outputs.draft }}" "${{ steps.t.outputs.out }}"
+          OUT="${{ steps.t.outputs.out }}"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"); SIZE=$(stat -c %s "$OUT")
+          echo "duration=$DUR size=$SIZE"
+          python3 -c "import sys; d=float('$DUR'); s=int('$SIZE'); sys.exit(0 if 5.0<=d<=30.0 and s>100000 else 1)"
+
+      - name: Record path and push
+        if: steps.t.outputs.skip != 'true'
+        run: |
+          python3 - <<'PY'
+          p = "${{ steps.t.outputs.draft }}"
+          line = "- リール動画: ${{ steps.t.outputs.out }}"
+          t = open(p, encoding="utf-8").read()
+          if line not in t:
+              t = t.rstrip("\n") + ("\n" if "## リール動画" in t else "\n\n## リール動画\n") + line + "\n"
+              open(p, "w", encoding="utf-8").write(t)
+          PY
+          git config user.name "gakugym-ai-bot"
+          git config user.email "bot@example.com"
+          git add 02_departments/sougou/drafts/ 02_departments/creative/reel_quiz/rules7-sougou-daily/
+          git commit -m "sougou 7rules reel ${{ steps.t.outputs.date }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
