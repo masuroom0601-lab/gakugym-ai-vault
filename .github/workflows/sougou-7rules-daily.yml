@@ -120,7 +120,11 @@ jobs:
 
       - name: Pull latest
         if: steps.t.outputs.skip != 'true'
-        run: git pull --rebase origin main || git pull origin main
+        run: |
+          # Claudeのステップが終わると git の認証が外れるため、push 用に付け直す(2026-12-21 初回テストで push 失敗)
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git pull --rebase origin main || git pull origin main
 
       - name: Install dependencies
         if: steps.t.outputs.skip != 'true'
