@@ -192,9 +192,8 @@ def page_timing(pi):
     """2026-11-03: 複数ページでも、最後に見せる1〜15位のページ(pi=0)だけは1行1.0秒でゆっくり出す(益田さんの指示)。
     2026-11-17: ランキング表示が1ページだけの大学(慶應の総合型など)は、複数ページの大学の最初のページと
     同じ高速表示(1行0.3秒)にする(益田さんの指示)"""
-    if not MULTI:
-        return (PSTEP, PHOLD)
-    return (STEP, HOLD) if pi == 0 else (PSTEP, PHOLD)
+    # 2026-12-23 益田さん指示: 最後のページ(1〜15位)だけ遅くしていたのをやめ、全ページ同じ高速表示にする
+    return (PSTEP, PHOLD)
 if MULTI:
     ROW_H = int(ROW_AREA / PER_PAGE)
     ROW_TOP = 380
