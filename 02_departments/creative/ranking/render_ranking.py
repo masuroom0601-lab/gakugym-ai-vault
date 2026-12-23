@@ -119,25 +119,54 @@ def _is_light(c):
 SCHOOL = data.get("school_color", {}).get("hex", NAVY)
 
 
+def _cover_bg():
+    # 2026-12-23 益田さん指示: 表紙の背景をスクールカラーから各大学のキャンパス写真に変更。
+    # 写真(data の campus_photo。ライセンス確認済み)を暗めにして文字を読みやすくし、
+    # ゆっくりズームして動きを出す。写真が無い大学だけ従来のスクールカラー背景にする
+    c = data.get("campus_photo") or {}
+    pth = os.path.join(HERE, c["path"]) if c.get("path") else None
+    if not pth or not os.path.exists(pth):
+        return None
+    big = photo_bg(pth, dim=0.45, blur=0)
+    return big.resize((int(W * 1.08), int(H * 1.08)), Image.LANCZOS)
+
+
 def cover(t):
-    im = Image.new("RGB", (W, H), SCHOOL); d = ImageDraw.Draw(im)
-    light = _is_light(SCHOOL)
-    stripe = _shade(SCHOOL, -0.12 if light else 0.10)
-    # 斜めのストライプで動きを出す
-    off = int(t * 40) % 120
-    for x in range(-H, W + H, 120):
-        d.polygon([(x + off, 0), (x + off + 50, 0), (x + off + 50 - H * 0.4, H), (x + off - H * 0.4, H)], fill=stripe)
-    ink = "#111111"  # 文字のフチ(明るい色の背景でも読めるように)
+    bgp = COVER_BG
+    if bgp is not None:
+        z = 1.0 + 0.08 * min(1.0, t / max(COVER, 0.1))   # 1.00→1.08倍にゆっくりズーム
+        cw, ch = int(W * 1.08 / z), int(H * 1.08 / z)
+        l, tp = (bgp.width - cw) // 2, (bgp.height - ch) // 2
+        im = bgp.crop((l, tp, l + cw, tp + ch)).resize((W, H), Image.BILINEAR)
+        # 上下を少し暗くして、見出しと出典を読みやすくする
+        shade = Image.new("L", (1, H))
+        for y in range(H):
+            k = abs(y - H / 2) / (H / 2)
+            shade.putpixel((0, y), int(110 * k ** 2))
+        im = Image.composite(Image.new("RGB", (W, H), "black"), im, shade.resize((W, H)))
+        d = ImageDraw.Draw(im)
+        light = False
+        accent = GOLD
+    else:
+        im = Image.new("RGB", (W, H), SCHOOL); d = ImageDraw.Draw(im)
+        light = _is_light(SCHOOL)
+        stripe = _shade(SCHOOL, -0.12 if light else 0.10)
+        off = int(t * 40) % 120
+        for x in range(-H, W + H, 120):
+            d.polygon([(x + off, 0), (x + off + 50, 0), (x + off + 50 - H * 0.4, H), (x + off - H * 0.4, H)], fill=stripe)
+        lum = lambda c: 0.299 * _hex(c)[0] + 0.587 * _hex(c)[1] + 0.114 * _hex(c)[2]
+        accent = GOLD if abs(lum(GOLD) - lum(SCHOOL)) > 70 else "white"
+    ink = "#111111"  # 文字のフチ(写真や明るい色の背景でも読めるように)
     d.rounded_rectangle((250, 470, 830, 570), 50, fill="white", outline=ink, width=6)
     bold(d, (540, 520), f"{YEAR}年度 {data['selection']}", f(54), ink, "mm", 2)
     uni = data["university"]
-    # 背景と金色の明るさが近い(オレンジ・黄・水色など)ときは金色をやめて白にする
-    lum = lambda c: 0.299 * _hex(c)[0] + 0.587 * _hex(c)[1] + 0.114 * _hex(c)[2]
-    accent = GOLD if abs(lum(GOLD) - lum(SCHOOL)) > 70 else "white"
     for txt, y, font, col in [(uni, 760, fit(d, uni, 130, 960), "white"), ("学部別", 930, f(110), accent), ("倍率ランキング", 1080, f(120), accent)]:
         d.text((540, y), txt, font=font, fill=col, anchor="mm", stroke_width=10, stroke_fill=ink)
     d.rounded_rectangle((170, 1250, 910, 1360), 55, fill="white", outline=ink, width=6)
     bold(d, (540, 1305), "あなたの志望学部は何倍?", f(54), RED, "mm", 2)
+    if bgp is not None and (data.get("campus_photo") or {}).get("credit"):
+        cr = data["campus_photo"]["credit"]
+        d.text((W // 2, 1770), cr, font=fit(d, cr, 22, W - 80), fill="#c5cbe0", anchor="mm")
     footer(d, col="#1a1a1a" if light else "#e6e9f2")
     return im
 
@@ -225,6 +254,7 @@ def photo_bg(path, dim=0.55, blur=2):
 
 
 CAMPUS = data.get("campus_photo") or {}
+COVER_BG = _cover_bg()
 CAMPUS_IMG = photo_bg(os.path.join(HERE, CAMPUS["path"])) if CAMPUS.get("path") else None
 
 
