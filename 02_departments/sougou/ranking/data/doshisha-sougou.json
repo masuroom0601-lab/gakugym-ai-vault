@@ -1,0 +1,57 @@
+{
+ "university": "同志社大学",
+ "short": "同志社",
+ "selection": "総合型選抜",
+ "year": 2026,
+ "count_key": "applicants",
+ "source": {
+  "publisher": "同志社大学",
+  "title": "【総合型選抜】2026年度 アドミッションズオフィス方式による入学者選抜(AO入試)結果/【総合型選抜】2026年度 自己推薦入学試験 志願者・受験者・合格者数",
+  "published": "2026年度入試分(統計ページ掲載。公表日は未記載)",
+  "items": [
+   {
+    "row": "AO入試(商・生命医科・スポーツ健康科学)",
+    "title": "【総合型選抜】2026年度 アドミッションズオフィス方式による入学者選抜(AO入試)結果",
+    "url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_AO.pdf",
+    "year_evidence": "PDF1行目「【総合型選抜】2026年度 アドミッションズオフィス方式による入学者選抜(AO入試) 結果」、表見出し「2026年度」。受験者数は非公表のため志願者数÷最終合格者数"
+   },
+   {
+    "row": "自己推薦入学試験(神・社会・法・経済・文化情報・スポーツ健康・心理・グローバル・コミュニケーション)",
+    "title": "【総合型選抜】2026年度 自己推薦入学試験 志願者・受験者・合格者数",
+    "url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf",
+    "year_evidence": "PDF1行目「【総合型選抜】2026年度 自己推薦入学試験 志願者・受験者・合格者数」。表の最終列の合格者数を使用(学部合計・総合計は受験者373/合格者211で行の合計と一致)"
+   },
+   {
+    "row": "入口ページ",
+    "title": "同志社大学 学部入試 入試統計(2026年度が最新。2027年度の掲載なし)",
+    "url": "https://www.doshisha.ac.jp/admissions_undergrad/statistics/index.html",
+    "year_evidence": "ページ内「2026年度」の欄に上記2つのPDFへのリンク"
+   }
+  ],
+  "fetched": "2026-12-25",
+  "footer": "出典:同志社大学「2026年度 総合型選抜(AO入試・自己推薦入学試験)結果」(公式サイト入試統計)"
+ },
+ "formula": "志願者数÷最終合格者数(AO入試は受験者数が非公表のため、自己推薦も同じ基準にそろえた)",
+ "rows": [
+  {"name": "商 商 フレックス複合 AO", "applicants": 30, "passers": 13, "ratio": 2.3, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_AO.pdf"},
+  {"name": "生命医科 医情報 AO", "applicants": 5, "passers": 1, "ratio": 5.0, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_AO.pdf"},
+  {"name": "スポーツ健康科学 スポーツ健康科学 AO", "applicants": 66, "passers": 4, "ratio": 16.5, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_AO.pdf"},
+  {"name": "神 神 自己推薦", "applicants": 44, "passers": 7, "ratio": 6.3, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "社会 社会福祉 自己推薦(スポーツ)", "applicants": 19, "passers": 7, "ratio": 2.7, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "社会 メディア 自己推薦(スポーツ)", "applicants": 21, "passers": 7, "ratio": 3.0, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "社会 産業関係 自己推薦(スポーツ)", "applicants": 25, "passers": 10, "ratio": 2.5, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "社会 教育文化 自己推薦", "applicants": 41, "passers": 9, "ratio": 4.6, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "法 法律 自己推薦", "applicants": 32, "passers": 29, "ratio": 1.1, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "法 政治 自己推薦", "applicants": 20, "passers": 16, "ratio": 1.3, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "経済 経済 自己推薦", "applicants": 51, "passers": 13, "ratio": 3.9, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "文化情報 文化情報 自己推薦", "applicants": 52, "passers": 23, "ratio": 2.3, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "スポーツ健康科学 スポーツ健康科学 自己推薦", "applicants": 113, "passers": 36, "ratio": 3.1, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "心理 心理 自己推薦", "applicants": 52, "passers": 4, "ratio": 13.0, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "GC 英語コース 自己推薦", "applicants": 91, "passers": 35, "ratio": 2.6, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"},
+  {"name": "GC 中国語コース 自己推薦", "applicants": 27, "passers": 15, "ratio": 1.8, "source_url": "https://www.doshisha.ac.jp/files/nyugk/page/2026_sogo_jikosuisen.pdf"}
+ ],
+ "school_color": {"hex": "#7E13AB", "name": "同志社パープル", "note": "大学公式サイトのスタイルシート(common.css)の基調色。公式のスクールカラー表記そのものは確認できなかったためサイトの基調色を採用"},
+ "campus_photo": {"path": "assets/campus_doshisha.jpg", "credit": "写真:Mochimkchiking / Wikimedia Commons(CC BY 4.0)", "source": "https://commons.wikimedia.org/wiki/File:Doshisha_Neiseikan.jpg", "license": "CC BY 4.0"},
+ "caption": "同志社で一番倍率が高い総合型の入試、知ってる?\n\n2026年度の総合型選抜(AO入試・自己推薦入学試験)で倍率が高かったのはこの3つ。\n1位 スポーツ健康科学部 AO入試 16.5倍\n2位 心理学部 自己推薦 13.0倍\n3位 神学部 自己推薦 6.3倍\n(倍率=志願者数÷最終合格者数。受験者数が公表されていないため)\n\n出典:同志社大学公式発表(2026年度 総合型選抜 AO入試・自己推薦入学試験 結果)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #同志社大学 #総合型選抜 #受験生",
+ "factcheck": {"status": "pending"}
+}
