@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T01:45:00Z",
+  "updated_at": "2026-12-25T01:38:33Z",
   "departments": {
     "hq_director": {
       "todo": 0,
@@ -21,7 +21,7 @@
     },
     "x_threads": {
       "todo": 29,
-      "review": 63,
+      "review": 64,
       "published_today": 0,
       "mood": "review"
     },
