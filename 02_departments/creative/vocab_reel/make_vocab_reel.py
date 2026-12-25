@@ -54,8 +54,10 @@ def background():
 
 
 def header(d, level, sub):
-    d.rounded_rectangle((70, 120, 470, 230), 16, fill=BLUE)
-    d.text((270, 175), level, font=F(64), fill="white", anchor="mm")
+    # 2026-12-23: 「英検準2級プラス」のように長い級名がはみ出したので、枠の幅を文字に合わせて広げる
+    bw = max(400, int(d.textlength(level, font=F(64))) + 80)
+    d.rounded_rectangle((70, 120, 70 + bw, 230), 16, fill=BLUE)
+    d.text((70 + bw // 2, 175), level, font=F(64), fill="white", anchor="mm")
     d.text((W // 2, 360), "爆速英単語", font=F(150), fill=RED, anchor="mm",
            stroke_width=4, stroke_fill="white")
     d.text((W // 2, 500), sub, font=F(60, "Bold"), fill=INK, anchor="mm")
@@ -81,7 +83,8 @@ def word_frame(level, sub, i, n, en, ja):
 
 def intro_frame(level, sub):
     im, d = background()
-    d.rounded_rectangle((W // 2 - 220, 560, W // 2 + 220, 680), 20, fill=BLUE)
+    hw = max(220, int(d.textlength(level, font=F(72))) // 2 + 50)   # 長い級名でもはみ出さない幅
+    d.rounded_rectangle((W // 2 - hw, 560, W // 2 + hw, 680), 20, fill=BLUE)
     d.text((W // 2, 620), level, font=F(72), fill="white", anchor="mm")
     d.text((W // 2, 860), "爆速英単語", font=F(190), fill=RED, anchor="mm",
            stroke_width=5, stroke_fill="white")
