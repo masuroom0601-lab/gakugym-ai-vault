@@ -15,7 +15,7 @@ EXTRA = {7: [('別の日', 880, 40)], 11: [('翌日・昼', 70, 50)]}
 ENV = {5: {'FINE': '1', 'SOFT': '0.5', 'FINEDARK': '120'}, 23: {'FINE': '1', 'SOFT': '0.7', 'FINEDARK': '0'}}  # 画線が荒く表情が見えづらい指摘(益田さん 2026-12-25)。細線を残す設定
 # 位置の手直し: {ページ: {項目の番号: (x, y[, 文字の大きさ, 1列の文字数])}}。項目の番号は、EXTRA → ネームの上から順。balloonは中心、think/boxは左上の座標
 # 顔の線を濃くする範囲: {ページ: [(x0,y0,x1,y1,しきい値)]} 完成ページ(1000x1414)の座標。元絵のこれより暗い線を黒く描き足す(口・目が見えづらいとき)
-HAIRFIX = {5: [(285, 590, 440, 700)]}
+HAIRFIX = {5: [(285, 590, 440, 700), (590, 1052, 935, 1215)]}
 POS = {24: {1: (612, 1100, 26, 6)}, 23: {0: (700, 60, 24, 10), 1: (548, 440, 22, 10), 2: (395, 395, 20, 10), 3: (80, 728, 22, 11)}, 10: {0: (130, 50, 28, 9), 1: (330, 1010), 2: (150, 1060)}, 11: {1: (800, 100, 24, 7)}, 12: {1: (95, 250, 22, 9)},
        14: {0: (330, 250), 1: (170, 260)}, 15: {0: (925, 300)}, 17: {2: (95, 850)}, 19: {2: (220, 985)}}
 def panel_rects(rows, pg=None):
@@ -86,7 +86,7 @@ def build(pg):
     return items
 STORED_F = HERE + '/ep08_items.json'   # エディタで直した最終の配置(ページ番号→項目の行のリスト)。あればそれを使い、自動配置はしない
 if __name__ == '__main__':
-    pages = [int(a) for a in sys.argv[1:]] or [p for p in [1] + list(range(5, 25)) if p not in (18, 19) and os.path.exists(os.path.join(RAW, 'p%02d_raw.png' % p))]
+    pages = [int(a) for a in sys.argv[1:]] or [p for p in [1] + list(range(5, 26)) if p not in (18, 19) and os.path.exists(os.path.join(RAW, 'p%02d_raw.png' % p))]
     for pg in pages:
         if not os.path.exists(f'{RAW}/p{pg:02d}_raw.png'): print(pg, '絵がまだない'); continue
         raw = f'{RAW}/p{pg:02d}_raw.png'; out = f'{OUT}/p{pg:02d}.png'
