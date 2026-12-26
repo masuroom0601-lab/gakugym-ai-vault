@@ -1,0 +1,806 @@
+{
+ "university": "立命館大学",
+ "short": "立命館",
+ "selection": "一般選抜",
+ "year": 2026,
+ "count_key": "examinees",
+ "source": {
+  "publisher": "立命館大学",
+  "title": "2026年度立命館大学一般選抜入学試験結果データ",
+  "url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf",
+  "index_url": "https://admission.ritsumei.ac.jp/admission/general/result.html",
+  "published": "2026-05-25",
+  "fetched": "2026-12-27",
+  "year_evidence": "PDF本文のタイトル「2026年度立命館大学一般選抜入学試験結果データ」(各ページ見出し)/入試結果ページの一覧に「2026」の行として掲載。公表日はPDFの作成日メタデータ(2026-05-25)から推定(ページに公表日の記載なし)",
+  "items": "学部・専攻(学科・学域)別の「学部・方式別」表(PDF 66〜73ページ)から、個別学部入試にあたる方式(学部個別配点方式・理系型3教科方式・IR方式・薬学方式・後期分割方式)の受験者数・合格者数を使用。全学統一方式・共通テスト方式・共通テスト併用方式・「経営学部で学ぶ感性+共通テスト」方式は除外。理工学部 機械工学科は機械創成工学コース/機械情報工学コースの合計行(PDFに記載)を使用。数字はすべてPDFにそのまま記載"
+ },
+ "footer": "出典:立命館大学「2026年度 一般選抜入学試験結果データ」(2026/5公表・学部個別配点方式ほか個別学部入試)",
+ "formula": "受験者数÷合格者数(個別学部入試。全学統一・共通テスト方式は除く)",
+ "rows": [
+  {
+   "name": "法 法 個別・文系型",
+   "examinees": 669,
+   "passers": 258,
+   "ratio": 2.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "法 法 後期分割",
+   "examinees": 392,
+   "passers": 21,
+   "ratio": 18.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 現代社会 個別・文系型",
+   "examinees": 254,
+   "passers": 63,
+   "ratio": 4.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 現代社会 後期分割",
+   "examinees": 549,
+   "passers": 10,
+   "ratio": 54.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 スポーツ社会 個別・文系型",
+   "examinees": 82,
+   "passers": 17,
+   "ratio": 4.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 スポーツ社会 後期分割",
+   "examinees": 104,
+   "passers": 4,
+   "ratio": 26.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 メディア社会 個別・文系型",
+   "examinees": 187,
+   "passers": 36,
+   "ratio": 5.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 メディア社会 後期分割",
+   "examinees": 175,
+   "passers": 10,
+   "ratio": 17.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 子ども社会 個別・文系型",
+   "examinees": 21,
+   "passers": 9,
+   "ratio": 2.3,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 子ども社会 後期分割",
+   "examinees": 71,
+   "passers": 1,
+   "ratio": 71.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 人間福祉 個別・文系型",
+   "examinees": 113,
+   "passers": 46,
+   "ratio": 2.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "産業社会 人間福祉 後期分割",
+   "examinees": 82,
+   "passers": 4,
+   "ratio": 20.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "国際関係 国際関係学 個別・文系型",
+   "examinees": 156,
+   "passers": 38,
+   "ratio": 4.1,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "国際関係 国際関係学 IR方式",
+   "examinees": 219,
+   "passers": 55,
+   "ratio": 4.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "国際関係 国際関係学 後期分割",
+   "examinees": 149,
+   "passers": 14,
+   "ratio": 10.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "国際関係 グローバル・スタディーズ IR方式",
+   "examinees": 156,
+   "passers": 21,
+   "ratio": 7.4,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 人間研究学域 個別・文系型",
+   "examinees": 144,
+   "passers": 61,
+   "ratio": 2.4,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 人間研究学域 後期分割",
+   "examinees": 153,
+   "passers": 16,
+   "ratio": 9.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 日本文学研究学域 個別・文系型",
+   "examinees": 204,
+   "passers": 65,
+   "ratio": 3.1,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 日本文学研究学域 後期分割",
+   "examinees": 86,
+   "passers": 6,
+   "ratio": 14.3,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 日本史研究学域 個別・文系型",
+   "examinees": 276,
+   "passers": 80,
+   "ratio": 3.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 日本史研究学域 後期分割",
+   "examinees": 75,
+   "passers": 4,
+   "ratio": 18.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 東アジア研究学域 個別・文系型",
+   "examinees": 75,
+   "passers": 39,
+   "ratio": 1.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 東アジア研究学域 後期分割",
+   "examinees": 111,
+   "passers": 14,
+   "ratio": 7.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 国際文化学域 個別・文系型",
+   "examinees": 189,
+   "passers": 68,
+   "ratio": 2.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 国際文化学域 後期分割",
+   "examinees": 245,
+   "passers": 9,
+   "ratio": 27.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 地域研究学域 個別・文系型",
+   "examinees": 192,
+   "passers": 59,
+   "ratio": 3.3,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 地域研究学域 後期分割",
+   "examinees": 197,
+   "passers": 4,
+   "ratio": 49.3,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 国際コミュニケーション学域 個別・文系型",
+   "examinees": 132,
+   "passers": 51,
+   "ratio": 2.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 国際コミュニケーション学域 後期分割",
+   "examinees": 103,
+   "passers": 4,
+   "ratio": 25.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 言語コミュニケーション学域 個別・文系型",
+   "examinees": 63,
+   "passers": 26,
+   "ratio": 2.4,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "文 言語コミュニケーション学域 後期分割",
+   "examinees": 101,
+   "passers": 19,
+   "ratio": 5.3,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "映像 映像 個別・文系型",
+   "examinees": 246,
+   "passers": 81,
+   "ratio": 3.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "映像 映像 個別・理科1科目",
+   "examinees": 112,
+   "passers": 44,
+   "ratio": 2.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "映像 映像 個別・情報型理系",
+   "examinees": 24,
+   "passers": 10,
+   "ratio": 2.4,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "映像 映像 後期分割",
+   "examinees": 191,
+   "passers": 6,
+   "ratio": 31.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "経済 経済 個別・文系型",
+   "examinees": 423,
+   "passers": 115,
+   "ratio": 3.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "経済 経済 後期分割",
+   "examinees": 234,
+   "passers": 83,
+   "ratio": 2.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "経済 国際 後期分割",
+   "examinees": 110,
+   "passers": 9,
+   "ratio": 12.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "経営 国際経営 個別・文系型",
+   "examinees": 126,
+   "passers": 42,
+   "ratio": 3.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "経営 国際経営 後期分割",
+   "examinees": 89,
+   "passers": 4,
+   "ratio": 22.3,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "経営 経営 個別・文系型",
+   "examinees": 740,
+   "passers": 183,
+   "ratio": 4.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "経営 経営 個別・情報型文系",
+   "examinees": 23,
+   "passers": 5,
+   "ratio": 4.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "経営 経営 後期分割",
+   "examinees": 229,
+   "passers": 4,
+   "ratio": 57.3,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "政策科学 政策科学 個別・文系型",
+   "examinees": 416,
+   "passers": 89,
+   "ratio": 4.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "政策科学 政策科学 後期分割",
+   "examinees": 196,
+   "passers": 10,
+   "ratio": 19.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "総合心理 総合心理 理系型3教科",
+   "examinees": 133,
+   "passers": 50,
+   "ratio": 2.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "総合心理 総合心理 個別・文系型",
+   "examinees": 339,
+   "passers": 59,
+   "ratio": 5.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "総合心理 総合心理 個別・情報型文系",
+   "examinees": 36,
+   "passers": 6,
+   "ratio": 6.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "総合心理 総合心理 後期分割",
+   "examinees": 183,
+   "passers": 21,
+   "ratio": 8.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "スポーツ健康 スポーツ健康 理系型3教科",
+   "examinees": 116,
+   "passers": 31,
+   "ratio": 3.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "スポーツ健康 スポーツ健康 個別・文系型",
+   "examinees": 203,
+   "passers": 42,
+   "ratio": 4.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "スポーツ健康 スポーツ健康 個別・情報型文系",
+   "examinees": 17,
+   "passers": 3,
+   "ratio": 5.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "スポーツ健康 スポーツ健康 後期分割",
+   "examinees": 86,
+   "passers": 11,
+   "ratio": 7.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "食マネジメント 食マネジメント 理系型3教科",
+   "examinees": 208,
+   "passers": 40,
+   "ratio": 5.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "食マネジメント 食マネジメント 個別・文系型",
+   "examinees": 342,
+   "passers": 95,
+   "ratio": 3.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "食マネジメント 食マネジメント 個別・情報型文系",
+   "examinees": 18,
+   "passers": 2,
+   "ratio": 9.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "食マネジメント 食マネジメント 後期分割",
+   "examinees": 63,
+   "passers": 5,
+   "ratio": 12.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "情報理工 情報理工 個別・理科1科目",
+   "examinees": 450,
+   "passers": 117,
+   "ratio": 3.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "情報理工 情報理工 個別・情報型理系",
+   "examinees": 225,
+   "passers": 43,
+   "ratio": 5.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "情報理工 情報理工 後期分割",
+   "examinees": 207,
+   "passers": 8,
+   "ratio": 25.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "デザイン・アート デザイン・アート 個別・情報型理系",
+   "examinees": 52,
+   "passers": 15,
+   "ratio": 3.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "デザイン・アート デザイン・アート 後期分割",
+   "examinees": 86,
+   "passers": 23,
+   "ratio": 3.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 数理科学 数学コース 個別・理科1科目",
+   "examinees": 116,
+   "passers": 35,
+   "ratio": 3.3,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 数理科学 数学コース 個別・理科2科目",
+   "examinees": 30,
+   "passers": 15,
+   "ratio": 2.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 数理科学 数学コース 後期分割",
+   "examinees": 32,
+   "passers": 2,
+   "ratio": 16.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 数理科学 データサイエンスコース 個別・理科1科目",
+   "examinees": 95,
+   "passers": 37,
+   "ratio": 2.6,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 数理科学 データサイエンスコース 個別・理科2科目",
+   "examinees": 16,
+   "passers": 8,
+   "ratio": 2.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 数理科学 データサイエンスコース 後期分割",
+   "examinees": 27,
+   "passers": 4,
+   "ratio": 6.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 物理科学 個別・理科1科目",
+   "examinees": 170,
+   "passers": 87,
+   "ratio": 2.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 物理科学 個別・理科2科目",
+   "examinees": 85,
+   "passers": 44,
+   "ratio": 1.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 物理科学 後期分割",
+   "examinees": 31,
+   "passers": 5,
+   "ratio": 6.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 電気電子工学 個別・理科1科目",
+   "examinees": 352,
+   "passers": 121,
+   "ratio": 2.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 電気電子工学 個別・理科2科目",
+   "examinees": 99,
+   "passers": 54,
+   "ratio": 1.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 電気電子工学 後期分割",
+   "examinees": 159,
+   "passers": 7,
+   "ratio": 22.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 電子情報工学 個別・理科1科目",
+   "examinees": 269,
+   "passers": 65,
+   "ratio": 4.1,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 電子情報工学 個別・理科2科目",
+   "examinees": 72,
+   "passers": 36,
+   "ratio": 2.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 電子情報工学 後期分割",
+   "examinees": 99,
+   "passers": 5,
+   "ratio": 19.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 機械工学 個別・理科1科目",
+   "examinees": 338,
+   "passers": 135,
+   "ratio": 2.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 機械工学 個別・理科2科目",
+   "examinees": 109,
+   "passers": 55,
+   "ratio": 2.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 機械工学 後期分割",
+   "examinees": 252,
+   "passers": 10,
+   "ratio": 25.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 ロボティクス 個別・理科1科目",
+   "examinees": 235,
+   "passers": 79,
+   "ratio": 3.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 ロボティクス 個別・理科2科目",
+   "examinees": 76,
+   "passers": 35,
+   "ratio": 2.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 ロボティクス 後期分割",
+   "examinees": 236,
+   "passers": 5,
+   "ratio": 47.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 環境都市工学 個別・理科1科目",
+   "examinees": 289,
+   "passers": 109,
+   "ratio": 2.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 環境都市工学 個別・理科2科目",
+   "examinees": 79,
+   "passers": 32,
+   "ratio": 2.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 環境都市工学 後期分割",
+   "examinees": 110,
+   "passers": 8,
+   "ratio": 13.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 建築都市デザイン 個別・理科1科目",
+   "examinees": 273,
+   "passers": 56,
+   "ratio": 4.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 建築都市デザイン 個別・理科2科目",
+   "examinees": 88,
+   "passers": 29,
+   "ratio": 3.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "理工 建築都市デザイン 後期分割",
+   "examinees": 96,
+   "passers": 5,
+   "ratio": 19.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 応用化学 個別・理科1科目",
+   "examinees": 297,
+   "passers": 104,
+   "ratio": 2.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 応用化学 個別・理科2科目",
+   "examinees": 160,
+   "passers": 108,
+   "ratio": 1.5,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 応用化学 後期分割",
+   "examinees": 80,
+   "passers": 28,
+   "ratio": 2.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生物工学 個別・理科1科目",
+   "examinees": 224,
+   "passers": 58,
+   "ratio": 3.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生物工学 個別・理科2科目",
+   "examinees": 138,
+   "passers": 83,
+   "ratio": 1.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生物工学 後期分割",
+   "examinees": 59,
+   "passers": 29,
+   "ratio": 2.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生命情報 個別・理科1科目",
+   "examinees": 184,
+   "passers": 34,
+   "ratio": 5.4,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生命情報 個別・理科2科目",
+   "examinees": 67,
+   "passers": 39,
+   "ratio": 1.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生命情報 後期分割",
+   "examinees": 67,
+   "passers": 30,
+   "ratio": 2.2,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生命医科 個別・理科1科目",
+   "examinees": 146,
+   "passers": 31,
+   "ratio": 4.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生命医科 個別・理科2科目",
+   "examinees": 98,
+   "passers": 49,
+   "ratio": 2.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "生命科学 生命医科 後期分割",
+   "examinees": 57,
+   "passers": 20,
+   "ratio": 2.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "薬 薬 薬学方式",
+   "examinees": 485,
+   "passers": 239,
+   "ratio": 2.0,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "薬 薬 個別・理科1科目",
+   "examinees": 93,
+   "passers": 30,
+   "ratio": 3.1,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "薬 薬 個別・理科2科目",
+   "examinees": 58,
+   "passers": 27,
+   "ratio": 2.1,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "薬 薬 後期分割",
+   "examinees": 43,
+   "passers": 9,
+   "ratio": 4.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "薬 創薬科学 薬学方式",
+   "examinees": 329,
+   "passers": 195,
+   "ratio": 1.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "薬 創薬科学 個別・理科1科目",
+   "examinees": 29,
+   "passers": 15,
+   "ratio": 1.9,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "薬 創薬科学 個別・理科2科目",
+   "examinees": 14,
+   "passers": 8,
+   "ratio": 1.8,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  },
+  {
+   "name": "薬 創薬科学 後期分割",
+   "examinees": 57,
+   "passers": 10,
+   "ratio": 5.7,
+   "source_url": "https://admission.ritsumei.ac.jp/assets/file/archives/admission/general/result/result-2026.pdf"
+  }
+ ],
+ "school_color": {
+  "hex": "#987217",
+  "name": "立命館ゴールド",
+  "note": "公式のスクールカラー表記は大学サイトで確認できなかった(校章ページに「立命」の文字を金色とする記述のみ)。入試サイト(admission.ritsumei.ac.jp)のスタイルシートのアクセント色#987217を基調色として採用"
+ },
+ "campus_photo": {
+  "path": "assets/campus_ritsumei.jpg",
+  "credit": "写真:RoyHalzenski / Wikimedia Commons(Public domain)",
+  "source": "https://commons.wikimedia.org/wiki/File:Row_of_Gingko_Trees_and_Shugakukan_Hall_(Ritsumeikan_University,_Kyoto,_Japan).JPG",
+  "license": "Public domain"
+ },
+ "caption": "立命館で一番倍率が高い学部・方式、知ってる?\n\n2026年度の一般選抜(個別学部入試)で倍率が高かったのはこの3つ。\n1位 産業社会 子ども社会 後期分割 71.0倍\n2位 経営 経営 後期分割 57.3倍\n3位 産業社会 現代社会 後期分割 54.9倍\n(倍率=受験者数÷合格者数。全学統一方式・共通テスト方式は除く)\n\n出典:立命館大学公式発表(2026年度立命館大学一般選抜入学試験結果データ)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね。\n\n私は受験の数字を見ていくのが好き。きみの志望校選びにも役立つはずだから、保存してフォローしておいてね。\n\n#大学受験 #倍率 #立命館大学 #一般選抜 #受験生",
+ "factcheck": {
+  "status": "pending"
+ }
+}
