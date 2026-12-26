@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T22:48:40.770Z",
-  "source": "2026-12-20.json",
+  "generated_at": "2026-12-26T23:25:34.758Z",
+  "source": "2026-12-27.json",
   "method": "1日あたりビュー(とスキ/いいね)をプラットフォーム内の中央値=1.0で相対化。タグ・画像のscoreはサンプルが少ないほど1.0に寄せた平均",
   "articles": [
     {
@@ -128,12 +128,12 @@
         "views": 2,
         "likes": 0,
         "comments": 0,
-        "views_per_day": 0.03,
+        "views_per_day": 0.02,
         "likes_per_day": 0
       },
       "ameba": null,
       "index": {
-        "note": 0.06
+        "note": 0.099
       }
     },
     {
@@ -336,12 +336,12 @@
         "views": 6,
         "likes": 0,
         "comments": 0,
-        "views_per_day": 0.86,
+        "views_per_day": 0.46,
         "likes_per_day": 0
       },
       "ameba": null,
       "index": {
-        "note": 1.94
+        "note": 1.901
       }
     },
     {
@@ -368,6 +368,31 @@
       "note": null,
       "ameba": null,
       "index": {}
+    },
+    {
+      "file": "task-2026-12-21-note-001.md",
+      "title": "冬休み初日、昼まで寝ているわが子を見て ― ダラけるのは「やる気」ではなく「1日の設計」の問題です",
+      "published_at": "2026-12-21",
+      "image_source": "03_assets/images/note_ameba/parent-son-homework.png",
+      "hashtags": {
+        "note": [
+          "保護者",
+          "勉強習慣",
+          "声かけ",
+          "子育ての悩み",
+          "大学受験"
+        ],
+        "ameba": [
+          "保護者",
+          "勉強習慣",
+          "声かけ",
+          "子育ての悩み",
+          "大学受験"
+        ]
+      },
+      "note": null,
+      "ameba": null,
+      "index": {}
     }
   ],
   "hashtags": {
@@ -384,33 +409,33 @@
       },
       "勉強習慣": {
         "samples": 1,
-        "mean": 0.06,
-        "score": 0.687
+        "mean": 0.099,
+        "score": 0.7
       },
       "教育": {
         "samples": 1,
-        "mean": 0.06,
-        "score": 0.687
+        "mean": 0.099,
+        "score": 0.7
       },
       "コーチング": {
         "samples": 1,
-        "mean": 0.06,
-        "score": 0.687
+        "mean": 0.099,
+        "score": 0.7
       },
       "大学受験": {
         "samples": 1,
-        "mean": 1.94,
-        "score": 1.313
+        "mean": 1.901,
+        "score": 1.3
       },
       "子育ての悩み": {
         "samples": 1,
-        "mean": 1.94,
-        "score": 1.313
+        "mean": 1.901,
+        "score": 1.3
       },
       "高校生": {
         "samples": 1,
-        "mean": 1.94,
-        "score": 1.313
+        "mean": 1.901,
+        "score": 1.3
       }
     },
     "ameba": {}
@@ -418,13 +443,13 @@
   "images": {
     "03_assets/images/note_ameba/parent-son-homework.png": {
       "samples": 1,
-      "mean": 0.06,
-      "score": 0.687
+      "mean": 0.099,
+      "score": 0.7
     },
     "03_assets/images/note_ameba/boy-mock-exam.png": {
       "samples": 1,
-      "mean": 1.94,
-      "score": 1.313
+      "mean": 1.901,
+      "score": 1.3
     }
   },
   "unmatched": {
