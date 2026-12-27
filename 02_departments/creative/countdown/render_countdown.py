@@ -104,6 +104,15 @@ def fit_font(d, text, size, min_size=28):
     return f(size)
 
 
+def draw_today(d, cy, fa, fn, base):
+    # 試験当日用: 白箱の中に「いよいよ [当日]」(当日は赤の大きな文字)
+    wa, wn = d.textlength("いよいよ", font=fa), d.textlength("当日", font=fn)
+    gap = 24
+    x = W // 2 - (wa + gap + wn) / 2
+    bold(d, (x, cy + base), "いよいよ", fa, "#16235c", "ls", 2)
+    bold(d, (x + wa + gap + wn / 2, cy), "当日", fn, "#e60000", "mm", 4)
+
+
 def draw_classic(im, d, days_left, msg, target):
     # 2026-11-03以前の「中央を空けない」デザイン(ca47ad6の直前の版を復元)
     # 2026-11-03調整: 数字だけだと何の数字か分かりにくいとの指摘で、白箱の中を
@@ -116,15 +125,19 @@ def draw_classic(im, d, days_left, msg, target):
     box_w, box_h = 900, 480
     by0 = 640 + Y
     d.rounded_rectangle((W // 2 - box_w // 2, by0, W // 2 + box_w // 2, by0 + box_h), 40, fill="white")
-    num = str(days_left)
-    fa, fn, fd = f(80), f(300), f(120)
-    wa, wn, wd = d.textlength("あと", font=fa), d.textlength(num, font=fn), d.textlength("日", font=fd)
-    gap = 22
-    x = W // 2 - (wa + gap + wn + gap + wd) / 2
     cy = by0 + box_h // 2
-    bold(d, (x, cy + 95), "あと", fa, "#16235c", "ls", 2)
-    bold(d, (x + wa + gap + wn / 2, cy), num, fn, "#e60000", "mm", 4)
-    bold(d, (x + wa + gap + wn + gap, cy + 95), "日", fd, "#16235c", "ls", 2)
+    if days_left == 0:
+        # 2026-12-27追加(益田さん指示): 試験当日は「あと0日」ではなく「いよいよ 当日」
+        draw_today(d, cy, f(80), f(230), 95)
+    else:
+        num = str(days_left)
+        fa, fn, fd = f(80), f(300), f(120)
+        wa, wn, wd = d.textlength("あと", font=fa), d.textlength(num, font=fn), d.textlength("日", font=fd)
+        gap = 22
+        x = W // 2 - (wa + gap + wn + gap + wd) / 2
+        bold(d, (x, cy + 95), "あと", fa, "#16235c", "ls", 2)
+        bold(d, (x + wa + gap + wn / 2, cy), num, fn, "#e60000", "mm", 4)
+        bold(d, (x + wa + gap + wn + gap, cy + 95), "日", fd, "#16235c", "ls", 2)
 
     av = circular_avatar(150)
     if av is not None:
@@ -151,15 +164,18 @@ def draw_lyrics(im, d, days_left, msg, target):
     box_w, box_h = 820, 320
     by0 = 450 + T
     d.rounded_rectangle((W // 2 - box_w // 2, by0, W // 2 + box_w // 2, by0 + box_h), 40, fill="white")
-    num = str(days_left)
-    fa, fn, fd = f(64), f(250), f(96)
-    wa, wn, wd = d.textlength("あと", font=fa), d.textlength(num, font=fn), d.textlength("日", font=fd)
-    gap = 18
-    x = W // 2 - (wa + gap + wn + gap + wd) / 2
     cy = by0 + box_h // 2
-    bold(d, (x, cy + 70), "あと", fa, "#16235c", "ls", 2)
-    bold(d, (x + wa + gap + wn / 2, cy), num, fn, "#e60000", "mm", 4)
-    bold(d, (x + wa + gap + wn + gap, cy + 70), "日", fd, "#16235c", "ls", 2)
+    if days_left == 0:
+        draw_today(d, cy, f(64), f(190), 70)
+    else:
+        num = str(days_left)
+        fa, fn, fd = f(64), f(250), f(96)
+        wa, wn, wd = d.textlength("あと", font=fa), d.textlength(num, font=fn), d.textlength("日", font=fd)
+        gap = 18
+        x = W // 2 - (wa + gap + wn + gap + wd) / 2
+        bold(d, (x, cy + 70), "あと", fa, "#16235c", "ls", 2)
+        bold(d, (x + wa + gap + wn / 2, cy), num, fn, "#e60000", "mm", 4)
+        bold(d, (x + wa + gap + wn + gap, cy + 70), "日", fd, "#16235c", "ls", 2)
 
     av = circular_avatar(120)
     if av is not None:
@@ -184,6 +200,8 @@ def main():
     order = MESSAGES[:]
     random.Random("gakugym-countdown").shuffle(order)
     msg = order[today.toordinal() % len(order)]
+    if days_left == 0:
+        msg = "積み上げてきた自分を信じて、いってらっしゃい"
 
     im, d = navy_bg()
 
