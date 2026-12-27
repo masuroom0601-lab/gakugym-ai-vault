@@ -210,9 +210,7 @@ def main():
     #   音源なしでしかできないため、予約投稿用はこちらを使う(daily_classic/に保存)
     # - lyrics: 中央に歌詞スタンプ用の空きを作ったデザイン(daily/に保存)
     style = os.environ.get("COUNTDOWN_STYLE", "lyrics")
-    # 2026-12-27 益田さん指示: daily/(lyrics)も真ん中を空けないデザインに揃える。
-    # daily/ と daily_classic/ は同じ絵になる(draw_lyrics は再開用に残す)
-    if style in ("classic", "lyrics"):
+    if style == "classic":
         draw_classic(im, d, days_left, msg, target)
     else:
         draw_lyrics(im, d, days_left, msg, target)
