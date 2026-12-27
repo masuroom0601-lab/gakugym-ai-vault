@@ -56,6 +56,7 @@ body.loaded #drop{display:none}
 .thumb.vid{display:grid;place-items:center;font-size:11px;color:var(--mute);border:1px solid var(--line)}
 .name{font-weight:700;word-break:break-all}
 .mute{color:var(--mute);font-size:12px}
+.ctl{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;margin:8px 0}.ctl label{margin:0;color:var(--ink);font-size:13px}.ctl input[type=range]{width:100%}.ctl output{text-align:right;color:var(--mute);font-size:12px}.ctl input[type=color]{width:44px;height:28px;padding:0;border:1px solid var(--line);background:none;border-radius:6px}.ctl select{background:#0a1120;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px;grid-column:2/4}
 .blk{display:flex;gap:8px;align-items:center;padding:6px 8px;background:#0e172d;border:1px solid var(--line);border-radius:10px;margin:6px 0}
 .blk .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .blk img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:4px;flex:none}
@@ -184,7 +185,7 @@ $('#phone').onchange=()=>$('#pvwrap').classList.toggle('sp',$('#phone').checked)
 $('#btnReload').onclick=preview;
 
 /* ---------- tabs ---------- */
-const TABS=[['text','文章'],['links','リンク'],['blocks','項目の追加・削除'],['files','画像・ファイル'],['seo','タイトル・SEO']];
+const TABS=[['text','文章'],['links','リンク'],['blocks','項目の追加・削除'],['files','画像・ファイル'],['design','デザイン'],['stars','星の演出'],['seo','タイトル・SEO']];
 function setTab(t){tab=t;render()}
 function renderTabs(){ const b=$('#tabs'); b.replaceChildren(...TABS.map(([k,l])=>el('button',{class:tab===k?'on':'',onclick:()=>setTab(k)},l))) }
 $('#q').oninput=()=>render(true);
@@ -192,7 +193,7 @@ $('#q').oninput=()=>render(true);
 function render(keep){
  if(!doc)return; renderTabs(); const L=$('#list'); const sy=keep?L.scrollTop:0; L.replaceChildren();
  const q=$('#q').value.trim().toLowerCase();
- ({text:rText,links:rLinks,blocks:rBlocks,files:rFiles,seo:rSeo})[tab](L,q);
+ ({text:rText,links:rLinks,blocks:rBlocks,files:rFiles,seo:rSeo,design:rDesign,stars:rStars})[tab](L,q);
  L.scrollTop=sy;
 }
 function ta(value,on,rows){ const t=el('textarea',{rows:rows||1}); t.value=value; const fit=()=>{t.style.height='auto';t.style.height=Math.min(220,t.scrollHeight+2)+'px'}; t.addEventListener('input',()=>{on(t.value);fit();t.closest('.item')?.classList.add('chg')}); setTimeout(fit,0); return t }
@@ -293,8 +294,68 @@ function replaceFile(p,file,bytes){
   files.delete(old); toast(old+' → '+n+' に置き換えました'); }
  mark(); render(true) }
 
+
+/* ---------- design ---------- */
+const COLORS=[['--dark','濃い背景（夜空）','#090f19'],['--paper','明るい背景','#e6eaee'],['--white','明るい文字','#fffcf5'],['--acid','アクセント色（青）','#b6dafe'],['--ink','本文の文字','#1b191f'],['--muted','補助の文字','#c1bdc7'],['--rule','罫線','#34323d']];
+const FONTS={'':'既定','mincho':'明朝体','gothic':'ゴシック体','maru':'丸ゴシック体'};
+const FONTCSS={mincho:'"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif',gothic:'"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif',maru:'"Hiragino Maru Gothic ProN","Yu Gothic","M PLUS Rounded 1c",sans-serif'};
+function themeCfg(){ const s=doc.getElementById('ed-theme'); try{return s?JSON.parse(s.getAttribute('data-cfg')||'{}'):{}}catch(e){return {}} }
+function applyTheme(c){
+ let s=doc.getElementById('ed-theme'); const keys=Object.keys(c).filter(k=>c[k]!==undefined&&c[k]!=='');
+ if(!keys.length){ if(s)s.remove(); return }
+ if(!s){ s=doc.createElement('style'); s.id='ed-theme'; doc.head.append(s) }
+ let css=''; const v=[];
+ for(const [k] of COLORS) if(c[k]) v.push(k+':'+c[k]);
+ for(const k of ['--space','--deep','--gap']) if(c[k]) v.push(k+':'+c[k]+'px!important');
+ if(v.length) css+=':root{'+v.join(';')+'}';
+ if(c.fs) css+='html{font-size:'+c.fs+'%}';
+ if(c.font&&FONTCSS[c.font]) css+='body{font-family:'+FONTCSS[c.font]+'}';
+ s.textContent=css; s.setAttribute('data-cfg',JSON.stringify(c));
+}
+function ctl(label,min,max,step,val,fmt,on){ const o=el('output',{},fmt(val)); const r=el('input',{type:'range',min,max,step}); r.value=val; r.oninput=()=>{o.textContent=fmt(+r.value);on(+r.value)}; return el('div',{class:'ctl'},el('label',{},label),r,o) }
+function colorCtl(label,val,on,onReset){ const i=el('input',{type:'color'}); i.value=val; i.oninput=()=>on(i.value); return el('div',{class:'ctl'},el('label',{},label),i,el('button',{class:'btn sm',onclick:onReset},'既定')) }
+function rDesign(L){
+ const c=themeCfg(); const set=(k,v)=>{const n=themeCfg(); if(v===''||v===undefined)delete n[k]; else n[k]=v; applyTheme(n); mark()};
+ L.append(el('div',{class:'help'},'色・文字サイズ・余白・フォントを調整できます。動かすとプレビューにすぐ反映されます。「既定」で元の値に戻ります。'));
+ L.append(el('div',{class:'grp'},'色'));
+ COLORS.forEach(([k,lab,def])=>L.append(colorCtl(lab,c[k]||def,v=>set(k,v),()=>{set(k,'');render(true)})));
+ L.append(el('div',{class:'grp'},'文字'));
+ L.append(ctl('基本の文字サイズ',80,130,1,c.fs||100,v=>v+'%',v=>set('fs',v===100?'':v)));
+ const sel=el('select',{}, ...Object.entries(FONTS).map(([k,l])=>el('option',{value:k},l))); sel.value=c.font||''; sel.onchange=()=>set('font',sel.value);
+ L.append(el('div',{class:'ctl'},el('label',{},'本文のフォント'),sel));
+ L.append(el('div',{class:'grp'},'余白（全画面幅で同じ値になります）'));
+ [['--space','セクションの余白',96],['--deep','大きな区切りの余白',104],['--gap','要素どうしの間隔',64]].forEach(([k,lab,def])=>L.append(ctl(lab,8,200,4,c[k]||def,v=>v+'px',v=>set(k,v))));
+ L.append(el('div',{style:'margin-top:14px'},el('button',{class:'btn',onclick:()=>{if(confirm('デザインの設定をすべて既定に戻しますか？')){applyTheme({});mark();render(true)}}},'デザインをすべて既定に戻す')));
+}
+
+/* ---------- stars ---------- */
+const STAR_DEF={enabled:true,density:1,speed:1,size:1,alpha:1,glow:1,sway:1,color:'#ffffff','glow-color':'#8fb8ff'};
+const CONFETTI_JS="/* Rising star confetti. Tunable from the <script> tag via data-* attributes:\n   data-enabled=\"false\" | data-density (x1) | data-speed (x1) | data-size (x1) | data-alpha (x1)\n   data-glow (x1) | data-sway (x1) | data-color (#hex) | data-glow-color (#hex) */\n(()=>{\n const S=document.currentScript, D=(S&&S.dataset)||{}\n const num=(k,d)=>{const v=parseFloat(D[k]);return isFinite(v)?v:d}\n const density=num('density',1),speed=num('speed',1),sizeK=num('size',1),alphaK=num('alpha',1),glow=num('glow',1),swayK=num('sway',1)\n if(D.enabled==='false'||density<=0)return\n const base=/^#[0-9a-f]{6}$/i.test(D.color||'')?D.color:'#ffffff'\n const glowColor=/^#[0-9a-f]{6}$/i.test(D.glowColor||'')?D.glowColor:'#8fb8ff'\n const mix=(h,t)=>{const n=parseInt(h.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v+(255-v)*t));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}\n const colors=[base,mix(base,.35),mix(base,.6)]\n const cv=document.createElement('canvas')\n cv.className='star-confetti';cv.setAttribute('aria-hidden','true')\n document.body.append(cv)\n const ctx=cv.getContext('2d')\n let W=0,H=0,dpr=1,stars=[],last=0,raf=0\n const star=(r)=>{ // four-point star\n  ctx.beginPath()\n  ctx.moveTo(0,-r);ctx.quadraticCurveTo(0,0,r,0);ctx.quadraticCurveTo(0,0,0,r);ctx.quadraticCurveTo(0,0,-r,0);ctx.quadraticCurveTo(0,0,0,-r)\n  ctx.fill()\n }\n const make=(initial)=>({\n  x:Math.random()*W,\n  y:initial?Math.random()*H:H+20+Math.random()*60,\n  r:(2+Math.random()*6)*sizeK,\n  vy:(14+Math.random()*30)*speed,\n  sway:(8+Math.random()*18)*swayK,ph:Math.random()*6.28,sf:.3+Math.random()*.6,\n  tw:.8+Math.random()*1.6,tp:Math.random()*6.28,\n  rot:Math.random()*6.28,vr:(Math.random()-.5)*.8,\n  c:colors[(Math.random()*colors.length)|0]\n })\n function resize(){\n  dpr=Math.min(devicePixelRatio||1,2)\n  W=innerWidth;H=innerHeight\n  cv.width=W*dpr;cv.height=H*dpr\n  ctx.setTransform(dpr,0,0,dpr,0,0)\n  const n=Math.round(Math.min(260,Math.max(90,W*H/6000))*density)\n  while(stars.length<n)stars.push(make(true))\n  stars.length=n\n }\n function frame(t){\n  const dt=Math.min(.05,(t-last)/1000||0);last=t\n  ctx.clearRect(0,0,W,H)\n  for(let i=0;i<stars.length;i++){\n   const s=stars[i]\n   s.y-=s.vy*dt;s.rot+=s.vr*dt\n   const x=s.x+Math.sin(s.ph+t/1000*s.sf)*s.sway\n   const fade=Math.min(1,(H-s.y)/120,s.y/120+.2)\n   if(s.y<-20){stars[i]=make(false);continue}\n   const a=Math.min(1,Math.max(0,fade)*(.7+.3*Math.sin(s.tp+t/1000*s.tw))*alphaK)\n   ctx.save();ctx.translate(x,s.y);ctx.rotate(s.rot)\n   ctx.globalAlpha=a;ctx.fillStyle=s.c;ctx.shadowColor=glowColor;ctx.shadowBlur=10*glow;ctx.strokeStyle=glowColor;ctx.lineWidth=.6\n   star(s.r);ctx.shadowBlur=0;ctx.globalAlpha=a*.7;ctx.stroke();ctx.restore()\n  }\n  raf=requestAnimationFrame(frame)\n }\n resize();addEventListener('resize',resize)\n document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}})\n raf=requestAnimationFrame(frame)\n})()\n";
+function starScript(){ return doc.querySelector('script[src*="confetti.js"]') }
+function starNeedsUpgrade(){ const b=files.get('confetti.js'); return !b||!new TextDecoder().decode(b).includes('data-density') }
+function bumpV(path){ doc.querySelectorAll('script[src],link[href]').forEach(e=>{const a=e.hasAttribute('src')?'src':'href'; const v=e.getAttribute(a)||''; if(v.split('?')[0]===path){ const m=v.match(/\?v=(\d+)/); e.setAttribute(a,path+'?v='+(m?(+m[1]+1):1)) } }) }
+function rStars(L){
+ const sc=starScript();
+ if(!sc||starNeedsUpgrade()){
+  L.append(el('div',{class:'help'},sc?'この ZIP の星の演出は、調整機能に対応していない古い版です。最新版に更新すると、下の項目で調整できます（見た目はほぼ同じです）。':'このサイトには星の演出がありません。追加すると、下から白青の星がゆっくり舞い上がります。'),
+   el('button',{class:'btn pri',onclick:()=>{files.set('confetti.js',new TextEncoder().encode(CONFETTI_JS)); let s=starScript(); if(!s){s=doc.createElement('script'); s.setAttribute('src','confetti.js?v=1'); s.setAttribute('defer',''); doc.head.append(s); const st=doc.createElement('style'); st.id='ed-star-css'; st.textContent='.star-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:700}'; doc.head.append(st)} else bumpV('confetti.js'); mark(); render(true); toast('星の演出を更新しました')}},sc?'星の演出を最新版に更新':'星の演出を追加'));
+  return }
+ const get=k=>{const v=sc.getAttribute('data-'+k); return v===null?STAR_DEF[k]:v};
+ const set=(k,v)=>{ if(v===STAR_DEF[k]||v==='')sc.removeAttribute('data-'+k); else sc.setAttribute('data-'+k,String(v)); mark() };
+ L.append(el('div',{class:'help'},'下から舞い上がる星の演出を調整します。動かすとプレビューが再読み込みされて反映されます。'));
+ const on=el('input',{type:'checkbox'}); on.checked=get('enabled')!=='false'&&get('enabled')!==false; on.onchange=()=>{ if(on.checked)sc.removeAttribute('data-enabled'); else sc.setAttribute('data-enabled','false'); mark() };
+ L.append(el('div',{class:'ctl'},el('label',{},'演出を表示'),el('label',{style:'grid-column:2/4;display:flex;gap:6px;align-items:center'},on,'オン')));
+ [['density','星の数',0,3,.1],['speed','上昇の速さ',.2,3,.1],['size','星の大きさ',.4,3,.1],['alpha','明るさ（透明度）',.2,1.5,.1],['glow','光のにじみ',0,3,.1],['sway','横のゆらぎ',0,3,.1]].forEach(([k,lab,mn,mx,st])=>
+  L.append(ctl(lab,mn,mx,st,+get(k),v=>'×'+v.toFixed(1),v=>set(k,Math.round(v*10)/10))));
+ L.append(colorCtl('星の色',String(get('color')),v=>set('color',v),()=>{set('color','#ffffff');render(true)}));
+ L.append(colorCtl('光の色',String(get('glow-color')),v=>set('glow-color',v),()=>{set('glow-color','#8fb8ff');render(true)}));
+ L.append(el('div',{class:'mute',style:'margin-top:8px'},'「星の色」を白以外にすると、色付きの星になります。'));
+ L.append(el('div',{style:'margin-top:14px'},el('button',{class:'btn',onclick:()=>{['enabled','density','speed','size','alpha','glow','sway','color','glow-color'].forEach(k=>sc.removeAttribute('data-'+k));mark();render(true)}},'星の演出を既定に戻す')));
+}
+
 /* ---------- download ---------- */
 $('#btnDl').onclick=async()=>{
+ for(const [p,b] of files){ if(/\.(js|css)$/.test(p)&&orig.has(p)&&orig.get(p)!==b&&!doc.__bumped?.has(p)){ bumpV(p); (doc.__bumped=doc.__bumped||new Set()).add(p) } }
  const z=new JSZip();
  for(const[p,b]of files){ if(p==='index.html')continue; z.file(p,b) }
  z.file('index.html','<!doctype html>'+doc.documentElement.outerHTML);
