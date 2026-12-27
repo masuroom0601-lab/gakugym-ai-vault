@@ -4,8 +4,10 @@ name: feed-daily-draft
 # フィード(カルーセル)台本を作る。一覧型は週1(水曜。2026-11-25から)、実話型は③だけ週1(土曜)。判定は feed_kind.py。
 # 台本の「## スライド」(JSON)から feed-render.yml が画像を描く(校正担当の合格後)。
 on:
-  schedule:
-    - cron: '20 21 * * *'   # 毎日 06:20 JST
+  # 2026-12-27 益田さん指示: ③の一覧型・実話型フィードも伸びが悪いため休止(②は12/21から休止済み)。
+  # 予約実行を止め、手動実行だけ残す。再開するときは下の schedule を戻す。
+  # schedule:
+  #   - cron: '20 21 * * *'   # 毎日 06:20 JST
   workflow_dispatch:
     inputs:
       force_kind:
