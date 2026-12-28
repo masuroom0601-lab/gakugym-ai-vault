@@ -236,7 +236,7 @@ function headLabel(c,text,color){const p=proj(new THREE.Vector3(c.g.position.x,c
 // △と◯の差: 2人の子を左右に並べ、同じ場面での違いを交互に見せる
 T.sa={build(S){
   const A=makeChar({body:'#7aa6e8',hair:'#3a2a24',scale:0.95});A.g.position.set(-1.7,0,0.3);A.g.rotation.y=0.3;scene.add(A.g);
-  const B=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:0.95});B.g.position.set(1.7,0,0.3);B.g.rotation.y=-0.3;scene.add(B.g);
+  const B=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:0.95});B.g.position.set(1.7,0,0.3);B.g.rotation.y=-0.3;scene.add(B.g);A.headExtra=B.headExtra=0.8;// 名札の上に小物を出す
   const line=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.02,9),mat('#e8b9a3',1));line.position.set(0,0.09,0);scene.add(line);
   return (t)=>{const {g,lt,i:si}=segAt(S,t);
     A.g.position.y=Math.abs(Math.sin(t*3.2))*0.08+(1-eob(clamp(t/0.6)))*3;B.g.position.y=Math.abs(Math.sin(t*3.2+1))*0.08+(1-eob(clamp((t-0.15)/0.6)))*3;

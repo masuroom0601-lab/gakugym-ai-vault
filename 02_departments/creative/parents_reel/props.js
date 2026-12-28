@@ -151,7 +151,7 @@ export function createKit(ctx) {
     if (S.type === 'tsukurikata') delete latest.stage;   // 作り方では床の物は「組み立てた物」として奥に置く
     // 床に小物(食卓・ベッドなど)がある間は、2人を左右に開いて間をあける(2026-12-28 重なり対策)
     const st = latest.stage; const spread = st ? eob(clamp((lt - st.at) / 0.35)) : 0;
-    if (cs.length === 2 && spread > 0) for (const c of cs) { const nx = c.g.position.x + Math.sign(c.g.position.x - stage.x || 1) * 0.9 * spread; c.g.position.x = Math.max(-2.35, Math.min(2.35, nx)); }  // 画面の外に出ない範囲で
+    if (cs.length === 2 && spread > 0) for (const c of cs) { const nx = c.g.position.x + Math.sign(c.g.position.x - stage.x || 1) * 0.9 * spread; c.g.position.x = Math.max(-2.1, Math.min(2.1, nx)); }  // 画面の外に出ない範囲で
     for (const c of cs) c.g.updateMatrixWorld(true);
     for (const it of Object.values(latest)) {
       const p = lt - it.at, k = eob(clamp(p / 0.25)) * (1 - clamp((lt - (g.dur - 0.12)) / 0.12));
@@ -161,9 +161,9 @@ export function createKit(ctx) {
       it.obj.position.set(0, 0, 0); it.obj.rotation.set(0, 0, 0); if (it.anchor === 'head' || it.anchor === 'hand') it.obj.scale.setScalar(it.obj.userData.s0 || (it.obj.userData.s0 = it.obj.scale.x));
       it.def.anim(it.obj, k, p, t);
       if (it.anchor === 'stage') { it.wrap.scale.multiplyScalar(0.85); it.wrap.position.set(cs.length === 2 ? (cs[0].g.position.x + cs[1].g.position.x) / 2 : stage.x, 0, stage.z + 0.4); }
-      if (it.anchor === 'wall') it.wrap.position.set(stage.x, 5.4, -3.0);
+      if (it.anchor === 'wall') it.wrap.position.set(stage.x + 2.3, 4.5, -3.0);   // 壁の物は右奥に(タイトル・見出しと重ならないよう、真上には置かない)
       if (it.anchor === 'sky') { it.wrap.position.set(0, 0, 0); it.wrap.scale.setScalar(1); continue; }
-      if (it.anchor === 'head') it.wrap.position.set(c.g.position.x, c.g.position.y + 4.0 * c.base, c.g.position.z + 0.2);
+      if (it.anchor === 'head') it.wrap.position.set(c.g.position.x, c.g.position.y + 4.0 * c.base + (c.headExtra || 0), c.g.position.z + 0.2);   // headExtra: 頭の上に名札がある時はさらに上へ
       if (it.anchor === 'hand') { it.wrap.scale.multiplyScalar(0.75 * c.base); const toward = Math.sign(stage.x - c.g.position.x) || 1;
         it.wrap.position.set(c.g.position.x + toward * 0.75 * c.base, c.g.position.y + 0.95 * c.base, c.g.position.z + 1.35 * c.base); }
       fixOverlap(it, c, cs);
