@@ -171,7 +171,7 @@ async function tts(text, id, file) {
   let i = 0;
   for (const t of times) {
     await page.evaluate(t => window.setTime(t), t);
-    await page.screenshot({ path: path.join(tmp, `f${String(i++).padStart(5, '0')}.png`) });
+    await page.screenshot({ path: path.join(tmp, `f${String(i++).padStart(5, '0')}.png`), omitBackground: S.bg === 'transparent' });
   }
   await browser.close(); server.close();
   if (flag === '--stills') {
