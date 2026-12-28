@@ -109,7 +109,9 @@ export function createKit(ctx) {
     point: (c, p) => { c.arms[1].rotation.z = 1.5; c.arms[1].rotation.x = -0.6; },
     cry: (c, p, t) => { A.slump(c, p); c.headG.rotation.z = Math.sin(t * 12) * 0.05; },
     panic: (c, p, t) => { c.headG.rotation.z = 0.15 * Math.sin(t * 25); c.arms[0].rotation.z = -2.4; c.arms[1].rotation.z = 2.4; c.g.position.x += Math.sin(t * 30) * 0.05; },
-    approach: (c, p, t, o) => { if (!o) return; const q = eob(clamp(p / 0.6)); c.g.position.x += (o.g.position.x - c.g.position.x) * 0.45 * q; },
+    approach: (c, p, t, o) => { if (!o) return; const q = eob(clamp(p / 0.6)); const d = o.g.position.x - c.g.position.x;
+      const room = Math.max(0, Math.abs(d) - 2.25 * (c.base + o.base) / 2 - 0.3);   // 頭どうしがぶつからない距離まで
+      c.g.position.x += Math.sign(d) * Math.min(Math.abs(d) * 0.45, room) * q; },
     proud: (c, p, t) => { c.headG.rotation.x = -0.25; c.arms[0].rotation.z = -1.2; c.arms[1].rotation.z = 1.2; c.g.position.y += Math.abs(Math.sin(t * 6)) * 0.2; },
     happy: (c, p, t) => { c.arms[0].rotation.z = -1.9; c.arms[1].rotation.z = 1.9; c.g.position.y += Math.abs(Math.sin(t * 6)) * 0.35; },
   };
@@ -136,18 +138,44 @@ export function createKit(ctx) {
     // 小物(同じ置き場所では、あとから出たものに入れ替わる)
     const latest = {};
     for (const it of insts) { it.wrap.visible = false; if (it.si === segIndex && lt >= it.at) { const key = it.anchor + (it.anchor === 'head' || it.anchor === 'hand' ? it.who : ''); if (!latest[key] || latest[key].at <= it.at) latest[key] = it; } }
+    const cs = Object.values(chars).filter(Boolean);
+    // 床に小物(食卓・ベッドなど)がある間は、2人を左右に開いて間をあける(2026-12-28 重なり対策)
+    const st = latest.stage; const spread = st ? eob(clamp((lt - st.at) / 0.35)) : 0;
+    if (cs.length === 2 && spread > 0) for (const c of cs) { const nx = c.g.position.x + Math.sign(c.g.position.x - stage.x || 1) * 0.9 * spread; c.g.position.x = Math.max(-2.35, Math.min(2.35, nx)); }  // 画面の外に出ない範囲で
+    for (const c of cs) c.g.updateMatrixWorld(true);
     for (const it of Object.values(latest)) {
       const p = lt - it.at, k = eob(clamp(p / 0.25)) * (1 - clamp((lt - (g.dur - 0.12)) / 0.12));
       const c = chars[it.who] || chars.kid || chars.parent;
       if ((it.anchor === 'head' || it.anchor === 'hand') && !c) { it.wrap.visible = false; continue; }
       it.wrap.visible = k > 0.001; it.wrap.scale.setScalar(Math.max(0.001, k)); it.wrap.rotation.set(0, 0, 0);
-      if (it.anchor === 'stage') it.wrap.position.set(stage.x, 0, stage.z);
-      if (it.anchor === 'wall') it.wrap.position.set(stage.x, 4.6, -2.5);
-      if (it.anchor === 'sky') { it.wrap.position.set(0, 0, 0); it.wrap.scale.setScalar(1); }
-      if (it.anchor === 'head' && c) it.wrap.position.set(c.g.position.x, c.g.position.y + 3.9 * c.base, c.g.position.z + 0.3);
-      if (it.anchor === 'hand' && c) { it.wrap.position.set(c.g.position.x + (c.g.position.x > stage.x ? -0.9 : 0.9), 1.7 * c.base + 0.2, c.g.position.z + 0.9); }
       it.obj.position.set(0, 0, 0); it.obj.rotation.set(0, 0, 0); if (it.anchor === 'head' || it.anchor === 'hand') it.obj.scale.setScalar(it.obj.userData.s0 || (it.obj.userData.s0 = it.obj.scale.x));
       it.def.anim(it.obj, k, p, t);
+      if (it.anchor === 'stage') { it.wrap.scale.multiplyScalar(0.85); it.wrap.position.set(cs.length === 2 ? (cs[0].g.position.x + cs[1].g.position.x) / 2 : stage.x, 0, stage.z + 0.4); }
+      if (it.anchor === 'wall') it.wrap.position.set(stage.x, 5.4, -3.0);
+      if (it.anchor === 'sky') { it.wrap.position.set(0, 0, 0); it.wrap.scale.setScalar(1); continue; }
+      if (it.anchor === 'head') it.wrap.position.set(c.g.position.x, c.g.position.y + 4.0 * c.base, c.g.position.z + 0.2);
+      if (it.anchor === 'hand') { it.wrap.scale.multiplyScalar(0.75 * c.base); const toward = Math.sign(stage.x - c.g.position.x) || 1;
+        it.wrap.position.set(c.g.position.x + toward * 0.75 * c.base, c.g.position.y + 0.95 * c.base, c.g.position.z + 1.35 * c.base); }
+      fixOverlap(it, c, cs);
+    }
+  }
+  // 小物の範囲(箱)がキャラの頭(球)・体とぶつかっていたら、ずらす
+  const box = new THREE.Box3(), hv = new THREE.Vector3();
+  function headOf(c) { c.headG.getWorldPosition(hv); return { x: hv.x, y: hv.y, z: hv.z, r: 1.02 * c.base }; }
+  function hits(b, h, pad = 0.08) { const dx = Math.max(b.min.x - h.x, 0, h.x - b.max.x), dy = Math.max(b.min.y - h.y, 0, h.y - b.max.y), dz = Math.max(b.min.z - h.z, 0, h.z - b.max.z); return dx * dx + dy * dy + dz * dz < (h.r + pad) * (h.r + pad); }
+  function fixOverlap(it, owner, cs) {
+    for (let iter = 0; iter < 6; iter++) {
+      it.wrap.updateMatrixWorld(true); box.setFromObject(it.wrap); if (box.isEmpty()) return;
+      let moved = false;
+      for (const c of cs) {
+        const h = headOf(c); if (!hits(box, h)) continue; moved = true;
+        if (it.anchor === 'head') it.wrap.position.y += (h.y + h.r + 0.12) - box.min.y;               // 頭の上の物はもっと上へ
+        else if (it.anchor === 'hand' && c === owner) { const dy = box.max.y - (h.y - h.r - 0.05);    // 手元の物は顔より下へ(下げすぎる時は小さく)
+          if (box.min.y - dy > 0.1) it.wrap.position.y -= dy; else it.wrap.scale.multiplyScalar(0.85); }
+        else if (it.anchor === 'wall') it.wrap.position.y += (h.y + h.r + 0.15) - box.min.y;
+        else { const cx = (box.min.x + box.max.x) / 2; it.wrap.position.x += Math.sign(cx - h.x || 1) * 0.25; it.wrap.position.z += 0.15; }  // 横・手前へ
+      }
+      if (!moved) return;
     }
   }
   return { prepare, update, PROP_NAMES: Object.keys(P), ACT_NAMES: Object.keys(A) };
