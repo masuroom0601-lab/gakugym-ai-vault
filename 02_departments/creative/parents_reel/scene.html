@@ -22,6 +22,9 @@
   .card{position:absolute;left:60px;right:60px;top:290px;background:rgba(255,255,255,.9);border-radius:48px;padding:50px 24px;text-align:center;font-size:82px;line-height:1.36;}
   .cta{position:absolute;left:0;right:0;top:1690px;text-align:center;}
   .cta span{display:inline-block;background:#e2574c;color:#fff;font-size:50px;padding:22px 60px;border-radius:60px;}
+  .sub{position:absolute;left:60px;right:60px;top:1540px;text-align:center;font-size:42px;line-height:1.45;color:#fff;font-weight:800;background:rgba(59,42,34,.45);border-radius:28px;padding:14px 22px;
+    text-shadow:0 0 6px rgba(59,42,34,.9),0 0 2px rgba(59,42,34,1),3px 3px 0 rgba(59,42,34,.8);}
+  .tag .scene{font-size:44px;color:#8a6b5c;margin-bottom:10px;font-weight:700;}
   .cap{position:absolute;left:30px;right:30px;bottom:40px;text-align:center;font-size:28px;color:#a08676;font-weight:700;line-height:1.4;}
   .big{position:absolute;left:0;right:0;text-align:center;font-size:150px;color:#e2574c;}
   .big small{font-size:70px;color:#3b2a22;}
@@ -103,103 +106,103 @@ function setMood(c,mood,k,t){ // k: 0..1 strength
   if(mood==='panic'){c.headG.rotation.z=0.12*k*Math.sin(t*25);c.arms[0].rotation.z=-0.35-2.4*k;c.arms[1].rotation.z=0.35+2.4*k;}
 }
 
-// ---------- templates ----------
+// ---------- templates(2026-12-28 改: ナレーションの長さで場面の時間が決まる。S.segs は render.js が作る) ----------
+// seg = {kind, start, dur, nar, ...}。kind: title / bad / good / item / reveal / note / end
+function segAt(S,t){let k=-1;for(let i=0;i<S.segs.length;i++)if(t>=S.segs[i].start)k=i;const g=S.segs[Math.max(0,k)];return {g,i:k,lt:t-g.start};}
+function subtitle(g,lt){if(!g.nar||g.kind==='end')return'';const a=clamp(lt/0.2)*fo(lt,g.dur,0.15);
+  return `<div class="sub" style="opacity:${a}">${esc(g.nar)}</div>`;}
+function titleBlock(S,t,g,lt){if(g.kind!=='title')return'';const o=fo(lt,g.dur,0.25);
+  return `<div class="series" style="opacity:${o}">${esc(S.series||'受験生の親あるある')}</div><div class="title" style="opacity:${o};transform:scale(${0.6+0.4*pop(lt,0.2,0.45)})">${rich(S.title,S.title_hl)}</div>`;}
+function endBlock(S,g,lt){if(g.kind!=='end')return'';const e=pop(lt,0.1,0.45);
+  return `<div class="card" style="transform:scale(${e})">${rich(S.end,S.end_hl)}</div><div class="cta" style="opacity:${clamp((lt-0.9)/0.3)}"><span>${esc(S.cta||'保存して見返してね')}</span></div>`;}
+function camTo(t,g,lt,base){const e=g.kind==='end'?clamp(lt/0.8):0;const [y,z,ly]=base;cam.position.set(Math.sin(t*0.35)*0.6,y+e*1.5,z+e*3);cam.lookAt(0,ly+e*1.6,0);}
+function talk(c,on,t){c.mouth.scale.set(1,on?1+0.9*Math.abs(Math.sin(t*14)):1,1);}
+const CREDIT='VOICEVOX:青山龍星';
+
 const T={};
-T.iikae={dur:15,build(S){
+T.iikae={build(S){
   const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',scale:1.15,bun:true});parent.g.position.set(-1.5,0,0.2);parent.g.rotation.y=0.45;scene.add(parent.g);
   const kid=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:0.85});kid.g.position.set(1.6,0,0.4);kid.g.rotation.y=-0.45;scene.add(kid.g);
   const cloud=makeCloud();cloud.position.set(1.6,4.4,0.4);scene.add(cloud);
   const stars=makeStars([[0.7,4.4],[2.4,4.7],[1.5,5.3]]);scene.add(stars);
   const desk=makeDesk();desk.position.set(2.2,0,-0.9);desk.rotation.y=-0.5;scene.add(desk);
-  return (t)=>{
+  return (t)=>{const {g,lt}=segAt(S,t);
     const bp=Math.abs(Math.sin(t*3.2))*0.08,bk=Math.abs(Math.sin(t*3.2+1))*0.08;
     parent.g.position.y=bp+(1-eob(clamp(t/0.6)))*3;kid.g.position.y=bk+(1-eob(clamp((t-0.15)/0.6)))*3;
-    const s2=clamp((t-2.8)/0.4)*fo(t,7.0,0.4), s3=clamp((t-7.6)/0.4)*fo(t,12.2,0.4);
-    setMood(parent,'',0,t);setMood(kid,s2>0?'sad':'happy',Math.max(s2,s3),t);
-    parent.arms[1].rotation.z=0.35-1.9*s2*(0.85+0.15*Math.sin(t*14));parent.headG.rotation.z=0.15*s3*Math.sin(t*3);
-    cloud.scale.setScalar(win(t,3.1,7.0));cloud.position.y=4.4+Math.sin(t*2)*0.08;
-    desk.scale.setScalar(pop(t,8.6,0.45)*fo(t,12.2));
-    stars.children.forEach((s,i)=>{s.scale.setScalar(pop(t,8.2+i*0.15)*fo(t,12.2));s.rotation.y=t*2+i;});
-    const e=clamp((t-12.2)/0.8);cam.position.set(Math.sin(t*0.35)*0.6,6+e*1.5,19+e*3);cam.lookAt(0,3.4+e*1.6,0);
-    blink([parent,kid],t);renderer.render(scene,cam);
-    const ph=proj(new THREE.Vector3(-1.5,4.6,0.2));let h='';
-    const ti=fo(t,2.6);if(ti>0)h+=`<div class="series" style="opacity:${ti}">${esc(S.series||'受験生の親あるある')}</div><div class="title" style="opacity:${ti};transform:scale(${0.6+0.4*pop(t,0.2,0.45)})">${rich(S.title,S.title_hl)}</div>`;
-    const b1=win(t,3.0,6.9);if(b1>0)h+=`<div class="tag" style="opacity:${b1}"><span style="background:#8f8f8f">${esc(S.bad_label||'ついやりがち')}</span></div><div class="bubble bad" style="left:${Math.max(40,ph.x-150)}px;top:${ph.y-150}px;transform:scale(${b1})">${esc(S.bad)}</div>`;
-    const b2=win(t,7.6,12.1);if(b2>0)h+=`<div class="tag" style="opacity:${b2}"><span style="background:#1f8a6a">${esc(S.good_label||'こう変えるだけ')}</span></div><div class="bubble good" style="left:${Math.max(40,ph.x-150)}px;top:${ph.y-150}px;transform:scale(${b2})">${esc(S.good)}</div>`;
-    h+=endCard(S,t,12.6);h+=`<div class="cap">${CAP}</div>`;ui.innerHTML=h;
+    const k=clamp((lt-0.3)/0.4)*fo(lt,g.dur,0.3);
+    const isBad=g.kind==='bad',isGood=g.kind==='good';
+    setMood(parent,'',0,t);setMood(kid,isBad?'sad':'happy',(isBad||isGood)?k:0,t);
+    parent.arms[1].rotation.z=0.35-1.9*(isBad?k:0)*(0.85+0.15*Math.sin(t*14));parent.headG.rotation.z=0.15*(isGood?k:0)*Math.sin(t*3);
+    talk(parent,(isBad||isGood)&&lt>0.3&&lt<1.6,t);
+    cloud.scale.setScalar(isBad?pop(lt,0.4)*fo(lt,g.dur):0);cloud.position.y=4.4+Math.sin(t*2)*0.08;
+    desk.scale.setScalar(isGood?pop(lt,1.0,0.45)*fo(lt,g.dur):0);
+    stars.children.forEach((s,i)=>{s.scale.setScalar(isGood?pop(lt,0.6+i*0.15)*fo(lt,g.dur):0);s.rotation.y=t*2+i;});
+    camTo(t,g,lt,[6,19,3.4]);blink([parent,kid],t);renderer.render(scene,cam);
+    const ph=proj(new THREE.Vector3(-1.5,4.6,0.2));let h=titleBlock(S,t,g,lt);
+    if(isBad||isGood){const b=pop(lt,0.25)*fo(lt,g.dur,0.25);
+      h+=`<div class="tag" style="opacity:${b}">${g.scene?`<div class="scene">${esc(g.scene)}</div>`:''}<span style="background:${isBad?'#8f8f8f':'#1f8a6a'}">${esc(isBad?(S.bad_label||'ついやりがち'):(S.good_label||'こう変えるだけ'))}</span></div>`;
+      h+=`<div class="bubble ${isBad?'bad':'good'}" style="left:${Math.max(40,ph.x-150)}px;top:${ph.y-150}px;transform:scale(${b})">${esc(g.text)}</div>`;}
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">※あるあるは創作です / ${CREDIT}</div>`;ui.innerHTML=h;
   };}};
 
-T.aruaru={dur:18,build(S){
-  const items=S.items.slice(0,3);
+T.aruaru={build(S){
   const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',scale:1.0,bun:true});parent.g.position.set(-2.3,0,-0.6);parent.g.rotation.y=0.55;scene.add(parent.g);
   const kid=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:1.0});kid.g.position.set(0.9,0,0.6);kid.g.rotation.y=-0.25;scene.add(kid.g);
   const cloud=makeCloud();scene.add(cloud);const drops=makeDrops();scene.add(drops);const zz=makeZ();scene.add(zz);
   const stars=makeStars([[-0.3,4.8],[2.1,5.0],[0.9,5.7]]);scene.add(stars);
-  const kidColors=['#f2a65a','#7aa6e8','#e88fb0'];
-  const S0=2.6, SEG=3.9;
-  return (t)=>{
-    const k=Math.floor((t-S0)/SEG), lt=t-S0-k*SEG; const it=(k>=0&&k<items.length)?items[k]:null;
-    const bp=Math.abs(Math.sin(t*3.2))*0.08;
-    parent.g.position.y=bp+(1-eob(clamp(t/0.6)))*3;
-    // kid hops in for each segment
-    const hop=it?eob(clamp(lt/0.5)):(t<S0?eob(clamp((t-0.15)/0.6)):1);
+  const kidColors=['#f2a65a','#7aa6e8','#e88fb0','#8fcf8a'],tagColors=['#e2574c','#5b8fd6','#c766a0','#3f9e6e'];
+  return (t)=>{const {g,lt}=segAt(S,t);const it=g.kind==='item'?g:null;const k=it?g.idx:0;
+    parent.g.position.y=Math.abs(Math.sin(t*3.2))*0.08+(1-eob(clamp(t/0.6)))*3;
+    const hop=it?eob(clamp(lt/0.5)):(g.kind==='title'?eob(clamp((t-0.15)/0.6)):1);
     kid.g.position.y=Math.abs(Math.sin(t*3.2+1))*0.08+(1-hop)*2.5;
-    if(it)kid.torso.material.color.set(kidColors[k%3]),kid.arms.forEach(a=>a.material.color.set(kidColors[k%3]));
-    const m=it?it.mood:'', kk=it?clamp((lt-0.5)/0.35)*fo(lt,SEG-0.1,0.3):0;
-    setMood(parent,'',0,t);setMood(kid,m,kk,t);
-    parent.headG.rotation.y=it?0.25*Math.sin(t*2):0;
-    const top=new THREE.Vector3(0.9,4.6,0.6);
-    cloud.position.copy(top);cloud.scale.setScalar((m==='sad'||m==='down')?kk:0);
+    if(it){kid.torso.material.color.set(kidColors[k%4]);kid.arms.forEach(a=>a.material.color.set(kidColors[k%4]));}
+    const m=it?it.mood:'',kk=it?clamp((lt-0.5)/0.35)*fo(lt,g.dur-0.05,0.3):0;
+    setMood(parent,'',0,t);setMood(kid,m,kk,t);parent.headG.rotation.y=it?0.25*Math.sin(t*2):0;
+    talk(kid,!!it&&lt>0.6&&lt<1.8,t);
+    cloud.position.set(0.9,4.6,0.6);cloud.scale.setScalar((m==='sad'||m==='down')?kk:0);
     drops.position.set(0.9,3.9-((t*2)%1)*0.6,0.6);drops.scale.setScalar(m==='down'?kk:0);
     zz.position.set(1.7,4.2+Math.sin(t*2)*0.1,0.6);zz.scale.setScalar(m==='sleepy'?kk*1.3:0);
     stars.children.forEach((s,i)=>{s.scale.setScalar((m==='happy'||m==='proud')?kk:0);s.rotation.y=t*2+i;});
-    const e=clamp((t-(S0+items.length*SEG))/0.8);cam.position.set(Math.sin(t*0.35)*0.6,6+e*1.5,19+e*3);cam.lookAt(0,3.4+e*1.6,0);
-    blink([parent,kid],t);renderer.render(scene,cam);
-    let h='';const ti=fo(t,S0);
-    if(ti>0)h+=`<div class="series" style="opacity:${ti}">${esc(S.series||'受験生の親あるある')}</div><div class="title" style="opacity:${ti};transform:scale(${0.6+0.4*pop(t,0.2,0.45)})">${rich(S.title,S.title_hl)}</div>`;
-    if(it){const a=pop(lt,0.15)*fo(lt,SEG-0.05,0.25);const kp=proj(new THREE.Vector3(0.9,4.7,0.6));
-      h+=`<div class="tag" style="opacity:${a}"><span style="background:${['#e2574c','#5b8fd6','#c766a0'][k%3]}">${k+1}. ${esc(it.label)}</span></div>`;
-      const b=pop(lt,0.55)*fo(lt,SEG-0.05,0.25);h+=`<div class="bubble r" style="left:${Math.min(W-40,kp.x+170)}px;top:${kp.y-160}px;transform:translateX(-100%) scale(${b})">${esc(it.line)}</div>`;}
-    h+=endCard(S,t,S0+items.length*SEG+0.4);h+=`<div class="cap">${CAP}</div>`;ui.innerHTML=h;
+    camTo(t,g,lt,[6,19,3.4]);blink([parent,kid],t);renderer.render(scene,cam);
+    let h=titleBlock(S,t,g,lt);
+    if(it){const a=pop(lt,0.15)*fo(lt,g.dur-0.05,0.25);const kp=proj(new THREE.Vector3(0.9,4.7,0.6));
+      h+=`<div class="tag" style="opacity:${a}"><span style="background:${tagColors[k%4]}">${k+1}. ${esc(it.label)}</span></div>`;
+      const b=pop(lt,0.55)*fo(lt,g.dur-0.05,0.25);h+=`<div class="bubble r" style="left:${Math.min(W-40,kp.x+170)}px;top:${kp.y-160}px;transform:translateX(-100%) scale(${b})">${esc(it.line)}</div>`;}
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">※あるあるは創作です / ${CREDIT}</div>`;ui.innerHTML=h;
   };}};
 
-T.number={dur:15,build(S){
+T.number={build(S){
   const N=Math.max(0,Math.min(100,Math.round(S.n)));
   // 100体をインスタンス描画でまとめて描く(1体ずつだと描画が遅すぎるため)
-  const geoB=new THREE.CapsuleGeometry(0.17,0.16,6,12),geoH=new THREE.SphereGeometry(0.21,16,16),geoHair=new THREE.SphereGeometry(0.22,16,16);
-  geoHair.scale(1.02,0.75,1);
+  const geoB=new THREE.CapsuleGeometry(0.17,0.16,6,12),geoH=new THREE.SphereGeometry(0.21,16,16),geoHair=new THREE.SphereGeometry(0.22,16,16);geoHair.scale(1.02,0.75,1);
   const mkI=(g,m)=>{const im=new THREE.InstancedMesh(g,m,100);im.castShadow=true;scene.add(im);return im;};
   const iB=mkI(geoB,new THREE.MeshStandardMaterial({color:'#ffffff',roughness:0.55})),iH=mkI(geoH,mat('#ffe2cf')),iHr=mkI(geoHair,mat('#3a2a24'));
   const GREY=new THREE.Color('#d9c6b8'),RED=new THREE.Color('#e2574c');
   const order=[...Array(100).keys()].sort((a,b)=>((a*37)%101)-((b*37)%101));const lit=new Set(order.slice(0,N));
   const tiny=[...Array(100).keys()].map(i=>({x:((i%10)-4.5)*0.72,z:(Math.floor(i/10)-4.5)*0.72,lit:lit.has(i),seed:(i*7919)%100/100}));
-  const M=new THREE.Matrix4();
-  const place=(im,i,x,y,z)=>{M.makeTranslation(x,y,z);im.setMatrixAt(i,M);};
+  const Mx=new THREE.Matrix4();const place=(im,i,x,y,z)=>{Mx.makeTranslation(x,y,z);im.setMatrixAt(i,Mx);};
   rug.scale.set(1.25,1,1.25);
-  return (t)=>{
-    const drop=t-0.3;
-    tiny.forEach((c,i)=>{const s=drop-c.seed*0.6;let y=Math.max(0,(1-eob(clamp(s/0.5)))*4);
-      const litK=c.lit?clamp((t-4.0-c.seed*1.6)/0.3):0;
-      if(c.lit&&t>4)y+=Math.abs(Math.sin(t*5+i))*0.3*litK;
-      place(iB,i,c.x,y+0.32,c.z);place(iH,i,c.x,y+0.78,c.z);place(iHr,i,c.x,y+0.86,c.z-0.02);
-      iB.setColorAt(i,litK>0.5?RED:GREY);});
+  const rv=S.segs.find(x=>x.kind==='reveal');const R0=rv?rv.start:1e9;
+  return (t)=>{const {g,lt}=segAt(S,t);
+    tiny.forEach((c,i)=>{const s=t-0.3-c.seed*0.6;let y=Math.max(0,(1-eob(clamp(s/0.5)))*4);
+      const litK=c.lit?clamp((t-R0-0.3-c.seed*1.6)/0.3):0;if(c.lit&&t>R0)y+=Math.abs(Math.sin(t*5+i))*0.3*litK*(g.kind==='reveal'?1:0.4);
+      place(iB,i,c.x,y+0.32,c.z);place(iH,i,c.x,y+0.78,c.z);place(iHr,i,c.x,y+0.86,c.z-0.02);iB.setColorAt(i,litK>0.5?RED:GREY);});
     iB.instanceMatrix.needsUpdate=iH.instanceMatrix.needsUpdate=iHr.instanceMatrix.needsUpdate=true;iB.instanceColor.needsUpdate=true;
-    const e=clamp((t-11.4)/0.8);cam.position.set(Math.sin(t*0.3)*0.8,13.5-e*1.5,20+e*4);cam.lookAt(0,-0.4+e*2.6,0.6);
+    const e=g.kind==='end'?clamp(lt/0.8):0;cam.position.set(Math.sin(t*0.3)*0.8,13.5-e*1.5,20+e*4);cam.lookAt(0,-0.4+e*2.6,0.6);
     renderer.render(scene,cam);
-    let h='';const tO=fo(t,11.8);if(tO>0)h+=`<div class="series" style="opacity:${tO}">${esc(S.series||'数字で見る受験')}</div><div class="title" style="opacity:${tO};transform:scale(${0.6+0.4*pop(t,0.2,0.45)})">${rich(S.title,S.title_hl)}</div>`;
-    const cnt=Math.round(N*clamp((t-4.0)/2.0));const a=clamp((t-3.8)/0.3)*fo(t,11.4);
-    if(a>0)h+=`<div class="big" style="top:1390px;opacity:${a}"><span style="background:rgba(255,255,255,.9);border-radius:60px;padding:0 50px"><small>${esc(S.prefix||'100人中')} </small>${cnt}<small>${esc(S.unit||'人')}</small></span></div>`;
-    const n2=clamp((t-6.4)/0.4)*fo(t,11.4);if(n2>0&&S.note)h+=`<div class="note" style="top:1640px;opacity:${n2}">${rich(S.note)}</div>`;
-    h+=endCard(S,t,11.8,true);h+=`<div class="cap">${esc(S.source||'')}</div>`;ui.innerHTML=h;
+    let h=titleBlock(S,t,g,lt);
+    if(g.kind==='reveal'||g.kind==='note'){const o=clamp(lt/0.3)*fo(lt,g.dur,0.25);const txt=g.kind==='note'?g.text:S.title;
+      h+=`<div class="series">${esc(S.series||'数字で見る受験')}</div><div class="title" style="opacity:${o}">${rich(txt,g.kind==='note'?g.hl:S.title_hl)}</div>`;}
+    if(t>=R0&&g.kind!=='end'){const cnt=Math.round(N*clamp((t-R0-0.3)/1.8));
+      h+=`<div class="big" style="top:1300px"><span style="background:rgba(255,255,255,.9);border-radius:60px;padding:0 50px"><small>${esc(S.prefix||'100人中')} </small>${cnt}<small>${esc(S.unit||'人')}</small></span></div>`;}
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.source||'')} / ${CREDIT}</div>`;ui.innerHTML=h;
   };}};
 
-function endCard(S,t,s,noCta){const e=pop(t,s,0.45);if(e<=0)return'';
-  return `<div class="card" style="transform:scale(${e})">${rich(S.end,S.end_hl)}</div><div class="cta" style="opacity:${clamp((t-s-0.8)/0.3)}"><span>${esc(S.cta||'保存して見返してね')}</span></div>`;}
 function blink(cs,t){const b=(Math.floor(t*10)%28===0)?0.15:1;cs.forEach(c=>c.eyes.forEach(e=>{if(e.scale.y>0.5)e.scale.y=1.25*b;}));}
 
 let frame=null;
 window.init=async function(){const S=window.SCRIPT;const tp=T[S.type];if(!tp)throw new Error('unknown type '+S.type);
-  window.DURATION=S.duration||tp.dur;frame=tp.build(S);await document.fonts.load('800 60px "M PLUS Rounded 1c"');await document.fonts.load('700 40px "M PLUS Rounded 1c"');
+  const last=S.segs[S.segs.length-1];window.DURATION=last.start+last.dur;frame=tp.build(S);await document.fonts.load('800 60px "M PLUS Rounded 1c"');await document.fonts.load('700 40px "M PLUS Rounded 1c"');
   // 使う文字を全部先に読み込む(日本語フォントは文字ごとに分割されているため)
   ui.innerHTML=`<div style="opacity:0">${esc(JSON.stringify(S))}</div>`;await document.fonts.ready;window.ready=true;};
 window.setTime=t=>frame(t);

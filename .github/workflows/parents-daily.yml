@@ -28,7 +28,13 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    services:
+      # 2026-12-28 益田さん指示: ナレーションは VOICEVOX の青山龍星
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports:
+          - 50021:50021
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,7 +88,12 @@ jobs:
               「100人中何人」に直せる割合のデータにする(例: 大学進学率、浪人の割合、推薦・総合型で入学した人の割合)。
               出典ページを実際に開いて数字と年度を確かめ、台本本文に「出典URL: <URL>」「出典の該当箇所: <表名や記載の抜き出し>」を書く。
               確かめられない場合は 003 を作らない(ファイルを作らずに終わってよい)
-            - 吹き出し・ラベル・タイトルの文字数制限を必ず守る。JSONは正しい形式にする(ダブルクォート、末尾カンマなし)
+            - 動画の長さは30〜60秒。ナレーション(intro_nar・各場面の *_nar・end_nar)は合計220〜380文字、1場面60文字以内。
+              001 は pairs を2〜3組、002 は items を3〜4個、003 は notes を2〜3個にする
+            - ナレーションは VOICEVOX が読み上げるので、話し言葉で、読み間違えやすい英字・記号はひらがなに開く(例: E判定→イー判定)
+            - 吹き出し・ラベル・タイトルの文字数制限を必ず守る。JSONは正しい形式にする(ダブルクォート、末尾カンマなし)。
+              ```json ブロックは1つだけ(重ねて書かない)
+            - キャプションの最後の行に「音声: VOICEVOX:青山龍星」を入れる
             - 過去30日の台本とテーマ・吹き出しを同じにしない
 
             ファイル名: 02_departments/parents/drafts/reel-${{ steps.t.outputs.date }}-<番号>.md
@@ -149,6 +160,7 @@ jobs:
           npm ci
           npm i --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
 
       - name: Render reels
         if: steps.t.outputs.todo != ''
@@ -162,7 +174,7 @@ jobs:
             node 02_departments/creative/parents_reel/render.js "$DRAFT" "$OUT" || { echo "$S: 描画に失敗"; continue; }
             DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"); SIZE=$(stat -c %s "$OUT")
             echo "$S duration=$DUR size=$SIZE"
-            python3 -c "import sys; d=float('$DUR'); s=int('$SIZE'); sys.exit(0 if 10.0<=d<=30.0 and s>100000 else 1)" || { echo "$S: 動画が異常"; rm -f "$OUT"; continue; }
+            python3 -c "import sys; d=float('$DUR'); s=int('$SIZE'); sys.exit(0 if 25.0<=d<=75.0 and s>100000 else 1)" || { echo "$S: 動画が異常"; rm -f "$OUT"; continue; }
             python3 - "$DRAFT" "$OUT" <<'PY'
           import sys
           p, out = sys.argv[1], sys.argv[2]
