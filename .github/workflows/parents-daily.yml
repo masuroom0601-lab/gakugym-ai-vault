@@ -100,7 +100,7 @@ jobs:
             - 過去30日の台本とテーマ・吹き出しを同じにしない
 
             ファイル名: 02_departments/parents/drafts/reel-${{ steps.t.outputs.date }}-<番号>.md
-            frontmatter の status は、001・002 は自分で department.md のルールを全部確認してから review にする。003 は draft のままにする(別の担当が数字を確かめる)。
+            frontmatter の status は、001・002 は department.md のルールを全部確認してから必ず review にする(draft のまま残さない)。003 は draft のままにする(別の担当が数字を確かめる)。
 
             最後にコミット・プッシュする:
             git config user.name "gakugym-ai-bot"
@@ -173,7 +173,9 @@ jobs:
             DRAFT="02_departments/parents/drafts/reel-${D}-${S}.md"
             OUT="02_departments/creative/parents_reel/daily/${D}-${S}.mp4"
             [ -f "$DRAFT" ] || { echo "$S: 台本なし(スキップ)"; continue; }
-            grep -q '^status: review' "$DRAFT" || { echo "$S: status が review ではない(スキップ)"; continue; }
+            # 001・002 は台本の機械チェック(render.js の validate)に通れば作る。003 は数字の確認(status: review)が必須
+            if [ "$S" = 003 ]; then grep -q '^status: review' "$DRAFT" || { echo "$S: 数字の確認が通っていない(スキップ)"; continue; }
+            else grep -q '^status: ng' "$DRAFT" && { echo "$S: status: ng(スキップ)"; continue; }; fi
             node 02_departments/creative/parents_reel/render.js "$DRAFT" "$OUT" || { echo "$S: 描画に失敗"; continue; }
             DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"); SIZE=$(stat -c %s "$OUT")
             echo "$S duration=$DUR size=$SIZE"

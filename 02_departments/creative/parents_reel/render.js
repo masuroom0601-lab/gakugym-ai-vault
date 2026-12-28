@@ -65,6 +65,24 @@ function buildSegs(S) {
   return segs;
 }
 
+// 台本の機械チェック(文字数など)。問題があれば止める
+function validate(S) {
+  const err = [], len = x => [...String(x || '').replace(/\//g, '')].length;
+  const lines = x => String(x || '').split('/');
+  if (!['iikae', 'aruaru', 'number'].includes(S.type)) err.push('type が不正');
+  if (lines(S.title).length > 2 || lines(S.title).some(l => [...l].length > 13)) err.push('title は13文字×2行まで');
+  if (lines(S.end).length > 3 || lines(S.end).some(l => [...l].length > 12)) err.push('end は12文字×3行まで');
+  if (S.type === 'iikae') { if (!(S.pairs || []).length) err.push('pairs が無い');
+    for (const p of S.pairs || []) for (const k of ['bad', 'good']) if (len(p[k]) > 12) err.push(`${k}「${p[k]}」が12文字超`); }
+  if (S.type === 'aruaru') { if (!(S.items || []).length) err.push('items が無い');
+    for (const it of S.items || []) { if (len(it.label) > 9) err.push(`label「${it.label}」が9文字超`); if (len(it.line) > 12) err.push(`line「${it.line}」が12文字超`);
+      if (!['happy', 'proud', 'sad', 'down', 'sleepy', 'panic'].includes(it.mood)) err.push(`mood「${it.mood}」が不正`); } }
+  if (S.type === 'number') { if (!(Number.isInteger(S.n) && S.n >= 0 && S.n <= 100)) err.push('n は0〜100の整数'); if (!S.source) err.push('source が無い'); }
+  const all = [S.intro_nar, S.end_nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar)].filter(x => x !== undefined);
+  for (const n of all) for (const ph of (Array.isArray(n) ? n : [n])) if (len(ph) > 26) err.push(`ナレーションのフレーズが長すぎる(26文字超): ${ph}`);
+  if (err.length) throw new Error('台本チェックで不合格:\n- ' + err.join('\n- '));
+}
+
 async function speakerId() {
   const sp = await (await fetch(VV + '/speakers')).json();
   const s = sp.find(x => x.name === SPEAKER_NAME); if (!s) throw new Error('VOICEVOX に ' + SPEAKER_NAME + ' がいません');
@@ -84,6 +102,7 @@ async function tts(text, id, file) {
   const noVoice = args.includes('--no-voice');
   const [src, out, flag, stillArg] = args.filter(a => a !== '--no-voice');
   const S = readScript(src);
+  validate(S);
   const segs = buildSegs(S);
   const wdir = fs.mkdtempSync(path.join(os.tmpdir(), 'p4a-'));
   const id = noVoice ? null : await speakerId();
