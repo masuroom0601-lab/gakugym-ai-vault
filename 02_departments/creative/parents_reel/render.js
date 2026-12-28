@@ -25,24 +25,26 @@ const GAP = 0.06;           // フレーズとフレーズの間(秒)
 // nar は短いフレーズの配列で書く(文字列でも可。その場合は「。!?」で分け、長いものは「、」で分ける)。
 // 「/」は字幕の改行位置(読み上げでは無視)。改行が無く12文字を超えるフレーズは、真ん中に近い「、」か、ちょうど真ん中で改行する。
 const LINE = 11;
+// フレーズは文字列か {t, prop, act, who}(小物・動きの指定。props.js)。戻り値は {text, prop, act, who} の配列
 function toPhrases(nar) {
   let arr = Array.isArray(nar) ? nar : String(nar).split(/(?<=[。!?!?])/);
-  arr = arr.map(x => x.trim()).filter(Boolean);
+  arr = arr.map(x => (typeof x === 'object' && x) ? x : { t: String(x).trim() }).filter(x => x.t && x.t.trim());
   const out = [];
-  for (const p of arr) {
+  for (const o of arr) {
+    const p = o.t.trim(), meta = { prop: o.prop, act: o.act, who: o.who };
     const plain = p.replace(/\//g, '');
-    if (plain.length <= 22 || p.includes('/')) { out.push(p); continue; }
-    // 長すぎる時は「、」で分ける
-    let cur = '';
-    for (const part of p.split(/(?<=、)/)) { if ((cur + part).length > 20 && cur) { out.push(cur); cur = part; } else cur += part; }
-    if (cur) out.push(cur);
+    if (plain.length <= 22 || p.includes('/')) { out.push({ text: p, ...meta }); continue; }
+    // 長すぎる時は「、」で分ける(小物・動きの指定は最初のかけらに付ける)
+    let cur = '', first = true;
+    for (const part of p.split(/(?<=、)/)) { if ((cur + part).length > 20 && cur) { out.push({ text: cur, ...(first ? meta : {}) }); first = false; cur = part; } else cur += part; }
+    if (cur) out.push({ text: cur, ...(first ? meta : {}) });
   }
-  return out.map(p => {
-    if (p.includes('/') || p.replace(/[。]$/, '').length <= 12) return p;
-    const q = p, mid = q.length / 2; let best = -1;
+  return out.map(o => {
+    const q = o.text; if (q.includes('/') || q.replace(/[。]$/, '').length <= 12) return o;
+    const mid = q.length / 2; let best = -1;
     [...q].forEach((c, i) => { if (c === '、' && (best < 0 || Math.abs(i + 1 - mid) < Math.abs(best - mid))) best = i + 1; });
-    if (best > 3 && best < q.length - 2) return q.slice(0, best) + '/' + q.slice(best);
-    const m = Math.ceil(q.length / 2); return q.slice(0, m) + '/' + q.slice(m);
+    if (best > 3 && best < q.length - 2) return { ...o, text: q.slice(0, best) + '/' + q.slice(best) };
+    const m = Math.ceil(q.length / 2); return { ...o, text: q.slice(0, m) + '/' + q.slice(m) };
   });
 }
 const speakText = p => p.replace(/\//g, '');
@@ -65,6 +67,10 @@ function buildSegs(S) {
   return segs;
 }
 
+// props.js の部品の名前(台本のチェック用。props.js に足したらここにも足す)
+const PROPS = ['dinner', 'dinner_plus', 'test', 'bag', 'door', 'phone', 'game', 'bed', 'clock', 'alarm', 'books', 'desk', 'calendar', 'coins', 'letter', 'trophy', 'tv', 'onigiri', 'heart', 'bulb', 'question', 'exclaim', 'sweat', 'zzz', 'cloud', 'rain', 'sparkle', 'sakura', 'snow', 'confetti'];
+const ACTS = ['jump', 'cheer', 'slump', 'turn', 'walk_out', 'walk_in', 'nod', 'shake', 'sleep', 'hide', 'think', 'point', 'cry', 'panic', 'approach', 'proud', 'happy'];
+
 // 台本の機械チェック(文字数など)。問題があれば止める
 function validate(S) {
   const err = [], len = x => [...String(x || '').replace(/\//g, '')].length;
@@ -79,7 +85,8 @@ function validate(S) {
       if (!['happy', 'proud', 'sad', 'down', 'sleepy', 'panic'].includes(it.mood)) err.push(`mood「${it.mood}」が不正`); } }
   if (S.type === 'number') { if (!(Number.isInteger(S.n) && S.n >= 0 && S.n <= 100)) err.push('n は0〜100の整数'); if (!S.source) err.push('source が無い'); }
   const all = [S.intro_nar, S.end_nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar)].filter(x => x !== undefined);
-  for (const n of all) for (const ph of (Array.isArray(n) ? n : [n])) if (len(ph) > 26) err.push(`ナレーションのフレーズが長すぎる(26文字超): ${ph}`);
+  for (const n of all) for (const ph0 of (Array.isArray(n) ? n : [n])) { const ph = (ph0 && typeof ph0 === 'object') ? ph0.t : ph0; if (len(ph) > 26) err.push(`ナレーションのフレーズが長すぎる(26文字超): ${ph}`);
+    if (ph0 && typeof ph0 === 'object') { if (ph0.prop && !PROPS.includes(String(ph0.prop).split(':')[0])) err.push(`prop「${ph0.prop}」は部品集にない`); if (ph0.act && !ACTS.includes(ph0.act)) err.push(`act「${ph0.act}」は部品集にない`); if (ph0.who && !['kid', 'parent'].includes(ph0.who)) err.push(`who「${ph0.who}」は kid か parent`); } }
   if (err.length) throw new Error('台本チェックで不合格:\n- ' + err.join('\n- '));
 }
 
@@ -114,8 +121,8 @@ async function tts(text, id, file) {
     let c = lead;
     for (const ph of toPhrases(g.nar)) {
       const file = path.join(wdir, `n${n++}.wav`);
-      const a = noVoice ? [...speakText(ph)].length / 9.3 : await tts(speakText(ph), id, file);
-      g.subs.push({ text: subText(ph), at: c, dur: a });
+      const a = noVoice ? [...speakText(ph.text)].length / 9.3 : await tts(speakText(ph.text), id, file);
+      g.subs.push({ text: subText(ph.text), at: c, dur: a, prop: ph.prop, act: ph.act, who: ph.who });
       if (!noVoice) clips.push({ file, at: t + c });
       c += a + GAP;
     }
