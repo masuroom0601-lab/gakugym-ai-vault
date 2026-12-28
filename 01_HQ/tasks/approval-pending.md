@@ -4,7 +4,7 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 
 # 承認待ちリスト
 
-## 2026-12-27時点の承認待ち
+## 2026-12-28時点の承認待ち
 
 ### instagram_tiktok(57件)
 - 02_departments/instagram_tiktok/drafts/task-2026-09-14-ig-001.md
@@ -65,7 +65,7 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 - 02_departments/instagram_tiktok/drafts/task-2026-11-09-ig-001.md
 - 02_departments/instagram_tiktok/drafts/task-2026-11-15-ig-001.md
 
-### x_threads(66件)
+### x_threads(67件)
 - 02_departments/x_threads/drafts/task-2026-09-12-x-001.md
 - 02_departments/x_threads/drafts/task-2026-09-12-x-002.md
 - 02_departments/x_threads/drafts/task-2026-09-14-x-001.md
@@ -132,8 +132,9 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 - 02_departments/x_threads/drafts/task-2026-12-25-vocab-001.md
 - 02_departments/x_threads/drafts/task-2026-12-26-quiz-001.md
 - 02_departments/x_threads/drafts/task-2026-12-27-vocab-001.md
+- 02_departments/x_threads/drafts/task-2026-12-28-vocab-001.md
 
-### note_ameba(15件)
+### note_ameba(16件)
 - 02_departments/note_ameba/drafts/task-2026-09-12-note-001.md
 - 02_departments/note_ameba/drafts/task-2026-09-14-note-001.md
 - 02_departments/note_ameba/drafts/task-2026-09-21-note-001.md
@@ -149,7 +150,7 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 - 02_departments/note_ameba/drafts/task-2026-12-07-note-001.md
 - 02_departments/note_ameba/drafts/task-2026-12-14-note-001.md
 - 02_departments/note_ameba/drafts/task-2026-12-21-note-001.md
+- 02_departments/note_ameba/drafts/task-2026-12-28-note-001.md
 
 ### line(0件)
-- なし
 
