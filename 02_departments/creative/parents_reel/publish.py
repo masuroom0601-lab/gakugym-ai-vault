@@ -124,6 +124,7 @@ def check():
         lines.append('- NG: Secret(PARENTS_IG_ACCESS_TOKEN / PARENTS_IG_USER_ID)が見つかりません')
     else:
         lines.append(f'- 登録されたトークン: 先頭「{token[:4]}」・{len(token)}文字(本来は IGAA で始まる約180〜200文字)')
+        lines.append(f'- 登録されたユーザーID: 先頭「{uid[:4]}」・{len(uid)}文字(本来は 17841460482124382)')
         base = f'https://graph.instagram.com/{conf.get("graph_version", "v27.0")}'
         try:
             me = api('GET', f'{base}/me', {'access_token': token, 'fields': 'user_id,username,account_type,media_count'})
