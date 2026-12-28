@@ -17,8 +17,8 @@ function readScript(p) {
 
 const VV = process.env.VOICEVOX_URL || 'http://127.0.0.1:50021';
 const SPEAKER_NAME = '青山龍星', STYLE_NAME = 'ノーマル';
-const SPEED = 1.1;          // 少し速めに読む
-const PAD = 0.55;           // 声のあとの間(秒)
+const SPEED = 1.35;         // 2026-12-28 益田さん指示: SNS向けにかなり速め
+const PAD = 0.15;           // 声のあとの間(秒)。間は詰める
 
 // 台本 → 場面の並び(kind ごと)。nar がナレーション
 function buildSegs(S) {
@@ -32,7 +32,7 @@ function buildSegs(S) {
     segs.push({ kind: 'reveal', nar: S.reveal_nar });
     for (const n of (S.notes || [])) segs.push({ kind: 'note', text: n.text, hl: n.hl, nar: n.nar });
   }
-  segs.push({ kind: 'end', nar: S.end_nar, extra: 1.6 });
+  segs.push({ kind: 'end', nar: S.end_nar, extra: 1.2 });
   for (const g of segs) if (!g.nar) throw new Error('ナレーション(nar)が無い場面があります: ' + g.kind);
   return segs;
 }
@@ -44,7 +44,7 @@ async function speakerId() {
 }
 async function tts(text, id, file) {
   const q = await (await fetch(`${VV}/audio_query?speaker=${id}&text=${encodeURIComponent(text)}`, { method: 'POST' })).json();
-  q.speedScale = SPEED; q.prePhonemeLength = 0.05; q.postPhonemeLength = 0.1;
+  q.speedScale = SPEED; q.prePhonemeLength = 0.02; q.postPhonemeLength = 0.05;
   const r = await fetch(`${VV}/synthesis?speaker=${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) });
   if (!r.ok) throw new Error('VOICEVOX synthesis 失敗: ' + r.status);
   fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
@@ -62,9 +62,9 @@ async function tts(text, id, file) {
   let t = 0;
   for (const [i, g] of segs.entries()) {
     const a = noVoice ? [...g.nar].length / 7.5 : await tts(g.nar, id, path.join(wdir, `n${i}.wav`));
-    const lead = i === 0 ? 0.4 : 0.2;   // 場面が切り替わってから声が出るまでの間
+    const lead = i === 0 ? 0.2 : 0.05;   // 場面が切り替わってから声が出るまでの間
     g.start = t; g.voiceAt = t + lead; g.audio = a;
-    g.dur = Math.max(2.4, lead + a + PAD + (g.extra || 0));
+    g.dur = Math.max(1.6, lead + a + PAD + (g.extra || 0));
     t += g.dur;
   }
   S.segs = segs;
