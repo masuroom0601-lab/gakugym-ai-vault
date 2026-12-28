@@ -117,12 +117,13 @@ def api(method, url, params):
 def check():
     """--check: 投稿せずに、トークンとIDで Instagram につながるかだけ確かめて ig-check.md に書く"""
     conf = read_conf()
-    token, uid = os.environ.get('PARENTS_IG_ACCESS_TOKEN'), os.environ.get('PARENTS_IG_USER_ID')
+    token, uid = (os.environ.get('PARENTS_IG_ACCESS_TOKEN') or '').strip().strip('"\''), (os.environ.get('PARENTS_IG_USER_ID') or '').strip()
     now = dt.datetime.now(JST).strftime('%Y-%m-%d %H:%M')
     lines = [f'# ④ Instagram 接続チェック({now} JST)', '']
     if not token or not uid:
         lines.append('- NG: Secret(PARENTS_IG_ACCESS_TOKEN / PARENTS_IG_USER_ID)が見つかりません')
     else:
+        lines.append(f'- 登録されたトークン: 先頭「{token[:4]}」・{len(token)}文字(本来は IGAA で始まる約180〜200文字)')
         base = f'https://graph.instagram.com/{conf.get("graph_version", "v27.0")}'
         try:
             me = api('GET', f'{base}/me', {'access_token': token, 'fields': 'user_id,username,account_type,media_count'})
@@ -159,7 +160,7 @@ def main():
     print(f'次に投稿: {os.path.basename(path)}(残り {len(cands) - 1} 本)\n動画: {video_url}\n表紙: {cover_url}\n--- キャプション ---\n{cap}\n---')
     if dry:
         return
-    token, uid = os.environ.get('PARENTS_IG_ACCESS_TOKEN'), os.environ.get('PARENTS_IG_USER_ID')
+    token, uid = (os.environ.get('PARENTS_IG_ACCESS_TOKEN') or '').strip().strip('"\''), (os.environ.get('PARENTS_IG_USER_ID') or '').strip()
     if not token or not uid:
         print('PARENTS_IG_ACCESS_TOKEN / PARENTS_IG_USER_ID が未登録なので投稿しません(手順書: 01_HQ/setup guides/parents-instagram-auto-post-setup.md)')
         return
