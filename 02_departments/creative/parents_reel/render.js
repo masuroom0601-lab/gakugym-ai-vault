@@ -181,6 +181,8 @@ async function tts(text, id, file) {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     // 表紙(サムネ)を PNG でも保存(投稿時に「カバー画像」として選ぶ用)
     fs.copyFileSync(path.join(tmp, 'f00000.png'), out.replace(/\.mp4$/, '-cover.png'));
+    // Instagram API のカバー画像(cover_url)は JPEG のみ対応なので JPEG も作る
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, 'f00000.png'), '-q:v', '2', out.replace(/\.mp4$/, '-cover.jpg')]);
     const vin = ['-framerate', String(fps), '-i', path.join(tmp, 'f%05d.png')];
     if (noVoice) {
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',

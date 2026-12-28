@@ -131,3 +131,12 @@ JSONのキー(`/` は改行、`*_hl` は赤くする語。本文に含まれる�
 ## 流れ(自動)
 06:40 `parents-daily.yml` が台本を作る(Claude)→ 003は別のClaudeが出典を開いて数字を確かめる(合わなければ status: ng で動画を作らない)
 → VOICEVOX(Dockerの公式イメージ `voicevox/voicevox_engine:cpu-0.26.2`)で読み上げ → `creative/parents_reel/render.js` で動画を作り `creative/parents_reel/daily/<日付>-00N.mp4` に保存 → mainにコミット
+
+## 投稿(2026-12-28 益田さん決定: Instagram API で自動投稿。最初の1〜2週間は承認制)
+- 手順書: `01_HQ/setup guides/parents-instagram-auto-post-setup.md`(アカウント作成〜トークン登録は益田さん)
+- `parents-publish.yml` が毎日 07:30・12:30・19:30(JST)に1本ずつ投稿する(`creative/parents_reel/publish.py`)。
+  動画+「投稿用キャプション」+表紙(`-cover.jpg`)。投稿したら台本に `posted_at`・`ig_media_id` を記録
+- 設定は `posting.yml`: `mode: approval`(台本に `approved: true` が付いた動画だけ)→ 問題が無ければ `mode: auto`
+  (機械チェック・数字の確認に通った動画を全部)。`enabled: false` で緊急停止
+- 承認制の間は、毎日その日の④の動画をチャットに届け、益田さんの OK をもらった台本に `approved: true` を付けてコミットする
+- トークンは60日有効。`parents-ig-token-refresh.yml` が毎月1日・15日に延長する(`GH_SECRETS_PAT` がある場合)
