@@ -30,17 +30,50 @@ env:
 
 permissions:
   contents: write
+  id-token: write   # 校正担当(Claude)を呼ぶため。2026-12-29追加
 
 concurrency:
   group: eiken-quiz-reel
   cancel-in-progress: false
 
 jobs:
-  reel:
+  # 2026-12-29 益田さん指示: 校閲(校正担当)に合格した台本だけ動画にする。
+  # prep(対象を決める)→ proof(proofread-drafts.yml。合格なら status: review。不合格なら台本担当が1回直して再チェック)→ reel(動画)
+  prep:
     # workflow_run経由の場合、台本生成そのものが失敗した回では動かさない
-    # (失敗していなければ台本ファイルが存在するはずで、後続のDecide target draft
-    # ステップが実際の有無を再確認する)
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.target.outputs.skip }}
+      draft: ${{ steps.target.outputs.draft }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Decide target draft
+        id: target
+        run: |
+          D="${{ github.event.inputs.date }}"
+          [ -z "$D" ] && D=$(date +%F)
+          DRAFT="02_departments/x_threads/drafts/task-${D}-quiz-001.md"
+          OUT="02_departments/creative/reel_quiz/daily/reel-${D}.mp4"
+          echo "draft=$DRAFT" >> "$GITHUB_OUTPUT"
+          if [ ! -f "$DRAFT" ]; then echo "台本が無いためスキップ: $DRAFT"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif grep -q "reel-${D}.mp4" "$DRAFT" && [ -f "$OUT" ]; then echo "生成済みのためスキップ"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
+  proof:
+    needs: prep
+    if: needs.prep.outputs.skip == 'false'
+    uses: ./.github/workflows/proofread-drafts.yml
+    with:
+      files: ${{ needs.prep.outputs.draft }}
+      label: eiken-quiz
+    secrets: inherit
+
+  reel:
+    needs: [prep, proof]
+    if: always() && needs.prep.outputs.skip == 'false'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +94,8 @@ jobs:
             echo "台本が無いためスキップ: $DRAFT"; echo "skip=true" >> "$GITHUB_OUTPUT"
           elif grep -q "reel-${D}.mp4" "$DRAFT" && [ -f "$OUT" ]; then
             echo "生成済みのためスキップ"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif ! grep -Eq '^status: (review|approved|published)' "$DRAFT"; then
+            echo "校正担当の合格前のためスキップ(台本の「校正担当コメント」を参照)"; echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi

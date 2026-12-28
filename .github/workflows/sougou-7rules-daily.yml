@@ -1,7 +1,8 @@
 name: sougou-7rules-daily
 
 # 2026-12-21追加(益田さん指示): ②総合型(@gakugym_sougougata)に、総合型選抜専用の
-# 「〇選」リール(③と同じカード型・7秒)を毎日投稿する。台本を作り、そのまま
+# 「〇選」リール(③と同じカード型・7秒)を毎日投稿する。台本を作り、
+# 校正担当のチェック(proofread-drafts.yml。2026-12-29追加)に合格したら
 # render_rules7.py で動画まで作って main にコミットする。
 # ルール: 02_departments/sougou/department.md「総合型専用の『7選』リールを毎日投稿する」節
 
@@ -26,8 +27,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  reel:
+  draft:
     runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.t.outputs.skip }}
+      date: ${{ steps.t.outputs.date }}
+      draft: ${{ steps.t.outputs.draft }}
+      out: ${{ steps.t.outputs.out }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -118,37 +124,63 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
 
+  # 2026-12-29 益田さん指示: 校閲(校正担当)に合格してから動画にする
+  proof:
+    needs: draft
+    if: needs.draft.outputs.skip != 'true'
+    uses: ./.github/workflows/proofread-drafts.yml
+    with:
+      files: ${{ needs.draft.outputs.draft }}
+      label: sougou-7rules
+    secrets: inherit
+
+  reel:
+    needs: [draft, proof]
+    if: always() && needs.draft.result == 'success' && needs.draft.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: Pull latest
-        if: steps.t.outputs.skip != 'true'
         run: |
           # Claudeのステップが終わると git の認証が外れるため、push 用に付け直す(2026-12-21 初回テストで push 失敗)
           git config --local --unset-all http.https://github.com/.extraheader || true
           git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git pull --rebase origin main || git pull origin main
 
+      - name: Check proofreading
+        id: ok
+        run: |
+          DRAFT="${{ needs.draft.outputs.draft }}"
+          [ -f "$DRAFT" ] || { echo "台本ができていません"; exit 1; }
+          if grep -Eq '^status: (review|approved|published)' "$DRAFT"; then echo "go=true" >> "$GITHUB_OUTPUT"
+          else echo "校正担当の合格前のため動画は作らない(台本の「校正担当コメント」を参照)"; echo "go=false" >> "$GITHUB_OUTPUT"; fi
+
       - name: Install dependencies
-        if: steps.t.outputs.skip != 'true'
+        if: steps.ok.outputs.go == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic fonts-noto-cjk fonts-noto-cjk-extra fonts-noto-color-emoji
           python3 -m pip install -q pillow
 
       - name: Generate reel
-        if: steps.t.outputs.skip != 'true'
+        if: steps.ok.outputs.go == 'true'
         run: |
-          [ -f "${{ steps.t.outputs.draft }}" ] || { echo "台本ができていません"; exit 1; }
-          python3 02_departments/creative/reel_quiz/render_rules7.py "${{ steps.t.outputs.draft }}" "${{ steps.t.outputs.out }}"
-          OUT="${{ steps.t.outputs.out }}"
+          [ -f "${{ needs.draft.outputs.draft }}" ] || { echo "台本ができていません"; exit 1; }
+          python3 02_departments/creative/reel_quiz/render_rules7.py "${{ needs.draft.outputs.draft }}" "${{ needs.draft.outputs.out }}"
+          OUT="${{ needs.draft.outputs.out }}"
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"); SIZE=$(stat -c %s "$OUT")
           echo "duration=$DUR size=$SIZE"
           python3 -c "import sys; d=float('$DUR'); s=int('$SIZE'); sys.exit(0 if 5.0<=d<=30.0 and s>100000 else 1)"
 
       - name: Record path and push
-        if: steps.t.outputs.skip != 'true'
+        if: steps.ok.outputs.go == 'true'
         run: |
           python3 - <<'PY'
-          p = "${{ steps.t.outputs.draft }}"
-          line = "- リール動画: ${{ steps.t.outputs.out }}"
+          p = "${{ needs.draft.outputs.draft }}"
+          line = "- リール動画: ${{ needs.draft.outputs.out }}"
           t = open(p, encoding="utf-8").read()
           if line not in t:
               t = t.rstrip("\n") + ("\n" if "## リール動画" in t else "\n\n## リール動画\n") + line + "\n"
@@ -157,6 +189,6 @@ jobs:
           git config user.name "gakugym-ai-bot"
           git config user.email "bot@example.com"
           git add 02_departments/sougou/drafts/ 02_departments/creative/reel_quiz/rules7-sougou-daily/
-          git commit -m "sougou 7rules reel ${{ steps.t.outputs.date }}"
+          git commit -m "sougou 7rules reel ${{ needs.draft.outputs.date }}"
           git pull --rebase origin main
           git push origin HEAD:main

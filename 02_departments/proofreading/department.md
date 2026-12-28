@@ -24,6 +24,14 @@ reports_to: 統括担当
   (sumaho_habitは2026-11-03追加。直近2日分のみ。③専用のチェック項目
   〔送客なし・書式・dopamine版の表現・重複〕はワークフローのプロンプトに記載。
   ③の下書き生成ワークフロー完了直後にも自動で走る)
+- 2026-12-29追加(益田さん指示「投稿物は全部、校閲に合格してから動画にする」):
+  台本を作ってすぐ動画にしていた3本は、台本ができた直後に `.github/workflows/proofread-drafts.yml` で校正し、
+  合格(status: review)したものだけ動画にする。不合格なら台本担当が指摘どおりに1回だけ直し、校正担当がもう一度チェックする
+  (それでも不合格なら、その日は動画にしない)。チェックの基準は毎朝の校正と同じ(proofreading-daily-check.yml のチェック項目)。
+  - ①英検「今日の1問」リール(eiken-quiz-reel.yml)
+  - ②総合型「7選」リール(sougou-7rules-daily.yml)
+  - ④保護者向けリール(parents-daily.yml。④専用のチェック項目9を追加。003は数字の照合 factcheck: ok も必須)
+  もともと合格後に動画にしていたもの: ①爆速英単語(vocab-reel.yml)、②③フィード(feed-render.yml)、倍率ランキング(ranking-factcheck.yml)
 - ファイルの物理的な移動は行わず、frontmatterの status のみを変更する
   (status: review = 校正担当のチェック済み・あなたの最終承認待ち)
 

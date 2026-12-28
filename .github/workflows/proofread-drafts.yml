@@ -1,0 +1,146 @@
+name: proofread-drafts
+
+# 2026-12-29追加(益田さん指示「④保護者版も、①英検リール・②7選も、校閲に合格してから動画にする」):
+# 台本を作った直後に、その台本だけを校正担当がチェックする共通部品(ほかのワークフローから呼ぶ)。
+#   1) 校正担当がチェック → 合格なら status: review、不合格なら status: draft のまま「## 校正担当コメント」に理由
+#   2) 不合格があれば、台本担当がコメントどおりに1回だけ直す
+#   3) 校正担当がもう一度チェックする(ここでも不合格なら、その日は動画にしない)
+# チェックの基準は毎朝の校正(proofreading-daily-check.yml)の「チェック項目」「判定と更新方法」「制約」と同じ。
+# 呼ぶ側: parents-daily.yml(④)/ eiken-quiz-reel.yml(①)/ sougou-7rules-daily.yml(②)
+
+on:
+  workflow_call:
+    inputs:
+      files:
+        description: 'チェックする台本のパス(空白区切り)'
+        required: true
+        type: string
+      label:
+        description: 'ログ用の名前'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  proofread:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pick drafts to check
+        id: p
+        run: |
+          T=""
+          for f in ${{ inputs.files }}; do
+            [ -f "$f" ] || { echo "$f: まだ無い"; continue; }
+            grep -q '^status: draft' "$f" && T="$T $f" || echo "$f: チェック済み($(grep -m1 '^status:' "$f"))"
+          done
+          echo "targets=$T" >> "$GITHUB_OUTPUT"; echo "チェックする台本:$T"
+
+      - name: Proofread (1st)
+        if: steps.p.outputs.targets != ''
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Edit,Glob,Grep,Bash(git *),Bash(python3 02_departments/creative/reel_quiz/check_question_lines.py *)"
+          prompt: |
+            あなたは「学ジム」の校正担当AIです。02_departments/proofreading/department.md のルールに厳密に従ってください。
+            今回チェックするのは次の台本だけです(frontmatter の status が draft のものだけ。それ以外は触らない):
+            ${{ steps.p.outputs.targets }}
+
+            チェックの基準は、毎朝の校正と同じです。.github/workflows/proofreading-daily-check.yml を開き、
+            prompt の中の「## チェック項目」「## 判定と更新方法」「## 制約」を読んで、その台本の部署に当てはまる項目を全部適用してください。
+            (例: x_threads の task-*-quiz-001.md は「英検クイズ『今日の1問』」の項目、parents の reel-*.md は「④保護者向けリール」の項目、
+             sougou の reel7-*.md は共通項目+02_departments/sougou/department.md の「7選」節)
+            各台本の部署の department.md と 03_assets/brand-guide.md も読むこと。
+
+            判定は同じ書き方で:
+            - 合格: status を review にし、末尾に「## 校正担当コメント」を作って確認済みである旨を1行
+            - 不合格: status は draft のまま、「## 校正担当コメント」に該当箇所を引用して、どこをどう直すべきかを具体的に書く
+              (前回のコメントが既にあれば、その下に「(再チェック)」として追記する)
+            本文は書き換えない。
+
+            最後にコミット・プッシュする:
+            git config user.name "gakugym-ai-bot"
+            git config user.email "bot@example.com"
+            git add 02_departments/*/drafts/
+            git commit -m "proofreading ${{ inputs.label }} $(date +%F)" || true
+            git pull --rebase origin main
+            git push origin HEAD:main
+
+      - name: Pull latest
+        if: steps.p.outputs.targets != ''
+        id: ng
+        run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git pull --rebase origin main || git pull origin main
+          NG=""; for f in ${{ steps.p.outputs.targets }}; do grep -q '^status: draft' "$f" && NG="$NG $f"; done
+          echo "ng=$NG" >> "$GITHUB_OUTPUT"; echo "不合格:$NG"
+
+      - name: Fix by the script writer (once)
+        if: steps.ng.outputs.ng != ''
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Edit,Glob,Grep,Bash(git *),Bash(python3 02_departments/creative/reel_quiz/check_question_lines.py *)"
+          prompt: |
+            あなたは「学ジム」の台本担当AIです。次の台本が校正担当のチェックで不合格になりました:
+            ${{ steps.ng.outputs.ng }}
+            各台本の末尾「## 校正担当コメント」の指摘どおりに、本文(台本・JSON・キャプション)を直してください。
+            その台本の部署の department.md と 03_assets/brand-guide.md のルールは守ったまま、指摘された箇所だけを直す。
+            JSON は正しい形式のまま(```json ブロックは1つだけ)。frontmatter の status は draft のまま変えない。
+            校正担当コメントは消さず、その下に「## 台本担当の修正」節を作って、何をどう直したかを1〜3行で書く。
+            指摘が事実の誤り(数字・出典など)で、正しい内容を確かめられない場合は、その台本は直さずに「直せなかった理由」だけを書く。
+            最後にコミット・プッシュする:
+            git config user.name "gakugym-ai-bot"
+            git config user.email "bot@example.com"
+            git add 02_departments/*/drafts/
+            git commit -m "fix after proofreading ${{ inputs.label }} $(date +%F)" || true
+            git pull --rebase origin main
+            git push origin HEAD:main
+
+      - name: Pull latest (after fix)
+        if: steps.ng.outputs.ng != ''
+        run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git pull --rebase origin main || git pull origin main
+
+      - name: Proofread (2nd)
+        if: steps.ng.outputs.ng != ''
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Edit,Glob,Grep,Bash(git *),Bash(python3 02_departments/creative/reel_quiz/check_question_lines.py *)"
+          prompt: |
+            あなたは「学ジム」の校正担当AIです。02_departments/proofreading/department.md のルールに厳密に従ってください。
+            次の台本は一度不合格になり、台本担当が直しました。もう一度、最初から全部チェックしてください:
+            ${{ steps.ng.outputs.ng }}
+            基準は .github/workflows/proofreading-daily-check.yml の prompt の「## チェック項目」「## 判定と更新方法」「## 制約」
+            (その台本の部署に当てはまる項目を全部)と、各部署の department.md、03_assets/brand-guide.md。
+            合格なら status を review に。不合格なら status は draft のまま、「## 校正担当コメント」に「(再チェック)」として理由を追記。
+            本文は書き換えない。
+            最後にコミット・プッシュする:
+            git config user.name "gakugym-ai-bot"
+            git config user.email "bot@example.com"
+            git add 02_departments/*/drafts/
+            git commit -m "proofreading (2nd) ${{ inputs.label }} $(date +%F)" || true
+            git pull --rebase origin main
+            git push origin HEAD:main
