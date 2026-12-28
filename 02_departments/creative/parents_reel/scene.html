@@ -53,10 +53,19 @@ const capsule=(r,l,c)=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,12,
 const floor=new THREE.Mesh(new THREE.CircleGeometry(60,64),mat('#f6dccb',1));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 const rug=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.6,0.08,64),mat('#ffd3c2',0.9));rug.position.y=0.04;rug.receiveShadow=true;scene.add(rug);
 
-function makeChar({body,head='#ffe2cf',hair,scale=1,apron,bun=false,low=false}){
+function makeChar({body,head='#ffe2cf',hair,scale=1,apron,bun=false,low=false,ladle=false}){
   const g=new THREE.Group();
   const torso=capsule(0.62,0.55,body);torso.position.y=0.95;g.add(torso);
-  if(apron){const a=capsule(0.5,0.3,apron);a.position.set(0,0.85,0.22);a.scale.set(1,1,0.5);g.add(a);}
+  if(apron){ // 2026-12-28 益田さん指示: 母親はひと目で分かるエプロン姿(胸当て・肩ひも・腰ひも・ポケット)
+    const am=new THREE.MeshStandardMaterial({color:apron,roughness:0.7,side:THREE.DoubleSide});const trim='#e2574c';
+    const skirt=new THREE.Mesh(new THREE.CylinderGeometry(0.665,0.74,0.95,40,1,true,-0.95,1.9),am);skirt.position.y=0.7;skirt.castShadow=true;g.add(skirt);
+    const hem=new THREE.Mesh(new THREE.CylinderGeometry(0.745,0.745,0.07,40,1,true,-0.95,1.9),mat(trim));hem.position.y=0.24;g.add(hem);
+    const bib=new THREE.Mesh(new THREE.CylinderGeometry(0.64,0.665,0.5,40,1,true,-0.55,1.1),am);bib.position.y=1.42;g.add(bib);
+    const band=new THREE.Mesh(new THREE.TorusGeometry(0.665,0.045,8,48),mat(trim));band.rotation.x=Math.PI/2;band.position.y=1.17;g.add(band);
+    const bow=new THREE.Group();for(const s of[-1,1]){const l=sphere(0.12,trim,16);l.scale.set(1.4,0.8,0.6);l.position.x=0.14*s;bow.add(l);}bow.position.set(0,1.17,-0.68);g.add(bow);
+    for(const s of[-1,1]){const st=capsule(0.035,0.55,trim);st.position.set(0.3*s,1.72,0.2);st.rotation.set(-0.9,0,0.12*s);g.add(st);}
+    const pk=new THREE.Mesh(new THREE.CylinderGeometry(0.705,0.72,0.26,24,1,true,-0.28,0.56),mat(trim));pk.position.y=0.62;g.add(pk);
+    const heart=sphere(0.07,'#ffffff',12);heart.position.set(0,0.64,0.73);heart.scale.set(1,1,0.4);g.add(heart);}
   const headG=new THREE.Group();headG.position.y=2.25;g.add(headG);
   headG.add(sphere(0.95,head,48));
   const hr=sphere(1.0,hair,48);hr.scale.set(1.02,0.78,1.0);hr.position.set(0,0.32,-0.08);headG.add(hr);
@@ -68,6 +77,12 @@ function makeChar({body,head='#ffe2cf',hair,scale=1,apron,bun=false,low=false}){
   const mouth=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.035,10,28,Math.PI),eyeM);mouth.position.set(0,-0.25,0.9);mouth.rotation.z=Math.PI;headG.add(mouth);
   const arms=[];for(const s of[-1,1]){const a=capsule(0.17,0.45,body);a.position.set(0.78*s,1.15,0);a.rotation.z=0.35*s;g.add(a);arms.push(a);}
   for(const s of[-1,1]){const f=sphere(0.26,'#5a4136',20);f.scale.set(1,0.6,1.3);f.position.set(0.3*s,0.15,0.08);g.add(f);}
+  if(ladle){ // 2026-12-28 益田さん指示: 母親はお玉を片手に持つ(腕に付けるので、腕の動きに合わせて動く)
+    const L=new THREE.Group();const metal=new THREE.MeshStandardMaterial({color:'#cfd3d8',roughness:0.25,metalness:0.6,side:THREE.DoubleSide});
+    const hd=new THREE.Mesh(new THREE.CapsuleGeometry(0.045,0.75,6,12),metal);hd.position.y=0.4;hd.castShadow=true;L.add(hd);
+    const grip=capsule(0.07,0.25,'#8d5a3b');grip.position.y=0.1;L.add(grip);
+    const bowl=new THREE.Mesh(new THREE.SphereGeometry(0.28,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),metal);bowl.position.set(0,0.82,0.2);bowl.rotation.x=-0.6;bowl.castShadow=true;L.add(bowl);
+    L.position.set(0,-0.36,0.15);L.rotation.set(0.25,0,-0.35+0.55);arms[1].add(L);} // 内側(子ども側)の手。上向きに少し外へ傾け、顔にかからない
   g.scale.setScalar(scale);
   return {g,headG,eyes,mouth,arms,torso,base:scale};
 }
@@ -123,7 +138,7 @@ const CREDIT='VOICEVOX:青山龍星';
 
 const T={};
 T.iikae={build(S){
-  const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',scale:1.15,bun:true});parent.g.position.set(-1.5,0,0.2);parent.g.rotation.y=0.45;scene.add(parent.g);
+  const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',ladle:true,scale:1.15,bun:true});parent.g.position.set(-1.5,0,0.2);parent.g.rotation.y=0.45;scene.add(parent.g);
   const kid=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:0.85});kid.g.position.set(1.6,0,0.4);kid.g.rotation.y=-0.45;scene.add(kid.g);
   const cloud=makeCloud();cloud.position.set(1.6,4.4,0.4);scene.add(cloud);
   const stars=makeStars([[0.7,4.4],[2.4,4.7],[1.5,5.3]]);scene.add(stars);
@@ -150,11 +165,11 @@ T.iikae={build(S){
   };}};
 
 T.aruaru={build(S){
-  const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',scale:1.0,bun:true});parent.g.position.set(-2.3,0,-0.6);parent.g.rotation.y=0.55;scene.add(parent.g);
+  const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',ladle:true,scale:1.0,bun:true});parent.g.position.set(-2.3,0,-0.6);parent.g.rotation.y=0.55;scene.add(parent.g);
   const kid=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:1.0});kid.g.position.set(0.9,0,0.6);kid.g.rotation.y=-0.25;scene.add(kid.g);
   const cloud=makeCloud();scene.add(cloud);const drops=makeDrops();scene.add(drops);const zz=makeZ();scene.add(zz);
   const stars=makeStars([[-0.3,4.8],[2.1,5.0],[0.9,5.7]]);scene.add(stars);
-  const kidColors=['#f2a65a','#7aa6e8','#e88fb0','#8fcf8a'],tagColors=['#e2574c','#5b8fd6','#c766a0','#3f9e6e'];
+  const kidColors=['#f2a65a','#7aa6e8','#f5c84c','#a78bd9'],tagColors=['#e2574c','#5b8fd6','#c766a0','#3f9e6e'];
   return (t)=>{const {g,lt,i:si}=segAt(S,t);const it=g.kind==='item'?g:null;const k=it?g.idx:0;
     parent.g.position.y=Math.abs(Math.sin(t*3.2))*0.08+(1-eob(clamp(t/0.6)))*3;
     const hop=it?eob(clamp(lt/0.25)):(g.kind==='title'?eob(clamp((t-0.15)/0.6)):1);
