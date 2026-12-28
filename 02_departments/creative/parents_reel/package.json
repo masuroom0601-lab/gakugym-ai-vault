@@ -1,0 +1,9 @@
+{
+  "name": "parents-reel",
+  "private": true,
+  "description": "④保護者向けアカウントの立体アニメ風リールを three.js で描いて動画にする",
+  "dependencies": {
+    "three": "0.170.0",
+    "@fontsource/m-plus-rounded-1c": "5.3.0"
+  }
+}

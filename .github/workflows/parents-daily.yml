@@ -1,0 +1,183 @@
+name: parents-daily
+
+# 2026-12-28追加(益田さん指示): ④保護者向けアカウント(新設・Instagram未作成)のリールを毎日2〜3本作る。
+# 001 言いがち→言い換え(毎日)/ 002 〇〇別 受験生の親あるある(毎日)/ 003 数字で見る受験(2026-12-29を起点に1日おき)
+# 台本(Claude)→ 003だけ出典の数字を別のClaudeが確かめる → three.js(creative/parents_reel/render.js)で動画 → main にコミット
+# ルール: 02_departments/parents/department.md
+
+on:
+  schedule:
+    - cron: '40 21 * * *'   # 毎日06:40 JST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日(YYYY-MM-DD)。空なら今日(JST)'
+        required: false
+
+env:
+  TZ: Asia/Tokyo
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: parents-daily
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decide target
+        id: t
+        run: |
+          D="${{ github.event.inputs.date }}"
+          [ -z "$D" ] && D=$(date +%F)
+          N=$(python3 -c "import datetime as d;print(1 if (d.date.fromisoformat('$D')-d.date(2026,12,29)).days%2==0 else 0)")
+          SLOTS="001 002"; [ "$N" = 1 ] && SLOTS="001 002 003"
+          TODO=""
+          for S in $SLOTS; do
+            [ -f "02_departments/creative/parents_reel/daily/${D}-${S}.mp4" ] || TODO="$TODO $S"
+          done
+          NEED_DRAFT=""
+          for S in $TODO; do [ -f "02_departments/parents/drafts/reel-${D}-${S}.md" ] || NEED_DRAFT="$NEED_DRAFT $S"; done
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          echo "todo=$TODO" >> "$GITHUB_OUTPUT"
+          echo "need_draft=$NEED_DRAFT" >> "$GITHUB_OUTPUT"
+          echo "has_number=$(echo " $TODO " | grep -q ' 003 ' && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "対象日=$D 作る動画=[$TODO] 台本が必要=[$NEED_DRAFT]"
+
+      - name: Write drafts
+        if: steps.t.outputs.need_draft != ''
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch,Bash(ls *),Bash(git *)"
+          prompt: |
+            あなたは「学ジム」の④保護者向けアカウント(大学受験生の保護者向け。Instagramは準備中)のリール台本担当AIです。
+            今日(${{ steps.t.outputs.date }})の台本を、次の番号の分だけ作ってください:${{ steps.t.outputs.need_draft }}
+            (001 = 言いがち→言い換え iikae、002 = 〇〇別 受験生の親あるある aruaru、003 = 数字で見る受験 number)
+
+            まず次を読むこと:
+            - 02_departments/parents/department.md(書式・書いてはいけないこと・JSONのキー。必ず全部守る)
+            - 03_assets/brand-guide.md
+            - 02_departments/parents/drafts/reel-*.md(直近30日分。テーマ・吹き出し・数字を重ねないため)
+            - 参考の考え方: 02_departments/kindle_book/listing.md(送客先の本の内容)
+
+            ## 作り方
+            - テーマは保護者の悩みから選ぶ: 声かけ、スマホ、やる気、模試・成績、志望校選び、お金(学費・受験料)、
+              生活リズム、きょうだい比較、時期(冬休み・共通テスト直前・出願・合格発表)など。今の時期に合うテーマを優先する
+            - 001: 「つい言いがちな一言」と「同じ場面での言い換え」。言い換えは命令ではなく、選ばせる・聞く・認める形
+            - 002: 1つの場面を3パターンに分け、子どもの反応を mood(3つとも違うもの)で見せる。最後に親ができる一言
+            - 003: 公的機関・大学・大手調査会社の公表データだけを WebSearch / WebFetch で探して使う。
+              「100人中何人」に直せる割合のデータにする(例: 大学進学率、浪人の割合、推薦・総合型で入学した人の割合)。
+              出典ページを実際に開いて数字と年度を確かめ、台本本文に「出典URL: <URL>」「出典の該当箇所: <表名や記載の抜き出し>」を書く。
+              確かめられない場合は 003 を作らない(ファイルを作らずに終わってよい)
+            - 吹き出し・ラベル・タイトルの文字数制限を必ず守る。JSONは正しい形式にする(ダブルクォート、末尾カンマなし)
+            - 過去30日の台本とテーマ・吹き出しを同じにしない
+
+            ファイル名: 02_departments/parents/drafts/reel-${{ steps.t.outputs.date }}-<番号>.md
+            frontmatter の status は、001・002 は自分で department.md のルールを全部確認してから review にする。003 は draft のままにする(別の担当が数字を確かめる)。
+
+            最後にコミット・プッシュする:
+            git config user.name "gakugym-ai-bot"
+            git config user.email "bot@example.com"
+            git add 02_departments/parents/drafts/
+            git commit -m "parents reel drafts ${{ steps.t.outputs.date }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+
+      - name: Pull latest (after drafts)
+        if: steps.t.outputs.todo != ''
+        run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git pull --rebase origin main || git pull origin main
+
+      - name: Fact check (003)
+        if: steps.t.outputs.has_number == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Edit,Glob,Grep,WebFetch,WebSearch,Bash(ls *),Bash(git *)"
+          prompt: |
+            あなたは「学ジム」の校正担当AIです。02_departments/parents/drafts/reel-${{ steps.t.outputs.date }}-003.md が無ければ何もせず終わってください。
+            ある場合、台本の「出典URL」を実際に開き、JSONの n(100人中何人)・note・source の数字と年度が出典と一致するか確かめてください。
+            - 割合の四捨五入が正しいか(例: 58.6% → 約59人)、年度・対象(学部のみか、浪人を含むか等)の書き方が出典どおりか
+            - 02_departments/parents/department.md の「書いてよいこと・いけないこと」に反していないか
+            一致してルールも守れていれば frontmatter の status を review に、合わなければ ng にし、
+            本文の最後に「## 校正担当コメント」節を作って、確認した内容(合っていた数字/ずれていた点)を書く。
+            数字を自分で直さない(直すのは次の日以降の台本担当)。
+            最後にコミット・プッシュする:
+            git config user.name "gakugym-ai-bot"
+            git config user.email "bot@example.com"
+            git add 02_departments/parents/drafts/
+            git commit -m "parents reel factcheck ${{ steps.t.outputs.date }}" || true
+            git pull --rebase origin main
+            git push origin HEAD:main
+
+      - name: Pull latest (after fact check)
+        if: steps.t.outputs.todo != ''
+        run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git pull --rebase origin main || git pull origin main
+
+      - uses: actions/setup-node@v4
+        if: steps.t.outputs.todo != ''
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        if: steps.t.outputs.todo != ''
+        working-directory: 02_departments/creative/parents_reel
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+          npm ci
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Render reels
+        if: steps.t.outputs.todo != ''
+        run: |
+          D="${{ steps.t.outputs.date }}"; MADE=""
+          for S in ${{ steps.t.outputs.todo }}; do
+            DRAFT="02_departments/parents/drafts/reel-${D}-${S}.md"
+            OUT="02_departments/creative/parents_reel/daily/${D}-${S}.mp4"
+            [ -f "$DRAFT" ] || { echo "$S: 台本なし(スキップ)"; continue; }
+            grep -q '^status: review' "$DRAFT" || { echo "$S: status が review ではない(スキップ)"; continue; }
+            node 02_departments/creative/parents_reel/render.js "$DRAFT" "$OUT" || { echo "$S: 描画に失敗"; continue; }
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"); SIZE=$(stat -c %s "$OUT")
+            echo "$S duration=$DUR size=$SIZE"
+            python3 -c "import sys; d=float('$DUR'); s=int('$SIZE'); sys.exit(0 if 10.0<=d<=30.0 and s>100000 else 1)" || { echo "$S: 動画が異常"; rm -f "$OUT"; continue; }
+            python3 - "$DRAFT" "$OUT" <<'PY'
+          import sys
+          p, out = sys.argv[1], sys.argv[2]
+          line = "- リール動画: " + out
+          t = open(p, encoding="utf-8").read()
+          if line not in t:
+              t = t.rstrip("\n") + ("\n" if "## リール動画" in t else "\n\n## リール動画\n") + line + "\n"
+              open(p, "w", encoding="utf-8").write(t)
+          PY
+            MADE="$MADE $S"
+          done
+          echo "作った動画:$MADE"
+          git config user.name "gakugym-ai-bot"
+          git config user.email "bot@example.com"
+          git add 02_departments/parents/drafts/ 02_departments/creative/parents_reel/daily/
+          git commit -m "parents reels ${D}:${MADE}" || { echo "コミットするものなし"; exit 0; }
+          git pull --rebase origin main
+          git push origin HEAD:main

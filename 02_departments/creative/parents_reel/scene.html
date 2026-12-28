@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- ④保護者向けアカウントのリール描画。three.js で丸っこい3Dキャラを描き、render.js が1コマずつ撮る。
+     台本(JSON)は window.SCRIPT に入れてから init() を呼ぶ。型: iikae(言いがち→言い換え)/ aruaru(〇〇別あるある)/ number(数字で見る受験) -->
+<link rel="stylesheet" href="./node_modules/@fontsource/m-plus-rounded-1c/700.css">
+<link rel="stylesheet" href="./node_modules/@fontsource/m-plus-rounded-1c/800.css">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fbe9dc;}
+  canvas{position:absolute;left:0;top:0;}
+  #ui{position:absolute;inset:0;font-family:"M PLUS Rounded 1c","IPAGothic",sans-serif;font-weight:800;pointer-events:none;color:#3b2a22;}
+  .series{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:42px;color:#9a7a69;letter-spacing:6px;font-weight:700;}
+  .title{position:absolute;left:50px;right:50px;top:190px;text-align:center;font-size:80px;line-height:1.32;letter-spacing:1px;}
+  .hl{color:#e2574c;}
+  .bubble{position:absolute;padding:26px 46px;border-radius:60px;background:#fff;font-size:64px;
+    box-shadow:0 10px 0 rgba(59,42,34,.10);white-space:nowrap;transform-origin:30% 100%;}
+  .bubble:after{content:"";position:absolute;bottom:-34px;left:150px;border:22px solid transparent;border-top:34px solid #fff;}
+  .bubble.r{transform-origin:70% 100%;}
+  .bubble.r:after{left:auto;right:150px;}
+  .bubble.bad{color:#707070;} .bubble.good{color:#1f8a6a;}
+  .tag{position:absolute;left:0;right:0;top:200px;text-align:center;font-size:54px;}
+  .tag span{display:inline-block;padding:12px 40px;border-radius:44px;color:#fff;}
+  .card{position:absolute;left:60px;right:60px;top:290px;background:rgba(255,255,255,.9);border-radius:48px;padding:50px 24px;text-align:center;font-size:82px;line-height:1.36;}
+  .cta{position:absolute;left:0;right:0;top:1690px;text-align:center;}
+  .cta span{display:inline-block;background:#e2574c;color:#fff;font-size:50px;padding:22px 60px;border-radius:60px;}
+  .cap{position:absolute;left:30px;right:30px;bottom:40px;text-align:center;font-size:28px;color:#a08676;font-weight:700;line-height:1.4;}
+  .big{position:absolute;left:0;right:0;text-align:center;font-size:150px;color:#e2574c;}
+  .big small{font-size:70px;color:#3b2a22;}
+  .note{position:absolute;left:60px;right:60px;text-align:center;font-size:36px;color:#8a6b5c;font-weight:700;line-height:1.45;}
+</style></head>
+<body><div id="ui"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const W=1080,H=1920;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H);renderer.setPixelRatio(1);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#fbe9dc');
+const cam=new THREE.PerspectiveCamera(32,W/H,0.1,200);
+scene.add(new THREE.HemisphereLight('#fff6ee','#e9c9b5',1.6));
+const sun=new THREE.DirectionalLight('#ffffff',2.2);sun.position.set(4,9,6);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10});scene.add(sun);
+
+const mat=(c,r=0.55)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0});
+const sphere=(r,c,ws=40)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,ws,ws),mat(c));m.castShadow=true;return m;};
+const capsule=(r,l,c)=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,12,24),mat(c));m.castShadow=true;return m;};
+const floor=new THREE.Mesh(new THREE.CircleGeometry(60,64),mat('#f6dccb',1));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const rug=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.6,0.08,64),mat('#ffd3c2',0.9));rug.position.y=0.04;rug.receiveShadow=true;scene.add(rug);
+
+function makeChar({body,head='#ffe2cf',hair,scale=1,apron,bun=false,low=false}){
+  const g=new THREE.Group();
+  const torso=capsule(0.62,0.55,body);torso.position.y=0.95;g.add(torso);
+  if(apron){const a=capsule(0.5,0.3,apron);a.position.set(0,0.85,0.22);a.scale.set(1,1,0.5);g.add(a);}
+  const headG=new THREE.Group();headG.position.y=2.25;g.add(headG);
+  headG.add(sphere(0.95,head,48));
+  const hr=sphere(1.0,hair,48);hr.scale.set(1.02,0.78,1.0);hr.position.set(0,0.32,-0.08);headG.add(hr);
+  if(bun){const b=sphere(0.42,hair);b.position.set(0,1.0,-0.35);headG.add(b);
+    for(const s of[-1,1]){const side=sphere(0.36,hair);side.scale.set(0.7,1.3,0.9);side.position.set(0.86*s,-0.1,-0.15);headG.add(side);}}
+  const eyeM=mat('#2b1d17',0.3);const eyes=[];
+  for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(0.11,20,20),eyeM);e.position.set(0.33*s,0.02,0.88);e.scale.set(1,1.25,0.6);headG.add(e);eyes.push(e);
+    const ch=new THREE.Mesh(new THREE.SphereGeometry(0.15,20,20),mat('#ff9e98',0.8));ch.position.set(0.55*s,-0.22,0.74);ch.scale.set(1,0.6,0.35);headG.add(ch);}
+  const mouth=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.035,10,28,Math.PI),eyeM);mouth.position.set(0,-0.25,0.9);mouth.rotation.z=Math.PI;headG.add(mouth);
+  const arms=[];for(const s of[-1,1]){const a=capsule(0.17,0.45,body);a.position.set(0.78*s,1.15,0);a.rotation.z=0.35*s;g.add(a);arms.push(a);}
+  for(const s of[-1,1]){const f=sphere(0.26,'#5a4136',20);f.scale.set(1,0.6,1.3);f.position.set(0.3*s,0.15,0.08);g.add(f);}
+  g.scale.setScalar(scale);
+  return {g,headG,eyes,mouth,arms,torso,base:scale};
+}
+// props
+function makeCloud(c='#9aa0a8'){const g=new THREE.Group();for(const [x,y,r] of [[-0.45,0,0.42],[0.1,0.15,0.55],[0.6,0,0.4],[0.1,-0.15,0.45]]){const s=sphere(r,c);s.position.set(x,y,0);g.add(s);}return g;}
+const starShape=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,r=i%2?0.16:0.38;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?starShape.lineTo(x,y):starShape.moveTo(x,y);}
+const starGeo=new THREE.ExtrudeGeometry(starShape,{depth:0.12,bevelEnabled:true,bevelSize:0.04,bevelThickness:0.04,bevelSegments:2});
+function makeStars(pos){const g=new THREE.Group();const cs=['#ffd23f','#ff8fab','#7bdcb5'];pos.forEach(([x,y],i)=>{const s=new THREE.Mesh(starGeo,mat(cs[i%3],0.4));s.position.set(x,y,0.6);s.castShadow=true;g.add(s);});return g;}
+function makeDesk(){const d=new THREE.Group();const top=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.18,1.2),mat('#d9a47c'));top.position.y=1.0;top.castShadow=true;top.receiveShadow=true;d.add(top);
+  for(const x of[-0.95,0.95])for(const z of[-0.45,0.45]){const l=capsule(0.07,0.7,'#c08a62');l.position.set(x,0.5,z);d.add(l);}
+  const book=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.14,0.65),mat('#5b8fd6'));book.position.set(0,1.17,0);book.castShadow=true;d.add(book);
+  const pg=new THREE.Mesh(new THREE.BoxGeometry(0.84,0.03,0.6),mat('#ffffff'));pg.position.set(0,1.255,0);d.add(pg);return d;}
+function makeDrops(){const g=new THREE.Group();for(let i=0;i<5;i++){const d=sphere(0.09,'#8fc3ee',16);d.scale.set(1,1.6,1);d.position.set(-0.5+i*0.25,0,0);g.add(d);}return g;}
+function makeZ(){const g=new THREE.Group();for(let i=0;i<3;i++){const z=new THREE.Mesh(new THREE.TorusGeometry(0.12+i*0.04,0.04,8,4),mat('#9b8cd9'));z.rotation.z=Math.PI/4;z.position.set(i*0.3,i*0.35,0);g.add(z);}return g;}
+
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eob=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+const pop=(t,s,d=0.35)=>{const p=clamp((t-s)/d);return p<=0?0:eob(p);};
+const fo=(t,e,d=0.25)=>1-clamp((t-(e-d))/d);
+const win=(t,s,e)=>pop(t,s)*fo(t,e);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function rich(text,hl){return String(text).split('/').map(l=>{let h=esc(l);if(hl){const e=esc(hl);h=h.split(e).join(`<span class="hl">${e}</span>`);}return h;}).join('<br>');}
+function proj(v){const p=v.clone().project(cam);return{x:(p.x+1)/2*W,y:(1-p.y)/2*H};}
+const ui=document.getElementById('ui');
+const CAP='※あるあるは創作です';
+
+function setMood(c,mood,k,t){ // k: 0..1 strength
+  const b=c.base;
+  c.g.scale.set(b,b,b);c.headG.rotation.set(0,0,0);c.mouth.rotation.z=Math.PI;
+  c.arms[0].rotation.z=-0.35;c.arms[1].rotation.z=0.35;
+  if(!k) return;
+  if(mood==='sad'||mood==='down'){c.g.scale.set(b*(1+0.08*k),b*(1-0.18*k),b*(1+0.08*k));c.headG.rotation.x=0.35*k;c.mouth.rotation.z=Math.PI*(1-k);}
+  if(mood==='happy'||mood==='proud'){c.arms[0].rotation.z=-0.35-1.6*k;c.arms[1].rotation.z=0.35+1.6*k;c.g.position.y+=k*Math.abs(Math.sin(t*6))*0.35;}
+  if(mood==='proud'){c.headG.rotation.x=-0.25*k;}
+  if(mood==='sleepy'){c.headG.rotation.z=0.35*k*(0.8+0.2*Math.sin(t*2));c.eyes.forEach(e=>e.scale.y=1.25*(1-0.85*k));}
+  if(mood==='panic'){c.headG.rotation.z=0.12*k*Math.sin(t*25);c.arms[0].rotation.z=-0.35-2.4*k;c.arms[1].rotation.z=0.35+2.4*k;}
+}
+
+// ---------- templates ----------
+const T={};
+T.iikae={dur:15,build(S){
+  const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',scale:1.15,bun:true});parent.g.position.set(-1.5,0,0.2);parent.g.rotation.y=0.45;scene.add(parent.g);
+  const kid=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:0.85});kid.g.position.set(1.6,0,0.4);kid.g.rotation.y=-0.45;scene.add(kid.g);
+  const cloud=makeCloud();cloud.position.set(1.6,4.4,0.4);scene.add(cloud);
+  const stars=makeStars([[0.7,4.4],[2.4,4.7],[1.5,5.3]]);scene.add(stars);
+  const desk=makeDesk();desk.position.set(2.2,0,-0.9);desk.rotation.y=-0.5;scene.add(desk);
+  return (t)=>{
+    const bp=Math.abs(Math.sin(t*3.2))*0.08,bk=Math.abs(Math.sin(t*3.2+1))*0.08;
+    parent.g.position.y=bp+(1-eob(clamp(t/0.6)))*3;kid.g.position.y=bk+(1-eob(clamp((t-0.15)/0.6)))*3;
+    const s2=clamp((t-2.8)/0.4)*fo(t,7.0,0.4), s3=clamp((t-7.6)/0.4)*fo(t,12.2,0.4);
+    setMood(parent,'',0,t);setMood(kid,s2>0?'sad':'happy',Math.max(s2,s3),t);
+    parent.arms[1].rotation.z=0.35-1.9*s2*(0.85+0.15*Math.sin(t*14));parent.headG.rotation.z=0.15*s3*Math.sin(t*3);
+    cloud.scale.setScalar(win(t,3.1,7.0));cloud.position.y=4.4+Math.sin(t*2)*0.08;
+    desk.scale.setScalar(pop(t,8.6,0.45)*fo(t,12.2));
+    stars.children.forEach((s,i)=>{s.scale.setScalar(pop(t,8.2+i*0.15)*fo(t,12.2));s.rotation.y=t*2+i;});
+    const e=clamp((t-12.2)/0.8);cam.position.set(Math.sin(t*0.35)*0.6,6+e*1.5,19+e*3);cam.lookAt(0,3.4+e*1.6,0);
+    blink([parent,kid],t);renderer.render(scene,cam);
+    const ph=proj(new THREE.Vector3(-1.5,4.6,0.2));let h='';
+    const ti=fo(t,2.6);if(ti>0)h+=`<div class="series" style="opacity:${ti}">${esc(S.series||'受験生の親あるある')}</div><div class="title" style="opacity:${ti};transform:scale(${0.6+0.4*pop(t,0.2,0.45)})">${rich(S.title,S.title_hl)}</div>`;
+    const b1=win(t,3.0,6.9);if(b1>0)h+=`<div class="tag" style="opacity:${b1}"><span style="background:#8f8f8f">${esc(S.bad_label||'ついやりがち')}</span></div><div class="bubble bad" style="left:${Math.max(40,ph.x-150)}px;top:${ph.y-150}px;transform:scale(${b1})">${esc(S.bad)}</div>`;
+    const b2=win(t,7.6,12.1);if(b2>0)h+=`<div class="tag" style="opacity:${b2}"><span style="background:#1f8a6a">${esc(S.good_label||'こう変えるだけ')}</span></div><div class="bubble good" style="left:${Math.max(40,ph.x-150)}px;top:${ph.y-150}px;transform:scale(${b2})">${esc(S.good)}</div>`;
+    h+=endCard(S,t,12.6);h+=`<div class="cap">${CAP}</div>`;ui.innerHTML=h;
+  };}};
+
+T.aruaru={dur:18,build(S){
+  const items=S.items.slice(0,3);
+  const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',scale:1.0,bun:true});parent.g.position.set(-2.3,0,-0.6);parent.g.rotation.y=0.55;scene.add(parent.g);
+  const kid=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:1.0});kid.g.position.set(0.9,0,0.6);kid.g.rotation.y=-0.25;scene.add(kid.g);
+  const cloud=makeCloud();scene.add(cloud);const drops=makeDrops();scene.add(drops);const zz=makeZ();scene.add(zz);
+  const stars=makeStars([[-0.3,4.8],[2.1,5.0],[0.9,5.7]]);scene.add(stars);
+  const kidColors=['#f2a65a','#7aa6e8','#e88fb0'];
+  const S0=2.6, SEG=3.9;
+  return (t)=>{
+    const k=Math.floor((t-S0)/SEG), lt=t-S0-k*SEG; const it=(k>=0&&k<items.length)?items[k]:null;
+    const bp=Math.abs(Math.sin(t*3.2))*0.08;
+    parent.g.position.y=bp+(1-eob(clamp(t/0.6)))*3;
+    // kid hops in for each segment
+    const hop=it?eob(clamp(lt/0.5)):(t<S0?eob(clamp((t-0.15)/0.6)):1);
+    kid.g.position.y=Math.abs(Math.sin(t*3.2+1))*0.08+(1-hop)*2.5;
+    if(it)kid.torso.material.color.set(kidColors[k%3]),kid.arms.forEach(a=>a.material.color.set(kidColors[k%3]));
+    const m=it?it.mood:'', kk=it?clamp((lt-0.5)/0.35)*fo(lt,SEG-0.1,0.3):0;
+    setMood(parent,'',0,t);setMood(kid,m,kk,t);
+    parent.headG.rotation.y=it?0.25*Math.sin(t*2):0;
+    const top=new THREE.Vector3(0.9,4.6,0.6);
+    cloud.position.copy(top);cloud.scale.setScalar((m==='sad'||m==='down')?kk:0);
+    drops.position.set(0.9,3.9-((t*2)%1)*0.6,0.6);drops.scale.setScalar(m==='down'?kk:0);
+    zz.position.set(1.7,4.2+Math.sin(t*2)*0.1,0.6);zz.scale.setScalar(m==='sleepy'?kk*1.3:0);
+    stars.children.forEach((s,i)=>{s.scale.setScalar((m==='happy'||m==='proud')?kk:0);s.rotation.y=t*2+i;});
+    const e=clamp((t-(S0+items.length*SEG))/0.8);cam.position.set(Math.sin(t*0.35)*0.6,6+e*1.5,19+e*3);cam.lookAt(0,3.4+e*1.6,0);
+    blink([parent,kid],t);renderer.render(scene,cam);
+    let h='';const ti=fo(t,S0);
+    if(ti>0)h+=`<div class="series" style="opacity:${ti}">${esc(S.series||'受験生の親あるある')}</div><div class="title" style="opacity:${ti};transform:scale(${0.6+0.4*pop(t,0.2,0.45)})">${rich(S.title,S.title_hl)}</div>`;
+    if(it){const a=pop(lt,0.15)*fo(lt,SEG-0.05,0.25);const kp=proj(new THREE.Vector3(0.9,4.7,0.6));
+      h+=`<div class="tag" style="opacity:${a}"><span style="background:${['#e2574c','#5b8fd6','#c766a0'][k%3]}">${k+1}. ${esc(it.label)}</span></div>`;
+      const b=pop(lt,0.55)*fo(lt,SEG-0.05,0.25);h+=`<div class="bubble r" style="left:${Math.min(W-40,kp.x+170)}px;top:${kp.y-160}px;transform:translateX(-100%) scale(${b})">${esc(it.line)}</div>`;}
+    h+=endCard(S,t,S0+items.length*SEG+0.4);h+=`<div class="cap">${CAP}</div>`;ui.innerHTML=h;
+  };}};
+
+T.number={dur:15,build(S){
+  const N=Math.max(0,Math.min(100,Math.round(S.n)));
+  // 100体をインスタンス描画でまとめて描く(1体ずつだと描画が遅すぎるため)
+  const geoB=new THREE.CapsuleGeometry(0.17,0.16,6,12),geoH=new THREE.SphereGeometry(0.21,16,16),geoHair=new THREE.SphereGeometry(0.22,16,16);
+  geoHair.scale(1.02,0.75,1);
+  const mkI=(g,m)=>{const im=new THREE.InstancedMesh(g,m,100);im.castShadow=true;scene.add(im);return im;};
+  const iB=mkI(geoB,new THREE.MeshStandardMaterial({color:'#ffffff',roughness:0.55})),iH=mkI(geoH,mat('#ffe2cf')),iHr=mkI(geoHair,mat('#3a2a24'));
+  const GREY=new THREE.Color('#d9c6b8'),RED=new THREE.Color('#e2574c');
+  const order=[...Array(100).keys()].sort((a,b)=>((a*37)%101)-((b*37)%101));const lit=new Set(order.slice(0,N));
+  const tiny=[...Array(100).keys()].map(i=>({x:((i%10)-4.5)*0.72,z:(Math.floor(i/10)-4.5)*0.72,lit:lit.has(i),seed:(i*7919)%100/100}));
+  const M=new THREE.Matrix4();
+  const place=(im,i,x,y,z)=>{M.makeTranslation(x,y,z);im.setMatrixAt(i,M);};
+  rug.scale.set(1.25,1,1.25);
+  return (t)=>{
+    const drop=t-0.3;
+    tiny.forEach((c,i)=>{const s=drop-c.seed*0.6;let y=Math.max(0,(1-eob(clamp(s/0.5)))*4);
+      const litK=c.lit?clamp((t-4.0-c.seed*1.6)/0.3):0;
+      if(c.lit&&t>4)y+=Math.abs(Math.sin(t*5+i))*0.3*litK;
+      place(iB,i,c.x,y+0.32,c.z);place(iH,i,c.x,y+0.78,c.z);place(iHr,i,c.x,y+0.86,c.z-0.02);
+      iB.setColorAt(i,litK>0.5?RED:GREY);});
+    iB.instanceMatrix.needsUpdate=iH.instanceMatrix.needsUpdate=iHr.instanceMatrix.needsUpdate=true;iB.instanceColor.needsUpdate=true;
+    const e=clamp((t-11.4)/0.8);cam.position.set(Math.sin(t*0.3)*0.8,13.5-e*1.5,20+e*4);cam.lookAt(0,-0.4+e*2.6,0.6);
+    renderer.render(scene,cam);
+    let h='';const tO=fo(t,11.8);if(tO>0)h+=`<div class="series" style="opacity:${tO}">${esc(S.series||'数字で見る受験')}</div><div class="title" style="opacity:${tO};transform:scale(${0.6+0.4*pop(t,0.2,0.45)})">${rich(S.title,S.title_hl)}</div>`;
+    const cnt=Math.round(N*clamp((t-4.0)/2.0));const a=clamp((t-3.8)/0.3)*fo(t,11.4);
+    if(a>0)h+=`<div class="big" style="top:1390px;opacity:${a}"><span style="background:rgba(255,255,255,.9);border-radius:60px;padding:0 50px"><small>${esc(S.prefix||'100人中')} </small>${cnt}<small>${esc(S.unit||'人')}</small></span></div>`;
+    const n2=clamp((t-6.4)/0.4)*fo(t,11.4);if(n2>0&&S.note)h+=`<div class="note" style="top:1640px;opacity:${n2}">${rich(S.note)}</div>`;
+    h+=endCard(S,t,11.8,true);h+=`<div class="cap">${esc(S.source||'')}</div>`;ui.innerHTML=h;
+  };}};
+
+function endCard(S,t,s,noCta){const e=pop(t,s,0.45);if(e<=0)return'';
+  return `<div class="card" style="transform:scale(${e})">${rich(S.end,S.end_hl)}</div><div class="cta" style="opacity:${clamp((t-s-0.8)/0.3)}"><span>${esc(S.cta||'保存して見返してね')}</span></div>`;}
+function blink(cs,t){const b=(Math.floor(t*10)%28===0)?0.15:1;cs.forEach(c=>c.eyes.forEach(e=>{if(e.scale.y>0.5)e.scale.y=1.25*b;}));}
+
+let frame=null;
+window.init=async function(){const S=window.SCRIPT;const tp=T[S.type];if(!tp)throw new Error('unknown type '+S.type);
+  window.DURATION=S.duration||tp.dur;frame=tp.build(S);await document.fonts.load('800 60px "M PLUS Rounded 1c"');await document.fonts.load('700 40px "M PLUS Rounded 1c"');
+  // 使う文字を全部先に読み込む(日本語フォントは文字ごとに分割されているため)
+  ui.innerHTML=`<div style="opacity:0">${esc(JSON.stringify(S))}</div>`;await document.fonts.ready;window.ready=true;};
+window.setTime=t=>frame(t);
+window.loaded=true;
+</script></body></html>
