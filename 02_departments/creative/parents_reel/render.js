@@ -20,6 +20,7 @@ const SPEAKER_NAME = '青山龍星', STYLE_NAME = 'ノーマル';
 const SPEED = 1.35;         // 2026-12-28 益田さん指示: SNS向けにかなり速め
 const PAD = 0.15;           // 声のあとの間(秒)。間は詰める
 const GAP = 0.06;           // フレーズとフレーズの間(秒)
+const COVER = 0.3;          // 動画の頭に出す表紙(サムネ)の長さ(秒)。scene.html の window.COVER と同じ値
 
 // 2026-12-28 益田さん指示(CAPS navi の分析): 字幕は1枚10〜20文字・2行まで・1行11文字まで、1〜4秒で切り替える。
 // nar は短いフレーズの配列で書く(文字列でも可。その場合は「。!?」で分け、長いものは「、」で分ける)。
@@ -58,6 +59,13 @@ function buildSegs(S) {
     segs.push({ kind: 'good', text: p.good, nar: p.good_nar, scene: p.scene });
   }
   if (S.type === 'aruaru') S.items.forEach((it, idx) => segs.push({ kind: 'item', idx, label: it.label, line: it.line, mood: it.mood, nar: it.nar }));
+  // 2026-12-28 追加の型(CAPS navi で伸びている型): △と◯の差 / 〜の作り方 / ランキング
+  if (S.type === 'sa') for (const p of S.points) {
+    segs.push({ kind: 'sa_a', text: p.a, mood: p.a_mood || 'happy', nar: p.a_nar, scene: p.scene, defWho: 'a' });
+    segs.push({ kind: 'sa_b', text: p.b, mood: p.b_mood || 'sad', nar: p.b_nar, scene: p.scene, defWho: 'b' });
+  }
+  if (S.type === 'tsukurikata') S.steps.forEach((st, idx) => segs.push({ kind: 'step', idx, text: st.label, nar: st.nar }));
+  if (S.type === 'ranking') [...S.ranks].sort((x, y) => y.rank - x.rank).forEach(r => segs.push({ kind: 'rank', rank: r.rank, text: r.label, hl: r.hl, mood: r.mood, nar: r.nar, extra: r.rank === 1 ? 0.8 : 0.3 }));
   if (S.type === 'number') {
     segs.push({ kind: 'reveal', nar: S.reveal_nar });
     for (const n of (S.notes || [])) segs.push({ kind: 'note', text: n.text, hl: n.hl, nar: n.nar });
@@ -69,13 +77,20 @@ function buildSegs(S) {
 
 // props.js の部品の名前(台本のチェック用。props.js に足したらここにも足す)
 const PROPS = ['dinner', 'dinner_plus', 'test', 'bag', 'door', 'phone', 'game', 'bed', 'clock', 'alarm', 'books', 'desk', 'calendar', 'coins', 'letter', 'trophy', 'tv', 'onigiri', 'heart', 'bulb', 'question', 'exclaim', 'sweat', 'zzz', 'cloud', 'rain', 'sparkle', 'sakura', 'snow', 'confetti'];
+const WHOS = ['kid', 'parent', 'a', 'b'];
 const ACTS = ['jump', 'cheer', 'slump', 'turn', 'walk_out', 'walk_in', 'nod', 'shake', 'sleep', 'hide', 'think', 'point', 'cry', 'panic', 'approach', 'proud', 'happy'];
 
 // 台本の機械チェック(文字数など)。問題があれば止める
 function validate(S) {
   const err = [], len = x => [...String(x || '').replace(/\//g, '')].length;
   const lines = x => String(x || '').split('/');
-  if (!['iikae', 'aruaru', 'number'].includes(S.type)) err.push('type が不正');
+  if (!['iikae', 'aruaru', 'number', 'sa', 'tsukurikata', 'ranking'].includes(S.type)) err.push('type が不正');
+  if (S.cover && (lines(S.cover).length > 2 || lines(S.cover).some(l => [...l].length > 9))) err.push('cover(表紙の文字)は9文字×2行まで');
+  if (S.type === 'sa') { if (!(S.points || []).length) err.push('points が無い'); for (const k of ['a_label', 'b_label']) if (!S[k] || len(S[k]) > 8) err.push(`${k} は1〜8文字`);
+    for (const p of S.points || []) for (const k of ['a', 'b']) if (len(p[k]) > 12) err.push(`${k}「${p[k]}」が12文字超`); }
+  if (S.type === 'tsukurikata') { const n = (S.steps || []).length; if (n < 3 || n > 5) err.push('steps は3〜5個'); for (const st of S.steps || []) if (len(st.label) > 12) err.push(`step の label「${st.label}」が12文字超`); }
+  if (S.type === 'ranking') { const n = (S.ranks || []).length; if (n < 3 || n > 5) err.push('ranks は3〜5個'); if (!S.source) err.push('source(出典)が無い');
+    for (const r of S.ranks || []) { if (lines(r.label).length > 2 || lines(r.label).some(l => [...l].length > 12)) err.push(`rank の label「${r.label}」は12文字×2行まで`); } }
   if (lines(S.title).length > 2 || lines(S.title).some(l => [...l].length > 13)) err.push('title は13文字×2行まで');
   if (lines(S.end).length > 3 || lines(S.end).some(l => [...l].length > 12)) err.push('end は12文字×3行まで');
   if (S.type === 'iikae') { if (!(S.pairs || []).length) err.push('pairs が無い');
@@ -84,9 +99,10 @@ function validate(S) {
     for (const it of S.items || []) { if (len(it.label) > 9) err.push(`label「${it.label}」が9文字超`); if (len(it.line) > 12) err.push(`line「${it.line}」が12文字超`);
       if (!['happy', 'proud', 'sad', 'down', 'sleepy', 'panic'].includes(it.mood)) err.push(`mood「${it.mood}」が不正`); } }
   if (S.type === 'number') { if (!(Number.isInteger(S.n) && S.n >= 0 && S.n <= 100)) err.push('n は0〜100の整数'); if (!S.source) err.push('source が無い'); }
-  const all = [S.intro_nar, S.end_nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar)].filter(x => x !== undefined);
+  const all = [S.intro_nar, S.end_nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar),
+    ...(S.points || []).flatMap(p => [p.a_nar, p.b_nar]), ...(S.steps || []).map(x => x.nar), ...(S.ranks || []).map(x => x.nar)].filter(x => x !== undefined);
   for (const n of all) for (const ph0 of (Array.isArray(n) ? n : [n])) { const ph = (ph0 && typeof ph0 === 'object') ? ph0.t : ph0; if (len(ph) > 26) err.push(`ナレーションのフレーズが長すぎる(26文字超): ${ph}`);
-    if (ph0 && typeof ph0 === 'object') { if (ph0.prop && !PROPS.includes(String(ph0.prop).split(':')[0])) err.push(`prop「${ph0.prop}」は部品集にない`); if (ph0.act && !ACTS.includes(ph0.act)) err.push(`act「${ph0.act}」は部品集にない`); if (ph0.who && !['kid', 'parent'].includes(ph0.who)) err.push(`who「${ph0.who}」は kid か parent`); } }
+    if (ph0 && typeof ph0 === 'object') { if (ph0.prop && !PROPS.includes(String(ph0.prop).split(':')[0])) err.push(`prop「${ph0.prop}」は部品集にない`); if (ph0.act && !ACTS.includes(ph0.act)) err.push(`act「${ph0.act}」は部品集にない`); if (ph0.who && !WHOS.includes(ph0.who)) err.push(`who「${ph0.who}」は ${WHOS.join(' / ')} のどれか`); } }
   if (err.length) throw new Error('台本チェックで不合格:\n- ' + err.join('\n- '));
 }
 
@@ -122,8 +138,8 @@ async function tts(text, id, file) {
     for (const ph of toPhrases(g.nar)) {
       const file = path.join(wdir, `n${n++}.wav`);
       const a = noVoice ? [...speakText(ph.text)].length / 9.3 : await tts(speakText(ph.text), id, file);
-      g.subs.push({ text: subText(ph.text), at: c, dur: a, prop: ph.prop, act: ph.act, who: ph.who });
-      if (!noVoice) clips.push({ file, at: t + c });
+      g.subs.push({ text: subText(ph.text), at: c, dur: a, prop: ph.prop, act: ph.act, who: ph.who || g.defWho });
+      if (!noVoice) clips.push({ file, at: t + c + COVER });   // 表紙の分だけ後ろへ
       c += a + GAP;
     }
     g.dur = Math.max(1.6, c - GAP + PAD + (g.extra || 0));
@@ -163,6 +179,8 @@ async function tts(text, id, file) {
     fs.readdirSync(tmp).forEach(f => fs.copyFileSync(path.join(tmp, f), path.join(out, f)));
   } else {
     fs.mkdirSync(path.dirname(out), { recursive: true });
+    // 表紙(サムネ)を PNG でも保存(投稿時に「カバー画像」として選ぶ用)
+    fs.copyFileSync(path.join(tmp, 'f00000.png'), out.replace(/\.mp4$/, '-cover.png'));
     const vin = ['-framerate', String(fps), '-i', path.join(tmp, 'f%05d.png')];
     if (noVoice) {
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',

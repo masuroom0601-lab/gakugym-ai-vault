@@ -122,9 +122,12 @@ export function createKit(ctx) {
     S.segs.forEach((g, si) => (g.subs || []).forEach((sb, pi) => {
       if (!sb.prop) return; const [name, param] = String(sb.prop).split(':'); const def = P[name]; if (!def) return;
       const obj = def.make(param); const wrap = new THREE.Group(); wrap.add(obj); wrap.visible = false; scene.add(wrap);
-      insts.push({ si, pi, at: sb.at, who: sb.who || 'kid', def, wrap, obj, anchor: def.anchor });
+      // 「〜の作り方」: 各ステップの最初の小物(床・壁に置く物)は「組み立てた物」として、あとの場面にも残る
+      const build = S.type === 'tsukurikata' && g.kind === 'step' && (def.anchor === 'stage' || def.anchor === 'wall') && !insts.some(x => x.si === si && x.build);
+      insts.push({ si, pi, at: sb.at, who: sb.who || 'kid', def, wrap, obj, anchor: def.anchor, build, slot: build ? g.idx : -1 });
     }));
   }
+  const SLOTS = [[0, -1.2], [1.25, -2.3], [-1.25, -2.3], [0.6, -3.5], [-0.6, -3.5]];   // 組み立てた物を置く場所(奥)
   // chars: {parent, kid}(片方だけでも可)。stage: 2人の間の床の位置
   function update(S, segIndex, g, lt, t, chars, stage) {
     // 動き(同じ場面で、指定された時刻から次の指定まで続く)
@@ -137,8 +140,15 @@ export function createKit(ctx) {
     }
     // 小物(同じ置き場所では、あとから出たものに入れ替わる)
     const latest = {};
-    for (const it of insts) { it.wrap.visible = false; if (it.si === segIndex && lt >= it.at) { const key = it.anchor + (it.anchor === 'head' || it.anchor === 'hand' ? it.who : ''); if (!latest[key] || latest[key].at <= it.at) latest[key] = it; } }
+    for (const it of insts) { it.wrap.visible = false; if (it.build) continue; if (it.si === segIndex && lt >= it.at) { const key = it.anchor + (it.anchor === 'head' || it.anchor === 'hand' ? it.who : ''); if (!latest[key] || latest[key].at <= it.at) latest[key] = it; } }
+    // 組み立てた物(〜の作り方): その場面までにできた物を、奥の決まった場所に並べて残す
+    for (const it of insts) { if (!it.build || it.si > segIndex || (it.si === segIndex && lt < it.at)) continue;
+      const p = it.si === segIndex ? lt - it.at : 9, k = eob(clamp(p / 0.3)); const [sx, sz] = SLOTS[it.slot % SLOTS.length];
+      it.wrap.visible = true; it.wrap.scale.setScalar(Math.max(0.001, k * 0.72)); it.wrap.rotation.set(0, sx > 0.5 ? -0.4 : sx < -0.5 ? 0.4 : 0, 0);
+      it.obj.position.set(0, 0, 0); it.obj.rotation.set(0, 0, 0); it.def.anim(it.obj, k, Math.min(p, 3), t);
+      if (it.anchor === 'wall') it.wrap.position.set(sx, 5.2, -3.6); else it.wrap.position.set(sx, (1 - k) * 2, sz); }
     const cs = Object.values(chars).filter(Boolean);
+    if (S.type === 'tsukurikata') delete latest.stage;   // 作り方では床の物は「組み立てた物」として奥に置く
     // 床に小物(食卓・ベッドなど)がある間は、2人を左右に開いて間をあける(2026-12-28 重なり対策)
     const st = latest.stage; const spread = st ? eob(clamp((lt - st.at) / 0.35)) : 0;
     if (cs.length === 2 && spread > 0) for (const c of cs) { const nx = c.g.position.x + Math.sign(c.g.position.x - stage.x || 1) * 0.9 * spread; c.g.position.x = Math.max(-2.35, Math.min(2.35, nx)); }  // 画面の外に出ない範囲で
