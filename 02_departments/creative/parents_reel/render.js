@@ -19,6 +19,34 @@ const VV = process.env.VOICEVOX_URL || 'http://127.0.0.1:50021';
 const SPEAKER_NAME = '青山龍星', STYLE_NAME = 'ノーマル';
 const SPEED = 1.35;         // 2026-12-28 益田さん指示: SNS向けにかなり速め
 const PAD = 0.15;           // 声のあとの間(秒)。間は詰める
+const GAP = 0.06;           // フレーズとフレーズの間(秒)
+
+// 2026-12-28 益田さん指示(CAPS navi の分析): 字幕は1枚10〜20文字・2行まで・1行11文字まで、1〜4秒で切り替える。
+// nar は短いフレーズの配列で書く(文字列でも可。その場合は「。!?」で分け、長いものは「、」で分ける)。
+// 「/」は字幕の改行位置(読み上げでは無視)。改行が無く12文字を超えるフレーズは、真ん中に近い「、」か、ちょうど真ん中で改行する。
+const LINE = 11;
+function toPhrases(nar) {
+  let arr = Array.isArray(nar) ? nar : String(nar).split(/(?<=[。!?!?])/);
+  arr = arr.map(x => x.trim()).filter(Boolean);
+  const out = [];
+  for (const p of arr) {
+    const plain = p.replace(/\//g, '');
+    if (plain.length <= 22 || p.includes('/')) { out.push(p); continue; }
+    // 長すぎる時は「、」で分ける
+    let cur = '';
+    for (const part of p.split(/(?<=、)/)) { if ((cur + part).length > 20 && cur) { out.push(cur); cur = part; } else cur += part; }
+    if (cur) out.push(cur);
+  }
+  return out.map(p => {
+    if (p.includes('/') || p.replace(/[。]$/, '').length <= 12) return p;
+    const q = p, mid = q.length / 2; let best = -1;
+    [...q].forEach((c, i) => { if (c === '、' && (best < 0 || Math.abs(i + 1 - mid) < Math.abs(best - mid))) best = i + 1; });
+    if (best > 3 && best < q.length - 2) return q.slice(0, best) + '/' + q.slice(best);
+    const m = Math.ceil(q.length / 2); return q.slice(0, m) + '/' + q.slice(m);
+  });
+}
+const speakText = p => p.replace(/\//g, '');
+const subText = p => p.replace(/。$/, '');
 
 // 台本 → 場面の並び(kind ごと)。nar がナレーション
 function buildSegs(S) {
@@ -59,16 +87,25 @@ async function tts(text, id, file) {
   const segs = buildSegs(S);
   const wdir = fs.mkdtempSync(path.join(os.tmpdir(), 'p4a-'));
   const id = noVoice ? null : await speakerId();
-  let t = 0;
+  let t = 0, n = 0;
+  const clips = [];   // {file, at}
   for (const [i, g] of segs.entries()) {
-    const a = noVoice ? [...g.nar].length / 7.5 : await tts(g.nar, id, path.join(wdir, `n${i}.wav`));
     const lead = i === 0 ? 0.2 : 0.05;   // 場面が切り替わってから声が出るまでの間
-    g.start = t; g.voiceAt = t + lead; g.audio = a;
-    g.dur = Math.max(1.6, lead + a + PAD + (g.extra || 0));
+    g.start = t; g.subs = [];
+    let c = lead;
+    for (const ph of toPhrases(g.nar)) {
+      const file = path.join(wdir, `n${n++}.wav`);
+      const a = noVoice ? [...speakText(ph)].length / 9.3 : await tts(speakText(ph), id, file);
+      g.subs.push({ text: subText(ph), at: c, dur: a });
+      if (!noVoice) clips.push({ file, at: t + c });
+      c += a + GAP;
+    }
+    g.dur = Math.max(1.6, c - GAP + PAD + (g.extra || 0));
     t += g.dur;
   }
   S.segs = segs;
   console.log('場面:', segs.map(g => `${g.kind}${g.start.toFixed(1)}+${g.dur.toFixed(1)}`).join(' '), '合計', t.toFixed(1) + 's');
+  console.log('字幕:', segs.flatMap(g => g.subs.map(x => x.text)).join(' | '));
   const root = __dirname;
   const server = http.createServer((req, res) => {
     const f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
@@ -105,11 +142,11 @@ async function tts(text, id, file) {
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', out]);
     } else {
-      // 各場面の声を、その場面の開始位置に置いて重ねる
+      // フレーズごとの声を、決めた時刻に置いて重ねる
       const ains = [], parts = [];
-      segs.forEach((g, i) => { ains.push('-i', path.join(wdir, `n${i}.wav`)); const ms = Math.round((g.voiceAt ?? g.start) * 1000);
+      clips.forEach((c, i) => { ains.push('-i', c.file); const ms = Math.round(c.at * 1000);
         parts.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[a${i}]`); });
-      const mix = parts.join(';') + ';' + segs.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${segs.length}:normalize=0,apad[aout]`;
+      const mix = parts.join(';') + ';' + clips.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${clips.length}:normalize=0,apad[aout]`;
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, ...ains, '-filter_complex', mix, '-map', '0:v', '-map', '[aout]', '-shortest',
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', out]);
     }

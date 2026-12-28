@@ -20,10 +20,10 @@
   .tag{position:absolute;left:0;right:0;top:200px;text-align:center;font-size:54px;}
   .tag span{display:inline-block;padding:12px 40px;border-radius:44px;color:#fff;}
   .card{position:absolute;left:60px;right:60px;top:290px;background:rgba(255,255,255,.9);border-radius:48px;padding:50px 24px;text-align:center;font-size:82px;line-height:1.36;}
-  .cta{position:absolute;left:0;right:0;top:1690px;text-align:center;}
+  .cta{position:absolute;left:0;right:0;top:800px;text-align:center;}
   .cta span{display:inline-block;background:#e2574c;color:#fff;font-size:50px;padding:22px 60px;border-radius:60px;}
-  .sub{position:absolute;left:60px;right:60px;top:1540px;text-align:center;font-size:42px;line-height:1.45;color:#fff;font-weight:800;background:rgba(59,42,34,.45);border-radius:28px;padding:14px 22px;
-    text-shadow:0 0 6px rgba(59,42,34,.9),0 0 2px rgba(59,42,34,1),3px 3px 0 rgba(59,42,34,.8);}
+  .sub{position:absolute;left:30px;right:30px;top:1575px;text-align:center;font-size:62px;line-height:1.3;color:#fff;font-weight:800;
+    -webkit-text-stroke:14px #3b2a22;paint-order:stroke fill;letter-spacing:1px;}
   .tag .scene{font-size:44px;color:#8a6b5c;margin-bottom:10px;font-weight:700;}
   .cap{position:absolute;left:30px;right:30px;bottom:40px;text-align:center;font-size:28px;color:#a08676;font-weight:700;line-height:1.4;}
   .big{position:absolute;left:0;right:0;text-align:center;font-size:150px;color:#e2574c;}
@@ -109,8 +109,9 @@ function setMood(c,mood,k,t){ // k: 0..1 strength
 // ---------- templates(2026-12-28 改: ナレーションの長さで場面の時間が決まる。S.segs は render.js が作る) ----------
 // seg = {kind, start, dur, nar, ...}。kind: title / bad / good / item / reveal / note / end
 function segAt(S,t){let k=-1;for(let i=0;i<S.segs.length;i++)if(t>=S.segs[i].start)k=i;const g=S.segs[Math.max(0,k)];return {g,i:k,lt:t-g.start};}
-function subtitle(g,lt){if(!g.nar||g.kind==='end')return'';const a=clamp(lt/0.08)*fo(lt,g.dur,0.08);
-  return `<div class="sub" style="opacity:${a}">${esc(g.nar)}</div>`;}
+function subtitle(g,lt){if(!g.subs)return'';const c=[...g.subs].reverse().find(x=>lt>=x.at-0.02);if(!c)return'';
+  const a=clamp((lt-c.at+0.02)/0.06);
+  return `<div class="sub" style="opacity:${a}">${c.text.split('/').map(esc).join('<br>')}</div>`;}
 function titleBlock(S,t,g,lt){if(g.kind!=='title')return'';const o=fo(lt,g.dur,0.25);
   return `<div class="series" style="opacity:${o}">${esc(S.series||'受験生の親あるある')}</div><div class="title" style="opacity:${o};transform:scale(${0.6+0.4*pop(lt,0.02,0.3)})">${rich(S.title,S.title_hl)}</div>`;}
 function endBlock(S,g,lt){if(g.kind!=='end')return'';const e=pop(lt,0.02,0.3);
@@ -194,7 +195,7 @@ T.number={build(S){
     if(g.kind==='reveal'||g.kind==='note'){const o=clamp(lt/0.1)*fo(lt,g.dur,0.1);const txt=g.kind==='note'?g.text:S.title;
       h+=`<div class="series">${esc(S.series||'数字で見る受験')}</div><div class="title" style="opacity:${o}">${rich(txt,g.kind==='note'?g.hl:S.title_hl)}</div>`;}
     if(t>=R0&&g.kind!=='end'){const cnt=Math.round(N*clamp((t-R0-0.1)/1.0));
-      h+=`<div class="big" style="top:1300px"><span style="background:rgba(255,255,255,.9);border-radius:60px;padding:0 50px"><small>${esc(S.prefix||'100人中')} </small>${cnt}<small>${esc(S.unit||'人')}</small></span></div>`;}
+      h+=`<div class="big" style="top:1200px"><span style="background:rgba(255,255,255,.9);border-radius:60px;padding:0 50px"><small>${esc(S.prefix||'100人中')} </small>${cnt}<small>${esc(S.unit||'人')}</small></span></div>`;}
     h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.source||'')} / ${CREDIT}</div>`;ui.innerHTML=h;
   };}};
 
