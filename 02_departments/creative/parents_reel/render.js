@@ -125,8 +125,8 @@ async function tts(text, id, file) {
   const noVoice = args.includes('--no-voice');
   const [src, out, flag, stillArg] = args.filter(a => a !== '--no-voice');
   const S = readScript(src);
-  validate(S);
-  const segs = buildSegs(S);
+  if (S.type !== 'icon') validate(S);
+  const segs = S.type === 'icon' ? [{ kind: 'title', nar: 'あ' }] : buildSegs(S);
   const wdir = fs.mkdtempSync(path.join(os.tmpdir(), 'p4a-'));
   const id = noVoice ? null : await speakerId();
   let t = 0, n = 0;
