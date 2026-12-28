@@ -114,7 +114,31 @@ def api(method, url, params):
         raise SystemExit(f'Instagram API エラー {e.code}: {body}')
 
 
+def check():
+    """--check: 投稿せずに、トークンとIDで Instagram につながるかだけ確かめて ig-check.md に書く"""
+    conf = read_conf()
+    token, uid = os.environ.get('PARENTS_IG_ACCESS_TOKEN'), os.environ.get('PARENTS_IG_USER_ID')
+    now = dt.datetime.now(JST).strftime('%Y-%m-%d %H:%M')
+    lines = [f'# ④ Instagram 接続チェック({now} JST)', '']
+    if not token or not uid:
+        lines.append('- NG: Secret(PARENTS_IG_ACCESS_TOKEN / PARENTS_IG_USER_ID)が見つかりません')
+    else:
+        base = f'https://graph.instagram.com/{conf.get("graph_version", "v27.0")}'
+        try:
+            me = api('GET', f'{base}/me', {'access_token': token, 'fields': 'user_id,username,account_type,media_count'})
+            lines.append(f'- OK: @{me.get("username")} につながりました(種類: {me.get("account_type")}, 投稿数: {me.get("media_count")})')
+            ok_id = str(me.get('user_id')) == uid.strip() or str(me.get('id')) == uid.strip()
+            lines.append('- OK: PARENTS_IG_USER_ID が一致' if ok_id else f'- 注意: PARENTS_IG_USER_ID が /me の user_id と違います(/me は {me.get("user_id")} / id {me.get("id")})')
+        except SystemExit as e:
+            lines.append(f'- NG: {e}')
+    out = os.path.join(ROOT, '02_departments/parents/ig-check.md')
+    open(out, 'w').write('\n'.join(lines) + '\n')
+    print('\n'.join(lines))
+
+
 def main():
+    if '--check' in sys.argv:
+        return check()
     dry = '--dry-run' in sys.argv
     conf = read_conf()
     if conf.get('enabled', 'true') != 'true':
