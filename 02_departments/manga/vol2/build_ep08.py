@@ -15,6 +15,8 @@ EXTRA = {7: [('別の日', 880, 40)], 11: [('翌日・昼', 70, 50)]}
 ENV = {5: {'FINE': '1', 'SOFT': '0.5', 'FINEDARK': '120', 'CELL': '3'}, 23: {'FINE': '1', 'SOFT': '0.7', 'FINEDARK': '0', 'CELL': '3'}, 25: {'CELL': '3'}}  # 網点を細かく(CELL=3)=画風が粗い指摘(益田さん2026-12-29)
 # 位置の手直し: {ページ: {項目の番号: (x, y[, 文字の大きさ, 1列の文字数])}}。項目の番号は、EXTRA → ネームの上から順。balloonは中心、think/boxは左上の座標
 # 顔の線を濃くする範囲: {ページ: [(x0,y0,x1,y1,しきい値)]} 完成ページ(1000x1414)の座標。元絵のこれより暗い線を黒く描き足す(口・目が見えづらいとき)
+# 髪を単一の濃さ(同じ網点)にする: {ページ: [(x0,y0,x1,y1, 濃さ)]} 原画(1024x1536)の座標。この枠の中の、白くない所(髪)を同じ灰色にそろえる。暗い線(毛束の線)は残す
+FLATHAIR = {5: [(580, 1160, 985, 1330, 100)]}
 HAIRFIX = {5: [(285, 590, 440, 700), (590, 1052, 935, 1215)]}
 POS = {24: {1: (612, 1100, 26, 6)}, 23: {0: (700, 60, 24, 10), 1: (548, 440, 22, 10), 2: (395, 395, 20, 10), 3: (80, 728, 22, 11)}, 10: {0: (130, 50, 28, 9), 1: (330, 1010), 2: (150, 1060)}, 11: {1: (800, 100, 24, 7)}, 12: {1: (95, 250, 22, 9)},
        14: {0: (330, 250), 1: (170, 260)}, 15: {0: (925, 300)}, 17: {2: (95, 850)}, 19: {2: (220, 985)}}
@@ -90,6 +92,12 @@ if __name__ == '__main__':
     for pg in pages:
         if not os.path.exists(f'{RAW}/p{pg:02d}_raw.png'): print(pg, '絵がまだない'); continue
         raw = f'{RAW}/p{pg:02d}_raw.png'; out = f'{OUT}/p{pg:02d}.png'
+        if pg in FLATHAIR:
+            from PIL import Image; import numpy as np, tempfile
+            _a = np.array(Image.open(raw).convert('L')).astype(np.uint8)
+            for (x0, y0, x1, y1, lv) in FLATHAIR[pg]:
+                _r = _a[y0:y1, x0:x1]; _m = (_r > 75) & (_r < 195); _r[_m] = lv
+            raw = tempfile.mktemp(suffix='.png'); Image.fromarray(_a).convert('RGB').save(raw)
         env = dict(os.environ, KEEPCOLS='1', **ENV.get(pg, {}))  # 網点仕上げは finish_page.py の標準設定(2026-12-16 益田さん『この状態が一番いい』)。MASK=... で人物だけ網点にする試験機能もある
         items = build(pg); grp = list(GRP); prs = list(PRS); import json, tempfile
         lo = tempfile.mkdtemp(); env1 = dict(env, LAYOUT_OUT=lo)
