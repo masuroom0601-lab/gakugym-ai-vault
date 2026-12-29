@@ -81,6 +81,46 @@ def main():
                     print(f'{name}: TikTok の下書きに送りました {by_rel[rel_today][4]}')
             except SystemExit as e:
                 print(f'::warning::{name}: TikTok の下書きへの送信に失敗: {e}')
+        # 2026-12-29 益田さん: TikTok だけ start より前(tiktok_start から)も始める。cutoff より前に作った動画のうち、
+        # その日の種類(cycle)で、まだ TikTok に送っていない一番新しいものを送る(インスタは予約済みの期間)
+        ts = st.get('tiktok_start')
+        if a.get('tiktok') and ts and dt.date.fromisoformat(ts) <= today < dt.date.fromisoformat(st['start']) \
+                and str(today) not in sent and not dry:
+            want = cyc['pattern'][(today - dt.date.fromisoformat(cyc['start'])).days % len(cyc['pattern'])] if cyc else None
+            done = set(st.setdefault('tiktok_early', {}).values())
+            early, _ = ig.candidates(name, dict(a, start_date='2026-11-01', mode='auto'), '9999-12-31')
+            early = [c for c in early if c[0] < st['cutoff'] and c[2] not in done and c[4]]
+            pick = next((c for c in sorted(early, key=lambda c: c[0], reverse=True) if want is None or c[5] == want), None) \
+                or next(iter(sorted(early, key=lambda c: c[0], reverse=True)), None)
+            if pick:
+                try:
+                    import tiktok
+                    tp = tiktok.upload_draft(a['secret_prefix'], os.path.join(ig.ROOT, pick[4]))
+                    if tp:
+                        sent[str(today)] = tp
+                        st['tiktok_early'][str(today)] = pick[2]
+                        print(f'{name}: TikTok の下書きに送りました(先行) {pick[4]}')
+                except SystemExit as e:
+                    print(f'::warning::{name}: TikTok の下書きへの送信に失敗: {e}')
+    # 先行して TikTok に送った③の動画も、キャプションをコピーできるようにページに並べる(直近3日)
+    for name, st in asg['accounts'].items():
+        a = ig.load_conf(name)
+        for d, rel in sorted(st.get('tiktok_early', {}).items()):
+            if dt.date.fromisoformat(d) < today - dt.timedelta(days=3):
+                continue
+            p = os.path.join(ig.ROOT, rel)
+            if not os.path.exists(p):
+                continue
+            t = open(p, encoding='utf-8').read()
+            try:
+                cap = ig.caption_of(t)
+            except ValueError as e:
+                cap = f'(キャプションが見つかりません: {e})'
+            video = ig.video_of(t) or ''
+            typ = 'ranking' if '/ranking/' in rel else 'rules7'
+            posts.append({'date': d, 'account': name, 'label': a['label'], 'kind': 'TikTok用 ' + KIND.get(typ, typ),
+                          'bgm': BGM.get(typ, ''), 'video': RAW + urllib.parse.quote(video), 'file': os.path.basename(video),
+                          'caption': cap, 'id': f'{name}:tt:{d}:{os.path.basename(video)}'})
     # ①④はインスタに自動投稿済み。TikTok の下書きを仕上げるときにキャプションをコピーできるよう、直近3日の投稿を並べる
     for name in ('eiken', 'parents'):
         a = ig.load_conf(name)
