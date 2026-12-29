@@ -4,153 +4,154 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 
 # 承認待ちリスト
 
-## 2026-12-28時点の承認待ち
+## 2026-12-29時点の承認待ち
 
 ### instagram_tiktok(57件)
-- 02_departments/instagram_tiktok/drafts/task-2026-09-14-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-15-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-16-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-17-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-18-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-19-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-20-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-21-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-22-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-23-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-24-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-25-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-26-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-27-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-29-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-09-30-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-01-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-02-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-03-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-04-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-05-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-06-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-07-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-08-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-09-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-10-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-11-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-12-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-13-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-14-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-15-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-16-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-17-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-18-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-19-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-20-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-21-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-22-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-23-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-24-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-25-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-26-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-27-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-28-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-29-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-30-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-10-31-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-01-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-02-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-03-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-04-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-05-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-06-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-07-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-08-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-09-ig-001.md
-- 02_departments/instagram_tiktok/drafts/task-2026-11-15-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-14-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-15-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-16-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-17-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-18-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-19-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-20-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-21-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-22-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-23-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-24-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-25-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-26-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-27-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-29-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-09-30-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-01-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-02-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-03-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-04-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-05-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-06-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-07-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-08-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-09-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-10-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-11-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-12-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-13-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-14-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-15-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-16-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-17-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-18-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-19-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-20-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-21-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-22-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-23-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-24-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-25-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-26-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-27-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-28-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-29-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-30-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-10-31-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-01-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-02-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-03-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-04-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-05-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-06-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-07-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-08-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-09-ig-001.md
+02_departments/instagram_tiktok/drafts/task-2026-11-15-ig-001.md
 
-### x_threads(67件)
-- 02_departments/x_threads/drafts/task-2026-09-12-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-12-x-002.md
-- 02_departments/x_threads/drafts/task-2026-09-14-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-15-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-16-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-17-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-18-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-19-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-20-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-21-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-22-x-001.md
-- 02_departments/x_threads/drafts/task-2026-09-23-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-09-24-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-09-25-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-09-26-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-09-27-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-09-28-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-09-29-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-09-30-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-01-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-02-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-03-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-04-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-05-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-06-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-07-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-08-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-09-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-11-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-12-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-13-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-14-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-18-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-10-20-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-06-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-07-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-08-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-09-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-10-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-11-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-14-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-15-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-11-17-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-11-18-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-20-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-21-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-11-23-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-11-25-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-11-26-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-11-29-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-07-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-09-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-10-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-12-11-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-13-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-14-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-12-16-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-12-18-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-12-20-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-12-21-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-22-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-12-23-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-24-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-12-25-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-26-quiz-001.md
-- 02_departments/x_threads/drafts/task-2026-12-27-vocab-001.md
-- 02_departments/x_threads/drafts/task-2026-12-28-vocab-001.md
+### x_threads(68件)
+02_departments/x_threads/drafts/task-2026-09-12-x-001.md
+02_departments/x_threads/drafts/task-2026-09-12-x-002.md
+02_departments/x_threads/drafts/task-2026-09-14-x-001.md
+02_departments/x_threads/drafts/task-2026-09-15-x-001.md
+02_departments/x_threads/drafts/task-2026-09-16-x-001.md
+02_departments/x_threads/drafts/task-2026-09-17-x-001.md
+02_departments/x_threads/drafts/task-2026-09-18-x-001.md
+02_departments/x_threads/drafts/task-2026-09-19-x-001.md
+02_departments/x_threads/drafts/task-2026-09-20-x-001.md
+02_departments/x_threads/drafts/task-2026-09-21-x-001.md
+02_departments/x_threads/drafts/task-2026-09-22-x-001.md
+02_departments/x_threads/drafts/task-2026-09-23-quiz-001.md
+02_departments/x_threads/drafts/task-2026-09-24-quiz-001.md
+02_departments/x_threads/drafts/task-2026-09-25-quiz-001.md
+02_departments/x_threads/drafts/task-2026-09-26-quiz-001.md
+02_departments/x_threads/drafts/task-2026-09-27-quiz-001.md
+02_departments/x_threads/drafts/task-2026-09-28-quiz-001.md
+02_departments/x_threads/drafts/task-2026-09-29-quiz-001.md
+02_departments/x_threads/drafts/task-2026-09-30-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-01-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-02-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-03-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-04-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-05-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-06-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-07-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-08-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-09-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-11-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-12-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-13-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-14-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-18-quiz-001.md
+02_departments/x_threads/drafts/task-2026-10-20-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-06-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-07-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-08-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-09-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-10-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-11-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-14-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-15-vocab-001.md
+02_departments/x_threads/drafts/task-2026-11-17-vocab-001.md
+02_departments/x_threads/drafts/task-2026-11-18-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-20-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-21-vocab-001.md
+02_departments/x_threads/drafts/task-2026-11-23-vocab-001.md
+02_departments/x_threads/drafts/task-2026-11-25-vocab-001.md
+02_departments/x_threads/drafts/task-2026-11-26-quiz-001.md
+02_departments/x_threads/drafts/task-2026-11-29-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-07-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-09-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-10-quiz-001.md
+02_departments/x_threads/drafts/task-2026-12-11-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-13-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-14-quiz-001.md
+02_departments/x_threads/drafts/task-2026-12-16-quiz-001.md
+02_departments/x_threads/drafts/task-2026-12-18-quiz-001.md
+02_departments/x_threads/drafts/task-2026-12-20-quiz-001.md
+02_departments/x_threads/drafts/task-2026-12-21-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-22-quiz-001.md
+02_departments/x_threads/drafts/task-2026-12-23-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-24-quiz-001.md
+02_departments/x_threads/drafts/task-2026-12-25-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-26-quiz-001.md
+02_departments/x_threads/drafts/task-2026-12-27-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-28-vocab-001.md
+02_departments/x_threads/drafts/task-2026-12-29-quiz-001.md
 
 ### note_ameba(16件)
-- 02_departments/note_ameba/drafts/task-2026-09-12-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-09-14-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-09-21-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-09-28-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-10-05-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-10-12-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-10-19-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-10-26-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-11-02-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-11-09-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-11-16-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-11-23-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-12-07-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-12-14-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-12-21-note-001.md
-- 02_departments/note_ameba/drafts/task-2026-12-28-note-001.md
+02_departments/note_ameba/drafts/task-2026-09-12-note-001.md
+02_departments/note_ameba/drafts/task-2026-09-14-note-001.md
+02_departments/note_ameba/drafts/task-2026-09-21-note-001.md
+02_departments/note_ameba/drafts/task-2026-09-28-note-001.md
+02_departments/note_ameba/drafts/task-2026-10-05-note-001.md
+02_departments/note_ameba/drafts/task-2026-10-12-note-001.md
+02_departments/note_ameba/drafts/task-2026-10-19-note-001.md
+02_departments/note_ameba/drafts/task-2026-10-26-note-001.md
+02_departments/note_ameba/drafts/task-2026-11-02-note-001.md
+02_departments/note_ameba/drafts/task-2026-11-09-note-001.md
+02_departments/note_ameba/drafts/task-2026-11-16-note-001.md
+02_departments/note_ameba/drafts/task-2026-11-23-note-001.md
+02_departments/note_ameba/drafts/task-2026-12-07-note-001.md
+02_departments/note_ameba/drafts/task-2026-12-14-note-001.md
+02_departments/note_ameba/drafts/task-2026-12-21-note-001.md
+02_departments/note_ameba/drafts/task-2026-12-28-note-001.md
 
 ### line(0件)
 
