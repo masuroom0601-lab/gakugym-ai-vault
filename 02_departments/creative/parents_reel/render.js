@@ -12,7 +12,10 @@ function readScript(p) {
   if (p.endsWith('.json')) return JSON.parse(txt);
   const m = txt.match(/```json\s*\n([\s\S]*?)\n```/);
   if (!m) throw new Error('台本に ```json ブロックがありません: ' + p);
-  return JSON.parse(m[1]);
+  const S = JSON.parse(m[1]);
+  // 2026-12-29 益田さん指示: シリーズ名と話数(parents-daily.yml が描画の前に frontmatter の episode に番号を入れる)
+  const ep = txt.match(/^episode:\s*(\d+)/m); if (ep) S.episode = parseInt(ep[1]);
+  return S;
 }
 
 const VV = process.env.VOICEVOX_URL || 'http://127.0.0.1:50021';
@@ -73,7 +76,7 @@ function buildSegs(S) {
     segs.push({ kind: 'sa_a', text: p.a, mood: p.a_mood || 'happy', nar: p.a_nar, scene: p.scene, defWho: 'a' });
     segs.push({ kind: 'sa_b', text: p.b, mood: p.b_mood || 'sad', nar: p.b_nar, scene: p.scene, defWho: 'b' });
   }
-  if (S.type === 'tsukurikata') S.steps.forEach((st, idx) => segs.push({ kind: 'step', idx, text: st.label, nar: st.nar }));
+  if (S.type === 'tsukurikata') S.steps.forEach((st, idx) => segs.push({ kind: 'step', idx, text: st.label, problem: st.problem, nar: st.nar }));
   if (S.type === 'ranking') [...S.ranks].sort((x, y) => y.rank - x.rank).forEach(r => segs.push({ kind: 'rank', rank: r.rank, text: r.label, hl: r.hl, mood: r.mood, nar: r.nar, extra: r.rank === 1 ? 0.8 : 0.3 }));
   if (S.type === 'number') {
     segs.push({ kind: 'reveal', nar: S.reveal_nar });
@@ -105,7 +108,7 @@ function validate(S) {
   if (S.cover && (lines(S.cover).length > 2 || lines(S.cover).some(l => [...l].length > 9))) err.push('cover(表紙の文字)は9文字×2行まで');
   if (S.type === 'sa') { if (!(S.points || []).length) err.push('points が無い'); for (const k of ['a_label', 'b_label']) if (!S[k] || len(S[k]) > 8) err.push(`${k} は1〜8文字`);
     for (const p of S.points || []) for (const k of ['a', 'b']) if (len(p[k]) > 12) err.push(`${k}「${p[k]}」が12文字超`); }
-  if (S.type === 'tsukurikata') { const n = (S.steps || []).length; if (n < 3 || n > 5) err.push('steps は3〜5個'); for (const st of S.steps || []) if (len(st.label) > 12) err.push(`step の label「${st.label}」が12文字超`); }
+  if (S.type === 'tsukurikata') { const n = (S.steps || []).length; if (n < 3 || n > 5) err.push('steps は3〜5個'); for (const st of S.steps || []) { if (len(st.label) > 12) err.push(`step の label「${st.label}」が12文字超`); if (st.problem && len(st.problem) > 12) err.push(`step の problem「${st.problem}」が12文字超`); } }
   if (S.type === 'ranking') { const n = (S.ranks || []).length; if (n < 3 || n > 5) err.push('ranks は3〜5個'); if (!S.source) err.push('source(出典)が無い');
     for (const r of S.ranks || []) { if (lines(r.label).length > 2 || lines(r.label).some(l => [...l].length > 12)) err.push(`rank の label「${r.label}」は12文字×2行まで`); } }
   if (lines(S.title).length > 2 || lines(S.title).some(l => [...l].length > 13)) err.push('title は13文字×2行まで');
@@ -123,10 +126,26 @@ function validate(S) {
   if (err.length) throw new Error('台本チェックで不合格:\n- ' + err.join('\n- '));
 }
 
-async function speakerId() {
-  const sp = await (await fetch(VV + '/speakers')).json();
-  const s = sp.find(x => x.name === SPEAKER_NAME); if (!s) throw new Error('VOICEVOX に ' + SPEAKER_NAME + ' がいません');
-  return s.styles.find(x => x.name === STYLE_NAME).id;
+let SPK = null;
+async function speakerId(name = SPEAKER_NAME, style = STYLE_NAME) {
+  if (!SPK) SPK = await (await fetch(VV + '/speakers')).json();
+  const s = SPK.find(x => x.name === name); if (!s) throw new Error('VOICEVOX に ' + name + ' がいません');
+  return (s.styles.find(x => x.name === style) || s.styles[0]).id;
+}
+// 2026-12-29 益田さん指示(CAPS navi に合わせる): キャラのセリフ(吹き出し)はキャラごとの声で読む。地の文は青山龍星
+const VOICES = {
+  parent: { name: '冥鳴ひまり', style: 'ノーマル', label: 'お母さん' },
+  kid: { name: '白上虎太郎', style: 'ふつう', label: '子ども', mood: { happy: 'わーい', proud: 'わーい', sad: 'びくびく', down: 'びくびく', panic: 'びくびく' } },
+  a: { name: '白上虎太郎', style: 'ふつう', label: '子ども' },
+  b: { name: '剣崎雌雄', style: 'ノーマル', label: '子ども' },
+};
+// 場面の吹き出しのセリフと話す人
+function sayOf(S, g) {
+  if ((g.kind === 'bad' || g.kind === 'good') && g.text) return { who: 'parent', text: g.text };
+  if (g.kind === 'item' && g.line) return { who: 'kid', text: g.line, mood: g.mood };
+  if (g.kind === 'sa_a' && g.text) return { who: 'a', text: g.text };
+  if (g.kind === 'sa_b' && g.text) return { who: 'b', text: g.text };
+  return null;
 }
 async function tts(text, id, file) {
   const q = await (await fetch(`${VV}/audio_query?speaker=${id}&text=${encodeURIComponent(text)}`, { method: 'POST' })).json();
@@ -148,10 +167,19 @@ async function tts(text, id, file) {
   const id = noVoice ? null : await speakerId();
   let t = 0, n = 0;
   const clips = [];   // {file, at}
+  const used = new Set([SPEAKER_NAME]);
   for (const [i, g] of segs.entries()) {
     const lead = i === 0 ? 0.2 : 0.05;   // 場面が切り替わってから声が出るまでの間
     g.start = t; g.subs = [];
     let c = lead;
+    const say = (!noVoice && !S.no_char_voice) ? sayOf(S, g) : null;
+    if (say) {   // 吹き出しのセリフをキャラの声で(字幕は吹き出しがあるので出さない)
+      const v = VOICES[say.who]; const st = (v.mood && v.mood[say.mood]) || v.style;
+      const file = path.join(wdir, `n${n++}.wav`);
+      const a = await tts(speakText(say.text), await speakerId(v.name, st), file);
+      clips.push({ file, at: t + c + 0.15 + COVER }); g.sayAt = c + 0.15; g.sayDur = a; used.add(v.name);
+      c += 0.15 + a + 0.12;
+    }
     for (const ph of toPhrases(g.nar)) {
       const file = path.join(wdir, `n${n++}.wav`);
       const a = noVoice ? [...speakText(ph.text)].length / 9.3 : await tts(speakText(ph.text), id, file);
@@ -163,6 +191,7 @@ async function tts(text, id, file) {
     t += g.dur;
   }
   S.segs = segs;
+  S.credit = 'VOICEVOX:' + [...used].join('・');
   // 2026-12-29 益田さん指示: 効果音を多用する(sfx.js。NG=ブブー・OK=ピンポン・小物=ポン・驚き=ドン・用語=ジャーン など)
   if (!noVoice && S.type !== 'icon' && !S.no_sfx) {
     const SFX = require('./sfx'); const sf = SFX.make(wdir); const ev = SFX.events(segs, COVER);

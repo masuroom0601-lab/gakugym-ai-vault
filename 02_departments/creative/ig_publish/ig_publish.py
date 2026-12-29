@@ -71,7 +71,7 @@ def caption_of(text, credit=''):
     if not m:
         raise ValueError('「## 投稿用キャプション」のコードブロックが見つかりません')
     cap = m.group(1).strip()
-    if credit and credit.split(':', 1)[-1].strip() not in cap:
+    if credit and not any(n.strip() in cap for n in credit.split(':', 1)[-1].split('・')):   # 声の名前がどれか1つでも書いてあれば足さない
         cap += '\n\n' + credit
     if len(cap) > 2200:
         raise ValueError(f'キャプションが2200文字を超えています({len(cap)}文字)')

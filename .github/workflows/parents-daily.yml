@@ -120,7 +120,14 @@ jobs:
             - ナレーションは VOICEVOX が読み上げるので、話し言葉で、読み間違えやすい英字・記号はひらがなに開く(例: E判定→イー判定)
             - 吹き出し・ラベル・タイトルの文字数制限を必ず守る。JSONは正しい形式にする(ダブルクォート、末尾カンマなし)。
               ```json ブロックは1つだけ(重ねて書かない)
-            - キャプションの最後の行に「音声: VOICEVOX:青山龍星」を入れる
+            - 【2026-12-29 益田さん指示・キャプションの型】1行目は必ず「{{SERIES}}｜<動画のタイトル>」(例: {{SERIES}}|勉強しない子への声かけ 3タイプ。
+              {{SERIES}} はそのまま書く。動画を作るときに「わが家の受験ノート 第N話」に置きかわる)。
+              2行目は見ている保護者が自分を当てはめる質問(例: あなたの家の子は何タイプ?)。そのあと本文2〜4行。
+              研究・調査を使った回は、最後のほうに「出どころ: <研究者(年)・論文名や調査名> <URL か DOI>」と、
+              「平均の話で、どの家庭でも必ずそうなるわけではありません」のような但し書きを1行入れる。ハッシュタグはちょうど5個
+            - キャプションの最後の行に「声: VOICEVOX:冥鳴ひまり(お母さん)/白上虎太郎(子ども)/青山龍星(地の文)」を入れる(sa は 剣崎雌雄 も)
+            - 【tsukurikata】2026-12-29〜「困る→直す」の物語にする。何もない状態から始め、各ステップは「困った(problem: 12文字以内)→ 直す(label)」。
+              JSON に field(その工夫を考える学問の名前。例: 教育心理学・人間工学・行動経済学)を入れる(動画の最後に「こういうことを考えるのが〇〇」と出る)
             - 【2026-12-29 益田さん指示】「## 投稿用キャプション」の後に「## コメント欄に入れる一言」節を作り、コードブロックに1行だけ書く。
               投稿直後に自分のアカウントからコメント欄へ自動で書き込む、見ている保護者がつい答えたくなる問いかけ
               (CAPS navi の「あなたの〇〇は?」型)。40文字以内・絵文字1つまで。動画の中身に合わせる。
@@ -226,6 +233,24 @@ jobs:
             # 2026-12-29〜: 校正担当に合格した台本(status: review / approved)だけ作る。003 は数字の確認(factcheck: ok)も必須
             grep -Eq '^status: (review|approved)' "$DRAFT" || { echo "$S: 校正担当の合格前(スキップ)。台本の「校正担当コメント」を参照"; continue; }
             if [ "$S" = 003 ] || grep -q '^reel_type: *taipu' "$DRAFT" || grep -q '"type": *"taipu"' "$DRAFT"; then grep -q '^factcheck: ok' "$DRAFT" || { echo "$S: 出典の確認が通っていない(スキップ)"; continue; }; fi
+            # 2026-12-29 益田さん指示: シリーズ名と話数。描画の前に番号を決め、台本の frontmatter(episode)と
+            # キャプションの {{SERIES}} を「わが家の受験ノート 第N話」にする(番号は parents/episode.json。一度付けた番号は変えない)
+            python3 - "$DRAFT" <<'PY'
+          import json, re, sys
+          p = sys.argv[1]; cf = "02_departments/parents/episode.json"
+          t = open(p, encoding="utf-8").read()
+          m = re.search(r"^episode:\s*(\d+)", t, re.M)
+          c = json.load(open(cf, encoding="utf-8"))
+          if m:
+              n = int(m.group(1))
+          else:
+              n = c["last"] + 1; c["last"] = n
+              t = re.sub(r"^---\n", "---\nepisode: %d\n" % n, t, count=1)
+              json.dump(c, open(cf, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          t = t.replace("{{SERIES}}", "%s 第%d話" % (c.get("series", "わが家の受験ノート"), n))
+          open(p, "w", encoding="utf-8").write(t)
+          print("話数:", n)
+          PY
             node 02_departments/creative/parents_reel/render.js "$DRAFT" "$OUT" || { echo "$S: 描画に失敗"; continue; }
             DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"); SIZE=$(stat -c %s "$OUT")
             echo "$S duration=$DUR size=$SIZE"
@@ -244,7 +269,7 @@ jobs:
           echo "作った動画:$MADE"
           git config user.name "gakugym-ai-bot"
           git config user.email "bot@example.com"
-          git add 02_departments/parents/drafts/ 02_departments/creative/parents_reel/daily/
+          git add 02_departments/parents/drafts/ 02_departments/creative/parents_reel/daily/ 02_departments/parents/episode.json
           git commit -m "parents reels ${D}:${MADE}" || { echo "コミットするものなし"; exit 0; }
           git pull --rebase origin main
           git push origin HEAD:main
