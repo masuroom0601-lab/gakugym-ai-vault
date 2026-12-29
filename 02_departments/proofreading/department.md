@@ -30,6 +30,7 @@ reports_to: 統括担当
   (それでも不合格なら、その日は動画にしない)。チェックの基準は毎朝の校正と同じ(proofreading-daily-check.yml のチェック項目)。
   - ①英検「今日の1問」リール(eiken-quiz-reel.yml)
   - ②総合型「7選」リール(sougou-7rules-daily.yml)
+  - ③スマホ対策「7選」・ルーレットのリール(instagram-checkup-reel.yml)
   - ④保護者向けリール(parents-daily.yml。④専用のチェック項目9を追加。003は数字の照合 factcheck: ok も必須)
   もともと合格後に動画にしていたもの: ①爆速英単語(vocab-reel.yml)、②③フィード(feed-render.yml)、倍率ランキング(ranking-factcheck.yml)
 - ファイルの物理的な移動は行わず、frontmatterの status のみを変更する
