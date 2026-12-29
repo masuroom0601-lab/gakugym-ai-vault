@@ -58,6 +58,15 @@ function buildSegs(S) {
     segs.push({ kind: 'bad', text: p.bad, nar: p.bad_nar, scene: p.scene });
     segs.push({ kind: 'good', text: p.good, nar: p.good_nar, scene: p.scene });
   }
+  // 2026-12-29 益田さん指示(主軸の型): タイプ別に NG例→OK例 → こう接すると動きやすい(研究・調査の解説)→ 〇〇学用語で△△ → まとめ
+  if (S.type === 'taipu') {
+    S.types.forEach((it, idx) => {
+      segs.push({ kind: 'bad', text: it.ng, nar: it.ng_nar, scene: `${idx + 1}. ${it.label}` });
+      segs.push({ kind: 'good', text: it.ok, nar: it.ok_nar, scene: `${idx + 1}. ${it.label}` });
+    });
+    segs.push({ kind: 'explain', text: S.explain.point, hl: S.explain.hl, source: S.explain.source, nar: S.explain.nar, extra: 0.3 });
+    segs.push({ kind: 'term', field: S.term.field, word: S.term.word, yomi: S.term.yomi, nar: S.term.nar, extra: 0.4 });
+  }
   if (S.type === 'aruaru') S.items.forEach((it, idx) => segs.push({ kind: 'item', idx, label: it.label, line: it.line, mood: it.mood, nar: it.nar }));
   // 2026-12-28 追加の型(CAPS navi で伸びている型): △と◯の差 / 〜の作り方 / ランキング
   if (S.type === 'sa') for (const p of S.points) {
@@ -86,7 +95,13 @@ const ACTS = [...KIT_SRC.slice(KIT_SRC.indexOf('const A = {')).matchAll(/^\s{4}(
 function validate(S) {
   const err = [], len = x => [...String(x || '').replace(/\//g, '')].length;
   const lines = x => String(x || '').split('/');
-  if (!['iikae', 'aruaru', 'number', 'sa', 'tsukurikata', 'ranking'].includes(S.type)) err.push('type が不正');
+  if (!['iikae', 'aruaru', 'number', 'sa', 'tsukurikata', 'ranking', 'taipu'].includes(S.type)) err.push('type が不正');
+  if (S.type === 'taipu') { const n = (S.types || []).length; if (n < 2 || n > 3) err.push('types は2〜3個');
+    for (const it of S.types || []) { if (len(it.label) > 9) err.push(`label「${it.label}」が9文字超`); for (const k of ['ng', 'ok']) if (!it[k] || len(it[k]) > 12) err.push(`${k}「${it[k]}」は1〜12文字`); if (!it.ng_nar || !it.ok_nar) err.push('ng_nar / ok_nar が無い'); }
+    const e = S.explain || {}; if (!e.point || lines(e.point).length > 3 || lines(e.point).some(l => [...l].length > 12)) err.push('explain.point は12文字×3行まで');
+    if (!e.source || len(e.source) > 40) err.push('explain.source(研究者・年・調査名)は1〜40文字');
+    const tm = S.term || {}; if (!tm.field || len(tm.field) > 8) err.push('term.field(〇〇学)は1〜8文字'); if (!tm.word || len(tm.word) > 12) err.push('term.word(用語)は1〜12文字');
+    if (tm.yomi && len(tm.yomi) > 24) err.push('term.yomi は24文字まで'); }
   if (S.cover && (lines(S.cover).length > 2 || lines(S.cover).some(l => [...l].length > 9))) err.push('cover(表紙の文字)は9文字×2行まで');
   if (S.type === 'sa') { if (!(S.points || []).length) err.push('points が無い'); for (const k of ['a_label', 'b_label']) if (!S[k] || len(S[k]) > 8) err.push(`${k} は1〜8文字`);
     for (const p of S.points || []) for (const k of ['a', 'b']) if (len(p[k]) > 12) err.push(`${k}「${p[k]}」が12文字超`); }
@@ -101,7 +116,7 @@ function validate(S) {
     for (const it of S.items || []) { if (len(it.label) > 9) err.push(`label「${it.label}」が9文字超`); if (len(it.line) > 12) err.push(`line「${it.line}」が12文字超`);
       if (!['happy', 'proud', 'sad', 'down', 'sleepy', 'panic'].includes(it.mood)) err.push(`mood「${it.mood}」が不正`); } }
   if (S.type === 'number') { if (!(Number.isInteger(S.n) && S.n >= 0 && S.n <= 100)) err.push('n は0〜100の整数'); if (!S.source) err.push('source が無い'); }
-  const all = [S.intro_nar, S.end_nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar),
+  const all = [S.intro_nar, S.end_nar, ...(S.types || []).flatMap(t => [t.ng_nar, t.ok_nar]), (S.explain || {}).nar, (S.term || {}).nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar),
     ...(S.points || []).flatMap(p => [p.a_nar, p.b_nar]), ...(S.steps || []).map(x => x.nar), ...(S.ranks || []).map(x => x.nar)].filter(x => x !== undefined);
   for (const n of all) for (const ph0 of (Array.isArray(n) ? n : [n])) { const ph = (ph0 && typeof ph0 === 'object') ? ph0.t : ph0; if (len(ph) > 26) err.push(`ナレーションのフレーズが長すぎる(26文字超): ${ph}`);
     if (ph0 && typeof ph0 === 'object') { if (ph0.prop && !PROPS.includes(String(ph0.prop).split(':')[0])) err.push(`prop「${ph0.prop}」は部品集にない`); if (ph0.act && !ACTS.includes(ph0.act)) err.push(`act「${ph0.act}」は部品集にない`); if (ph0.who && !WHOS.includes(ph0.who)) err.push(`who「${ph0.who}」は ${WHOS.join(' / ')} のどれか`); } }

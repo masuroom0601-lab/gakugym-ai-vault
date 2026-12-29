@@ -284,7 +284,7 @@ export function createDirector(ctx) {
   function camera(t, g, lt, base) { lastShot = camera0(t, g, lt, base); return lastShot; }
   function camera0(t, g, lt, base) {
     const st = shotState;
-    if (!st || g.kind === 'title' || g.kind === 'end' || !st.focus) { camTo(t, g, lt, base); return 'wide'; }
+    if (!st || g.kind === 'title' || g.kind === 'end' || g.kind === 'explain' || g.kind === 'term' || !st.focus) { camTo(t, g, lt, base); return 'wide'; }   // 解説・用語のカードの場面は引きで
     const { ph, k, focus, cs } = st;
     // 寄り(顔・上半身・あおり)は、話す人が前に出ている並び(focusL/R)か1人のときだけ。
     // 2人が横に並んでいるときに寄ると、手前の人が大きく映り込んで奥の人を隠すため。
