@@ -90,6 +90,12 @@ function buildSegs(S) {
     segs.push({ kind: 'sa_a', text: S.later.a, mood: 'happy', nar: S.later.a_nar, scene: S.later.scene || '数年後…', defWho: 'a' });
     segs.push({ kind: 'sa_b', text: S.later.b, mood: 'sad', nar: S.later.b_nar, scene: S.later.scene || '数年後…', defWho: 'b' });
   }
+  // 2026-12-29 益田さん指示: ③スマホ対策の「大学・学部研究」。gakumon=〇〇学の紹介(〜はどう作る?を困る→直すで)、daigaku=大学の紹介
+  if (S.type === 'gakumon') { S.steps.forEach((st, idx) => segs.push({ kind: 'step', idx, text: st.label, problem: st.problem, nar: st.nar }));
+    if (S.fact) segs.push({ kind: 'fact', big: S.fact.big, text: S.fact.text, hl: S.fact.hl, source: S.fact.source, nar: S.fact.nar, extra: 0.3 }); }
+  if (S.type === 'daigaku') { segs.push({ kind: 'uni', name: S.uni.name, campus: S.uni.campus, text: S.uni.text, hl: S.uni.hl, nar: S.uni.nar, extra: 0.3 });
+    S.points.forEach((p, idx) => segs.push({ kind: 'point', idx, label: p.label, big: p.big, text: p.text, hl: p.hl, nar: p.nar }));
+    segs.push({ kind: 'fit', text: S.fit.text, hl: S.fit.hl, nar: S.fit.nar }); }
   if (S.type === 'tsukurikata') S.steps.forEach((st, idx) => segs.push({ kind: 'step', idx, text: st.label, problem: st.problem, nar: st.nar }));
   if (S.type === 'ranking') [...S.ranks].sort((x, y) => y.rank - x.rank).forEach(r => segs.push({ kind: 'rank', rank: r.rank, text: r.label, hl: r.hl, mood: r.mood, nar: r.nar, extra: r.rank === 1 ? 0.8 : 0.3 }));
   if (S.type === 'number') {
@@ -112,7 +118,15 @@ const ACTS = [...KIT_SRC.slice(KIT_SRC.indexOf('const A = {')).matchAll(/^\s{4}(
 function validate(S) {
   const err = [], len = x => [...String(x || '').replace(/\//g, '')].length;
   const lines = x => String(x || '').split('/');
-  if (!['iikae', 'aruaru', 'number', 'sa', 'tsukurikata', 'ranking', 'taipu', 'line'].includes(S.type)) err.push('type が不正');
+  if (!['iikae', 'aruaru', 'number', 'sa', 'tsukurikata', 'ranking', 'taipu', 'line', 'gakumon', 'daigaku'].includes(S.type)) err.push('type が不正');
+  if (S.type === 'gakumon') { const n = (S.steps || []).length; if (n < 2 || n > 4) err.push('steps は2〜4個'); if (!S.field) err.push('field(〇〇学)が無い');
+    for (const st of S.steps || []) { if (len(st.label) > 12) err.push(`label「${st.label}」が12文字超`); if (!st.problem || len(st.problem) > 12) err.push(`problem「${st.problem}」は1〜12文字`); }
+    const f = S.fact || {}; if (!f.big || len(f.big) > 8) err.push('fact.big(大きく出す数字)は1〜8文字'); if (!f.source || len(f.source) > 40) err.push('fact.source は1〜40文字'); if (lines(f.text).length > 2 || lines(f.text).some(l => [...l].length > 12)) err.push('fact.text は12文字×2行まで'); }
+  if (S.type === 'daigaku') { const u = S.uni || {}; if (!u.name || len(u.name) > 12) err.push('uni.name は1〜12文字');
+    if (u.campus && !fs.existsSync(path.join(__dirname, '..', 'ranking', 'assets', `campus_${u.campus}.jpg`))) err.push(`uni.campus「${u.campus}」の写真が無い`);
+    const n = (S.points || []).length; if (n < 3 || n > 4) err.push('points は3〜4個');
+    for (const p of S.points || []) { if (!p.label || len(p.label) > 12) err.push(`point の label「${p.label}」は1〜12文字`); if (p.big && len(p.big) > 8) err.push(`point の big「${p.big}」は8文字まで`); }
+    if (!S.fit || lines(S.fit.text).length > 3 || lines(S.fit.text).some(l => [...l].length > 12)) err.push('fit.text は12文字×3行まで'); }
   if (S.type === 'line') { const c = S.chat || []; if (c.length < 1 || c.length > 3) err.push('chat は1〜3個');
     for (const m of c) { if (!['kid', 'parent'].includes(m.from)) err.push('chat の from は kid か parent'); if (!m.text || len(m.text) > 16) err.push(`chat「${m.text}」は1〜16文字`); }
     for (const k of ['ng', 'ok']) { const x = S[k] || {}; if (!x.reply || len(x.reply) > 16) err.push(`${k}.reply は1〜16文字`); if (!x.reaction || len(x.reaction) > 16) err.push(`${k}.reaction は1〜16文字`); if (!x.nar) err.push(`${k}.nar が無い`); }
@@ -140,7 +154,7 @@ function validate(S) {
     for (const it of S.items || []) { if (len(it.label) > 9) err.push(`label「${it.label}」が9文字超`); if (len(it.line) > 12) err.push(`line「${it.line}」が12文字超`);
       if (!['happy', 'proud', 'sad', 'down', 'sleepy', 'panic'].includes(it.mood)) err.push(`mood「${it.mood}」が不正`); } }
   if (S.type === 'number') { if (!(Number.isInteger(S.n) && S.n >= 0 && S.n <= 100)) err.push('n は0〜100の整数'); if (!S.source) err.push('source が無い'); }
-  const all = [S.intro_nar, S.end_nar, S.chat_nar, (S.ng || {}).nar, (S.ok || {}).nar, (S.later || {}).a_nar, (S.later || {}).b_nar, ...(S.types || []).flatMap(t => [t.ng_nar, t.ok_nar]), (S.explain || {}).nar, (S.term || {}).nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar),
+  const all = [(S.fact || {}).nar, (S.uni || {}).nar, (S.fit || {}).nar, ...(S.points || []).map(p => p.nar), S.intro_nar, S.end_nar, S.chat_nar, (S.ng || {}).nar, (S.ok || {}).nar, (S.later || {}).a_nar, (S.later || {}).b_nar, ...(S.types || []).flatMap(t => [t.ng_nar, t.ok_nar]), (S.explain || {}).nar, (S.term || {}).nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar),
     ...(S.points || []).flatMap(p => [p.a_nar, p.b_nar]), ...(S.steps || []).map(x => x.nar), ...(S.ranks || []).map(x => x.nar)].filter(x => x !== undefined);
   for (const n of all) for (const ph0 of (Array.isArray(n) ? n : [n])) { const ph = (ph0 && typeof ph0 === 'object') ? ph0.t : ph0; if (len(ph) > 26) err.push(`ナレーションのフレーズが長すぎる(26文字超): ${ph}`);
     if (ph0 && typeof ph0 === 'object') { if (ph0.prop && !PROPS.includes(String(ph0.prop).split(':')[0])) err.push(`prop「${ph0.prop}」は部品集にない`); if (ph0.act && !ACTS.includes(ph0.act)) err.push(`act「${ph0.act}」は部品集にない`); if (ph0.who && !WHOS.includes(ph0.who)) err.push(`who「${ph0.who}」は ${WHOS.join(' / ')} のどれか`); } }
@@ -187,6 +201,10 @@ async function tts(text, id, file) {
   const [src, out, flag, stillArg] = args.filter(a => a !== '--no-voice');
   const S = readScript(src);
   if (S.type !== 'icon') validate(S);
+  if (S.uni && S.uni.campus) {   // キャンパス写真の出典の表記(ranking/assets/CREDITS.md の「動画内の表記」)
+    const cr = fs.readFileSync(path.join(__dirname, '..', 'ranking', 'assets', 'CREDITS.md'), 'utf8').split('\n').find(l => l.startsWith(`| campus_${S.uni.campus}.jpg`));
+    if (cr) S.photo_credit = cr.split('|').map(x => x.trim()).filter(Boolean).pop().replace(/[「」]/g, '');
+  }
   const segs = S.type === 'icon' ? [{ kind: 'title', nar: 'あ' }] : buildSegs(S);
   const wdir = fs.mkdtempSync(path.join(os.tmpdir(), 'p4a-'));
   const id = noVoice ? null : await speakerId();
@@ -229,7 +247,10 @@ async function tts(text, id, file) {
   console.log('字幕:', segs.flatMap(g => g.subs.map(x => x.text)).join(' | '));
   const root = __dirname;
   const server = http.createServer((req, res) => {
-    const f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
+    const u = decodeURIComponent(req.url.split('?')[0]);
+    // 2026-12-29: 大学紹介のキャンパス写真(倍率ランキングと同じ素材。出典は ranking/assets/CREDITS.md)
+    const f = u.startsWith('/campus/') ? path.join(__dirname, '..', 'ranking', 'assets', path.basename(u)) : path.join(root, u);
+    if (u.startsWith('/campus/') && fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'image/jpeg' }); return fs.createReadStream(f).pipe(res); }
     if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
     const ext = path.extname(f);
     const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff' }[ext] || 'application/octet-stream';

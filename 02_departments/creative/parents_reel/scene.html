@@ -51,7 +51,7 @@
   .big small{font-size:70px;color:#3b2a22;}
   .note{position:absolute;left:60px;right:60px;text-align:center;font-size:36px;color:#8a6b5c;font-weight:700;line-height:1.45;}
 </style></head>
-<body><div id="ui"></div>
+<body><img id="photo" style="position:absolute;left:70px;width:940px;top:240px;height:560px;object-fit:cover;border-radius:36px;opacity:0;z-index:1"><div id="ui" style="z-index:2"></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -298,8 +298,10 @@ T.sa={build(S){
     h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">※あるあるは創作です / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
 // 〜の作り方: ステップごとに物を足していき、最後に完成形がそろう
+// 2026-12-29: ③スマホ対策の「大学・学部研究」は親子ではなく高校生2人(cast: students)
+function mkLead(S){return S.cast==='students'?makeChar({body:'#5b8fd6',hair:'#2b1d17',scale:0.9}):makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',ladle:true,scale:1.0,bun:true});}
 T.tsukurikata={build(S){
-  const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',ladle:true,scale:1.0,bun:true});parent.g.position.set(-2.2,0,1.2);parent.g.rotation.y=0.45;scene.add(parent.g);
+  const parent=mkLead(S);parent.g.position.set(-2.2,0,1.2);parent.g.rotation.y=0.45;scene.add(parent.g);
   const kid=makeChar({body:'#f2a65a',hair:'#3a2a24',scale:0.85});kid.g.position.set(2.2,0,1.4);kid.g.rotation.y=-0.45;scene.add(kid.g);
   const nSteps=S.segs.filter(x=>x.kind==='step').length;
   return (t)=>{const {g,lt,i:si}=segAt(S,t);
@@ -313,8 +315,21 @@ T.tsukurikata={build(S){
     if(g.kind==='step'){const b=pop(lt,0.02)*fo(lt,g.dur,0.12);
       const pr=g.problem?`<div class="scene" style="font-size:56px;color:#e2574c;margin-top:14px;font-weight:800">困った!${esc(g.problem)}</div>`:'';   // 2026-12-29: 困る→直す
       h+=`<div class="tag" style="opacity:${b}"><span style="background:#3f9e6e">STEP${g.idx+1}/${nSteps}</span>${pr}<div class="scene" style="font-size:60px;color:#3b2a22;margin-top:14px;font-weight:800;opacity:${g.problem?pop(lt,0.9,0.25):1}">${g.problem?'→ ':''}${esc(g.text)}</div></div>`;}
-    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.cap||'※一例です')} / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
+    h+=kenkyuHTML(S,g,lt);
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.cap||'※一例です')}${S.photo_credit?' / '+esc(S.photo_credit):''} / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
+T.gakumon=T.tsukurikata;T.daigaku=T.tsukurikata;   // 2026-12-29: ③「大学・学部研究」(学問紹介 / 大学紹介)
+// 学問紹介の「意外な数字」、大学紹介のキャンパス写真・ポイント・向いている人
+function kenkyuHTML(S,g,lt){const e=pop(lt,0.02,0.3)*fo(lt,g.dur,0.12);
+  if(g.kind==='fact'){const b=pop(lt,0.35,0.3);
+    return `<div class="tag" style="opacity:${e};top:170px"><span style="background:#e2574c">${esc(S.fact_label||'実は…')}</span></div><div class="card" style="top:280px;transform:scale(${e})"><div style="font-size:150px;color:#e2574c;transform:scale(${b})">${esc(g.big)}</div><div style="font-size:58px;line-height:1.35">${rich(g.text,g.hl)}</div></div><div class="src" style="opacity:${e};top:1000px"><span>${esc(g.source)}</span></div>`;}
+  const phEl=document.getElementById('photo');if(phEl)phEl.style.opacity=(g.kind==='uni'&&g.campus)?e:0;
+  if(g.kind==='uni'){
+    return `<div style="position:absolute;left:70px;right:70px;top:800px;opacity:${e}"><div class="cover" style="position:relative;left:0;right:0;top:-70px"><div class="pill" style="font-size:60px">${esc(g.name)}</div><div style="font-size:50px;background:rgba(255,255,255,.92);border-radius:30px;padding:16px 24px;margin-top:-6px">${rich(g.text||'',g.hl)}</div></div></div>`;}
+  if(g.kind==='point'){const b=pop(lt,0.3,0.3);
+    return `<div class="tag" style="opacity:${e};top:170px"><span style="background:#3f9e6e">POINT ${g.idx+1}</span><div class="scene" style="font-size:58px;color:#3b2a22;margin-top:14px;font-weight:800">${esc(g.label)}</div></div>${g.big?`<div class="card" style="top:430px;padding:30px 20px;transform:scale(${b})"><div style="font-size:130px;color:#e2574c">${esc(g.big)}</div>${g.text?`<div style="font-size:50px">${rich(g.text,g.hl)}</div>`:''}</div>`:''}`;}
+  if(g.kind==='fit')return `<div class="series" style="top:180px;opacity:${e}">こんな人に向いてる</div><div class="card" style="font-size:70px;transform:scale(${e})">${rich(g.text,g.hl)}</div>`;
+  return '';}
 // ランキング: 下の順位から発表し、1位で紙吹雪
 T.ranking={build(S){
   const parent=makeChar({body:'#7fb7a4',hair:'#4a352c',apron:'#fff4e6',ladle:true,scale:1.0,bun:true});parent.g.position.set(-1.6,0,0.6);parent.g.rotation.y=0.4;scene.add(parent.g);
@@ -369,6 +384,7 @@ function blink(cs,t){const b=(Math.floor(t*10)%28===0)?0.15:1;cs.forEach(c=>c.ey
 let frame=null;
 let kit=null;
 window.init=async function(){const S=window.SCRIPT;const tp=T[S.type];if(!tp)throw new Error('unknown type '+S.type);
+  if(S.uni&&S.uni.campus){const im=document.getElementById('photo');im.src=`/campus/campus_${S.uni.campus}.jpg`;await im.decode().catch(()=>{});}   // 2026-12-29: 大学紹介のキャンパス写真は先に読み込んでおく
   await document.fonts.load('800 60px "M PLUS Rounded 1c"');await document.fonts.load('700 40px "M PLUS Rounded 1c"');
   // 使う文字を全部先に読み込む(日本語フォントは文字ごとに分割されているため)
   ui.innerHTML=`<div style="opacity:0;font-weight:800">${esc(JSON.stringify(S))}</div><div style="opacity:0;font-weight:700">${esc(JSON.stringify(S))}</div>`;await document.fonts.ready;

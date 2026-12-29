@@ -24,8 +24,8 @@ import ig_publish as ig  # noqa: E402
 ASSIGN = os.path.join(HERE, 'packs', 'assign.json')
 OUT = os.path.join(ig.ROOT, 'docs', 'post-prep', 'data.json')
 RAW = 'https://raw.githubusercontent.com/masuroom0601-lab/gakugym-ai-vault/main/'
-KIND = {'rules7': '7選', 'ranking': '倍率ランキング'}
-BGM = {'rules7': 'おすすめの流行曲(歌詞つき邦楽)', 'ranking': '10-FEET「第ゼロ感」'}
+KIND = {'rules7': '7選', 'ranking': '倍率ランキング', 'kenkyu': '大学・学部研究'}
+BGM = {'rules7': 'おすすめの流行曲(歌詞つき邦楽)', 'ranking': '10-FEET「第ゼロ感」', 'kenkyu': 'おすすめの流行曲(ナレーションの後ろで小さめに)'}
 JST = dt.timezone(dt.timedelta(hours=9))
 
 

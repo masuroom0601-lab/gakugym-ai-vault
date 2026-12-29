@@ -1,0 +1,194 @@
+name: kenkyu-daily
+
+# 2026-12-29 益田さん指示: ③スマホ対策(@massu_smartphone)の3つ目のシリーズ「大学・学部研究」。
+# CAPS navi の「〇〇学」紹介リール(〜はどう作る? を困る→直すで見せ、最後に学問の名前)を参考に、
+# 学問の紹介(gakumon)と、大学そのものの紹介(daigaku)を交互に作る。
+# ③の投稿の順番は 7選 → 倍率ランキング → 大学・学部研究 の3日サイクル(2027-01-07 から。accounts.json の sumaho.cycle)。
+# 作る日: 2026-12-31 を起点に3日おき(12/31・1/3・1/6・1/9…)。gakumon と daigaku を交互
+# 台本(Claude)→ 数字・出典の確認(別のClaude)→ 校正担当(proofread-drafts.yml)→ 合格したものだけ three.js で動画
+# (④保護者向けと同じ creative/parents_reel/ の部品。キャラは高校生2人。ナレーションと効果音あり、BGMなし=投稿時にアプリで流行曲を付ける)
+# ルール: 02_departments/sumaho_habit/department.md の「大学・学部研究」
+
+on:
+  schedule:
+    - cron: '20 22 * * *'   # 毎日07:20 JST(作る日でなければ何もしない)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日(YYYY-MM-DD)。空なら今日(JST)。作る日でなくても作る'
+        required: false
+      kind:
+        description: 'gakumon か daigaku(空なら日付で決める)'
+        required: false
+
+env:
+  TZ: Asia/Tokyo
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: kenkyu-daily
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      date: ${{ steps.t.outputs.date }}
+      go: ${{ steps.t.outputs.go }}
+      file: ${{ steps.t.outputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decide
+        id: t
+        run: |
+          D="${{ github.event.inputs.date }}"; FORCE=1
+          [ -z "$D" ] && { D=$(date +%F); FORCE=0; }
+          K=$(python3 -c "import datetime as d;print((d.date.fromisoformat('$D')-d.date(2026,12,31)).days)")
+          GO=0; [ $((K % 3)) -eq 0 ] && [ $K -ge 0 ] && GO=1; [ $FORCE = 1 ] && GO=1
+          KIND="${{ github.event.inputs.kind }}"; [ -z "$KIND" ] && KIND=$(python3 -c "print(['gakumon','daigaku'][(($K)//3)%2])")
+          F="02_departments/sumaho_habit/kenkyu/kenkyu-${D}-001.md"
+          [ -f "02_departments/creative/kenkyu_reel/daily/${D}.mp4" ] && GO=0
+          echo "date=$D" >> "$GITHUB_OUTPUT"; echo "kind=$KIND" >> "$GITHUB_OUTPUT"; echo "file=$F" >> "$GITHUB_OUTPUT"
+          echo "go=$([ $GO = 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "need_draft=$([ $GO = 1 ] && [ ! -f "$F" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "対象日=$D 作る=$GO 種類=$KIND"
+
+      - name: Write draft
+        if: steps.t.outputs.need_draft == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch,Bash(ls *),Bash(git *)"
+          prompt: |
+            あなたは「学ジム」の③スマホ対策アカウント(@massu_smartphone。受験生=高校生向け)の「大学・学部研究」シリーズの台本担当AIです。
+            今日(${{ steps.t.outputs.date }})の台本を1本作ってください。種類: ${{ steps.t.outputs.kind }}
+            (gakumon = 〇〇学の紹介、daigaku = 大学の紹介)
+
+            まず次を読むこと:
+            - 02_departments/sumaho_habit/department.md(③のルール。特に「大学・学部研究」の節。送客・学ジムの宣伝はしない)
+            - 02_departments/parents/department.md の「小物と動き」(使える prop / act の名前。部品集にない名前は使わない)
+            - 03_assets/brand-guide.md
+            - 02_departments/sumaho_habit/kenkyu/kenkyu-*.md(過去の回。学問・大学を重ねない)
+
+            ## gakumon(〇〇学の紹介)
+            CAPS navi の人気リール(「潜水艦はどう作る?」「スキー場はどう作る?」「時計を持って回ればタイムマシン?」)の型:
+            - タイトルは身近な物の「〇〇はどう作る?」か、思わず気になる問い(「〜したら、どうなる?」)。前置きなしで1文目から本題
+            - 一番シンプルな形から始めて、「困った(problem)→ 直す(label)」を2〜4回くり返す(steps)
+            - 意外な数字を1つ(fact)。WebSearch / WebFetch で公的機関・大学・研究機関・メーカー公式などの出典を開いて確かめ、
+              台本本文に「出典URL: <URL>」「出典の該当箇所: <抜き出し>」を書く。確かめられない数字は使わない
+            - 最後は「こういうことを考えるのが〇〇学」(field)。キャプションに、その学問を学べる学部・学科の例を1行(例: 工学部の機械工学科など)
+            - JSON: {"type":"gakumon","cast":"students","no_char_voice":true,"series":"大学・学部研究","title","title_hl","cover","cover_hl","field",
+              "intro_nar":[...],"steps":[{"problem","label","nar":[...]}],"fact":{"big","text","hl","source","nar":[...]},"end","end_hl","end_nar":[...]}
+
+            ## daigaku(大学の紹介)
+            - 大学は、キャンパス写真がある15校から選ぶ(uni.campus に書く名前): keio 慶應義塾 / waseda 早稲田 / sophia 上智 / tus 東京理科 / icu 国際基督教 /
+              meiji 明治 / aoyama 青山学院 / rikkyo 立教 / chuo 中央 / hosei 法政 / gakushuin 学習院 / kansai 関西 / kwansei 関西学院 / doshisha 同志社 / ritsumei 立命館
+            - タイトルは「〇〇大学って、どんな大学?」や「〇〇大学の、意外な〜」など。points は3〜4個(学部の数・学生数・キャンパスの場所・特色ある学部や制度・有名な建物など)。
+              数字は大学公式サイト・大学ポートレート・文部科学省などで確かめ、台本本文に「出典URL」「出典の該当箇所」を書く(年度も)。
+              偏差値・難易度・就職の順位など、出典があいまいなものや優劣をつける表現は書かない。他大学と比べてけなさない
+            - fit: 「こんな人に向いてる」(12文字×3行まで。押しつけにならない言い方)
+            - JSON: {"type":"daigaku","cast":"students","no_char_voice":true,"series":"大学・学部研究","title","title_hl","cover","cover_hl",
+              "intro_nar":[...],"uni":{"name","campus","text","hl","nar":[...]},"points":[{"label","big","text","hl","nar":[...]}],"fit":{"text","hl","nar":[...]},"end","end_hl","end_nar":[...]}
+
+            ## 共通
+            - 長さは30〜50秒。ナレーションは短いフレーズの配列(1フレーズ20文字以内、12文字を超えたら「/」で2行に)。合計250〜400文字。VOICEVOX が読むので英字・記号はひらがなに開く
+            - フレーズは {"t","prop","act","who"}(who は kid か parent。どちらも高校生のキャラ)。各場面に最低1つ prop か act、1本に全身の動きを3種類以上
+            - cover は9文字×2行まで、title は13文字×2行まで、end は12文字×3行まで
+            - ```json ブロックは1つだけ。frontmatter: status: draft / reel_format: kenkyu / kenkyu_type: ${{ steps.t.outputs.kind }}
+            - 「## 投稿用キャプション」(コードブロック): 1行目 タイトル、2行目 見ている高校生への問いかけ、本文2〜3行、出どころの1行、
+              ハッシュタグちょうど5個(#学ジム は付けない)、最後に「声: VOICEVOX:青山龍星」(daigaku は写真の出典の1行も。動画の下と同じ表記)
+            - 「## 投稿メモ」に「BGM: おすすめの流行曲(アプリで付ける)」と書く
+
+            ファイル: ${{ steps.t.outputs.file }}
+            最後にコミット・プッシュ:
+            git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+            git add 02_departments/sumaho_habit/kenkyu/
+            git commit -m "kenkyu draft ${{ steps.t.outputs.date }}"
+            git pull --rebase origin main; git push origin HEAD:main
+
+      - name: Pull latest
+        if: steps.t.outputs.go == 'true'
+        run: |
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git pull --rebase origin main || git pull origin main
+
+      - name: Fact check
+        if: steps.t.outputs.go == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Edit,Glob,Grep,WebFetch,WebSearch,Bash(ls *),Bash(git *)"
+          prompt: |
+            あなたは「学ジム」の校正担当AIです。${{ steps.t.outputs.file }} が無ければ何もせず終わってください。
+            ある場合、台本の「出典URL」を実際に開き、JSON の数字・事実(gakumon なら fact と steps の説明、daigaku なら uni と points の数字・年度)が
+            出典と合っているか、学問の名前(field)が内容と合っているかを WebSearch / WebFetch で確かめてください。
+            合っていれば frontmatter に `factcheck: ok`、合わない・確かめられなければ `factcheck: ng` を足し、本文の最後に「## 数字の確認」節で内容を書く。
+            自分で数字を直さない。最後にコミット・プッシュ:
+            git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+            git add 02_departments/sumaho_habit/kenkyu/
+            git commit -m "kenkyu factcheck ${{ steps.t.outputs.date }}" || true
+            git pull --rebase origin main; git push origin HEAD:main
+
+  proof:
+    needs: draft
+    if: needs.draft.outputs.go == 'true'
+    uses: ./.github/workflows/proofread-drafts.yml
+    with:
+      files: ${{ needs.draft.outputs.file }}
+      label: kenkyu
+    secrets: inherit
+
+  render:
+    needs: [draft, proof]
+    if: always() && needs.draft.outputs.go == 'true' && needs.draft.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: 02_departments/creative/parents_reel
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+          npm ci
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
+      - name: Render
+        run: |
+          D="${{ needs.draft.outputs.date }}"; F="${{ needs.draft.outputs.file }}"; OUT="02_departments/creative/kenkyu_reel/daily/${D}.mp4"
+          [ -f "$F" ] || { echo "台本なし"; exit 0; }
+          grep -Eq '^status: (review|approved)' "$F" || { echo "校正担当の合格前(スキップ)"; exit 0; }
+          grep -q '^factcheck: ok' "$F" || { echo "数字の確認が通っていない(スキップ)"; exit 0; }
+          node 02_departments/creative/parents_reel/render.js "$F" "$OUT"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
+          python3 -c "import sys; sys.exit(0 if 20.0<=float('$DUR')<=75.0 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }
+          grep -q "^- リール動画: " "$F" || printf '\n## リール動画\n- リール動画: %s\n' "$OUT" >> "$F"
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          git add 02_departments/sumaho_habit/kenkyu/ 02_departments/creative/kenkyu_reel/daily/
+          git commit -m "kenkyu reel ${D}" || exit 0
+          git pull --rebase origin main; git push origin HEAD:main

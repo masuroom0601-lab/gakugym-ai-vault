@@ -95,6 +95,10 @@
           "drafts": "02_departments/creative/ranking/captions/20*.md",
           "type": "ranking",
           "no_frontmatter": true
+        },
+        {
+          "drafts": "02_departments/sumaho_habit/kenkyu/kenkyu-*.md",
+          "type": "kenkyu"
         }
       ],
       "story": true,
@@ -104,10 +108,10 @@
         "start": "2027-01-07",
         "pattern": [
           "rules7",
-          "rules7",
-          "ranking"
+          "ranking",
+          "kenkyu"
         ],
-        "_説明": "2026-12-29 益田さん指示: 7選リール2日→倍率ランキング1日 の繰り返しで、1日1本"
+        "_説明": "2026-12-29 益田さん指示(改): 7選 → 倍率ランキング → 大学・学部研究 の3日サイクルで、1日1本(2027-01-07 から)"
       },
       "manual_weekly_pack": true,
       "_説明": "2026-12-29 益田さん決定: 流行りの邦楽をアプリで付けるため自動投稿はしない(enabled: false)。動画とキャプションは自動で作り、週1回『予約投稿パック』(weekly_pack.py)で届け、益田さんがアプリで予約投稿する。cycle はパックの日付の割り当てに使う",

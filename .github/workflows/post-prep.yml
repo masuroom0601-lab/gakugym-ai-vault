@@ -9,7 +9,7 @@ on:
     - cron: '0 6 * * *'    # 15:00 JST
     - cron: '0 12 * * *'   # 21:00 JST
   workflow_run:
-    workflows: ["sougou-7rules-daily", "instagram-checkup-reel", "ranking-daily"]
+    workflows: ["sougou-7rules-daily", "instagram-checkup-reel", "ranking-daily", "kenkyu-daily"]
     types: [completed]
   workflow_dispatch: {}
 
