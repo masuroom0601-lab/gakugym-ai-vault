@@ -69,6 +69,41 @@ def main():
                           'video': RAW + urllib.parse.quote(video), 'file': os.path.basename(video),
                           'caption': cap, 'id': f'{name}:{d}:{os.path.basename(video)}'})
         st['next_unassigned'] = str(day)
+        # 2026-12-29: 今日の分の動画を TikTok の下書き(受信箱)にも送る(1日1回。トークン未登録なら何もしない)
+        rel_today = st['slots'].get(str(today))
+        sent = st.setdefault('tiktok_sent', {})
+        if a.get('tiktok') and rel_today and str(today) not in sent and not dry and by_rel.get(rel_today):
+            try:
+                import tiktok
+                tp = tiktok.upload_draft(a['secret_prefix'], os.path.join(ig.ROOT, by_rel[rel_today][4]))
+                if tp:
+                    sent[str(today)] = tp
+                    print(f'{name}: TikTok の下書きに送りました {by_rel[rel_today][4]}')
+            except SystemExit as e:
+                print(f'::warning::{name}: TikTok の下書きへの送信に失敗: {e}')
+    # ①④はインスタに自動投稿済み。TikTok の下書きを仕上げるときにキャプションをコピーできるよう、直近3日の投稿を並べる
+    for name in ('eiken', 'parents'):
+        a = ig.load_conf(name)
+        log = ig.load_log(name)
+        for rel, e in log.items():
+            at = e.get('posted_at', '')[:10]
+            if not at or dt.date.fromisoformat(at) < today - dt.timedelta(days=3):
+                continue
+            p = os.path.join(ig.ROOT, rel)
+            if not os.path.exists(p):
+                continue
+            t = open(p, encoding='utf-8').read()
+            try:
+                cap = ig.caption_of(t, a.get('credit', ''))
+            except ValueError:
+                continue
+            video = e.get('video') or ig.video_of(t) or ''
+            if not video:
+                continue
+            posts.append({'date': at, 'account': name, 'label': a['label'], 'kind': 'TikTok下書き用(インスタは自動投稿済み)',
+                          'bgm': '好きな曲でOK(無しでも可)' if name == 'eiken' else '無し(ナレーション入り)',
+                          'video': RAW + urllib.parse.quote(video), 'file': os.path.basename(video), 'caption': cap,
+                          'id': f'{name}:{at}:{os.path.basename(video)}'})
     posts.sort(key=lambda p: (p['date'], p['account']))
     data = {'updated': dt.datetime.now(JST).strftime('%Y-%m-%d %H:%M'), 'today': str(today), 'posts': posts}
     print(json.dumps({k: (v if k != 'posts' else [(p['date'], p['account'], p['kind'], p['file']) for p in v]) for k, v in data.items()}, ensure_ascii=False, indent=1))

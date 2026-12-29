@@ -18,7 +18,7 @@
   h1{font-size:1.25rem;margin:6px 0 2px}
   .sub{color:var(--muted);font-size:.8rem;margin:0 0 12px}
   .tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
-  .tabs button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 8px;font-size:.9rem;font-weight:700}
+  .tabs button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 4px;font-size:.82rem;font-weight:700;white-space:nowrap}
   .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.82rem;color:var(--muted);margin:8px 0 14px}
   .how summary{font-weight:700;color:var(--ink);cursor:pointer}
@@ -53,8 +53,10 @@
   <h1>📲 投稿準備</h1>
   <p class="sub" id="upd">読み込み中…</p>
   <div class="tabs" role="group" aria-label="アカウント">
-    <button data-acc="sumaho" aria-pressed="true">③ スマホ対策</button>
+    <button data-acc="sumaho" aria-pressed="true">③ スマホ</button>
     <button data-acc="sougou" aria-pressed="false">② 総合型</button>
+    <button data-acc="eiken" aria-pressed="false">① 英検</button>
+    <button data-acc="parents" aria-pressed="false">④ 保護者</button>
   </div>
   <details class="how">
     <summary>1本の投稿のしかた(30秒〜1分)</summary>
@@ -67,12 +69,13 @@
       <li>シェア(予約するなら「詳細設定」→「このリールを予約」で日時を選ぶ)</li>
       <li>このページで「投稿した」にチェック</li>
     </ol>
+    <p style="margin:6px 0 0"><b>TikTok</b>: 動画は毎日 TikTok の<b>下書き(受信箱の通知)</b>に自動で届きます。通知を開く → 曲を付ける → このページの「文章をコピー」を貼る → 投稿。①④はインスタには自動投稿済みなので、タブ①④はTikTok用です。</p>
   </details>
   <div id="list"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const COLORS = {sumaho: 'var(--sumaho)', sougou: 'var(--sougou)'};
+const COLORS = {sumaho: 'var(--sumaho)', sougou: 'var(--sougou)', eiken: '#2f8fd6', parents: '#e0607a'};
 const KEY = 'postprep-done-v1';
 let done = {};
 try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { done = {}; }

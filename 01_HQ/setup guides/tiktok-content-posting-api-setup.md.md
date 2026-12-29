@@ -1,129 +1,91 @@
 ---
-title: TikTok公式API連携手順書(分析データ取得+Content Posting API)
-status: 分析データ取得は未着手、投稿(Content Posting API)も未着手
+title: TikTok 下書き自動送信の設定手順(2026-12-29 書き直し)
+status: 益田さんの作業待ち
 ---
 
-## 2026-10-21追記: 分析データ取得が優先タスクになった
-益田さんより、Instagramの「エルグラム」と同様にTikTok側(`massu_gakugym`)の
-フォロワー伸び率・プロフィール文・動画ごとの再生数も自分で分析できるようにしたい、
-との依頼があった。TikTokには公式のDisplay APIがあり、`user.info.basic` /
-`user.info.stats` / `user.info.profile` / `video.list` スコープを使えば、
-**アプリ監査(App Audit)を通さなくても、開発者自身(テスターとして登録した
-`massu_gakugym`アカウント)の情報は読み取れる**(監査が必要なのは「不特定多数への
-公開投稿」であり、「自分のアカウントの読み取り」には監査は不要)。
+# TikTok:毎日の動画を「下書き(受信箱)」に自動で届ける設定
 
-つまり、下記の手順6で取得するOAuthトークン1つで、
-**(A) 分析データの取得**(今すぐ使える)と**(B) 投稿(Content Posting API)**
-(監査が通るまでは非公開投稿のみ)の両方をまとめて準備できる。
-手順6のスコープ文字列に分析用スコープを追加したので、**まずは手順を最後まで
-一通り実施し、GitHub Secretsに登録してほしい**。登録が終われば、
-`.github/workflows/tiktok-weekly-analytics-fetch.yml`が毎週日曜04:50 JST頃に
-自動で`04_analytics/manual-input/<週の月曜日>.md`のTikTok欄(フォロワー数・
-動画ごとの再生数)を更新するようになる(詳細は本ファイル下部「分析データの取得」節)。
+## しくみ(先に読む)
+- TikTok の投稿API は、TikTok の**アプリ審査**に通るまで、直接投稿すると「本人だけに見える」非公開になる。
+- 審査なしで使える **「下書き(受信箱)に送る」** で、毎日の動画を各アカウントの TikTok に自動で届ける。
+- 益田さんは TikTok の**通知を開く → 曲を付ける → キャプションを貼る → 投稿**(1本20〜30秒)。
+  キャプションは「下書きに送る」では一緒に送れない(TikTok の仕様)ので、
+  [投稿準備ページ](https://masuroom0601-lab.github.io/gakugym-ai-vault/post-prep/) の「文章をコピー」を使う。
+- 届く動画: ①英検・④保護者 = インスタに自動投稿したのと同じ動画 / ②総合型・③スマホ = 投稿準備ページのその日の動画。
 
-## 先に知っておいてほしい重要な制約(着手前に必読)
-TikTok for Developersでアプリを新規作成した直後は「**未監査(unaudited)**」状態で、
-Content Posting API経由で投稿した動画は**投稿者本人にしか見えない(非公開)モード**でしか
-公開できません。学ジムの公式アカウントとして一般公開するには、TikTok側の
-**アプリ監査(App Audit)**を通す必要があり、これには数日〜数週間かかることがあります。
-つまり「トークンさえ取れればすぐ自動投稿できる」わけではないので、
-**この手順は早めに着手し、監査待ちの間は自動生成した動画を益田さんが手動投稿する**
-運用を継続してください(instagram_tiktok/department.md準拠)。
+> トークンと Client Secret は「パスワードと同じ」。チャットやスクショに写さない。GitHub の Secret にだけ貼る。
 
-## 前提条件
-- TikTokの公式(ビジネス)アカウントを保有していること
-- 電話番号・メールアドレスでのTikTok for Developersアカウント登録
+---
 
-## 手順
+## ステップ1: TikTok の開発者アプリを作る(最初の1回だけ・15分)
+1. パソコンで https://developers.tiktok.com/ を開き、右上「Log in」(どれかの TikTok アカウントでよい)
+2. 右上のメニュー →「Manage apps」→「Connect an app」(または「Create app」)
+   - App name: `gakugym-automation` など / 種類は「Individual(個人)」でよい
+3. 作ったアプリの画面で、左の「Products」→「Add products」から **Login Kit** と **Content Posting API** を追加
+4. **Login Kit** の設定で「Redirect URI」に `https://github.com/` を登録(最後の / まで)
+5. **Content Posting API** の設定で「Upload」(下書きに送る)が有効になっていることを確認
+   (「Direct Post」は審査後に使う。今はオフのままでよい)
+6. 画面上部の **Sandbox**(テスト環境)に切り替え →「Target users」に、使う TikTok アカウント(①〜④のうち持っているもの)を追加
+   - 追加したアカウントの TikTok アプリに承認の通知が来る場合は承認する
+7. 「App details」または「Credentials」にある **Client key** と **Client secret** を控える
+8. GitHub → Settings → Secrets and variables → Actions → **New repository secret** で2つ登録:
+   - `TIKTOK_CLIENT_KEY` … Client key
+   - `TIKTOK_CLIENT_SECRET` … Client secret
 
-1. **TikTok for Developers** にアクセスし、アカウント登録
-   https://developers.tiktok.com/
+## ステップ2: アカウントごとにトークンを取る(1アカウント5分)
+持っている TikTok アカウントごとに、1つずつ繰り返す。
 
-2. 「Manage apps」→「Create an app」で新規アプリを作成
-   - アプリ名(例: gakugym-automation)を入力
-   - カテゴリ等の必須項目を入力
+| | アカウント | GitHub に登録する名前 |
+|---|---|---|
+| ① | 英検対策 | `EIKEN_TIKTOK_REFRESH_TOKEN` |
+| ② | 総合型対策 | `SOUGOU_TIKTOK_REFRESH_TOKEN` |
+| ③ | スマホ対策 | `SUMAHO_TIKTOK_REFRESH_TOKEN` |
+| ④ | 保護者向け | `PARENTS_TIKTOK_REFRESH_TOKEN` |
 
-3. アプリのダッシュボードで、Productsから **「Content Posting API」** を追加
-   - 併せて「Login Kit」も有効化する(OAuth認証に必要)
-
-4. 「Login Kit」の設定画面で、リダイレクトURI(認証後に戻ってくるURL)を登録する
-   - ローカルで一度だけ認証コードを受け取るための簡易ページ、または
-     `https://localhost/callback` 等、自分で受け取れるURLを設定
-
-5. 対象のTikTokアカウントを、アプリの「テスターとして追加」する
-   (審査前は登録したテスターアカウントでのみ動作確認できる)
-
-6. OAuth認可フローを実行し、認可コードを取得する。ブラウザで下記URLの`<>`部分を埋めてアクセス:
+1. ブラウザ(Edge)の TikTok で、**そのアカウントにログインした状態**にしておく
+2. スタート →「PowerShell」→ Windows PowerShell を開き、下の枠を全部貼って Enter
+   ```powershell
+   & {
+     $h = 'https:' + '//'
+     $redirect = $h + 'github.com/'
+     $key = (Read-Host 'TikTok の Client key を貼って Enter').Trim()
+     $secret = (Read-Host 'TikTok の Client secret を貼って Enter').Trim()
+     $auth = $h + 'www.tiktok.com/v2/auth/authorize/?client_key=' + $key + '&scope=user.info.basic,video.upload&response_type=code&state=gakugym&redirect_uri=' + [uri]::EscapeDataString($redirect)
+     Start-Process $auth
+     'ブラウザで TikTok の許可画面が開きました。アカウントを確認して「許可」→ github.com に飛んだら、そのアドレスを丸ごとコピーしてください'
+     $url = (Read-Host 'github.com のアドレスを丸ごと貼って Enter').Trim()
+     $code = [uri]::UnescapeDataString(([regex]::Match($url, 'code=([^&#]+)')).Groups[1].Value)
+     if (-not $key -or -not $secret -or -not $code) { 'NG: どれかが空です'; return }
+     try {
+       $t = Invoke-RestMethod -Method Post -Uri ($h + 'open.tiktokapis.com/v2/oauth/token/') -ContentType 'application/x-www-form-urlencoded' -Body @{client_key=$key; client_secret=$secret; code=$code; grant_type='authorization_code'; redirect_uri=$redirect}
+       if (-not $t.refresh_token) { 'NG: ' + ($t | ConvertTo-Json -Compress); return }
+       $u = Invoke-RestMethod -Uri ($h + 'open.tiktokapis.com/v2/user/info/?fields=display_name') -Headers @{Authorization = 'Bearer ' + $t.access_token}
+       $f = Join-Path ([Environment]::GetFolderPath('Desktop')) 'tiktok-token.txt'
+       Set-Content -Path $f -Value $t.refresh_token -NoNewline
+       notepad $f
+       "OK: 「$($u.data.user.display_name)」のトークンをデスクトップの tiktok-token.txt に保存し、メモ帳で開きました(有効 $([int]($t.refresh_expires_in/86400)) 日)"
+     } catch { 'NG: ' + $_.Exception.Message + ' ' + $_.ErrorDetails.Message }
+   }
    ```
-   https://www.tiktok.com/v2/auth/authorize/?client_key=<Client Key>&scope=user.info.basic,user.info.stats,user.info.profile,video.list,video.publish&response_type=code&redirect_uri=<設定したリダイレクトURI>&state=<任意の文字列>
-   ```
-   (**2026-10-21更新**: 分析データ取得用に`user.info.stats`・`user.info.profile`・
-   `video.list`を追加した。アプリのダッシュボードで該当スコープが有効化されていないと
-   認可画面に出てこないので、手順3で「Content Posting API」を追加した際、
-   併せて「Login Kit」側のスコープ一覧にこれらが含まれているか確認すること)
-   認可後、リダイレクト先のURLに `code=` パラメータが付与されるのでコピーする
+3. 質問に順に答える: Client key → Client secret → (許可画面で「許可」)→ github.com のアドレス
+4. 「OK: 「〇〇」のトークンを…」の〇〇が**そのアカウントの名前か確認**
+5. メモ帳の1行を Ctrl+A → Ctrl+C → GitHub の New repository secret に、上の表の名前で貼る
+6. デスクトップの `tiktok-token.txt` を削除
+7. 次のアカウントは、ブラウザの TikTok でログインし直してから 1 に戻る
 
-7. 取得した認可コードを、アクセストークン+リフレッシュトークンに交換する:
-   ```
-   POST https://open.tiktokapis.com/v2/oauth/token/
-   Content-Type: application/x-www-form-urlencoded
+→ 終わったらチャットで「TikTok ①③登録した」のように教えてください。テストで1本、下書きに送って確認します。
 
-   client_key=<Client Key>
-   &client_secret=<Client Secret>
-   &code=<手順6の認可コード>
-   &grant_type=authorization_code
-   &redirect_uri=<設定したリダイレクトURI>
-   ```
-   レスポンスの `access_token`(有効期限**24時間**)と `refresh_token`(有効期限**365日**)を控える
+---
 
-8. GitHubの`gakugym-ai-vault`リポジトリの Settings → Secrets and variables → Actions で、以下を登録:
-   - `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET`: アプリの認証情報
-   - `TIKTOK_REFRESH_TOKEN`: 手順7のリフレッシュトークン
-     (access_tokenは24時間しか持たないため保存不要。実行のたびにrefresh_tokenから都度発行する)
+## つまずいたとき
+| 症状 | 対処 |
+|---|---|
+| 許可画面で「redirect_uri」のエラー | ステップ1-4 の Redirect URI に `https://github.com/` が入っているか |
+| 許可画面で「scope」のエラー | ステップ1-3 で Login Kit と Content Posting API を追加したか |
+| 許可できない/アカウントが選べない | ステップ1-6 の Sandbox の Target users にそのアカウントを入れたか |
+| 「OK」の名前が違う | ブラウザが別アカウントのままだった。TikTok でログインし直して 2 から |
 
-## トークンの運用について(最重要)
-- **アクセストークンは24時間で失効するため、GitHub Actions実行のたびに
-  リフレッシュトークンを使って新しいアクセストークンを発行する**必要がある
-  (Instagram/Threadsの「長期トークンを60日おきに手動更新」とは運用方式が異なる)
-- リフレッシュトークン自体も365日で失効するため、年1回は手動での再認可(手順6〜7)が必要
-  (統括担当のエスカレーション対象に追加すること)
-- リフレッシュAPI:
-  ```
-  POST https://open.tiktokapis.com/v2/oauth/token/
-  grant_type=refresh_token&client_key=<Client Key>&client_secret=<Client Secret>&refresh_token=<Refresh Token>
-  ```
-
-## 投稿の仕組み(Content Posting API)
-1. `POST /v2/post/publish/video/init/` で投稿を初期化(動画情報・公開範囲を指定)
-2. レスポンスで返る `upload_url` に、動画ファイルをチャンクアップロード
-3. 未監査アプリの場合、`privacy_level` は `SELF_ONLY`(自分のみ閲覧可)固定になる
-   (監査通過後に `PUBLIC_TO_EVERYONE` 等が選択可能になる)
-
-## 注意点
-- 動画のみサポート(2024年以降、写真投稿=Content Posting APIの「PHOTO」もあるが、
-  学ジムの用途はリール動画の横展開のため、当面は動画投稿のみ実装する)
-- キャプション文字数上限やハッシュタグの扱いは、Instagram/TikTok部署の
-  department.mdのルールをそのまま踏襲する(TikTok固有の追加制約が判明次第、追記する)
-
-## 分析データの取得(Display API、2026-10-21新設)
-手順1〜8(スコープに`user.info.stats`等を含めたOAuth認可・GitHub Secrets登録)が
-終わっていれば、追加の作業なしで以下が動く。
-
-- `tools/tiktok_analytics/fetch.js`: `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET` /
-  `TIKTOK_REFRESH_TOKEN` を使ってアクセストークンを都度発行し、
-  - `GET /v2/user/info/`(`user.info.stats`・`user.info.profile`スコープ)で
-    フォロワー数・いいね合計・動画本数・プロフィール文(bio_description)を取得
-  - `POST /v2/video/list/`(`video.list`スコープ)で直近の動画(最大40件)の
-    再生数・いいね数・コメント数・シェア数を取得し、今週投稿された分だけに絞り込む
-  - `04_analytics/manual-input/<今週の月曜日>.md`の「フォロワー数」表のTikTok行と
-    「Instagram/TikTok 投稿ごとのエンゲージメント」表に書き込む
-  (Instagramの「エルグラム」と違い「保存」件数は公式APIで取得できないため、
-  その列は「ー」のままになる)
-- `.github/workflows/tiktok-weekly-analytics-fetch.yml`: 毎週日曜04:50 JST頃に
-  上記スクリプトを実行し、変更があればコミット・プッシュする
-  (claude.aiのRoutine/コネクタ連携は不要。GitHub Secretsのトークンだけで完結する
-  ため、エルグラムの時に起きた「Routineが益田さんの画面に出てこない」問題は発生しない)
-- GitHub Secretsにトークンを登録する前でも、このワークフローは「トークン未設定のため
-  スキップしました」とログを出して正常終了するだけなので安全に有効化しておける
-- 取得したデータは`02_departments/analytics/department.md`の「データ取得方法」に
-  準じて`analytics-weekly-report.yml`に取り込まれる(Instagramと同じ経路)
+## このあと(審査)
+- 審査に通れば、①英検・④保護者(BGM不要)は TikTok も全自動で投稿できる(Direct Post)。
+- 審査にはアプリの説明・プライバシーポリシーのページ等が要る。必要になったら会社HP(GitHub Pages)に用意する。
+- トークン(refresh token)は365日有効。期限が近づいたらお知らせする。

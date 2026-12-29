@@ -72,6 +72,9 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets[format('{0}_IG_ACCESS_TOKEN', matrix.prefix)] }}
           IG_USER_ID: ${{ secrets[format('{0}_IG_USER_ID', matrix.prefix)] }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets[format('{0}_TIKTOK_REFRESH_TOKEN', matrix.prefix)] }}   # アカウントごとの <PREFIX>_TIKTOK_REFRESH_TOKEN
         run: |
           if [ "${{ github.event.inputs.comments_only }}" = "true" ]; then
             python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --backfill-comments

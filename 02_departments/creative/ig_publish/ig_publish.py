@@ -387,6 +387,16 @@ def main():
         except SystemExit as e:
             log[rel]['comment_error'] = str(e)[:300]
             print(f'::warning::コメントの書き込みに失敗(リールは投稿済み。トークンに instagram_business_manage_comments の権限が要る): {e}')
+    if a.get('tiktok'):   # 2026-12-29 益田さん決定: 同じ動画を TikTok の下書き(受信箱)にも送る(曲とキャプションはアプリで)
+        try:
+            import tiktok
+            tp = tiktok.upload_draft(a['secret_prefix'], os.path.join(ROOT, video))
+            if tp:
+                log[rel]['tiktok_publish_id'] = tp
+                print(f'TikTok の下書きに送りました: publish_id={tp}')
+        except SystemExit as e:
+            log[rel]['tiktok_error'] = str(e)[:300]
+            print(f'::warning::TikTok の下書きへの送信に失敗(インスタは投稿済み): {e}')
     if a.get('story'):   # 2026-12-29 益田さん指示: リールを投稿したら、同じ動画をストーリーズにも上げる
         try:
             sid = publish_video(base, uid, token, {'media_type': 'STORIES', 'video_url': video_url})
