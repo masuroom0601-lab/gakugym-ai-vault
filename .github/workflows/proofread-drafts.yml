@@ -34,6 +34,12 @@ jobs:
         with:
           ref: main
 
+      - name: Install tools for question line check
+        run: |   # 英検クイズの問題文が2行以内かを数える check_question_lines.py に必要(2026-12-29 入れ忘れを修正)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-ipafont-gothic
+          python3 -m pip install -q pillow
+
       - name: Pick drafts to check
         id: p
         run: |
