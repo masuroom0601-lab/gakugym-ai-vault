@@ -1,7 +1,17 @@
 {
  "_説明": "投稿準備ページ(docs/post-prep/)の割り当て。slots は「投稿日: 台本のパス」で、一度決めたら変えない。cutoff より前に作った動画は使わない(益田さんが予約済みの分と重ならないように)。直したいときは slots の行を消すと次の更新で入れ直される",
  "accounts": {
-  "sougou": {"start": "2027-01-01", "cutoff": "2026-12-30", "slots": {}},
-  "sumaho": {"start": "2027-01-07", "cutoff": "2026-12-30", "slots": {}}
+  "sougou": {
+   "start": "2027-01-01",
+   "cutoff": "2026-12-30",
+   "slots": {},
+   "next_unassigned": "2027-01-01"
+  },
+  "sumaho": {
+   "start": "2027-01-07",
+   "cutoff": "2026-12-30",
+   "slots": {},
+   "next_unassigned": "2027-01-07"
+  }
  }
 }
