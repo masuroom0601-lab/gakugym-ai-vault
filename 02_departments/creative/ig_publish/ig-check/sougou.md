@@ -1,4 +1,4 @@
-# ②総合型対策 @gakugym_sougougata Instagram 接続チェック(2026-12-29 10:50 JST)
+# ②総合型対策 @gakugym_sougougata Instagram 接続チェック(2026-12-29 10:52 JST)
 
 - 登録されたトークン: 先頭「IGAA」・158文字(本来は IGAA で始まる約160〜200文字)
 - 登録されたユーザーID: 先頭「」・0文字(本来は 1784… の17桁)
