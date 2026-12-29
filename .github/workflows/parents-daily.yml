@@ -1,7 +1,7 @@
 name: parents-daily
 
 # 2026-12-28追加(益田さん指示): ④保護者向けアカウント(新設・Instagram未作成)のリールを毎日2〜3本作る。
-# 001 言いがち→言い換え(毎日)/ 002 〇〇別 受験生の親あるある(毎日)/ 003 数字で見る受験(2026-12-29を起点に1日おき)
+# 2026-12-29〜 1日2本: 001(毎日)+ 002 と 003 を1日おきに交互(2026-12-29 起点で偶数日が003)
 # 台本(Claude)→ 003だけ出典の数字を別のClaudeが確かめる → 校正担当のチェック(proofread-drafts.yml。2026-12-29追加)
 # → 合格(status: review)した台本だけ three.js(creative/parents_reel/render.js)で動画 → main にコミット
 # ルール: 02_departments/parents/department.md
@@ -45,7 +45,8 @@ jobs:
           D="${{ github.event.inputs.date }}"
           [ -z "$D" ] && D=$(date +%F)
           N=$(python3 -c "import datetime as d;print(1 if (d.date.fromisoformat('$D')-d.date(2026,12,29)).days%2==0 else 0)")
-          SLOTS="001 002"; [ "$N" = 1 ] && SLOTS="001 002 003"
+          # 2026-12-29 益田さん指示: 1日2本に。001 は毎日、もう1本は 002(偶数日以外)と 003(1日おき)を交互
+          SLOTS="001 002"; [ "$N" = 1 ] && SLOTS="001 003"
           TODO=""
           for S in $SLOTS; do
             [ -f "02_departments/creative/parents_reel/daily/${D}-${S}.mp4" ] || TODO="$TODO $S"
@@ -60,7 +61,7 @@ jobs:
           echo "files=$F" >> "$GITHUB_OUTPUT"
           # 2026-12-28 益田さん指示(CAPS navi で伸びた型): 001=〇〇別あるある(毎日)、002=△と◯の差→〜の作り方→言いがち→言い換え を日替わり、
           # 003=ランキングと数字で見る受験を交互(1日おき)
-          PLAN=$(python3 -c "import datetime as d;k=(d.date.fromisoformat('$D')-d.date(2026,12,29)).days;print('001=aruaru 002='+['sa','tsukurikata','iikae'][k%3]+(' 003='+['ranking','number'][(k//2)%2] if k%2==0 else ''))")
+          PLAN=$(python3 -c "import datetime as d;k=(d.date.fromisoformat('$D')-d.date(2026,12,29)).days;print('001=aruaru '+('003='+['ranking','number'][(k//2)%2] if k%2==0 else '002='+['sa','tsukurikata','iikae'][(k//2)%3]))")
           echo "plan=$PLAN" >> "$GITHUB_OUTPUT"; echo "型の割り当て: $PLAN"
           echo "対象日=$D 作る動画=[$TODO] 台本が必要=[$NEED_DRAFT]"
 

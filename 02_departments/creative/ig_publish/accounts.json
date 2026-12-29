@@ -15,6 +15,7 @@
           "type": "reel"
         }
       ],
+      "max_per_day": 2,
       "story": true,
       "comment": true,
       "comment_default": {
