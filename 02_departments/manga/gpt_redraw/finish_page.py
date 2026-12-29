@@ -17,7 +17,7 @@ if os.path.exists(_pf):
     for _o in _json.load(open(_pf)).get(os.path.basename(out), []):
         _s = Image.open(os.path.join(os.path.dirname(_pf), _o['src'])).convert('RGB').resize((1024, 1536), Image.LANCZOS)
         im.paste(_s.crop((_o['sx'], _o['sy'], _o['sx'] + _o['sw'], _o['sy'] + _o['sh'])).resize((_o['w'], _o['h']), Image.LANCZOS), (_o['x'], _o['y']))
-def finish_gpt(gray, cell=4, black=40, white=int(os.environ.get('WHITE', 215))):
+def finish_gpt(gray, cell=int(os.environ.get('CELL', 4)), black=40, white=int(os.environ.get('WHITE', 215))):
     """今の原稿と同じ網点の仕上げ。GPTの絵は灰色が細かく揺れるので、濃さを段に分けると境目がまだらになる。
     そこで段に分けず、灰色の濃さに比例した大きさの網点にする(白っぽい所は白、真っ黒な所はベタ)"""
     lines = xdog(gray) < 0.97
