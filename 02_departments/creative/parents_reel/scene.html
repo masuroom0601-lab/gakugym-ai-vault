@@ -142,10 +142,14 @@ function segAt(S,t){let k=-1;for(let i=0;i<S.segs.length;i++)if(t>=S.segs[i].sta
 function subtitle(g,lt){if(!g.subs)return'';const c=[...g.subs].reverse().find(x=>lt>=x.at-0.02);if(!c)return'';
   const a=clamp((lt-c.at+0.02)/0.06);
   return `<div class="sub" style="opacity:${a}">${c.text.split('/').map(esc).join('<br>')}</div>`;}
+// 2026-12-29 益田さん指示: シリーズ名と話数(例: わが家の受験ノート 第3話)
+const SERIES_NAME='わが家の受験ノート';
+function epLabel(S){return S.episode?`${S.series_name||SERIES_NAME} 第${S.episode}話`:'';}
 function titleBlock(S,t,g,lt){if(g.kind!=='title')return'';const o=fo(lt,g.dur,0.25);
-  return `<div class="series" style="opacity:${o}">${esc(S.series||'受験生の親あるある')}</div><div class="title" style="opacity:${o};transform:scale(${0.6+0.4*pop(lt,0.02,0.3)})">${rich(S.title,S.title_hl)}</div>`;}
+  return `<div class="series" style="opacity:${o}">${esc(epLabel(S)||S.series||'受験生の親あるある')}</div><div class="title" style="opacity:${o};transform:scale(${0.6+0.4*pop(lt,0.02,0.3)})">${rich(S.title,S.title_hl)}</div>`;}
 function endBlock(S,g,lt){if(g.kind!=='end')return'';const e=pop(lt,0.02,0.3);const sm=S.type==='taipu'?`<div class="series" style="top:180px;opacity:${e}">${esc(S.end_label||'この動画のまとめ')}</div>`:'';
-  return sm+`<div class="card" style="transform:scale(${e})">${rich(S.end,S.end_hl)}</div><div class="cta" style="opacity:${clamp((lt-0.45)/0.2)}"><span>${esc(S.cta||'保存して見返してね')}</span></div>`;}
+  const fl=S.field?`<div class="src" style="top:925px;font-size:46px;opacity:${clamp((lt-0.3)/0.2)}"><span>こういうことを考えるのが「${esc(S.field)}」</span></div>`:'';
+  return sm+fl+`<div class="card" style="transform:scale(${e})">${rich(S.end,S.end_hl)}</div><div class="cta" style="opacity:${clamp((lt-0.45)/0.2)}"><span>${esc(S.cta||'保存して見返してね')}</span></div>`;}
 function camTo(t,g,lt,base){const e=g.kind==='end'?clamp(lt/0.5):0;const [y,z,ly]=base;const zi=(1-eob(clamp(lt/0.3)))*1.8;/* 場面が変わるたびに小さく寄る */cam.position.set(Math.sin(t*0.35)*0.6,y+e*1.5,z+e*3+zi);cam.lookAt(0,ly+e*1.6,0);}
 function talk(c,on,t){c.mouth.scale.set(1,on?1+0.9*Math.abs(Math.sin(t*14)):1,1);}
 const CREDIT='VOICEVOX:青山龍星';
@@ -183,7 +187,7 @@ T.iikae={build(S){
       h+=`<div class="tag" style="opacity:${e};top:150px"><span style="background:#5b8fd6">${esc(S.explain_label||'研究でわかっていること')}</span></div><div class="card" style="top:270px;font-size:72px;transform:scale(${e})">${rich(g.text,g.hl)}</div><div class="src" style="opacity:${e}"><span>${esc(g.source)}</span></div>`;}
     if(g.kind==='term'){const e=pop(lt,0.02,0.3)*fo(lt,g.dur,0.12),w=pop(lt,0.45,0.3);   // これを〇〇学用語で△△と言います
       h+=`<div class="card term" style="top:300px;transform:scale(${e})"><div class="f">これを${esc(g.field)}の用語で</div>${g.yomi?`<div class="y" style="margin-top:18px;opacity:${w}">${esc(g.yomi)}</div>`:''}<div class="w" style="margin-top:0;transform:scale(${w});font-size:${Math.min(104,Math.floor(880/Math.max(1,[...g.word].length)))}px;white-space:nowrap">${esc(g.word)}</div><div class="f">と言います</div></div>`;}
-    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${S.type==='taipu'?'※例は創作です':'※あるあるは創作です'} / ${CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${S.type==='taipu'?'※例は創作です':'※あるあるは創作です'} / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
 T.taipu=T.iikae;   // 2026-12-29: タイプ別 NG→OK→研究→用語→まとめ(親と子の2人。NG/OK は言い換えと同じ見せ方)
 
@@ -213,7 +217,7 @@ T.aruaru={build(S){
     if(it){const a=pop(lt,0.02)*fo(lt,g.dur,0.12);const kp=DIR.headScreen(kid);
       h+=`<div class="tag" style="opacity:${a}"><span style="background:${tagColors[k%4]}">${k+1}. ${esc(it.label)}</span></div>`;
       const b=pop(lt,0.15)*fo(lt,g.dur,0.12);h+=`<div class="bubble r" style="left:${Math.min(W-40,kp.x+170)}px;top:${kp.y-160}px;transform:translateX(-100%) scale(${b})">${esc(it.line)}</div>`;}
-    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">※あるあるは創作です / ${CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">※あるあるは創作です / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
 
 T.number={build(S){
@@ -241,7 +245,7 @@ T.number={build(S){
       h+=`<div class="series">${esc(S.series||'数字で見る受験')}</div><div class="title" style="opacity:${o}">${rich(txt,g.kind==='note'?g.hl:S.title_hl)}</div>`;}
     if(t>=R0&&g.kind!=='end'){const cnt=Math.round(N*clamp((t-R0-0.1)/1.0));
       h+=`<div class="big" style="top:1200px"><span style="background:rgba(255,255,255,.9);border-radius:60px;padding:0 50px"><small>${esc(S.prefix||'100人中')} </small>${cnt}<small>${esc(S.unit||'人')}</small></span></div>`;}
-    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.source||'')} / ${CREDIT}</div>`;ui.innerHTML=h;
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.source||'')} / ${S.credit||CREDIT}</div>`;ui.innerHTML=h;
   };}};
 
 
@@ -267,7 +271,7 @@ T.sa={build(S){
       h+=`<div class="tag" style="opacity:${b}"><div class="scene">${esc(g.scene||'')}</div><span style="background:${side==='a'?'#3f7fd6':'#e08a3c'}">${esc(side==='a'?S.a_label:S.b_label)}</span></div>`;
       h+=`<div class="bubble ${side==='a'?'':'r'}" style="left:${side==='a'?Math.max(30,hp.x-150):Math.min(W-30,hp.x+150)}px;top:${hp.y-150}px;transform:${side==='a'?'':'translateX(-100%) '}scale(${b})">${esc(g.text)}</div>`;}
     if(g.kind!=='end'&&DIR.far()){h+=headLabel(A,S.a_label,'#3f7fd6')+headLabel(B,S.b_label,'#e08a3c');}/* 寄りのカットでは名札を出さない(吹き出しと重なるため) */
-    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">※あるあるは創作です / ${CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">※あるあるは創作です / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
 // 〜の作り方: ステップごとに物を足していき、最後に完成形がそろう
 T.tsukurikata={build(S){
@@ -283,8 +287,9 @@ T.tsukurikata={build(S){
     DIR.camera(t,g,lt,[7,20,2.6]);blink([parent,kid],t);renderer.render(scene,cam);
     let h=titleBlock(S,t,g,lt);
     if(g.kind==='step'){const b=pop(lt,0.02)*fo(lt,g.dur,0.12);
-      h+=`<div class="tag" style="opacity:${b}"><span style="background:#3f9e6e">STEP${g.idx+1}/${nSteps}</span><div class="scene" style="font-size:60px;color:#3b2a22;margin-top:14px;font-weight:800">${esc(g.text)}</div></div>`;}
-    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.cap||'※一例です')} / ${CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
+      const pr=g.problem?`<div class="scene" style="font-size:46px;color:#8f8f8f;margin-top:12px;font-weight:800">困った:${esc(g.problem)}</div>`:'';   // 2026-12-29: 困る→直す
+      h+=`<div class="tag" style="opacity:${b}"><span style="background:#3f9e6e">STEP${g.idx+1}/${nSteps}</span>${pr}<div class="scene" style="font-size:60px;color:#3b2a22;margin-top:14px;font-weight:800;opacity:${g.problem?pop(lt,0.9,0.25):1}">${g.problem?'→ ':''}${esc(g.text)}</div></div>`;}
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.cap||'※一例です')} / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
 // ランキング: 下の順位から発表し、1位で紙吹雪
 T.ranking={build(S){
@@ -303,12 +308,12 @@ T.ranking={build(S){
     let h=titleBlock(S,t,g,lt);
     if(g.kind==='rank'){const b=pop(lt,0.02,0.25)*fo(lt,g.dur,0.12);const b2=pop(lt,0.25,0.25)*fo(lt,g.dur,0.12);
       h+=`<div class="rank"><div class="no" style="transform:scale(${b});background:${top?'#e2574c':g.rank===2?'#8a9bb0':g.rank===3?'#c08a62':'#9a7a69'}">第${g.rank}<small>位</small></div><div class="lb" style="transform:scale(${b2})">${rich(g.text,g.hl)}</div></div>`;}
-    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.source||'')} / ${CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
+    h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.source||'')} / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
 
 // 表紙(サムネ)。最初の一瞬だけ出す。render.js が表紙だけのPNGも書き出す
 function coverHTML(S){const lines=String(S.cover||S.title).split('/');const n=Math.max(...lines.map(l=>[...l].length));const fs=Math.min(150,Math.floor(900/Math.max(n,1)));
-  return `<div class="cover"><div class="pill">${esc(S.cover_pill||S.series||'受験生の親あるある')}</div><div class="box"><div class="t" style="font-size:${fs}px">${rich(S.cover||S.title,S.cover_hl||S.title_hl)}</div></div></div>`;}
+  return `<div class="cover"><div class="pill">${esc(epLabel(S)||S.cover_pill||S.series||'受験生の親あるある')}</div><div class="box"><div class="t" style="font-size:${fs}px">${rich(S.cover||S.title,S.cover_hl||S.title_hl)}</div></div></div>`;}
 
 // アイコン(プロフィール画像)用。render.js --stills で撮って正方形に切り抜く(2026-12-28)
 T.icon={build(S){

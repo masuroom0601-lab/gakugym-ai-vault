@@ -8,7 +8,7 @@
       "enabled": true,
       "mode": "auto",
       "start_date": "2026-12-29",
-      "credit": "音声: VOICEVOX:青山龍星",
+      "credit": "声: VOICEVOX:冥鳴ひまり・白上虎太郎・青山龍星",
       "sources": [
         {
           "drafts": "02_departments/parents/drafts/reel-*.md",

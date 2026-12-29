@@ -43,6 +43,8 @@ function events(segs, offset) {
     if (g.kind === 'bad') add('buzzer', g.start + 0.25);
     if (g.kind === 'good') add('chime', g.start + 0.25);
     if (g.kind === 'explain') add('kira', g.start + 0.25);
+    if (g.kind === 'step' && g.problem) { add('buzzer', g.start + 0.25); add('chime', g.start + 0.9); }   // 困った→直した
+    else if (g.kind === 'step') add('pop', g.start + 0.25);
     if (g.kind === 'term') add('jaan', g.start + 0.45);
     if (g.kind === 'rank') add(g.rank === 1 ? 'jaan' : 'pop', g.start + 0.1);
     if (g.kind === 'end') add('kira', g.start + 0.25);
