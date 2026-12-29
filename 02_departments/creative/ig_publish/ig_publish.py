@@ -73,6 +73,15 @@ def caption_of(text, credit=''):
     cap = m.group(1).strip()
     if credit and not any(n.strip() in cap for n in credit.split(':', 1)[-1].split('・')):   # 声の名前がどれか1つでも書いてあれば足さない
         cap += '\n\n' + credit
+    bg = re.search(r'^bgm:\s*(\S+)', text, re.M)   # 2026-12-29: BGM(CC BY)の作者表記が無ければ足す
+    if bg and 'Kevin MacLeod' not in cap:
+        try:
+            bj = json.load(open(os.path.join(ROOT, '02_departments/creative/bgm/tracks.json'), encoding='utf-8'))
+            title = next((x['title'] for x in bj['tracks'] if x['file'] == bg.group(1)), bg.group(1))
+            cap += '\n' + bj['credit_format'].format(title=title)
+        except Exception as e:
+            print('BGM の表記を足せませんでした:', e)
+    cap = cap.replace('{{BGM}}', '').rstrip()
     if len(cap) > 2200:
         raise ValueError(f'キャプションが2200文字を超えています({len(cap)}文字)')
     tags = re.findall(r'(?<![\w&])#[^\s#]+', cap)

@@ -56,12 +56,12 @@ jobs:
           echo "date=$D" >> "$GITHUB_OUTPUT"
           echo "todo=$TODO" >> "$GITHUB_OUTPUT"
           echo "need_draft=$NEED_DRAFT" >> "$GITHUB_OUTPUT"
-          echo "has_number=$(echo " $TODO " | grep -Eq ' (001|003) ' && echo true || echo false)" >> "$GITHUB_OUTPUT"   # 001(研究の解説)と003(数字)は出典の確認をする
+          echo "has_number=$(echo " $TODO " | grep -Eq ' (001|002|003) ' && echo true || echo false)" >> "$GITHUB_OUTPUT"   # 001(研究の解説)と003(数字)は出典の確認をする
           F=""; for S in $TODO; do F="$F 02_departments/parents/drafts/reel-${D}-${S}.md"; done
           echo "files=$F" >> "$GITHUB_OUTPUT"
           # 2026-12-28 益田さん指示(CAPS navi で伸びた型): 001=〇〇別あるある(毎日)、002=△と◯の差→〜の作り方→言いがち→言い換え を日替わり、
           # 003=ランキングと数字で見る受験を交互(1日おき)
-          PLAN=$(python3 -c "import datetime as d;k=(d.date.fromisoformat('$D')-d.date(2026,12,29)).days;print('001=taipu '+('003='+['ranking','number'][(k//2)%2] if k%2==0 else '002='+['sa','tsukurikata','iikae'][(k//2)%3]))")
+          PLAN=$(python3 -c "import datetime as d;k=(d.date.fromisoformat('$D')-d.date(2026,12,29)).days;print('001=taipu '+('003='+['ranking','number'][(k//2)%2] if k%2==0 else '002='+['sa','tsukurikata','line'][(k//2)%3]))")
           echo "plan=$PLAN" >> "$GITHUB_OUTPUT"; echo "型の割り当て: $PLAN"
           echo "対象日=$D 作る動画=[$TODO] 台本が必要=[$NEED_DRAFT]"
 
@@ -78,7 +78,8 @@ jobs:
             あなたは「学ジム」の④保護者向けアカウント(大学受験生の保護者向け。Instagramは準備中)のリール台本担当AIです。
             今日(${{ steps.t.outputs.date }})の台本を、次の番号の分だけ作ってください:${{ steps.t.outputs.need_draft }}
             今日の番号ごとの型(type): ${{ steps.t.outputs.plan }}
-            (taipu = タイプ別 NG例→OK例→研究でわかっていること→〇〇学の用語→まとめ【2026-12-29〜 001 の主軸】、aruaru = 〇〇別 受験生の親あるある、sa = △と◯の差、tsukurikata = 〜の作り方、iikae = 言いがち→言い換え、
+            (line = LINE のやりとり(子からのLINE→NGの返信と子の反応→OKの返信と子の反応→研究→用語→まとめ。2026-12-29〜 iikae の代わり)、
+             taipu = タイプ別 NG例→OK例→研究でわかっていること→〇〇学の用語→まとめ【2026-12-29〜 001 の主軸】、aruaru = 〇〇別 受験生の親あるある、sa = △と◯の差、tsukurikata = 〜の作り方、iikae = 言いがち→言い換え、
              ranking = ランキング、number = 数字で見る受験。中身と JSON のキーは department.md の「投稿メニュー」と「JSONのキー」)
 
             いちばん大事な方針: 見ている保護者の「自分と近い、ほかの家庭はどうなんだろう」に答える内容にする
@@ -107,6 +108,15 @@ jobs:
               explain と term は WebSearch / WebFetch で実在と内容を必ず確かめ、台本本文に「研究の出典URL: <URL>」「出典の該当箇所: <要約や抜き出し>」を書く。
               論文・大学・学会・公的機関・百科事典など信頼できるページで確かめる。確かめられない研究・用語は使わない(その場合は別の研究に変える)。
               研究の結論を大げさにしない(「必ず」「絶対」「〇〇すれば成績が上がる」は書かない)。用語は解説した内容とぴったり合うものにする
+            - 【連続ストーリー・2026-12-29 益田さん指示】④の動画は「わが家の受験ノート」という同じ家族(高3のはると・お母さん)の受験の1年を進む連続ドラマ。
+              まず 02_departments/parents/story.md を読み、intro_nar の最初か2番目のフレーズで「今どこまで来たか」を1行入れる(例: 「共通テストまで、あと2週間。」)。
+              書き終えたら story.md の「これまで」の一番上に「第?話 <日付> <その回の出来事を1行>」を足す(話数は ? のままでよい)。受験の結果は3月まで決めない
+            - 【最初の3秒・2026-12-29 益田さん指示】title と cover は「〜した結果」「実は〜だった」「〜と言ったら…」のように、思わず続きを見たくなる形にする
+              (例: 「E判定だった」とLINEが来た結果 / 実は逆効果だった声かけ)。intro_nar の1フレーズ目は、いちばん意外な一文にする(前置きをしない)
+            - 【sa(△と◯の差)】最後に later(数年後)を1組入れる: {scene: "数年後…", a, a_nar, b, b_nar}。同じ声かけの差が、
+              数年後にどう効いているかを見せる(大げさにしない。「〇〇になりやすい」程度。研究で言えないことは言わない)
+            - 【line】chat(子からのメッセージ1〜3個、各16文字以内。from は kid)、chat_nar、ng {reply(親のNG返信16文字以内), reaction(子の反応), nar}、
+              ok {reply, reaction, nar}、explain・term は taipu と同じ(研究・用語は実在を確かめ、出典URLを残す)。kid_name は「はると」
             - 表紙(サムネ)の文字 cover を必ず書く: 9文字×2行まで、「/」で改行。プロフィールの一覧で読めるよう短く強く
               (例: 判定別/受験生の親、伸びる子と/伸び悩む子の差、集中できる/部屋の作り方)。cover_hl は赤くする語
             - 動画の長さは30〜60秒。読み上げは1.35倍速なので、ナレーション(intro_nar・各場面の *_nar・end_nar)は合計250〜450文字。
@@ -125,7 +135,8 @@ jobs:
               2行目は見ている保護者が自分を当てはめる質問(例: あなたの家の子は何タイプ?)。そのあと本文2〜4行。
               研究・調査を使った回は、最後のほうに「出どころ: <研究者(年)・論文名や調査名> <URL か DOI>」と、
               「平均の話で、どの家庭でも必ずそうなるわけではありません」のような但し書きを1行入れる。ハッシュタグはちょうど5個
-            - キャプションの最後の行に「声: VOICEVOX:冥鳴ひまり(お母さん)/白上虎太郎(子ども)/青山龍星(地の文)」を入れる(sa は 剣崎雌雄 も)
+            - キャプションの最後の2行に「声: VOICEVOX:冥鳴ひまり(お母さん)/白上虎太郎(子ども)/青山龍星(地の文)」(sa は 剣崎雌雄 も)と、
+              「{{BGM}}」(そのまま書く。動画を作るときにBGMの作者の表記に置きかわる)を入れる
             - 【tsukurikata】2026-12-29〜「困る→直す」の物語にする。何もない状態から始め、各ステップは「困った(problem: 12文字以内)→ 直す(label)」。
               JSON に field(その工夫を考える学問の名前。例: 教育心理学・人間工学・行動経済学)を入れる(動画の最後に「こういうことを考えるのが〇〇」と出る)
             - 【2026-12-29 益田さん指示】「## 投稿用キャプション」の後に「## コメント欄に入れる一言」節を作り、コードブロックに1行だけ書く。
@@ -141,7 +152,7 @@ jobs:
             最後にコミット・プッシュする:
             git config user.name "gakugym-ai-bot"
             git config user.email "bot@example.com"
-            git add 02_departments/parents/drafts/
+            git add 02_departments/parents/drafts/ 02_departments/parents/story.md
             git commit -m "parents reel drafts ${{ steps.t.outputs.date }}"
             git pull --rebase origin main
             git push origin HEAD:main
@@ -164,7 +175,7 @@ jobs:
             --allowedTools "Read,Edit,Glob,Grep,WebFetch,WebSearch,Bash(ls *),Bash(git *)"
           prompt: |
             あなたは「学ジム」の校正担当AIです。次の2つの台本を確かめます(無いものは飛ばす。どちらも無ければ何もせず終わる)。
-            【A】02_departments/parents/drafts/reel-${{ steps.t.outputs.date }}-001.md(type が taipu のとき): 「研究の出典URL」を実際に開き、
+            【A】02_departments/parents/drafts/reel-${{ steps.t.outputs.date }}-001.md(type が taipu のとき)と -002.md(type が line のとき): 「研究の出典URL」を実際に開き、
             explain(研究・調査の内容と source の研究者名・年)と term(〇〇学の用語)が実在し、出典の内容と合っているかを WebSearch / WebFetch で確かめる。
             研究の結論を大げさにしていないか、用語が解説した内容とぴったり合うか、医療・診断めいた言い方になっていないかも見る。
             合っていれば frontmatter に `factcheck: ok`、合わない・確かめられなければ `factcheck: ng` を足し、本文の最後に「## 研究・用語の確認」節で確認内容を書く。
@@ -232,7 +243,7 @@ jobs:
             [ -f "$DRAFT" ] || { echo "$S: 台本なし(スキップ)"; continue; }
             # 2026-12-29〜: 校正担当に合格した台本(status: review / approved)だけ作る。003 は数字の確認(factcheck: ok)も必須
             grep -Eq '^status: (review|approved)' "$DRAFT" || { echo "$S: 校正担当の合格前(スキップ)。台本の「校正担当コメント」を参照"; continue; }
-            if [ "$S" = 003 ] || grep -q '^reel_type: *taipu' "$DRAFT" || grep -q '"type": *"taipu"' "$DRAFT"; then grep -q '^factcheck: ok' "$DRAFT" || { echo "$S: 出典の確認が通っていない(スキップ)"; continue; }; fi
+            if [ "$S" = 003 ] || grep -Eq '^reel_type: *(taipu|line)' "$DRAFT" || grep -Eq '"type": *"(taipu|line)"' "$DRAFT"; then grep -q '^factcheck: ok' "$DRAFT" || { echo "$S: 出典の確認が通っていない(スキップ)"; continue; }; fi
             # 2026-12-29 益田さん指示: シリーズ名と話数。描画の前に番号を決め、台本の frontmatter(episode)と
             # キャプションの {{SERIES}} を「わが家の受験ノート 第N話」にする(番号は parents/episode.json。一度付けた番号は変えない)
             python3 - "$DRAFT" <<'PY'
@@ -248,6 +259,16 @@ jobs:
               t = re.sub(r"^---\n", "---\nepisode: %d\n" % n, t, count=1)
               json.dump(c, open(cf, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           t = t.replace("{{SERIES}}", "%s 第%d話" % (c.get("series", "わが家の受験ノート"), n))
+          # 2026-12-29 益田さん指示: 小さなBGM(話数ごとに順番。Kevin MacLeod / CC BY 4.0 → キャプションに作者の1行)
+          bj = json.load(open("02_departments/creative/bgm/tracks.json", encoding="utf-8"))
+          order = bj.get("parents_order", [])
+          if order:
+              f = order[(n - 1) % len(order)]
+              title = next((x["title"] for x in bj["tracks"] if x["file"] == f), f)
+              credit = bj["credit_format"].format(title=title)
+              if not re.search(r"^bgm:", t, re.M):
+                  t = re.sub(r"^---\n", "---\nbgm: %s\n" % f, t, count=1)
+              t = t.replace("{{BGM}}", credit)   # 書き忘れていても ig_publish.py が frontmatter の bgm からキャプションに足す
           open(p, "w", encoding="utf-8").write(t)
           print("話数:", n)
           PY

@@ -43,6 +43,7 @@ function events(segs, offset) {
     // 2026-12-29 益田さん指示: ブブー(buzzer)は耳心地が良くないので使わない
     if (g.kind === 'good') add('chime', g.start + 0.25);
     if (g.kind === 'explain') add('kira', g.start + 0.25);
+    for (const sy of g.says || []) add('pop', g.start + sy.at);   // LINE・吹き出しのセリフが出る(ポンッ)
     if (g.kind === 'step' && g.problem) add('chime', g.start + 0.9);   // 困った→直した
     else if (g.kind === 'step') add('pop', g.start + 0.25);
     if (g.kind === 'term') add('jaan', g.start + 0.45);

@@ -62,5 +62,12 @@
    "use": "ranking_spare",
    "ok": true
   }
- ]
+ ],
+ "parents_order": [
+  "carefree.mp3",
+  "life-of-riley.mp3",
+  "fluffing-a-duck.mp3",
+  "monkeys-spinning-monkeys.mp3"
+ ],
+ "_説明_parents": "④保護者向けリールの小さなBGM(2026-12-29 益田さん指示。CAPS navi に合わせる)。話数(episode)ごとに parents_order を順番に使う。声の間は自動で音を下げる。キャプションに credit_format の1行を入れる"
 }

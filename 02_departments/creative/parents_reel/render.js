@@ -15,6 +15,7 @@ function readScript(p) {
   const S = JSON.parse(m[1]);
   // 2026-12-29 益田さん指示: シリーズ名と話数(parents-daily.yml が描画の前に frontmatter の episode に番号を入れる)
   const ep = txt.match(/^episode:\s*(\d+)/m); if (ep) S.episode = parseInt(ep[1]);
+  const bg = txt.match(/^bgm:\s*(\S+)/m); if (bg) S.bgm = bg[1];   // 2026-12-29: 小さなBGM(parents-daily.yml が決める)
   return S;
 }
 
@@ -70,11 +71,24 @@ function buildSegs(S) {
     segs.push({ kind: 'explain', text: S.explain.point, hl: S.explain.hl, source: S.explain.source, nar: S.explain.nar, extra: 0.3 });
     segs.push({ kind: 'term', field: S.term.field, word: S.term.word, yomi: S.term.yomi, nar: S.term.nar, extra: 0.4 });
   }
+  // 2026-12-29 益田さん指示(インスタで伸びている型): LINE のやりとり。子からのLINE → NGの返信と子の反応 → OKの返信と子の反応 → 研究 → 用語 → まとめ
+  if (S.type === 'line') {
+    segs.push({ kind: 'chat', msgs: S.chat, nar: S.chat_nar });
+    segs.push({ kind: 'bad', text: S.ng.reply, reaction: S.ng.reaction, nar: S.ng.nar, msgs: S.chat });
+    segs.push({ kind: 'good', text: S.ok.reply, reaction: S.ok.reaction, nar: S.ok.nar, msgs: S.chat });
+    segs.push({ kind: 'explain', text: S.explain.point, hl: S.explain.hl, source: S.explain.source, nar: S.explain.nar, extra: 0.3 });
+    segs.push({ kind: 'term', field: S.term.field, word: S.term.word, yomi: S.term.yomi, nar: S.term.nar, extra: 0.4 });
+  }
   if (S.type === 'aruaru') S.items.forEach((it, idx) => segs.push({ kind: 'item', idx, label: it.label, line: it.line, mood: it.mood, nar: it.nar }));
   // 2026-12-28 追加の型(CAPS navi で伸びている型): △と◯の差 / 〜の作り方 / ランキング
   if (S.type === 'sa') for (const p of S.points) {
     segs.push({ kind: 'sa_a', text: p.a, mood: p.a_mood || 'happy', nar: p.a_nar, scene: p.scene, defWho: 'a' });
     segs.push({ kind: 'sa_b', text: p.b, mood: p.b_mood || 'sad', nar: p.b_nar, scene: p.scene, defWho: 'b' });
+  }
+  // 2026-12-29: △と◯の差の最後に「数年後」を足せる(later)
+  if (S.type === 'sa' && S.later) {
+    segs.push({ kind: 'sa_a', text: S.later.a, mood: 'happy', nar: S.later.a_nar, scene: S.later.scene || '数年後…', defWho: 'a' });
+    segs.push({ kind: 'sa_b', text: S.later.b, mood: 'sad', nar: S.later.b_nar, scene: S.later.scene || '数年後…', defWho: 'b' });
   }
   if (S.type === 'tsukurikata') S.steps.forEach((st, idx) => segs.push({ kind: 'step', idx, text: st.label, problem: st.problem, nar: st.nar }));
   if (S.type === 'ranking') [...S.ranks].sort((x, y) => y.rank - x.rank).forEach(r => segs.push({ kind: 'rank', rank: r.rank, text: r.label, hl: r.hl, mood: r.mood, nar: r.nar, extra: r.rank === 1 ? 0.8 : 0.3 }));
@@ -98,7 +112,14 @@ const ACTS = [...KIT_SRC.slice(KIT_SRC.indexOf('const A = {')).matchAll(/^\s{4}(
 function validate(S) {
   const err = [], len = x => [...String(x || '').replace(/\//g, '')].length;
   const lines = x => String(x || '').split('/');
-  if (!['iikae', 'aruaru', 'number', 'sa', 'tsukurikata', 'ranking', 'taipu'].includes(S.type)) err.push('type が不正');
+  if (!['iikae', 'aruaru', 'number', 'sa', 'tsukurikata', 'ranking', 'taipu', 'line'].includes(S.type)) err.push('type が不正');
+  if (S.type === 'line') { const c = S.chat || []; if (c.length < 1 || c.length > 3) err.push('chat は1〜3個');
+    for (const m of c) { if (!['kid', 'parent'].includes(m.from)) err.push('chat の from は kid か parent'); if (!m.text || len(m.text) > 16) err.push(`chat「${m.text}」は1〜16文字`); }
+    for (const k of ['ng', 'ok']) { const x = S[k] || {}; if (!x.reply || len(x.reply) > 16) err.push(`${k}.reply は1〜16文字`); if (!x.reaction || len(x.reaction) > 16) err.push(`${k}.reaction は1〜16文字`); if (!x.nar) err.push(`${k}.nar が無い`); }
+    if (!S.chat_nar) err.push('chat_nar が無い');
+    const e = S.explain || {}; if (!e.point || lines(e.point).length > 3 || lines(e.point).some(l => [...l].length > 12)) err.push('explain.point は12文字×3行まで');
+    if (!e.source || len(e.source) > 40) err.push('explain.source は1〜40文字');
+    const tm = S.term || {}; if (!tm.field || len(tm.field) > 8) err.push('term.field は1〜8文字'); if (!tm.word || len(tm.word) > 12) err.push('term.word は1〜12文字'); }
   if (S.type === 'taipu') { const n = (S.types || []).length; if (n < 2 || n > 3) err.push('types は2〜3個');
     for (const it of S.types || []) { if (len(it.label) > 9) err.push(`label「${it.label}」が9文字超`); for (const k of ['ng', 'ok']) if (!it[k] || len(it[k]) > 12) err.push(`${k}「${it[k]}」は1〜12文字`); if (!it.ng_nar || !it.ok_nar) err.push('ng_nar / ok_nar が無い'); }
     const e = S.explain || {}; if (!e.point || lines(e.point).length > 3 || lines(e.point).some(l => [...l].length > 12)) err.push('explain.point は12文字×3行まで');
@@ -119,7 +140,7 @@ function validate(S) {
     for (const it of S.items || []) { if (len(it.label) > 9) err.push(`label「${it.label}」が9文字超`); if (len(it.line) > 12) err.push(`line「${it.line}」が12文字超`);
       if (!['happy', 'proud', 'sad', 'down', 'sleepy', 'panic'].includes(it.mood)) err.push(`mood「${it.mood}」が不正`); } }
   if (S.type === 'number') { if (!(Number.isInteger(S.n) && S.n >= 0 && S.n <= 100)) err.push('n は0〜100の整数'); if (!S.source) err.push('source が無い'); }
-  const all = [S.intro_nar, S.end_nar, ...(S.types || []).flatMap(t => [t.ng_nar, t.ok_nar]), (S.explain || {}).nar, (S.term || {}).nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar),
+  const all = [S.intro_nar, S.end_nar, S.chat_nar, (S.ng || {}).nar, (S.ok || {}).nar, (S.later || {}).a_nar, (S.later || {}).b_nar, ...(S.types || []).flatMap(t => [t.ng_nar, t.ok_nar]), (S.explain || {}).nar, (S.term || {}).nar, ...(S.pairs || []).flatMap(p => [p.bad_nar, p.good_nar]), ...(S.items || []).map(i => i.nar), S.reveal_nar, ...(S.notes || []).map(n => n.nar),
     ...(S.points || []).flatMap(p => [p.a_nar, p.b_nar]), ...(S.steps || []).map(x => x.nar), ...(S.ranks || []).map(x => x.nar)].filter(x => x !== undefined);
   for (const n of all) for (const ph0 of (Array.isArray(n) ? n : [n])) { const ph = (ph0 && typeof ph0 === 'object') ? ph0.t : ph0; if (len(ph) > 26) err.push(`ナレーションのフレーズが長すぎる(26文字超): ${ph}`);
     if (ph0 && typeof ph0 === 'object') { if (ph0.prop && !PROPS.includes(String(ph0.prop).split(':')[0])) err.push(`prop「${ph0.prop}」は部品集にない`); if (ph0.act && !ACTS.includes(ph0.act)) err.push(`act「${ph0.act}」は部品集にない`); if (ph0.who && !WHOS.includes(ph0.who)) err.push(`who「${ph0.who}」は ${WHOS.join(' / ')} のどれか`); } }
@@ -141,6 +162,10 @@ const VOICES = {
 };
 // 場面の吹き出しのセリフと話す人
 function sayOf(S, g) {
+  if (S.type === 'line') {   // LINE: 子のメッセージは子の声、返信は母の声、そのあと子の反応
+    if (g.kind === 'chat') return (g.msgs || []).map(m => ({ who: m.from, text: m.text }));
+    if (g.kind === 'bad' || g.kind === 'good') return [{ who: 'parent', text: g.text }, { who: 'kid', text: g.reaction, mood: g.kind === 'bad' ? 'sad' : 'happy' }];
+  }
   if ((g.kind === 'bad' || g.kind === 'good') && g.text) return { who: 'parent', text: g.text };
   if (g.kind === 'item' && g.line) return { who: 'kid', text: g.line, mood: g.mood };
   if (g.kind === 'sa_a' && g.text) return { who: 'a', text: g.text };
@@ -172,12 +197,14 @@ async function tts(text, id, file) {
     const lead = i === 0 ? 0.2 : 0.05;   // 場面が切り替わってから声が出るまでの間
     g.start = t; g.subs = [];
     let c = lead;
-    const say = (!noVoice && !S.no_char_voice) ? sayOf(S, g) : null;
-    if (say) {   // 吹き出しのセリフをキャラの声で(字幕は吹き出しがあるので出さない)
+    const s0 = S.no_char_voice ? null : sayOf(S, g);
+    g.says = [];
+    for (const say of (s0 ? (Array.isArray(s0) ? s0 : [s0]) : [])) {   // 吹き出し・LINEのセリフをキャラの声で(字幕は出さない)
       const v = VOICES[say.who]; const st = (v.mood && v.mood[say.mood]) || v.style;
       const file = path.join(wdir, `n${n++}.wav`);
-      const a = await tts(speakText(say.text), await speakerId(v.name, st), file);
-      clips.push({ file, at: t + c + 0.15 + COVER }); g.sayAt = c + 0.15; g.sayDur = a; used.add(v.name);
+      const a = noVoice ? [...speakText(say.text)].length / 8 : await tts(speakText(say.text), await speakerId(v.name, st), file);
+      if (!noVoice) clips.push({ file, at: t + c + 0.15 + COVER }); g.says.push({ at: c + 0.15, dur: a, who: say.who }); used.add(v.name);
+      if (!g.sayAt) { g.sayAt = c + 0.15; g.sayDur = a; }
       c += 0.15 + a + 0.12;
     }
     for (const ph of toPhrases(g.nar)) {
@@ -244,7 +271,13 @@ async function tts(text, id, file) {
       const ains = [], parts = [];
       clips.forEach((c, i) => { ains.push('-i', c.file); const ms = Math.round(c.at * 1000);
         parts.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=${c.vol || 1}[a${i}]`); });
-      const mix = parts.join(';') + ';' + clips.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${clips.length}:normalize=0,apad[aout]`;
+      let mix = parts.join(';') + ';' + clips.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${clips.length}:normalize=0,apad`;
+      // 2026-12-29 益田さん指示: BGM を小さく入れる。声・効果音が鳴っている間はさらに下げる(サイドチェイン)
+      const bgmFile = S.bgm ? path.join(__dirname, '..', 'bgm', 'tracks', path.basename(S.bgm)) : '';
+      if (bgmFile && fs.existsSync(bgmFile)) {
+        ains.push('-stream_loop', '-1', '-i', bgmFile); const bi = clips.length + 1;
+        mix += `,asplit=2[vo][sc];[${bi}:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.16,afade=t=in:d=0.6[bg0];[bg0][sc]sidechaincompress=threshold=0.015:ratio=5:attack=15:release=350[bg];[vo][bg]amix=inputs=2:normalize=0:duration=first[aout]`;
+      } else mix += '[aout]';
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, ...ains, '-filter_complex', mix, '-map', '0:v', '-map', '[aout]', '-shortest',
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', out]);
     }
