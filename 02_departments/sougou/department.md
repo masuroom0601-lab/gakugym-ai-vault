@@ -105,3 +105,4 @@ AI画像は使わず、文字と図形だけで描く(`02_departments/creative/f
 - 1日1本、総合型用の「7選」リール(sougou/drafts/reel7-*.md のうち校正担当に合格して動画になったもの。新しいものから)
 - キャプションは台本の「## 投稿用キャプション」(ハッシュタグちょうど5個)。リールを投稿したら同じ動画をストーリーズにも上げる
 - 設定: `02_departments/creative/ig_publish/accounts.json` の sougou
+- BGM(2026-12-29): 7選リールには投稿直前にフリー曲(Kevin MacLeod / incompetech.com、CC BY 4.0。8曲を日替わり)を入れ、キャプションの最後に作曲者表記を入れる(API では音楽ライブラリの曲を付けられないため)

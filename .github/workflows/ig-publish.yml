@@ -55,6 +55,7 @@ jobs:
         if: steps.g.outputs.go == 'true'
         run: |
           python3 -m pip install -q pillow
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --prepare
           if [ -n "$(git status --porcelain 02_departments/creative)" ]; then
             git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"

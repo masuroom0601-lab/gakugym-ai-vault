@@ -234,3 +234,6 @@ A/Bの台本・動画が投稿されないままたまっていたため、次�
   - 7選は reel_format: canva_7rules の台本のうち校正担当に合格したもの、ランキングはファクトチェック合格後に作られた動画。どちらも新しいものから出す
 - キャプションは台本の「## 投稿用キャプション」をそのまま使う(ハッシュタグはちょうど5個)。リールを投稿したら同じ動画をストーリーズにも上げる
 - 設定: `02_departments/creative/ig_publish/accounts.json` の sumaho
+- BGM(2026-12-29): Instagram API では音楽ライブラリの曲(流行曲・第ゼロ感など)を付けられないため、投稿直前にフリー曲を動画に入れる。
+  Kevin MacLeod(incompetech.com、CC BY 4.0)。7選は8曲を日替わり、倍率ランキングは「Volatile Reaction」で固定。
+  キャプションの最後に作曲者表記(Music: "曲名" Kevin MacLeod …)が自動で入る。曲の一覧: `creative/bgm/tracks.json`

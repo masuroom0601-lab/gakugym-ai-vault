@@ -126,7 +126,7 @@ def candidates(name, a, today):
                     continue
             elif fm.get('status') not in ('review', 'approved') and fm.get('approved') != 'true':
                 continue
-            out.append((d, si, rel, text, v, src.get('type', 'reel')))
+            out.append((d, si, rel, text, v, src.get('type', 'reel'), src))
     out.sort(key=lambda x: (x[0], x[1], x[2]))
     return out, log
 
@@ -143,6 +143,32 @@ def api(method, url, params):
         body = e.read().decode(errors='replace')
         body = body.replace(params.get('access_token', '###'), '***')
         raise SystemExit(f'Instagram API エラー {e.code}: {body}')
+
+
+BGM_DIR = os.path.join(ROOT, '02_departments/creative/bgm')
+
+
+def bgm_track(use, day):
+    """BGMの曲を決める(2026-12-29 益田さん指示: APIでは音楽ライブラリの曲を付けられないため、フリー曲を動画に入れる)。
+    use: rules7=日替わりで順番 / ranking=いつも同じ曲"""
+    m = json.load(open(os.path.join(BGM_DIR, 'tracks.json'), encoding='utf-8'))
+    ts = [t for t in m['tracks'] if t['use'] == use and t.get('ok', True) and os.path.exists(os.path.join(BGM_DIR, 'tracks', t['file']))]
+    if not ts:
+        raise SystemExit(f'BGM({use})の曲がありません。bgm-fetch.yml を実行してください')
+    t = ts[dt.date.fromisoformat(day).toordinal() % len(ts)]
+    return t, m['credit_format'].format(title=t['title'])
+
+
+def mix_bgm(video, track_file, out):
+    """動画の音をBGMに差し替える(長さは動画に合わせ、最後0.8秒でフェードアウト)"""
+    import subprocess
+    v = os.path.join(ROOT, video)
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True, check=True).stdout.strip())
+    fo = max(0.0, dur - 0.8)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-stream_loop', '-1', '-i', os.path.join(BGM_DIR, 'tracks', track_file),
+                    '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100',
+                    '-af', f'afade=t=in:st=0:d=0.2,afade=t=out:st={fo:.2f}:d=0.8,volume=0.85', '-t', f'{dur:.3f}',
+                    '-movflags', '+faststart', os.path.join(ROOT, out)], check=True)
 
 
 def publish_video(base, uid, token, params):
@@ -253,12 +279,25 @@ def main():
         print(f'今日の種類: {want}')
     if a.get('pick') == 'newest':   # 季節の話題が古くならないよう、新しいものから出す
         cands.sort(key=lambda c: (c[0], c[2]), reverse=True)
-    d, _, rel, text, video, _ = cands[0]
+    d, _, rel, text, video, _, src = cands[0]
     try:
         cap = caption_of(text, a.get('credit', ''))
     except ValueError as e:
         raise SystemExit(f'{rel}: {e}')
+    track = None
+    if src.get('bgm'):   # BGM入りの動画(<動画>-bgm.mp4)を投稿する。キャプションの最後に作曲者表記を入れる(CC BY 4.0 の条件)
+        track, credit = bgm_track(src['bgm'], d)
+        if credit not in cap:
+            cap += '\n\n' + credit
+        bgm_video = video[:-4] + '-bgm.mp4'
     cover_png, cover_jpg = video[:-4] + '-cover.png', video[:-4] + '-cover.jpg'
+    if prep and track and not os.path.exists(os.path.join(ROOT, bgm_video)):
+        mix_bgm(video, track['file'], bgm_video)
+        print(f'BGM「{track["title"]}」を入れた動画を作りました:', bgm_video)
+    if track:
+        if not os.path.exists(os.path.join(ROOT, bgm_video)) and not prep:
+            raise SystemExit(f'BGM入りの動画がありません({bgm_video})。--prepare を先に実行してください')
+        video = bgm_video
     if prep:
         if not os.path.exists(os.path.join(ROOT, cover_jpg)) and os.path.exists(os.path.join(ROOT, cover_png)):
             from PIL import Image
@@ -269,7 +308,7 @@ def main():
     raw = f'https://raw.githubusercontent.com/{repo}/main/'
     video_url = raw + urllib.parse.quote(video)
     cover_url = raw + urllib.parse.quote(cover_jpg) if os.path.exists(os.path.join(ROOT, cover_jpg)) else None
-    print(f'{a["label"]} 次に投稿: {rel}(候補 {len(cands)} 本)\n動画: {video_url}\n表紙: {cover_url}\n--- キャプション ---\n{cap}\n---')
+    print(f'{a["label"]} 次に投稿: {rel}(候補 {len(cands)} 本)' + (f'\nBGM: {track["title"]}' if track else '') + f'\n動画: {video_url}\n表紙: {cover_url}\n--- キャプション ---\n{cap}\n---')
     if dry:
         return
     token, uid = creds()
@@ -285,6 +324,8 @@ def main():
     mid = publish_video(base, uid, token, params)
     stamp = dt.datetime.now(JST).strftime('%Y-%m-%dT%H:%M:%S+09:00')
     log[rel] = {'posted_at': stamp, 'ig_media_id': mid, 'video': video}
+    if track:
+        log[rel]['bgm'] = track['title']
     print(f'リールを投稿しました: {rel} media_id={mid}')
     if a.get('story'):   # 2026-12-29 益田さん指示: リールを投稿したら、同じ動画をストーリーズにも上げる
         try:
