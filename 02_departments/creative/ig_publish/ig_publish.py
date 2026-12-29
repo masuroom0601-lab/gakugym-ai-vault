@@ -75,8 +75,11 @@ def caption_of(text, credit=''):
         cap += '\n\n' + credit
     if len(cap) > 2200:
         raise ValueError(f'キャプションが2200文字を超えています({len(cap)}文字)')
-    if cap.count('#') > 30:
-        raise ValueError('ハッシュタグが30個を超えています')
+    tags = re.findall(r'(?<![\w&])#[^\s#]+', cap)
+    if len(tags) > 5:   # 2026-12-29 益田さん指示: ハッシュタグは5個。多い分は後ろから外す
+        for t in tags[5:]:
+            cap = re.sub(r'[ \u3000]?' + re.escape(t) + r'(?![^\s#])', '', cap, count=1)
+        cap = re.sub(r'\n{3,}', '\n\n', cap).strip()
     return cap
 
 
@@ -110,6 +113,8 @@ def candidates(name, a, today):
             fm = frontmatter(text)
             if fm.get('posted_at'):
                 continue
+            if any(fm.get(k) != v for k, v in src.get('where', {}).items()):   # 例: reel_format が canva_7rules のものだけ
+                continue
             v = video_of(text)
             if not v or not os.path.exists(os.path.join(ROOT, v)):
                 continue
@@ -121,7 +126,7 @@ def candidates(name, a, today):
                     continue
             elif fm.get('status') not in ('review', 'approved') and fm.get('approved') != 'true':
                 continue
-            out.append((d, si, rel, text, v))
+            out.append((d, si, rel, text, v, src.get('type', 'reel')))
     out.sort(key=lambda x: (x[0], x[1], x[2]))
     return out, log
 
@@ -138,6 +143,23 @@ def api(method, url, params):
         body = e.read().decode(errors='replace')
         body = body.replace(params.get('access_token', '###'), '***')
         raise SystemExit(f'Instagram API エラー {e.code}: {body}')
+
+
+def publish_video(base, uid, token, params):
+    """動画のコンテナを作り、取り込み完了(FINISHED)を待って公開する。公開した media_id を返す"""
+    cid = api('POST', f'{base}/{uid}/media', dict(params, access_token=token))['id']
+    print(params['media_type'], 'コンテナ作成:', cid)
+    status = ''
+    for _ in range(20):   # 最大10分待つ
+        time.sleep(30)
+        st = api('GET', f'{base}/{cid}', {'access_token': token, 'fields': 'status_code,status'})
+        status = st.get('status_code', '')
+        print('状態:', status, st.get('status', ''))
+        if status in ('FINISHED', 'ERROR', 'EXPIRED'):
+            break
+    if status != 'FINISHED':
+        raise SystemExit(f'動画の取り込みが完了しませんでした(status_code={status})')
+    return api('POST', f'{base}/{uid}/media_publish', {'access_token': token, 'creation_id': cid})['id']
 
 
 def creds():
@@ -185,6 +207,8 @@ def main():
         print(f'{a["label"]}: enabled: false なので投稿しません')
         return
     now = dt.datetime.now(JST)
+    if os.environ.get('IG_TODAY'):   # 試験用: 日付を指定して「その日なら何を出すか」を見る
+        now = dt.datetime.fromisoformat(os.environ['IG_TODAY'] + 'T12:00:00+09:00')
     today = now.strftime('%Y-%m-%d')
     cands, log = candidates(name, a, today)
     posted_today = sum(1 for v in log.values() if v.get('posted_at', '').startswith(today))
@@ -194,7 +218,18 @@ def main():
     if not cands:
         print(f'{a["label"]}: 投稿するものがありません(mode={a.get("mode")}, start_date={a.get("start_date")})')
         return
-    d, _, rel, text, video = cands[0]
+    cyc = a.get('cycle')
+    if cyc:   # 例: ③は「7選→7選→ランキング」の順に1日1本(start からの日数で今日の種類を決める)
+        k = (now.date() - dt.date.fromisoformat(cyc['start'])).days % len(cyc['pattern'])
+        want = cyc['pattern'][k]
+        cands = [c for c in cands if c[5] == want]
+        if not cands:
+            print(f'{a["label"]}: 今日の種類({want})で投稿できるものがありません')
+            return
+        print(f'今日の種類: {want}')
+    if a.get('pick') == 'newest':   # 季節の話題が古くならないよう、新しいものから出す
+        cands.sort(key=lambda c: (c[0], c[2]), reverse=True)
+    d, _, rel, text, video, _ = cands[0]
     try:
         cap = caption_of(text, a.get('credit', ''))
     except ValueError as e:
@@ -220,29 +255,25 @@ def main():
     base = f'https://graph.instagram.com/{a["graph_version"]}'
     if not uid:   # ユーザーIDの Secret は省略可(トークンから調べる)
         uid = str(api('GET', f'{base}/me', {'access_token': token, 'fields': 'user_id'})['user_id'])
-    params = {'access_token': token, 'media_type': 'REELS', 'video_url': video_url, 'caption': cap, 'share_to_feed': 'true'}
+    params = {'media_type': 'REELS', 'video_url': video_url, 'caption': cap, 'share_to_feed': 'true'}
     if cover_url:
         params['cover_url'] = cover_url
-    cid = api('POST', f'{base}/{uid}/media', params)['id']
-    print('コンテナ作成:', cid)
-    status = ''
-    for _ in range(20):   # 最大10分待つ
-        time.sleep(30)
-        st = api('GET', f'{base}/{cid}', {'access_token': token, 'fields': 'status_code,status'})
-        status = st.get('status_code', '')
-        print('状態:', status, st.get('status', ''))
-        if status in ('FINISHED', 'ERROR', 'EXPIRED'):
-            break
-    if status != 'FINISHED':
-        raise SystemExit(f'動画の取り込みが完了しませんでした(status_code={status})')
-    mid = api('POST', f'{base}/{uid}/media_publish', {'access_token': token, 'creation_id': cid})['id']
+    mid = publish_video(base, uid, token, params)
     stamp = dt.datetime.now(JST).strftime('%Y-%m-%dT%H:%M:%S+09:00')
     log[rel] = {'posted_at': stamp, 'ig_media_id': mid, 'video': video}
+    print(f'リールを投稿しました: {rel} media_id={mid}')
+    if a.get('story'):   # 2026-12-29 益田さん指示: リールを投稿したら、同じ動画をストーリーズにも上げる
+        try:
+            sid = publish_video(base, uid, token, {'media_type': 'STORIES', 'video_url': video_url})
+            log[rel]['story_media_id'] = sid
+            print(f'ストーリーズにも投稿しました: media_id={sid}')
+        except SystemExit as e:
+            log[rel]['story_error'] = str(e)[:300]
+            print(f'::warning::ストーリーズへの投稿に失敗(リールは投稿済み): {e}')
     os.makedirs(os.path.dirname(log_path(name)), exist_ok=True)
     json.dump(log, open(log_path(name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if frontmatter(text):
         open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(set_frontmatter(text, {'posted_at': stamp, 'ig_media_id': mid}))
-    print(f'投稿しました: {rel} media_id={mid}')
 
 
 if __name__ == '__main__':

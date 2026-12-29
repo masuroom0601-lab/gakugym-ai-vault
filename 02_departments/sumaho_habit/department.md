@@ -227,3 +227,10 @@ A/Bの台本・動画が投稿されないままたまっていたため、次�
 - 描画: `creative/reel_quiz/render_rules7.py`。出力: `creative/reel_quiz/rules7-daily/reel-<日付>.mp4`(7.1秒)
 - 背景: `creative/reel_quiz/assets/rules7_bg/*.mp4` を日付で順番に使う。無い間は `creative/ranking/assets/study_bg.mp4`
 - 音は無音で書き出す。投稿時にInstagramの音源(流行りの曲)を付ける
+
+## Instagram 自動投稿(2026-12-29 決定・2027-01-07 開始)
+- 2027-01-06 までは益田さんが予約投稿済み。**2027-01-07 から ig-publish.yml が自動投稿**する(手動投稿はしない)
+- 1日1本。「7選」リール → 「7選」リール → 倍率ランキングリール の3日サイクル(1/7=7選、1/8=7選、1/9=ランキング…)
+  - 7選は reel_format: canva_7rules の台本のうち校正担当に合格したもの、ランキングはファクトチェック合格後に作られた動画。どちらも新しいものから出す
+- キャプションは台本の「## 投稿用キャプション」をそのまま使う(ハッシュタグはちょうど5個)。リールを投稿したら同じ動画をストーリーズにも上げる
+- 設定: `02_departments/creative/ig_publish/accounts.json` の sumaho
