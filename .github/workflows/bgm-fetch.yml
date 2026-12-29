@@ -1,0 +1,41 @@
+name: bgm-fetch
+
+# 2026-12-29(益田さん指示「フリー曲を入れて全自動」): Instagram API では音楽ライブラリの曲を付けられないため、
+# 商用利用できるフリー曲(Kevin MacLeod / incompetech.com、CC BY 4.0。キャプションに作曲者表記が必要)を
+# 02_departments/creative/bgm/tracks/ に保存する。手動実行のみ。曲の一覧と用途は 02_departments/creative/bgm/tracks.json
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download tracks
+        run: |
+          mkdir -p 02_departments/creative/bgm/tracks
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.parse
+          p = '02_departments/creative/bgm/tracks.json'
+          m = json.load(open(p, encoding='utf-8'))
+          for t in m['tracks']:
+              out = f"02_departments/creative/bgm/tracks/{t['file']}"
+              url = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(t['title']) + '.mp3'
+              r = subprocess.run(['curl', '-fsSL', '-m', '60', '-o', out, url])
+              t['ok'] = r.returncode == 0 and os.path.getsize(out) > 100000 if os.path.exists(out) else False
+              if not t['ok'] and os.path.exists(out):
+                  os.remove(out)
+              print(t['title'], 'OK' if t['ok'] else 'NG', url)
+          json.dump(m, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          git add 02_departments/creative/bgm/
+          git commit -m "bgm tracks (incompetech, CC BY 4.0)" || exit 0
+          git pull --rebase origin main; git push origin HEAD:main
