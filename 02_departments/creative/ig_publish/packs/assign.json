@@ -5,13 +5,15 @@
    "start": "2027-01-01",
    "cutoff": "2026-12-30",
    "slots": {},
-   "next_unassigned": "2027-01-01"
+   "next_unassigned": "2027-01-01",
+   "tiktok_sent": {}
   },
   "sumaho": {
    "start": "2027-01-07",
    "cutoff": "2026-12-30",
    "slots": {},
-   "next_unassigned": "2027-01-07"
+   "next_unassigned": "2027-01-07",
+   "tiktok_sent": {}
   }
  }
 }
