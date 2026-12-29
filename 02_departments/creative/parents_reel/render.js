@@ -163,6 +163,12 @@ async function tts(text, id, file) {
     t += g.dur;
   }
   S.segs = segs;
+  // 2026-12-29 益田さん指示: 効果音を多用する(sfx.js。NG=ブブー・OK=ピンポン・小物=ポン・驚き=ドン・用語=ジャーン など)
+  if (!noVoice && S.type !== 'icon' && !S.no_sfx) {
+    const SFX = require('./sfx'); const sf = SFX.make(wdir); const ev = SFX.events(segs, COVER);
+    for (const e of ev) clips.push({ file: sf[e.name], at: e.at, vol: SFX.SOUNDS[e.name][2] });
+    console.log('効果音:', ev.map(e => `${e.name}@${e.at.toFixed(1)}`).join(' '));
+  }
   console.log('場面:', segs.map(g => `${g.kind}${g.start.toFixed(1)}+${g.dur.toFixed(1)}`).join(' '), '合計', t.toFixed(1) + 's');
   console.log('字幕:', segs.flatMap(g => g.subs.map(x => x.text)).join(' | '));
   const root = __dirname;
@@ -208,7 +214,7 @@ async function tts(text, id, file) {
       // フレーズごとの声を、決めた時刻に置いて重ねる
       const ains = [], parts = [];
       clips.forEach((c, i) => { ains.push('-i', c.file); const ms = Math.round(c.at * 1000);
-        parts.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[a${i}]`); });
+        parts.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=${c.vol || 1}[a${i}]`); });
       const mix = parts.join(';') + ';' + clips.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${clips.length}:normalize=0,apad[aout]`;
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, ...ains, '-filter_complex', mix, '-map', '0:v', '-map', '[aout]', '-shortest',
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', out]);

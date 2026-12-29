@@ -182,7 +182,7 @@ T.iikae={build(S){
     if(g.kind==='explain'){const e=pop(lt,0.02,0.3)*fo(lt,g.dur,0.12);   // こう接すると子どもは動きやすい(研究・調査)
       h+=`<div class="tag" style="opacity:${e};top:150px"><span style="background:#5b8fd6">${esc(S.explain_label||'研究でわかっていること')}</span></div><div class="card" style="top:270px;font-size:72px;transform:scale(${e})">${rich(g.text,g.hl)}</div><div class="src" style="opacity:${e}"><span>${esc(g.source)}</span></div>`;}
     if(g.kind==='term'){const e=pop(lt,0.02,0.3)*fo(lt,g.dur,0.12),w=pop(lt,0.45,0.3);   // これを〇〇学用語で△△と言います
-      h+=`<div class="card term" style="top:300px;transform:scale(${e})"><div class="f">これを${esc(g.field)}の用語で</div><div class="w" style="transform:scale(${w});font-size:${Math.min(104,Math.floor(880/Math.max(1,[...g.word].length)))}px;white-space:nowrap">${esc(g.word)}</div>${g.yomi?`<div class="y">${esc(g.yomi)}</div>`:''}<div class="f">と言います</div></div>`;}
+      h+=`<div class="card term" style="top:300px;transform:scale(${e})"><div class="f">これを${esc(g.field)}の用語で</div>${g.yomi?`<div class="y" style="margin-top:18px;opacity:${w}">${esc(g.yomi)}</div>`:''}<div class="w" style="margin-top:0;transform:scale(${w});font-size:${Math.min(104,Math.floor(880/Math.max(1,[...g.word].length)))}px;white-space:nowrap">${esc(g.word)}</div><div class="f">と言います</div></div>`;}
     h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${S.type==='taipu'?'※例は創作です':'※あるあるは創作です'} / ${CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
 T.taipu=T.iikae;   // 2026-12-29: タイプ別 NG→OK→研究→用語→まとめ(親と子の2人。NG/OK は言い換えと同じ見せ方)
