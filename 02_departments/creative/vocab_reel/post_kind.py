@@ -17,7 +17,15 @@ TRIAL_START = dt.date(2026, 12, 22)
 TRIAL_END = dt.date(2027, 1, 4)
 
 
+# 2026-12-29 益田さん決定: ①の Instagram 自動投稿(2026-12-31〜、1日1本)を「クイズ→クイズ→爆速英単語」の3日サイクルにする。
+# 作る日もそれに合わせる(2026-12-31=quiz, 1/1=quiz, 1/2=vocab, …)。この日以降は上の試行・交互より優先する
+CYCLE_START = dt.date(2026, 12, 31)
+CYCLE = ["quiz", "quiz", "vocab"]
+
+
 def kind(day):
+    if day >= CYCLE_START:
+        return CYCLE[(day - CYCLE_START).days % 3]
     if TRIAL_START <= day <= TRIAL_END:
         return "quiz" if day.weekday() in (1, 3, 5) else "vocab"
     return "quiz" if (day - START).days % 2 == 0 else "vocab"

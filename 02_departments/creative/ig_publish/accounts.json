@@ -17,20 +17,33 @@
       "story": true
     },
     "eiken": {
-      "label": "①英検対策",
+      "label": "①英検対策 @massu_gakugym",
       "secret_prefix": "EIKEN",
-      "enabled": false,
+      "enabled": true,
       "mode": "auto",
-      "start_date": "2099-01-01",
+      "start_date": "2026-12-31",
       "sources": [
         {
-          "drafts": "02_departments/x_threads/drafts/task-*-quiz-001.md"
+          "drafts": "02_departments/x_threads/drafts/task-*-quiz-001.md",
+          "type": "quiz"
         },
         {
-          "drafts": "02_departments/x_threads/drafts/task-*-vocab-001.md"
+          "drafts": "02_departments/x_threads/drafts/task-*-vocab-001.md",
+          "type": "vocab"
         }
       ],
-      "story": true
+      "story": true,
+      "max_per_day": 1,
+      "pick": "newest",
+      "cycle": {
+        "start": "2026-12-31",
+        "pattern": [
+          "quiz",
+          "quiz",
+          "vocab"
+        ],
+        "_説明": "2026-12-29 益田さん指示: 英検クイズ2日→爆速英単語1日 の繰り返しで、1日1本(作る日も post_kind.py で合わせてある)"
+      }
     },
     "sougou": {
       "label": "②総合型対策 @gakugym_sougougata",
