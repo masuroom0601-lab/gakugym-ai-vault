@@ -1,0 +1,31 @@
+name: tiktok-test
+
+# 2026-12-29: TikTok(@massu_gakugym)の下書き(受信箱)に動画が届くかを試す。手動実行のみ。
+# 動画を指定しなければ、③スマホ対策の最新の7選リールを送る。
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: '送る動画(リポジトリ内のパス。空なら③の最新7選)'
+        required: false
+        default: ''
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Send to TikTok inbox
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          SUMAHO_TIKTOK_REFRESH_TOKEN: ${{ secrets.SUMAHO_TIKTOK_REFRESH_TOKEN }}
+          VIDEO: ${{ inputs.video }}
+        run: |
+          [ -n "$SUMAHO_TIKTOK_REFRESH_TOKEN" ] || { echo "::error::SUMAHO_TIKTOK_REFRESH_TOKEN が未登録"; exit 1; }
+          v="$VIDEO"
+          [ -n "$v" ] || v=$(ls 02_departments/creative/reel_quiz/rules7-daily/reel-*.mp4 | sort | tail -1)
+          echo "送る動画: $v"
+          python3 02_departments/creative/ig_publish/tiktok.py --account sumaho --video "$v"

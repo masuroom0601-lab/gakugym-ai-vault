@@ -11,7 +11,8 @@ status: 益田さんの作業待ち
 - 益田さんは TikTok の**通知を開く → 曲を付ける → キャプションを貼る → 投稿**(1本20〜30秒)。
   キャプションは「下書きに送る」では一緒に送れない(TikTok の仕様)ので、
   [投稿準備ページ](https://masuroom0601-lab.github.io/gakugym-ai-vault/post-prep/) の「文章をコピー」を使う。
-- 届く動画: ①英検・④保護者 = インスタに自動投稿したのと同じ動画 / ②総合型・③スマホ = 投稿準備ページのその日の動画。
+- **TikTok は1アカウント(@massu_gakugym)だけ運用**(2026-12-29 益田さん)。届くのは **③スマホ対策のその日の動画だけ**(投稿準備ページの③と同じ。割り当ては2027-01-07から)。
+- 試しに送るときは GitHub Actions の `tiktok-test` を手動実行(③の最新7選を1本送る)。
 
 > トークンと Client Secret は「パスワードと同じ」。チャットやスクショに写さない。GitHub の Secret にだけ貼る。
 
@@ -33,14 +34,8 @@ status: 益田さんの作業待ち
    - `TIKTOK_CLIENT_SECRET` … Client secret
 
 ## ステップ2: アカウントごとにトークンを取る(1アカウント5分)
-持っている TikTok アカウントごとに、1つずつ繰り返す。
-
-| | アカウント | GitHub に登録する名前 |
-|---|---|---|
-| ① | 英検対策 | `EIKEN_TIKTOK_REFRESH_TOKEN` |
-| ② | 総合型対策 | `SOUGOU_TIKTOK_REFRESH_TOKEN` |
-| ③ | スマホ対策 | `SUMAHO_TIKTOK_REFRESH_TOKEN` |
-| ④ | 保護者向け | `PARENTS_TIKTOK_REFRESH_TOKEN` |
+TikTok は @massu_gakugym の1つだけ。取ったトークンは GitHub に **`SUMAHO_TIKTOK_REFRESH_TOKEN`** の名前で登録する
+(③スマホ対策の動画を届ける設定に紐づけているため。アカウント名とは関係ない)。
 
 1. ブラウザ(Edge)の TikTok で、**そのアカウントにログインした状態**にしておく
 2. スタート →「PowerShell」→ Windows PowerShell を開き、下の枠を全部貼って Enter
@@ -69,11 +64,10 @@ status: 益田さんの作業待ち
    ```
 3. 質問に順に答える: Client key → Client secret → (許可画面で「許可」)→ github.com のアドレス
 4. 「OK: 「〇〇」のトークンを…」の〇〇が**そのアカウントの名前か確認**
-5. メモ帳の1行を Ctrl+A → Ctrl+C → GitHub の New repository secret に、上の表の名前で貼る
+5. メモ帳の1行を Ctrl+A → Ctrl+C → GitHub の New repository secret に `SUMAHO_TIKTOK_REFRESH_TOKEN` の名前で貼る
 6. デスクトップの `tiktok-token.txt` を削除
-7. 次のアカウントは、ブラウザの TikTok でログインし直してから 1 に戻る
 
-→ 終わったらチャットで「TikTok ①③登録した」のように教えてください。テストで1本、下書きに送って確認します。
+→ 終わったらチャットで「TikTok 登録した」と教えてください。テストで1本、下書きに送って確認します。
 
 ---
 
