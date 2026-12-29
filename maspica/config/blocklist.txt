@@ -1,0 +1,6 @@
+# One term per line (case-insensitive). A post containing any of these is refused by validate/publish.
+# Keeps maspica separate from other accounts.
+学ジム
+massu_smartphone
+massuenglish5
+gakugym

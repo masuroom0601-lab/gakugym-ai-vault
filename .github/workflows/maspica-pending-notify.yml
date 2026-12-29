@@ -1,0 +1,17 @@
+name: maspica - notify posts awaiting approval
+on:
+  schedule:
+    - cron: '0 12 * * *'   # 21:00 JST daily
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: maspica } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/pending.mjs
+        env: { SLACK_WEBHOOK_URL: '${{ secrets.MASPICA_SLACK_WEBHOOK_URL }}' }
