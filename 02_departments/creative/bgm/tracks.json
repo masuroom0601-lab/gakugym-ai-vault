@@ -2,15 +2,65 @@
  "_説明": "自動投稿のリールに入れるBGM(2026-12-29 益田さん指示)。すべて Kevin MacLeod(incompetech.com)の曲で、ライセンスは CC BY 4.0(商用利用可。キャプションに credit の1行を入れる条件)。use: rules7=7選リール(日替わりで順番に使う)/ ranking=倍率ランキング(いつも同じ曲。それまで第ゼロ感で統一していたのに合わせて1曲に固定)。ok はダウンロードできたか(bgm-fetch.yml が書く)",
  "credit_format": "Music: \"{title}\" Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0",
  "tracks": [
-  {"title": "Monkeys Spinning Monkeys", "file": "monkeys-spinning-monkeys.mp3", "use": "rules7"},
-  {"title": "Life of Riley", "file": "life-of-riley.mp3", "use": "rules7"},
-  {"title": "Fluffing a Duck", "file": "fluffing-a-duck.mp3", "use": "rules7"},
-  {"title": "Sneaky Snitch", "file": "sneaky-snitch.mp3", "use": "rules7"},
-  {"title": "Carefree", "file": "carefree.mp3", "use": "rules7"},
-  {"title": "Funkorama", "file": "funkorama.mp3", "use": "rules7"},
-  {"title": "Pixel Peeker Polka - faster", "file": "pixel-peeker-polka-faster.mp3", "use": "rules7"},
-  {"title": "Investigations", "file": "investigations.mp3", "use": "rules7"},
-  {"title": "Volatile Reaction", "file": "volatile-reaction.mp3", "use": "ranking"},
-  {"title": "Cipher", "file": "cipher.mp3", "use": "ranking_spare"}
+  {
+   "title": "Monkeys Spinning Monkeys",
+   "file": "monkeys-spinning-monkeys.mp3",
+   "use": "rules7",
+   "ok": true
+  },
+  {
+   "title": "Life of Riley",
+   "file": "life-of-riley.mp3",
+   "use": "rules7",
+   "ok": true
+  },
+  {
+   "title": "Fluffing a Duck",
+   "file": "fluffing-a-duck.mp3",
+   "use": "rules7",
+   "ok": true
+  },
+  {
+   "title": "Sneaky Snitch",
+   "file": "sneaky-snitch.mp3",
+   "use": "rules7",
+   "ok": true
+  },
+  {
+   "title": "Carefree",
+   "file": "carefree.mp3",
+   "use": "rules7",
+   "ok": true
+  },
+  {
+   "title": "Funkorama",
+   "file": "funkorama.mp3",
+   "use": "rules7",
+   "ok": true
+  },
+  {
+   "title": "Pixel Peeker Polka - faster",
+   "file": "pixel-peeker-polka-faster.mp3",
+   "use": "rules7",
+   "ok": true
+  },
+  {
+   "title": "Investigations",
+   "file": "investigations.mp3",
+   "use": "rules7",
+   "ok": true
+  },
+  {
+   "title": "Volatile Reaction",
+   "file": "volatile-reaction.mp3",
+   "use": "ranking",
+   "ok": true
+  },
+  {
+   "title": "Cipher",
+   "file": "cipher.mp3",
+   "use": "ranking_spare",
+   "ok": true
+  }
  ]
 }
