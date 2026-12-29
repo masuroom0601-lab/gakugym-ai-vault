@@ -11,6 +11,7 @@
 
 ユーザーIDの Secret(`〇〇_IG_USER_ID`)は**登録しなくてよい**(トークンから自動で調べる)。
 
+> app secret のリセットは、①②③の3つ全部が終わってから最後に1回だけ。
 > トークンと app secret は「パスワードと同じ」。**チャットやスクショに写さない**。GitHub の Secret にだけ貼る。
 
 ---
@@ -45,21 +46,22 @@
 2. 下の枠を**全部**貼って Enter(1つ目の質問で止まるまで待つ)
    ```powershell
    & {
+     $h = 'https:' + '//'
      $appId = '3601057790059174'
-     $redirect = 'https://github.com/'
+     $redirect = $h + 'github.com/'
      $secret = (Read-Host 'Instagram app secret を貼って Enter').Trim()
      $url = (Read-Host 'github.com のアドレスを丸ごと貼って Enter').Trim()
      $code = ([regex]::Match($url, 'code=([^&#]+)')).Groups[1].Value
      if (-not $secret -or -not $code) { 'NG: app secret かアドレスが空です'; return }
      try {
-       $short = Invoke-RestMethod -Method Post -Uri 'https://api.instagram.com/oauth/access_token' -Body @{client_id=$appId; client_secret=$secret; grant_type='authorization_code'; redirect_uri=$redirect; code=$code}
-       $long = Invoke-RestMethod -Uri ("https://graph.instagram.com/access_token?grant_type=ig_exchange_token&client_secret=$secret&access_token=" + $short.access_token)
-       $me = Invoke-RestMethod -Uri ("https://graph.instagram.com/me?fields=username,user_id&access_token=" + $long.access_token)
+       $short = Invoke-RestMethod -Method Post -Uri ($h + 'api.instagram.com/oauth/access_token') -Body @{client_id=$appId; client_secret=$secret; grant_type='authorization_code'; redirect_uri=$redirect; code=$code}
+       $long = Invoke-RestMethod -Uri ($h + 'graph.instagram.com/access_token?grant_type=ig_exchange_token&client_secret=' + $secret + '&access_token=' + $short.access_token)
+       $me = Invoke-RestMethod -Uri ($h + 'graph.instagram.com/me?fields=username,user_id&access_token=' + $long.access_token)
        $f = Join-Path ([Environment]::GetFolderPath('Desktop')) 'ig-token.txt'
        Set-Content -Path $f -Value $long.access_token -NoNewline
        notepad $f
        "OK: @$($me.username) のトークンをデスクトップの ig-token.txt に保存し、メモ帳で開きました"
-     } catch { 'NG: ' + $_.ErrorDetails.Message }
+     } catch { 'NG: ' + $_.Exception.Message + ' ' + $_.ErrorDetails.Message }
    }
    ```
 3. 1つ目の質問: Meta の画面の「Instagram app secret」の「表示」で出る文字列を貼って Enter
@@ -81,6 +83,7 @@
 |---|---|
 | 「トークンを生成」ボタンの後、白い画面で止まる | Meta 側の不具合。ボタンは使わず、この手順書のステップ3〜4で取る |
 | PowerShell で「Invalid redirect_uri」 | アプリの「ビジネスログイン設定」→「OAuthリダイレクトURI」に `https://github.com/` が入っていない(④のときに登録済みなので通常は不要) |
+| PowerShell で中身の無い「NG:」だけ出る | 貼ったスクリプトのアドレスが `<https://…>` のように < > 付きになっていた(画面がリンクに変えたもの)。この手順書の枠(アドレスを 'https:' + '//' で組み立てる版)を貼り直す |
 | PowerShell で「Missing required field code」 | 枠の一部だけ貼った/質問に空欄で答えた。枠を全部貼り直す |
 | 「OK」に出たアカウント名が違う | ブラウザが別アカウントでログインしたままだった。ステップ3のアドレス(force_reauth 付き)で、ログイン画面でアカウントを選び直す |
 | 接続チェックで「先頭 3084…・17文字」 | トークンではなく番号を貼っていた。メモ帳から貼り直す |
