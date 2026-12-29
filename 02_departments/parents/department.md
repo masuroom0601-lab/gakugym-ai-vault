@@ -132,7 +132,8 @@ JSONのキー(`/` は改行、`*_hl` は赤くする語。本文に含まれる�
 06:40 `parents-daily.yml` が台本を作る(Claude)→ 003は別のClaudeが出典を開いて数字を確かめる(合わなければ status: ng で動画を作らない)
 → VOICEVOX(Dockerの公式イメージ `voicevox/voicevox_engine:cpu-0.26.2`)で読み上げ → `creative/parents_reel/render.js` で動画を作り `creative/parents_reel/daily/<日付>-00N.mp4` に保存 → mainにコミット
 
-## 投稿(2026-12-28 益田さん決定: Instagram API で自動投稿。最初の1〜2週間は承認制)
+## 投稿(2026-12-28 益田さん決定: Instagram API で自動投稿。2026-12-29 から全自動)
+- **2026-12-29 益田さん指示で全自動(`mode: auto`)に切り替え。** 校正に合格し(003は数字の確認 factcheck: ok も)動画ができたものを、承認なしで1日3本まで投稿する。factcheck: ng の台本は出さない
 - 手順書: `01_HQ/setup guides/parents-instagram-auto-post-setup.md`(アカウント作成〜トークン登録は益田さん)
 - `ig-publish.yml` が毎日 07:30・12:30・19:30(JST)に1本ずつ投稿する(`creative/ig_publish/ig_publish.py`。2026-12-29に①②③と共通化)。
   動画+「投稿用キャプション」+表紙(`-cover.jpg`)。投稿したら台本に `posted_at`・`ig_media_id` を記録
