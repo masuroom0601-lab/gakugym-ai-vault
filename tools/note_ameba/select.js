@@ -25,7 +25,7 @@ const CATALOG_PATH = path.join(ROOT, "03_assets", "images", "note_ameba", "catal
 const PERF_PATH = path.join(ROOT, "04_analytics", "note_ameba", "performance.json");
 const PUBLISHED_DIR = path.join(ROOT, "02_departments", "note_ameba", "published");
 
-const DEFAULT_LIMITS = { note: 5, ameba: 5 }; // note公式ヘルプ「タグは5つぐらいが効果的」に合わせる
+const DEFAULT_LIMITS = { note: 10, ameba: 10 }; // 2026-12-29 益田さん指示: 上限(各10個)いっぱい付ける
 const MIN_SAMPLES = 2;   // 実績ボーナスを効かせる最低サンプル数(1件だけの偶然で偏らないように)
 const RECENT_WINDOW = 3; // 直近この本数の記事で使った写真は避ける(同じ画像の連投防止)
 

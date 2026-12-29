@@ -42,7 +42,7 @@ jobs:
             frontmatterには既存の項目(department, role, date, status: review, platform,
             subject, theme_source, approved_by)に加えて、以下を必ず入れてください
             (この後 tools/note_ameba/suggest.js が、益田さんの手動投稿用にハッシュタグ・見出し画像を選ぶ材料になります):
-            - hashtag_candidates: この記事に合うハッシュタグ候補を3〜5個(#は付けない。
+            - hashtag_candidates: この記事の内容に関連するハッシュタグ候補を10個(note・Amebaとも1記事10個まで付けられ、上限いっぱい使う。2026-12-29 益田さん指示。#は付けない。
               02_departments/note_ameba/hashtag-pool.yml にある言葉を優先し、無ければ新しく提案してよい)
             - image_keywords: 見出し画像の背景写真を選ぶためのキーワードを2〜4個
               (例: [声かけ, 親子, 宿題])

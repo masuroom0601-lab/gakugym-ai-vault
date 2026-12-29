@@ -60,6 +60,23 @@ const DRY_RUN = process.env.PUBLISH_DRY_RUN === "1";
 // ※ noteは入力内容が自動で下書き保存されるため、リハーサル後にnote側の下書きを削除すること
 const REHEARSAL = process.env.PUBLISH_REHEARSAL || "";
 
+// 2026-12-29 益田さん指示: note のタイトルの先頭に【#数字】(通し番号)を付ける。
+// 番号は 02_departments/note_ameba/note-number.json の last + 1。下書きの frontmatter に note_number があればそれを使う。
+// 投稿に成功したら last を更新し、frontmatter に note_number を記録する。Ameba のタイトルには付けない。
+const NOTE_NUMBER_PATH = path.join(ROOT, "02_departments", "note_ameba", "note-number.json");
+function nextNoteNumber(front) {
+  if (front.note_number) return Number(front.note_number);
+  const c = fs.existsSync(NOTE_NUMBER_PATH) ? JSON.parse(fs.readFileSync(NOTE_NUMBER_PATH, "utf8")) : { last: 0 };
+  return Number(c.last || 0) + 1;
+}
+function noteTitle(title, n) {
+  return /^【[#＃]\d+】/.test(title) ? title : `【#${n}】${title}`;
+}
+function saveNoteNumber(n) {
+  const c = fs.existsSync(NOTE_NUMBER_PATH) ? JSON.parse(fs.readFileSync(NOTE_NUMBER_PATH, "utf8")) : {};
+  if (!(Number(c.last || 0) >= n)) { c.last = n; fs.writeFileSync(NOTE_NUMBER_PATH, JSON.stringify(c, null, 1) + "\n"); }
+}
+
 // note.comのエディタはリッチテキストなので、Markdownの見出し記号(##)・強調(**)を
 // 簡易的に取り除いたプレーンテキストとして段落ごとに扱う(文字数チェック・貼り付け失敗時の手入力用)。
 function toPlainParagraphs(md) {
@@ -522,7 +539,8 @@ async function main() {
       const page = await context.newPage();
       for (const [name, fn, tags] of [["note", publishToNote, media.sel.hashtags.note.tags], ["Ameba", publishToAmeba, media.sel.hashtags.ameba.tags]]) {
         try {
-          const r = await fn(page, { title, body, headerPath: media.headerPath, hashtags: tags, rehearsal: true });
+          const t = name === "note" ? noteTitle(title, nextNoteNumber(front)) : title;
+          const r = await fn(page, { title: t, body, headerPath: media.headerPath, hashtags: tags, rehearsal: true });
           console.log(`[リハーサル] ${name}: ` + JSON.stringify(r));
         } catch (e) { console.error(`[リハーサル] ${name}: 失敗 - ${e.message}`); }
       }
@@ -542,9 +560,13 @@ async function main() {
     if (!front.note_published) {
       try {
         const tags = media.sel.hashtags.note.tags;
-        const r = await publishToNote(page, { title, body, headerPath: media.headerPath, hashtags: tags });
+        const num = nextNoteNumber(front);
+        const r = await publishToNote(page, { title: noteTitle(title, num), body, headerPath: media.headerPath, hashtags: tags });
         if (r.skipped) { console.log("note: スキップ -", r.reason); }
-        else { front.note_published = true; front.note_url = r.url; record("note", r, tags); console.log("note: 投稿成功 -", r.url); }
+        else {
+          front.note_published = true; front.note_url = r.url; front.note_number = num; saveNoteNumber(num);
+          record("note", r, tags); console.log(`note: 投稿成功(【#${num}】) -`, r.url);
+        }
       } catch (e) {
         errors.push(`note: ${e.message}`);
         console.error("note: 失敗 -", e.message);
