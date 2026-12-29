@@ -1,5 +1,5 @@
 {
-  "_説明": "Instagram 自動投稿の設定(ig_publish.py と ig-publish.yml が読む)。2026-12-29 益田さん指示で ④ に加えて ①②③ も API で自動投稿する。mode: approval=台本に approved: true が付いたものだけ / auto=校正担当に合格(status: review / approved)したものを全部。enabled: false で停止。start_date より前の日付の投稿物は対象外(手動投稿していた分を二重に出さないため)。secret_prefix の <prefix>_IG_ACCESS_TOKEN と <prefix>_IG_USER_ID を GitHub Secrets に登録する。 story: true でリール投稿後に同じ動画をストーリーズにも上げる。cycle: start からの日数で今日出す種類(source の type)を決める。pick: newest で新しいものから出す。max_per_day で1日の本数。ハッシュタグは5個まで(多い分は自動で外す)。",
+  "_説明": "Instagram 自動投稿の設定(ig_publish.py と ig-publish.yml が読む)。2026-12-29 益田さん指示で ④ に加えて ①②③ も API で自動投稿する。mode: approval=台本に approved: true が付いたものだけ / auto=校正担当に合格(status: review / approved)したものを全部。enabled: false で停止。start_date より前の日付の投稿物は対象外(手動投稿していた分を二重に出さないため)。secret_prefix の <prefix>_IG_ACCESS_TOKEN と <prefix>_IG_USER_ID を GitHub Secrets に登録する。 story: true でリール投稿後に同じ動画をストーリーズにも上げる。cycle: start からの日数で今日出す種類(source の type)を決める。pick: newest で新しいものから出す。max_per_day で1日の本数。ハッシュタグは5個まで(多い分は自動で外す)。 comment: true で、投稿直後に台本の「## コメント欄に入れる一言」(無ければ comment_default)を自分のアカウントからコメント欄に書き込む(トークンに instagram_business_manage_comments の権限が要る)。",
   "graph_version": "v27.0",
   "accounts": {
     "parents": {
@@ -11,10 +11,15 @@
       "credit": "音声: VOICEVOX:青山龍星",
       "sources": [
         {
-          "drafts": "02_departments/parents/drafts/reel-*.md"
+          "drafts": "02_departments/parents/drafts/reel-*.md",
+          "type": "reel"
         }
       ],
-      "story": true
+      "story": true,
+      "comment": true,
+      "comment_default": {
+        "reel": "あなたの家はどうですか?コメントで教えてください👇"
+      }
     },
     "eiken": {
       "label": "①英検対策 @massu_gakugym",
@@ -43,6 +48,11 @@
           "vocab"
         ],
         "_説明": "2026-12-29 益田さん指示: 英検クイズ2日→爆速英単語1日 の繰り返しで、1日1本(作る日も post_kind.py で合わせてある)"
+      },
+      "comment": true,
+      "comment_default": {
+        "quiz": "答えはA〜Dのどれ?1文字でコメントしてね👇",
+        "vocab": "40個中、何個わかった?数字でコメントしてね👇"
       }
     },
     "sougou": {

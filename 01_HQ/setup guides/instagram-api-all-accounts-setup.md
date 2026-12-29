@@ -35,7 +35,7 @@
 ## ステップ3: 許可してアドレスをコピーする
 1. Edge のアドレスバーに次を貼って開く(必ずログイン画面から始まるアドレス):
    ```
-   https://www.instagram.com/oauth/authorize?force_reauth=true&client_id=3601057790059174&redirect_uri=https%3A%2F%2Fgithub.com%2F&response_type=code&scope=instagram_business_basic%2Cinstagram_business_content_publish
+   https://www.instagram.com/oauth/authorize?force_reauth=true&client_id=3601057790059174&redirect_uri=https%3A%2F%2Fgithub.com%2F&response_type=code&scope=instagram_business_basic%2Cinstagram_business_content_publish%2Cinstagram_business_manage_comments
    ```
 2. **そのアカウント**のユーザーネームとパスワードでログインし、「許可」
 3. GitHub の画面に飛ぶ。アドレスバーの `https://github.com/?code=…` を丸ごとコピー(画面の中身は気にしない)

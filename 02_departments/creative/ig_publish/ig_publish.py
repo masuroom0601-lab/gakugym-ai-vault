@@ -83,6 +83,16 @@ def caption_of(text, credit=''):
     return cap
 
 
+def comment_of(text, src, a):
+    """コメント欄に書き込む一言(2026-12-29 益田さん指示)。台本の「## コメント欄に入れる一言」、無ければ型ごとの既定"""
+    m = re.search(r'## コメント欄に入れる一言[^\n]*\n+```[a-z]*\n(.*?)\n```', text, re.S)
+    if m:
+        line = m.group(1).strip().splitlines()[0].strip() if m.group(1).strip() else ''
+        if line and not line.startswith('('):
+            return line[:150]
+    return (a.get('comment_default') or {}).get(src.get('type', 'reel'), '')
+
+
 def log_path(name):
     return os.path.join(HERE, 'posted', f'{name}.json')
 
@@ -327,6 +337,16 @@ def main():
     if track:
         log[rel]['bgm'] = track['title']
     print(f'リールを投稿しました: {rel} media_id={mid}')
+    cm = comment_of(text, src, a) if a.get('comment') else ''
+    if cm:   # 2026-12-29 益田さん指示: 投稿直後に、視聴者のコメントを誘う一言を自分のアカウントからコメント欄に入れる
+        try:
+            cid2 = api('POST', f'{base}/{mid}/comments', {'access_token': token, 'message': cm})['id']
+            log[rel]['comment'] = cm
+            log[rel]['comment_id'] = cid2
+            print(f'コメント欄に書き込みました: {cm}')
+        except SystemExit as e:
+            log[rel]['comment_error'] = str(e)[:300]
+            print(f'::warning::コメントの書き込みに失敗(リールは投稿済み。トークンに instagram_business_manage_comments の権限が要る): {e}')
     if a.get('story'):   # 2026-12-29 益田さん指示: リールを投稿したら、同じ動画をストーリーズにも上げる
         try:
             sid = publish_video(base, uid, token, {'media_type': 'STORIES', 'video_url': video_url})
