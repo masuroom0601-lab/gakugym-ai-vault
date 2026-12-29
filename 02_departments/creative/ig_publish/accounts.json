@@ -48,15 +48,18 @@
     "sougou": {
       "label": "②総合型対策 @gakugym_sougougata",
       "secret_prefix": "SOUGOU",
-      "enabled": false,
+      "enabled": true,
       "mode": "auto",
-      "start_date": "2099-01-01",
+      "start_date": "2027-01-01",
       "sources": [
         {
           "drafts": "02_departments/sougou/drafts/reel7-*-001.md"
         }
       ],
-      "story": true
+      "story": true,
+      "max_per_day": 1,
+      "pick": "newest",
+      "_説明": "2026-12-29 益田さん指示: 2027-01-01から毎日1本、総合型用の7選リール"
     },
     "sumaho": {
       "label": "③スマホ対策 @massu_smartphone",
