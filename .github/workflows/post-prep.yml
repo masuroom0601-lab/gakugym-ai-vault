@@ -1,0 +1,39 @@
+name: post-prep
+
+# 2026-12-29(益田さん決定): ②総合型・③スマホ対策のリールは流行りの邦楽をアプリで付けて手動投稿するため、
+# スマホ用「投稿準備ページ」(docs/post-prep/ → https://masuroom0601-lab.github.io/gakugym-ai-vault/post-prep/)のデータを更新する。
+# 動画ができたら(7選・ランキングの作成後)すぐと、念のため1日3回。割り当ては 02_departments/creative/ig_publish/packs/assign.json
+on:
+  schedule:
+    - cron: '0 0 * * *'    # 09:00 JST
+    - cron: '0 6 * * *'    # 15:00 JST
+    - cron: '0 12 * * *'   # 21:00 JST
+  workflow_run:
+    workflows: ["sougou-7rules-daily", "instagram-checkup-reel", "ranking-daily"]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-prep
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update data
+        env:
+          TZ: Asia/Tokyo
+        run: python3 02_departments/creative/ig_publish/post_prep.py
+      - name: Push
+        run: |
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          git add docs/post-prep/data.json 02_departments/creative/ig_publish/packs/assign.json
+          git commit -m "post-prep page data" || exit 0
+          git pull --rebase origin main; git push origin HEAD:main

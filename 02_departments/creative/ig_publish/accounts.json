@@ -53,7 +53,8 @@
       "start_date": "2027-01-01",
       "sources": [
         {
-          "drafts": "02_departments/sougou/drafts/reel7-*-001.md"
+          "drafts": "02_departments/sougou/drafts/reel7-*-001.md",
+          "type": "rules7"
         }
       ],
       "story": true,
