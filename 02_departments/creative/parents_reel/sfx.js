@@ -30,7 +30,7 @@ function make(dir) {
 }
 
 const PROP_SFX = { sparkle: 'kira', heart: 'kira', bulb: 'kira', stars_fall: 'kira', crown: 'kira', trophy: 'jaan', confetti: 'jaan', letter: 'kira',
-  shock: 'don', anger: 'don', exclaim: 'don', gloom: 'down', rain: 'down', cloud: 'down', speed: 'dash', graph_up: 'boing', graph_down: 'down', alarm: 'buzzer' };
+  shock: 'don', anger: 'don', exclaim: 'don', gloom: 'down', rain: 'down', cloud: 'down', speed: 'dash', graph_up: 'boing', graph_down: 'down', alarm: 'pop' };
 const ACT_SFX = { shocked: 'don', fall: 'don', panic: 'don', clap: 'clap', cheer: 'boing', jump: 'boing', happy: 'boing', dance: 'boing', spin: 'boing',
   run: 'dash', dash_in: 'dash', walk_in: 'dash', walk_out: 'dash', slump: 'down', cry: 'down', tired: 'down', angry: 'don' };
 
@@ -40,10 +40,10 @@ function events(segs, offset) {
   const add = (name, at) => { at += offset; if (!ev.some(e => e.name === name && Math.abs(e.at - at) < 0.3)) ev.push({ name, at }); };   // 同じ音が近すぎるときだけ重ねない
   segs.forEach((g, i) => {
     if (i > 0) add('whoosh', g.start);
-    if (g.kind === 'bad') add('buzzer', g.start + 0.25);
+    // 2026-12-29 益田さん指示: ブブー(buzzer)は耳心地が良くないので使わない
     if (g.kind === 'good') add('chime', g.start + 0.25);
     if (g.kind === 'explain') add('kira', g.start + 0.25);
-    if (g.kind === 'step' && g.problem) { add('buzzer', g.start + 0.25); add('chime', g.start + 0.9); }   // 困った→直した
+    if (g.kind === 'step' && g.problem) add('chime', g.start + 0.9);   // 困った→直した
     else if (g.kind === 'step') add('pop', g.start + 0.25);
     if (g.kind === 'term') add('jaan', g.start + 0.45);
     if (g.kind === 'rank') add(g.rank === 1 ? 'jaan' : 'pop', g.start + 0.1);
