@@ -21,6 +21,10 @@ on:
         description: 'true なら投稿せず、次に投稿するものを表示するだけ'
         required: false
         default: 'false'
+      comments_only:
+        description: 'true なら投稿はせず、コメント欄の一言が付いていない直近3日の投稿に一言を付けるだけ'
+        required: false
+        default: 'false'
 
 env:
   TZ: Asia/Tokyo
@@ -69,10 +73,13 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets[format('{0}_IG_ACCESS_TOKEN', matrix.prefix)] }}
           IG_USER_ID: ${{ secrets[format('{0}_IG_USER_ID', matrix.prefix)] }}
         run: |
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+          if [ "${{ github.event.inputs.comments_only }}" = "true" ]; then
+            python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --backfill-comments
+          elif [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --dry-run
           else
             python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }}
+            python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --backfill-comments || true   # 一言の付け忘れの取り戻し
           fi
       - name: Record and push
         if: always() && steps.g.outputs.go == 'true'

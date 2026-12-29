@@ -252,6 +252,44 @@ def audio_audit(name, a):
     print('\n'.join(lines))
 
 
+def backfill_comments(name, a):
+    """コメント欄の一言がまだ付いていない直近3日の投稿に、一言を付ける(コメント権限を後から足したとき・失敗したときの取り戻し)"""
+    if not a.get('comment'):
+        return
+    token, uid = creds()
+    if not token:
+        return
+    base = f'https://graph.instagram.com/{a["graph_version"]}'
+    log = load_log(name)
+    since = (dt.datetime.now(JST) - dt.timedelta(days=3)).strftime('%Y-%m-%d')
+    todo = {}
+    for si, src in enumerate(a['sources']):   # 旧 publish.py で投稿した分(台本の frontmatter にだけ記録がある)も拾う
+        for p in glob.glob(os.path.join(ROOT, src['drafts'])):
+            rel = os.path.relpath(p, ROOT)
+            text = open(p, encoding='utf-8').read()
+            fm = frontmatter(text)
+            mid = (log.get(rel) or {}).get('ig_media_id') or fm.get('ig_media_id')
+            at = (log.get(rel) or {}).get('posted_at') or fm.get('posted_at', '')
+            if mid and at[:10] >= since and not (log.get(rel) or {}).get('comment_id'):
+                todo[rel] = (mid, at, text, src)
+    for rel, (mid, at, text, src) in sorted(todo.items()):
+        cm = comment_of(text, src, a)
+        if not cm:
+            continue
+        e = log.setdefault(rel, {'posted_at': at, 'ig_media_id': mid})
+        try:
+            e['comment_id'] = api('POST', f'{base}/{mid}/comments', {'access_token': token, 'message': cm})['id']
+            e['comment'] = cm
+            e.pop('comment_error', None)
+            print(f'コメント欄に書き込みました(取り戻し): {rel} 「{cm}」')
+        except SystemExit as err:
+            e['comment_error'] = str(err)[:300]
+            print(f'::warning::コメントの書き込みに失敗: {rel} {err}')
+    if todo:
+        os.makedirs(os.path.dirname(log_path(name)), exist_ok=True)
+        json.dump(log, open(log_path(name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
 def main():
     args = sys.argv[1:]
     if '--account' not in args:
@@ -263,6 +301,8 @@ def main():
     if '--audio-audit' in args:
         return audio_audit(name, a)
     dry, prep = '--dry-run' in args, '--prepare' in args
+    if '--backfill-comments' in args:
+        return backfill_comments(name, a)
     if not a.get('enabled') and not dry:
         print(f'{a["label"]}: enabled: false なので投稿しません')
         return
