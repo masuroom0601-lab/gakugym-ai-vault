@@ -29,7 +29,7 @@ reports_to: 統括担当
 - **2026-12-29 最新(益田さん決定)**: Ameba はログインが通らないためやめ、**note だけ**に投稿する。
   毎週月曜の `note-ameba-weekly-draft.yml` が記事を書き(status: draft)→ 校正担当(proofread-drafts.yml)に合格したら
   自動で approved にして note に投稿する(承認待ちなし)。不合格なら投稿しない(その週は益田さんに確認)。
-  タイトルの先頭に通し番号【#N】(note-number.json)、ハッシュタグは上限の10個。
+  タイトルの先頭に通し番号【#N】(note-number.json。12/29の記事が #12、次は #13)、ハッシュタグは上限の10個。
 - 以下は同日の途中経過(承認制で再開した時点のメモ)
 - **2026-12-29、益田さんの指示で承認制の自動投稿を再開。** 週1の下書き(status: review)を益田さんが確認し、
   `status: approved` にして push(またはチャットで「承認」と伝えて Claude が変更)すると、`note-ameba-auto-publish.yml` が note/Ameba に投稿する。
