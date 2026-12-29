@@ -1,6 +1,6 @@
-# ④保護者向け @gakugym_parents Instagram 接続チェック(2026-12-29 10:57 JST)
+# ④保護者向け @gakugym_parents Instagram 接続チェック(2026-12-29 11:33 JST)
 
-- 登録されたトークン: 先頭「IGAA」・163文字(本来は IGAA で始まる約160〜200文字)
+- 登録されたトークン: 先頭「IGAA」・157文字(本来は IGAA で始まる約160〜200文字)
 - 登録されたユーザーID: 先頭「1784」・17文字(本来は 1784… の17桁)
 - OK: @gakugym_parents につながりました(種類: MEDIA_CREATOR, 投稿数: 4)
 - OK: PARENTS_IG_USER_ID が一致
