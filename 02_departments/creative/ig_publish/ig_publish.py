@@ -194,6 +194,28 @@ def check(name, a):
     print('\n'.join(lines))
 
 
+def audio_audit(name, a):
+    """--audio-audit: 直近のリールが Instagram の音楽ライブラリの曲(著作権のある音源)を使っているかを調べる。
+    API は曲名を返さないが、音楽ライブラリの曲を付けたリールは media_url が返らない(公式ドキュメントの仕様)ので、その有無で判定する"""
+    token, _ = creds()
+    lines = [f'# {a["label"]} 過去リールのBGM(音楽ライブラリ使用の有無)', '',
+             '| 投稿日 | 種類 | 音楽ライブラリの曲 | キャプション冒頭 |', '|---|---|---|---|']
+    if not token:
+        lines.append('| - | - | トークン未登録 | - |')
+    else:
+        r = api('GET', f'https://graph.instagram.com/{a["graph_version"]}/me/media',
+                {'access_token': token, 'fields': 'timestamp,media_product_type,media_type,media_url,caption', 'limit': 40})
+        for m in r.get('data', []):
+            if m.get('media_type') != 'VIDEO':
+                continue
+            lic = 'なし(元の音声)' if m.get('media_url') else '**あり**'
+            cap = (m.get('caption') or '').split('\n')[0][:30].replace('|', '/')
+            lines.append(f'| {m.get("timestamp", "")[:10]} | {m.get("media_product_type")} | {lic} | {cap} |')
+    os.makedirs(os.path.join(HERE, 'ig-check'), exist_ok=True)
+    open(os.path.join(HERE, 'ig-check', f'{name}-audio.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    print('\n'.join(lines))
+
+
 def main():
     args = sys.argv[1:]
     if '--account' not in args:
@@ -202,6 +224,8 @@ def main():
     a = load_conf(name)
     if '--check' in args:
         return check(name, a)
+    if '--audio-audit' in args:
+        return audio_audit(name, a)
     dry, prep = '--dry-run' in args, '--prepare' in args
     if not a.get('enabled') and not dry:
         print(f'{a["label"]}: enabled: false なので投稿しません')

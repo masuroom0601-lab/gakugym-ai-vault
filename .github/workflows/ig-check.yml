@@ -36,6 +36,7 @@ jobs:
             N=${A%%:*}; P=${A#*:}; TV="T_$P"; UV="U_$P"
             IG_ACCESS_TOKEN="${!TV}" IG_USER_ID="${!UV}" python3 02_departments/creative/ig_publish/ig_publish.py --account $N --check || true
             IG_ACCESS_TOKEN="" python3 02_departments/creative/ig_publish/ig_publish.py --account $N --dry-run >> 02_departments/creative/ig_publish/ig-check/$N.md 2>&1 || true
+            IG_ACCESS_TOKEN="${!TV}" python3 02_departments/creative/ig_publish/ig_publish.py --account $N --audio-audit > /dev/null 2>&1 || true   # 2026-12-29: 過去リールのBGM(音楽ライブラリ使用の有無)
           done
       - name: Push result
         run: |
