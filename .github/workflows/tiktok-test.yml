@@ -9,6 +9,10 @@ on:
         description: '送る動画(リポジトリ内のパス。空なら③の最新7選)'
         required: false
         default: ''
+      token_only:
+        description: 'トークンが使えるかだけ確かめる(動画は送らない)'
+        type: boolean
+        default: false
 
 jobs:
   send:
@@ -23,8 +27,12 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           SUMAHO_TIKTOK_REFRESH_TOKEN: ${{ secrets.SUMAHO_TIKTOK_REFRESH_TOKEN }}
           VIDEO: ${{ inputs.video }}
+          TOKEN_ONLY: ${{ inputs.token_only }}
         run: |
           [ -n "$SUMAHO_TIKTOK_REFRESH_TOKEN" ] || { echo "::error::SUMAHO_TIKTOK_REFRESH_TOKEN が未登録"; exit 1; }
+          if [ "$TOKEN_ONLY" = "true" ]; then
+            cd 02_departments/creative/ig_publish && python3 -c "import tiktok;t=tiktok.access_token('SUMAHO');print('トークンOK' if t else 'トークンなし')"; exit 0
+          fi
           v="$VIDEO"
           [ -n "$v" ] || v=$(ls 02_departments/creative/reel_quiz/rules7-daily/reel-*.mp4 | sort | tail -1)
           echo "送る動画: $v"
