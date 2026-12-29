@@ -93,6 +93,71 @@ export function createKit(ctx) {
   P.snow = { anchor: 'sky', make: () => fallers(50, () => sphere(0.07, '#ffffff', 10)), anim(g, k, p, t) { fall(g, p, t, 0.18); } };
   P.confetti = { anchor: 'sky', make: () => fallers(60, i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.08), new THREE.MeshStandardMaterial({ color: ['#e2574c', '#ffd23f', '#5b8fd6', '#7bdcb5', '#ff8fab'][i % 5], side: THREE.DoubleSide })); return m; }), anim(g, k, p, t) { fall(g, p, t, 0.4); } };
 
+  // ---- 2026-12-29 追加(益田さん指示「CAPS navi に比べて動きの幅・素材の種類が少ない」) ----
+  const flat = (w, h, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); return m; };
+  P.notebook = { anchor: 'hand', make() { const g = new THREE.Group(); const nb = rbox(1.1, 0.8, 0.06, '#ffffff', 0.03); g.add(nb); for (let i = 0; i < 4; i++) { const l = rbox(0.85, 0.03, 0.01, '#a8c4e6', 0.01); l.position.set(0, 0.25 - i * 0.16, 0.04); g.add(l); }
+      const pen = new THREE.Group(); const b = cyl(0.04, 0.04, 0.7, '#3d6fd6', 12); b.rotation.z = 0.9; pen.add(b); const tip = cyl(0.0, 0.04, 0.1, '#333333', 12); tip.rotation.z = 0.9; tip.position.set(0.3, -0.22, 0); pen.add(tip); pen.position.set(0.1, 0, 0.12); g.add(pen); g.userData.pen = pen; return g; },
+    anim(g, k, p, t) { g.userData.pen.position.x = 0.1 + Math.sin(t * 14) * 0.18; g.userData.pen.position.y = Math.cos(t * 7) * 0.08; } };
+  P.textbook = { anchor: 'hand', make(param = '英単語') { const g = new THREE.Group(); const c = rbox(1.0, 1.3, 0.2, '#3f9e6e', 0.04); g.add(c); const L = label(param, 0.8, 0.8, '#ffffff', '#3f9e6e'); L.position.z = 0.11; g.add(L); return g; },
+    anim(g, k, p, t) { g.rotation.y = Math.sin(t * 2) * 0.2; } };
+  P.report = { anchor: 'hand', make(param = '通知表') { const g = new THREE.Group(); const c = rbox(1.2, 1.5, 0.05, '#2f5e9e', 0.03); g.add(c); const L = label(param, 1.0, 0.9, '#ffffff', '#2f5e9e'); L.position.z = 0.03; g.add(L); return g; },
+    anim(g, k, p) { g.rotation.x = -0.5 * (1 - eob(clamp(p / 0.5))); } };
+  P.sign = { anchor: 'hand', make(param = 'がんばれ') { const g = new THREE.Group(); const st = cyl(0.05, 0.05, 1.6, '#b07d56', 10); st.position.y = -0.5; g.add(st); const bd = rbox(1.6, 0.9, 0.06, '#fff7e0', 0.05); bd.position.y = 0.55; g.add(bd); const L = label(param, 1.5, 0.8, '#e2574c', '#fff7e0'); L.position.set(0, 0.55, 0.04); g.add(L); return g; },
+    anim(g, k, p, t) { g.rotation.z = Math.sin(t * 5) * 0.12; } };
+  P.megaphone = { anchor: 'hand', make() { const g = new THREE.Group(); const c = cyl(0.15, 0.45, 0.9, '#ffb300', 24); c.rotation.z = Math.PI / 2; g.add(c); const r = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.04, 8, 24), mat('#e2574c')); r.rotation.y = Math.PI / 2; r.position.x = 0.45; g.add(r); return g; },
+    anim(g, k, p, t) { g.scale.setScalar(1 + 0.06 * Math.abs(Math.sin(t * 12))); } };
+  P.magnifier = { anchor: 'hand', make() { const g = new THREE.Group(); const r = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.06, 10, 32), mat('#8d6e63')); g.add(r); const gl = new THREE.Mesh(new THREE.CircleGeometry(0.33, 32), new THREE.MeshStandardMaterial({ color: '#cfeeff', transparent: true, opacity: 0.5 })); g.add(gl); const h = cyl(0.06, 0.06, 0.6, '#8d6e63', 12); h.position.set(0.3, -0.5, 0); h.rotation.z = 0.6; g.add(h); return g; },
+    anim(g, k, p, t) { g.position.x += Math.sin(t * 3) * 0.25; g.position.y += Math.cos(t * 2) * 0.1; } };
+  P.laptop = { anchor: 'stage', make() { const g = makeDesk(); const base = rbox(1.1, 0.06, 0.75, '#b0b6bf', 0.03); base.position.set(0, 1.12, 0.1); g.add(base); const sc = rbox(1.1, 0.72, 0.05, '#9aa1ab', 0.03); sc.position.set(0, 1.5, -0.27); sc.rotation.x = -0.15; g.add(sc); const s = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.62), new THREE.MeshBasicMaterial({ color: '#8fd1ff' })); s.position.set(0, 1.5, -0.24); s.rotation.x = -0.15; g.add(s); g.userData.s = s; return g; },
+    anim(g, k, p, t) { g.userData.s.material.color.setHSL(0.55 + Math.sin(t * 3) * 0.04, 0.7, 0.75); } };
+  P.kotatsu = { anchor: 'stage', make() { const g = new THREE.Group(); const f = rbox(2.4, 0.5, 1.6, '#e57373', 0.2); f.position.y = 0.45; g.add(f); const top = rbox(2.2, 0.1, 1.4, '#c08a62', 0.03); top.position.y = 0.75; g.add(top);
+      const bowl = cyl(0.35, 0.25, 0.15, '#ffffff', 24); bowl.position.set(0.3, 0.88, 0); g.add(bowl); for (let i = 0; i < 4; i++) { const m = sphere(0.13, '#ff9800', 16); m.position.set(0.15 + (i % 2) * 0.25, 1.0 + (i > 1 ? 0.12 : 0), (i % 2 ? 0.08 : -0.08)); g.add(m); } return g; }, anim() {} };
+  P.bento = { anchor: 'hand', make() { const g = new THREE.Group(); const b = rbox(1.0, 0.3, 0.7, '#e2574c', 0.06); g.add(b); const rice = rbox(0.45, 0.06, 0.6, '#ffffff', 0.03); rice.position.set(-0.22, 0.17, 0); g.add(rice);
+      const ume = sphere(0.07, '#c2185b'); ume.position.set(-0.22, 0.22, 0); g.add(ume); for (const [x, z, c] of [[0.2, -0.15, '#ffd54f'], [0.32, 0.12, '#8bc34a'], [0.12, 0.15, '#a1887f']]) { const f = sphere(0.12, c, 14); f.scale.y = 0.6; f.position.set(x, 0.2, z); g.add(f); } g.rotation.x = 0.6; return g; }, anim() {} };
+  P.ramen = { anchor: 'hand', make() { const g = new THREE.Group(); const b = cyl(0.5, 0.32, 0.4, '#ffffff', 28); g.add(b); const soup = new THREE.Mesh(new THREE.CircleGeometry(0.46, 28), mat('#e8a85c')); soup.rotation.x = -Math.PI / 2; soup.position.y = 0.19; g.add(soup);
+      const egg = sphere(0.12, '#ffe082', 14); egg.position.set(0.15, 0.22, 0.1); g.add(egg); g.userData.st = []; for (let i = 0; i < 3; i++) { const s = sphere(0.1, '#ffffff', 10); s.material.transparent = true; s.position.set(-0.2 + i * 0.2, 0.5, 0); g.add(s); g.userData.st.push(s); } g.rotation.x = 0.4; return g; },
+    anim(g, k, p, t) { g.userData.st.forEach((s, i) => { const q = (t * 0.8 + i * 0.33) % 1; s.position.y = 0.4 + q * 0.8; s.material.opacity = 1 - q; }); } };
+  P.cake = { anchor: 'stage', make() { const g = new THREE.Group(); const tb = cyl(0.9, 0.9, 0.08, '#ffffff', 32); tb.position.y = 1.0; const legs = makeDesk(); legs.scale.set(0.8, 0.9, 0.8); g.add(legs);
+      const c1 = cyl(0.6, 0.6, 0.5, '#fff3e0', 32); c1.position.y = 1.35; g.add(c1); const cr = cyl(0.62, 0.62, 0.1, '#ff8fab', 32); cr.position.y = 1.62; g.add(cr); for (let i = 0; i < 5; i++) { const sb = sphere(0.09, '#e53935', 10); sb.position.set(Math.cos(i * 1.26) * 0.4, 1.72, Math.sin(i * 1.26) * 0.4); g.add(sb); }
+      const cd = cyl(0.03, 0.03, 0.35, '#5b8fd6', 8); cd.position.y = 1.85; g.add(cd); const fl = sphere(0.06, '#ffb300', 8); fl.scale.y = 1.6; fl.position.y = 2.08; g.add(fl); g.userData.fl = fl; return g; },
+    anim(g, k, p, t) { g.userData.fl.scale.y = 1.4 + Math.sin(t * 20) * 0.3; } };
+  P.otoshidama = { anchor: 'hand', make(param = 'お年玉') { const g = new THREE.Group(); const e = rbox(0.7, 1.1, 0.04, '#ffffff', 0.03); g.add(e); const band = rbox(0.7, 0.18, 0.05, '#e2574c', 0.01); band.position.y = 0.3; g.add(band); const L = label(param, 0.6, 0.55, '#e2574c', '#ffffff'); L.position.set(0, -0.15, 0.03); g.add(L); return g; },
+    anim(g, k, p, t) { g.rotation.z = Math.sin(t * 4) * 0.1; } };
+  P.daruma = { anchor: 'stage', make() { const g = new THREE.Group(); const ped = rbox(1.4, 1.0, 1.0, '#c08a62', 0.06); ped.position.y = 0.5; g.add(ped); const inner = new THREE.Group(); inner.position.y = 1.0; g.add(inner); const b = sphere(0.7, '#e53935', 32); b.scale.y = 1.1; b.position.y = 0.75; inner.add(b); const f = new THREE.Mesh(new THREE.CircleGeometry(0.42, 28), mat('#ffe0b2')); f.position.set(0, 0.95, 0.66); inner.add(f);
+      for (const s of [-1, 1]) { const e = sphere(0.09, '#ffffff', 12); e.position.set(0.16 * s, 1.0, 0.7); inner.add(e); } const pp = sphere(0.05, '#222222', 8); pp.position.set(-0.16, 1.0, 0.78); inner.add(pp); g.userData.p2 = sphere(0.05, '#222222', 8); g.userData.p2.position.set(0.16, 1.0, 0.78); inner.add(g.userData.p2); return g; },
+    anim(g, k, p, t) { g.children[1].rotation.z = Math.sin(t * 4) * 0.12 * Math.max(0, 1 - p * 0.5); g.userData.p2.visible = p > 0.8; } };
+  P.omamori = { anchor: 'hand', make(param = '合格') { const g = new THREE.Group(); const b = rbox(0.5, 0.8, 0.06, '#c62828', 0.08); g.add(b); const L = label(param, 0.45, 0.45, '#ffd54f', '#c62828'); L.position.set(0, -0.05, 0.04); g.add(L); const st = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.025, 6, 16), mat('#ffd54f')); st.position.y = 0.48; g.add(st); return g; },
+    anim(g, k, p, t) { g.rotation.z = Math.sin(t * 3) * 0.15; } };
+  P.hachimaki = { anchor: 'head', make(param = '必勝') { const g = new THREE.Group(); const band = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.13, 10, 40), mat('#ffffff')); band.rotation.x = Math.PI / 2; band.scale.set(1, 1, 1.6); g.add(band); const sun = new THREE.Mesh(new THREE.CircleGeometry(0.18, 24), mat('#e53935')); sun.position.set(0, 0, 1.02); g.add(sun);
+      const L = label(param, 0.7, 0.35, '#222222', null); L.position.set(0, 0, 1.03); L.visible = false; g.add(L); g.userData.onHead = true; return g; }, anim() {} };
+  P.mask = { anchor: 'head', make() { const g = new THREE.Group(); const m = rbox(0.9, 0.55, 0.12, '#ffffff', 0.15); m.position.set(0, 0, 0.92); g.add(m); g.userData.onFace = true; return g; }, anim() {} };
+  P.thermometer = { anchor: 'hand', make(param = '38.0') { const g = new THREE.Group(); const b = rbox(0.3, 1.1, 0.12, '#ffffff', 0.08); g.add(b); const r = cyl(0.05, 0.05, 0.7, '#e53935', 10); r.position.set(0, -0.05, 0.07); g.add(r); const L = label(param, 0.5, 0.3, '#e53935', '#ffffff'); L.position.set(0.45, 0.3, 0.05); g.add(L); return g; }, anim(g, k, p, t) { g.rotation.z = Math.sin(t * 3) * 0.08; } };
+  P.graph_up = { anchor: 'stage', make() { const g = new THREE.Group(); g.userData.bars = [0.5, 0.9, 1.4, 2.1].map((h, i) => { const b = rbox(0.45, h, 0.45, ['#9fd3f5', '#7bc0ef', '#4a9fe0', '#e2574c'][i], 0.05); b.geometry.translate(0, h / 2, 0); b.position.x = -0.9 + i * 0.6; g.add(b); return b; });
+      const ar = new THREE.Group(); const sh = cyl(0.06, 0.06, 2.2, '#e2574c', 10); sh.rotation.z = -0.9; ar.add(sh); const hd = cyl(0, 0.18, 0.35, '#e2574c', 14); hd.rotation.z = -0.9; hd.position.set(0.85, 0.65, 0); ar.add(hd); ar.position.set(0.1, 2.6, 0.3); g.add(ar); g.userData.ar = ar; return g; },
+    anim(g, k, p) { g.userData.bars.forEach((b, i) => b.scale.y = Math.max(0.001, eob(clamp((p - i * 0.15) / 0.3)))); g.userData.ar.visible = p > 0.7; } };
+  P.graph_down = { anchor: 'stage', make() { const g = P.graph_up.make(); g.userData.bars.reverse().forEach((b, i) => b.position.x = -0.9 + i * 0.6); g.userData.ar.rotation.z = -1.4; g.userData.ar.position.set(0, 2.4, 0.3); g.userData.ar.children.forEach(c => c.material = mat('#5b6bd6')); return g; }, anim(g, k, p) { P.graph_up.anim(g, k, p); } };
+  P.stairs = { anchor: 'stage', make() { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const s = rbox(1.0, 0.35 * (i + 1), 0.8, ['#ffd23f', '#7bdcb5', '#5b8fd6', '#ff8fab'][i], 0.05); s.geometry.translate(0, 0.175 * (i + 1), 0); s.position.x = -1.2 + i * 0.8; g.add(s); } const fl = new THREE.Group(); const pole = cyl(0.03, 0.03, 1.0, '#8d6e63', 8); pole.position.y = 0.5; fl.add(pole); const f = flat(0.5, 0.32, '#e2574c'); f.position.set(0.25, 0.85, 0); fl.add(f); fl.position.set(1.2, 1.4, 0); g.add(fl); return g; },
+    anim(g, k, p) { g.children.forEach((c, i) => { if (i < 4) c.scale.y = Math.max(0.001, eob(clamp((p - i * 0.12) / 0.25))); }); } };
+  P.flame = { anchor: 'head', make() { const g = new THREE.Group(); for (const [x, s, c] of [[0, 0.6, '#ff7043'], [-0.35, 0.4, '#ffb300'], [0.35, 0.42, '#ffb300'], [0, 0.32, '#fff176']]) { const f = new THREE.Mesh(new THREE.ConeGeometry(s * 0.6, s * 1.8, 16), new THREE.MeshBasicMaterial({ color: c })); f.position.set(x, s * 0.6, c === '#fff176' ? 0.2 : 0); g.add(f); } return g; },
+    anim(g, k, p, t) { g.children.forEach((f, i) => { f.scale.y = 1 + Math.sin(t * 18 + i * 2) * 0.18; f.position.x += Math.sin(t * 9 + i) * 0.004; }); } };
+  P.anger = { anchor: 'head', make() { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.06, 8, 16, Math.PI * 0.9), mat('#e53935')); const ang = i * Math.PI / 2; a.position.set(Math.cos(ang + Math.PI / 4) * 0.2, Math.sin(ang + Math.PI / 4) * 0.2, 0); a.rotation.z = ang + Math.PI * 1.3; g.add(a); } g.position.set(0.8, -0.6, 0.6); return g; },
+    anim(g, k, p, t) { g.scale.setScalar(0.9 + 0.25 * Math.abs(Math.sin(t * 9))); } };
+  P.gloom = { anchor: 'head', make() { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const l = rbox(0.06, 0.7, 0.02, '#6a6fa8', 0.02); l.position.set(-0.6 + i * 0.3, -1.05, 1.0); g.add(l); } return g; },   // おでこのあたりに短い縦線
+    anim(g, k, p, t) { g.children.forEach((l, i) => { l.scale.y = 0.8 + 0.2 * Math.sin(t * 2 + i); }); } };
+  P.shock = { anchor: 'head', make() { const g = new THREE.Group(); for (const s of [-1, 1]) { const z = new THREE.Group(); for (let i = 0; i < 3; i++) { const b = rbox(0.1, 0.38, 0.05, '#ffd23f', 0.02); b.position.set((i % 2) * 0.15 * s, -i * 0.3, 0); b.rotation.z = (i % 2 ? -0.6 : 0.6) * s; z.add(b); } z.position.set(1.0 * s, 0.3, 0); g.add(z); } return g; },
+    anim(g, k, p, t) { g.scale.setScalar(k * (1 + 0.15 * Math.abs(Math.sin(t * 16)))); } };
+  P.crown = { anchor: 'head', make() { const g = new THREE.Group(); const b = cyl(0.55, 0.6, 0.35, '#ffc93c', 5); g.add(b); for (let i = 0; i < 5; i++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.35, 8), mat('#ffc93c')); sp.position.set(Math.cos(i * 1.26) * 0.5, 0.33, Math.sin(i * 1.26) * 0.5); g.add(sp); const j = sphere(0.07, ['#e53935', '#5b8fd6', '#3f9e6e'][i % 3], 8); j.position.set(Math.cos(i * 1.26) * 0.57, 0.05, Math.sin(i * 1.26) * 0.57); g.add(j); } g.position.y = -0.6; return g; },
+    anim(g, k, p, t) { g.rotation.y = t * 1.2; } };
+  P.speed = { anchor: 'sky', make() { const g = new THREE.Group(); for (let i = 0; i < 26; i++) { const l = flat(3 + (i % 4), 0.05, '#ffffff'); l.material.transparent = true; l.material.opacity = 0.75; l.userData.s = [(i * 37 % 100) / 100, (i * 61 % 100) / 100]; g.add(l); } return g; },
+    anim(g, k, p, t) { g.children.forEach(l => { const [a, b] = l.userData.s; l.position.set(9 - ((t * 2.2 + a) % 1) * 18, 0.6 + b * 5.5, 1.5 + a * 2); }); } };
+  P.stars_fall = { anchor: 'sky', make: () => fallers(30, i => sprite('★', ['#ffd23f', '#ff8fab', '#7bdcb5'][i % 3], 0.5)), anim(g, k, p, t) { fall(g, p, t, 0.3); } };
+  P.leaves = { anchor: 'sky', make: () => fallers(30, i => { const m = new THREE.Mesh(new THREE.CircleGeometry(0.14, 6), new THREE.MeshStandardMaterial({ color: ['#e57373', '#ffb74d', '#ffd54f'][i % 3], side: THREE.DoubleSide })); m.scale.y = 0.6; return m; }), anim(g, k, p, t) { fall(g, p, t, 0.22); } };
+  P.chair = { anchor: 'stage', make() { const g = new THREE.Group(); const seat = rbox(1.0, 0.14, 1.0, '#d9a47c', 0.05); seat.position.y = 0.75; g.add(seat); const back = rbox(1.0, 1.1, 0.12, '#c08a62', 0.05); back.position.set(0, 1.35, -0.45); g.add(back); for (const x of [-0.4, 0.4]) for (const z of [-0.4, 0.4]) { const l = cyl(0.05, 0.05, 0.75, '#c08a62', 8); l.position.set(x, 0.37, z); g.add(l); } return g; }, anim() {} };
+  P.timer = { anchor: 'hand', make(param = '25:00') { const g = new THREE.Group(); const b = rbox(1.0, 0.7, 0.2, '#ff7043', 0.12); g.add(b); const sc = rbox(0.8, 0.45, 0.02, '#fffde7', 0.04); sc.position.z = 0.11; g.add(sc); const L = label(param, 0.75, 0.4, '#3b2a22', '#fffde7'); L.position.z = 0.13; g.add(L); return g; }, anim(g, k, p, t) { g.rotation.z = p > 1.2 ? Math.sin(t * 40) * 0.1 : 0; } };
+  P.cup = { anchor: 'hand', make() { const g = new THREE.Group(); const c = cyl(0.3, 0.26, 0.55, '#ffffff', 24); g.add(c); const h = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.045, 8, 20), mat('#ffffff')); h.position.x = 0.32; g.add(h); const tea = new THREE.Mesh(new THREE.CircleGeometry(0.27, 24), mat('#8d6e3c')); tea.rotation.x = -Math.PI / 2; tea.position.y = 0.26; g.add(tea);
+      g.userData.st = []; for (let i = 0; i < 2; i++) { const s = sphere(0.08, '#ffffff', 10); s.material.transparent = true; g.add(s); g.userData.st.push(s); } return g; },
+    anim(g, k, p, t) { g.userData.st.forEach((s, i) => { const q = (t * 0.7 + i * 0.5) % 1; s.position.set(Math.sin(t * 3 + i) * 0.08, 0.35 + q * 0.7, 0); s.material.opacity = 1 - q; }); } };
+
   // ---- 動き ----(c: キャラ、p: その動きが始まってからの秒数、o: 相手のキャラ)
   const A = {
     jump: (c, p, t) => { c.g.position.y += Math.abs(Math.sin(p * 9)) * 0.7; },
@@ -114,6 +179,29 @@ export function createKit(ctx) {
       c.g.position.x += Math.sign(d) * Math.min(Math.abs(d) * 0.45, room) * q; },
     proud: (c, p, t) => { c.headG.rotation.x = -0.25; c.arms[0].rotation.z = -1.2; c.arms[1].rotation.z = 1.2; c.g.position.y += Math.abs(Math.sin(t * 6)) * 0.2; },
     happy: (c, p, t) => { c.arms[0].rotation.z = -1.9; c.arms[1].rotation.z = 1.9; c.g.position.y += Math.abs(Math.sin(t * 6)) * 0.35; },
+    // ---- 2026-12-29 追加 ----
+    run: (c, p, t, o) => { const dir = c.g.position.x >= 0 ? -1 : 1; const q = Math.sin(clamp(p / 1.2) * Math.PI); c.g.position.x += dir * 1.6 * q; c.g.rotation.y = dir * Math.PI / 2 * q; c.g.rotation.x = 0.25 * q;
+      c.g.position.y += Math.abs(Math.sin(p * 22)) * 0.3 * q; c.arms[0].rotation.x = Math.sin(p * 22) * 1.2 * q; c.arms[1].rotation.x = -Math.sin(p * 22) * 1.2 * q; },
+    sit: (c, p) => { const k = eob(clamp(p / 0.35)), b = c.base; c.g.position.y -= 0.55 * k * b; c.g.scale.set(b * (1 + 0.06 * k), b * (1 - 0.1 * k), b); c.arms[0].rotation.z = -0.35 - 0.3 * k; c.arms[1].rotation.z = 0.35 + 0.3 * k; c.arms[0].rotation.x = c.arms[1].rotation.x = -0.7 * k; },
+    fall: (c, p) => { const k = p < 0.9 ? eob(clamp(p / 0.25)) : 1 - eob(clamp((p - 0.9) / 0.4)); c.g.rotation.z = (c.g.position.x >= 0 ? 1 : -1) * 1.45 * k; c.g.position.y += 0.4 * k; c.arms[0].rotation.z = -2.6 * k; c.arms[1].rotation.z = 2.6 * k; c.eyes.forEach(e => e.scale.y = 1.25 * (1 - 0.8 * k)); },
+    bow: (c, p) => { const k = Math.sin(clamp(p / 1.0) * Math.PI); c.g.rotation.x = 0.7 * k; c.arms[0].rotation.z = -0.15; c.arms[1].rotation.z = 0.15; },
+    clap: (c, p, t) => { const s = Math.abs(Math.sin(t * 14)); c.arms[0].rotation.z = -0.9 + 0.5 * s; c.arms[1].rotation.z = 0.9 - 0.5 * s; c.arms[0].rotation.x = c.arms[1].rotation.x = -1.2; c.g.position.y += Math.abs(Math.sin(t * 7)) * 0.12; },
+    angry: (c, p, t) => { c.arms[0].rotation.z = -0.9; c.arms[1].rotation.z = 0.9; c.arms[0].rotation.x = c.arms[1].rotation.x = 0.6; c.g.position.y += Math.max(0, Math.sin(t * 16)) * 0.15; c.g.rotation.z = Math.sin(t * 16) * 0.05; c.headG.rotation.x = 0.15; c.mouth.rotation.z = 0; },
+    tremble: (c, p, t) => { c.g.position.x += Math.sin(t * 60) * 0.05; c.arms[0].rotation.z = -0.15; c.arms[1].rotation.z = 0.15; c.headG.rotation.x = 0.15; },
+    wave: (c, p, t) => { c.arms[1].rotation.z = 2.5 + Math.sin(t * 10) * 0.4; c.headG.rotation.z = -0.1; },
+    look: (c, p, t) => { c.headG.rotation.y = Math.sin(p * 4) * 0.7; c.g.rotation.y += Math.sin(p * 2) * 0.3; },
+    lie: (c, p) => { const k = eob(clamp(p / 0.5)); c.g.rotation.z = (c.g.position.x >= 0 ? 1 : -1) * 1.5 * k; c.g.position.y += 0.9 * k * c.base; c.eyes.forEach(e => e.scale.y = 1.25 * (1 - 0.85 * k)); },
+    write: (c, p, t) => { c.g.rotation.x = 0.25; c.headG.rotation.x = 0.3; c.arms[1].rotation.z = 0.6; c.arms[1].rotation.x = -1.3 + Math.sin(t * 16) * 0.15; c.arms[0].rotation.x = -1.1; },
+    facepalm: (c, p) => { const k = eob(clamp(p / 0.3)); c.arms[1].rotation.z = 0.35 + 2.0 * k; c.arms[1].rotation.x = -1.2 * k; c.headG.rotation.x = 0.3 * k; c.headG.rotation.z = 0.15 * k; },
+    shocked: (c, p) => { const k = eob(clamp(p / 0.2)); c.g.position.y += Math.sin(clamp(p / 0.35) * Math.PI) * 0.8; c.g.position.z -= 0.5 * k; c.arms[0].rotation.z = -2.2 * k; c.arms[1].rotation.z = 2.2 * k; c.eyes.forEach(e => e.scale.setScalar(1 + 0.5 * k)); c.mouth.rotation.z = 0; },
+    stretch: (c, p, t) => { const k = Math.sin(clamp(p / 1.4) * Math.PI); c.arms[0].rotation.z = -0.35 - 2.6 * k; c.arms[1].rotation.z = 0.35 + 2.6 * k; c.g.scale.y = c.base * (1 + 0.12 * k); c.eyes.forEach(e => e.scale.y = 1.25 * (1 - 0.8 * k)); },
+    dance: (c, p, t) => { c.g.rotation.z = Math.sin(t * 8) * 0.18; c.g.position.y += Math.abs(Math.sin(t * 8)) * 0.3; c.arms[0].rotation.z = -1.4 + Math.sin(t * 8) * 0.6; c.arms[1].rotation.z = 1.4 + Math.sin(t * 8) * 0.6; c.g.rotation.y += Math.sin(t * 4) * 0.4; },
+    tired: (c, p, t) => { const b = c.base; c.g.scale.set(b * 1.05, b * 0.9, b); c.headG.rotation.x = 0.35; c.headG.rotation.z = Math.sin(t * 1.5) * 0.12; c.arms[0].rotation.z = -0.1; c.arms[1].rotation.z = 0.1; c.eyes.forEach(e => e.scale.y = 0.45); c.g.position.x += Math.sin(t * 1.5) * 0.08; },
+    peek: (c, p) => { const k = eob(clamp(p / 0.4)); c.g.rotation.z = -(c.g.position.x >= 0 ? 1 : -1) * 0.5 * k; c.headG.rotation.y = -(c.g.position.x >= 0 ? 1 : -1) * 0.4 * k; },
+    dash_in: (c, p, t) => { const q = 1 - eob(clamp(p / 0.45)); c.g.position.x += q * 7 * (c.g.position.x >= 0 ? 1 : -1); c.g.rotation.x = 0.35 * q; c.g.position.y += q > 0.02 ? Math.abs(Math.sin(p * 24)) * 0.3 : 0; },
+    spin: (c, p) => { c.g.rotation.y += Math.PI * 2 * eob(clamp(p / 0.6)); c.g.position.y += Math.sin(clamp(p / 0.6) * Math.PI) * 0.5; },
+    pray: (c, p, t) => { c.arms[0].rotation.z = -0.25; c.arms[1].rotation.z = 0.25; c.arms[0].rotation.x = c.arms[1].rotation.x = -1.5; c.headG.rotation.x = 0.25; c.eyes.forEach(e => e.scale.y = 0.2); },
+    giggle: (c, p, t) => { c.g.position.y += Math.abs(Math.sin(t * 14)) * 0.12; c.arms[0].rotation.x = -0.9; c.headG.rotation.z = Math.sin(t * 7) * 0.12; c.eyes.forEach(e => e.scale.y = 0.35); c.mouth.rotation.z = 0; },
   };
 
   // ---- 組み立て ----
@@ -133,10 +221,14 @@ export function createKit(ctx) {
     // 動き(同じ場面で、指定された時刻から次の指定まで続く)
     for (const who of Object.keys(chars)) {
       const c = chars[who]; if (!c) continue;
+      // 2026-12-29 修正: 立ち位置は演出係(direction.js)が毎コマ決めた位置(c.bx は stage() が毎コマ書く)を基準にする。
+      // 以前は最初のコマの位置に毎回戻していたため、場面ごとの立ち位置の変化が打ち消されていた
       if (c.bx === undefined) { c.bx = c.g.position.x; c.bz = c.g.position.z; c.bry = c.g.rotation.y; }
       c.g.position.x = c.bx; c.g.position.z = c.bz; c.g.rotation.y = c.bry;
+      c.lastAct = '';
       const acts = (g.subs || []).filter(s => s.act && (s.who || 'kid') === who && lt >= s.at);
-      const a = acts[acts.length - 1]; if (a && A[a.act]) A[a.act](c, lt - a.at, t, chars[who === 'kid' ? 'parent' : 'kid']);
+      const a = acts[acts.length - 1]; if (a && A[a.act]) { A[a.act](c, lt - a.at, t, chars[who === 'kid' ? 'parent' : 'kid']); c.lastAct = a.act; }
+      else if (c.autoAct && A[c.autoAct.name] && lt >= c.autoAct.at) A[c.autoAct.name](c, lt - c.autoAct.at, t, chars[who === 'kid' ? 'parent' : 'kid']);   // 台本に動きの指定が無いときは演出係が選んだ動き
     }
     // 小物(同じ置き場所では、あとから出たものに入れ替わる)
     const latest = {};
@@ -163,6 +255,7 @@ export function createKit(ctx) {
       if (it.anchor === 'stage') { it.wrap.scale.multiplyScalar(0.85); it.wrap.position.set(cs.length === 2 ? (cs[0].g.position.x + cs[1].g.position.x) / 2 : stage.x, 0, stage.z + 0.4); }
       if (it.anchor === 'wall') it.wrap.position.set(stage.x + 2.3, 4.5, -3.0);   // 壁の物は右奥に(タイトル・見出しと重ならないよう、真上には置かない)
       if (it.anchor === 'sky') { it.wrap.position.set(0, 0, 0); it.wrap.scale.setScalar(1); continue; }
+      if (it.anchor === 'head' && (it.obj.userData.onHead || it.obj.userData.onFace)) { c.headG.updateMatrixWorld(true); c.headG.getWorldPosition(hv); it.wrap.position.set(hv.x, hv.y + (it.obj.userData.onHead ? 0.35 : -0.42) * c.base, hv.z); it.wrap.rotation.y = c.g.rotation.y; it.wrap.scale.multiplyScalar(c.base); continue; }
       if (it.anchor === 'head') it.wrap.position.set(c.g.position.x, c.g.position.y + 4.0 * c.base + (c.headExtra || 0), c.g.position.z + 0.2);   // headExtra: 頭の上に名札がある時はさらに上へ
       if (it.anchor === 'hand') { it.wrap.scale.multiplyScalar(0.75 * c.base); const toward = Math.sign(stage.x - c.g.position.x) || 1;
         it.wrap.position.set(c.g.position.x + toward * 0.75 * c.base, c.g.position.y + 0.95 * c.base, c.g.position.z + 1.35 * c.base); }

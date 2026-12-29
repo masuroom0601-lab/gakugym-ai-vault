@@ -76,9 +76,11 @@ function buildSegs(S) {
 }
 
 // props.js の部品の名前(台本のチェック用。props.js に足したらここにも足す)
-const PROPS = ['dinner', 'dinner_plus', 'test', 'bag', 'door', 'phone', 'game', 'bed', 'clock', 'alarm', 'books', 'desk', 'calendar', 'coins', 'letter', 'trophy', 'tv', 'onigiri', 'heart', 'bulb', 'question', 'exclaim', 'sweat', 'zzz', 'cloud', 'rain', 'sparkle', 'sakura', 'snow', 'confetti'];
+// 部品集は props.js から読む(2026-12-29: 小物・動きを足したときに、ここの一覧の直し忘れで台本が不合格になるのを防ぐ)
+const KIT_SRC = fs.readFileSync(path.join(__dirname, 'props.js'), 'utf8');
+const PROPS = [...KIT_SRC.matchAll(/^\s*P\.(\w+) = \{/gm)].map(m => m[1]);
 const WHOS = ['kid', 'parent', 'a', 'b'];
-const ACTS = ['jump', 'cheer', 'slump', 'turn', 'walk_out', 'walk_in', 'nod', 'shake', 'sleep', 'hide', 'think', 'point', 'cry', 'panic', 'approach', 'proud', 'happy'];
+const ACTS = [...KIT_SRC.slice(KIT_SRC.indexOf('const A = {')).matchAll(/^\s{4}(\w+): \(c/gm)].map(m => m[1]);
 
 // 台本の機械チェック(文字数など)。問題があれば止める
 function validate(S) {
