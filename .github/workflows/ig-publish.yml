@@ -1,0 +1,84 @@
+name: ig-publish
+
+# 2026-12-29(益田さん指示): ①英検・②総合型・③スマホ・④保護者の4アカウントに、Instagram API(Instagram Login)でリールを自動投稿する。
+# 1回の実行で、各アカウント1本ずつ(古い順)。どのアカウントで何を出すか・承認制か自動か・いつからかは
+#   02_departments/creative/ig_publish/accounts.json
+# 必要な Secret(アカウントごと): <PREFIX>_IG_ACCESS_TOKEN, <PREFIX>_IG_USER_ID(PREFIX = PARENTS / EIKEN / SOUGOU / SUMAHO)
+# 手順書: 01_HQ/setup guides/instagram-api-all-accounts-setup.md
+# (旧 parents-publish.yml を4アカウント共通にしたもの)
+on:
+  schedule:
+    - cron: '30 22 * * *'   # 07:30 JST
+    - cron: '30 3 * * *'    # 12:30 JST
+    - cron: '30 10 * * *'   # 19:30 JST
+  workflow_dispatch:
+    inputs:
+      account:
+        description: 'アカウント(parents / eiken / sougou / sumaho / all)'
+        required: false
+        default: 'all'
+      dry_run:
+        description: 'true なら投稿せず、次に投稿するものを表示するだけ'
+        required: false
+        default: 'false'
+
+env:
+  TZ: Asia/Tokyo
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    strategy:
+      fail-fast: false
+      max-parallel: 1   # 投稿記録を main に順番に書き込むため
+      matrix:
+        include:
+          - { account: parents, prefix: PARENTS }
+          - { account: eiken, prefix: EIKEN }
+          - { account: sougou, prefix: SOUGOU }
+          - { account: sumaho, prefix: SUMAHO }
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Pick account
+        id: g
+        run: |
+          A="${{ github.event.inputs.account }}"
+          if [ -z "$A" ] || [ "$A" = all ] || [ "$A" = "${{ matrix.account }}" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.g.outputs.go == 'true'
+        with:
+          ref: main
+      - name: Prepare cover (JPEG)
+        if: steps.g.outputs.go == 'true'
+        run: |
+          python3 -m pip install -q pillow
+          python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --prepare
+          if [ -n "$(git status --porcelain 02_departments/creative)" ]; then
+            git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+            git add 02_departments/creative; git commit -m "ig cover jpeg (${{ matrix.account }})"
+            git pull --rebase origin main; git push origin HEAD:main
+            sleep 20   # raw.githubusercontent.com に反映されるのを待つ
+          fi
+      - name: Publish one reel
+        if: steps.g.outputs.go == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets[format('{0}_IG_ACCESS_TOKEN', matrix.prefix)] }}
+          IG_USER_ID: ${{ secrets[format('{0}_IG_USER_ID', matrix.prefix)] }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --dry-run
+          else
+            python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }}
+          fi
+      - name: Record and push
+        if: always() && steps.g.outputs.go == 'true'
+        run: |
+          git config user.name "gakugym-ai-bot"
+          git config user.email "bot@example.com"
+          git add 02_departments/creative/ig_publish/posted/ 02_departments/*/drafts/ 2>/dev/null || true
+          git commit -m "ig posted (${{ matrix.account }})" || { echo "記録するものなし"; exit 0; }
+          git pull --rebase origin main
+          git push origin HEAD:main

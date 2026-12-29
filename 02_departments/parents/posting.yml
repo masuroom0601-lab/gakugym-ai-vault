@@ -1,6 +1,0 @@
-# ④保護者向けアカウントの自動投稿の設定(parents-publish.yml が読む)
-# 2026-12-28 益田さん決定: 最初の1〜2週間は承認制、問題が出なければ auto に切り替える
-mode: approval        # approval = 台本に approved: true が付いた動画だけ投稿 / auto = 機械チェックを通った動画を全部投稿
-enabled: true         # false にすると投稿を止める(緊急停止用)
-start_date: 2026-12-29   # この日付以降の動画だけを投稿対象にする
-graph_version: v27.0

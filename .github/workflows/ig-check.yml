@@ -1,0 +1,47 @@
+name: ig-check
+
+# 2026-12-29: Instagram の接続確認(投稿はしない)を4アカウント分まとめて行う。
+# 02_departments/creative/ig_publish/.check-request を書き換えて push すると動き、
+# 結果を 02_departments/creative/ig_publish/ig-check/<アカウント>.md に書いて main に戻す。(旧 parents-ig-check.yml)
+on:
+  push:
+    branches: [main]
+    paths: ['02_departments/creative/ig_publish/.check-request']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check all accounts
+        env:
+          TZ: Asia/Tokyo
+          T_PARENTS: ${{ secrets.PARENTS_IG_ACCESS_TOKEN }}
+          U_PARENTS: ${{ secrets.PARENTS_IG_USER_ID }}
+          T_EIKEN: ${{ secrets.EIKEN_IG_ACCESS_TOKEN }}
+          U_EIKEN: ${{ secrets.EIKEN_IG_USER_ID }}
+          T_SOUGOU: ${{ secrets.SOUGOU_IG_ACCESS_TOKEN }}
+          U_SOUGOU: ${{ secrets.SOUGOU_IG_USER_ID }}
+          T_SUMAHO: ${{ secrets.SUMAHO_IG_ACCESS_TOKEN }}
+          U_SUMAHO: ${{ secrets.SUMAHO_IG_USER_ID }}
+        run: |
+          for A in parents:PARENTS eiken:EIKEN sougou:SOUGOU sumaho:SUMAHO; do
+            N=${A%%:*}; P=${A#*:}; TV="T_$P"; UV="U_$P"
+            IG_ACCESS_TOKEN="${!TV}" IG_USER_ID="${!UV}" python3 02_departments/creative/ig_publish/ig_publish.py --account $N --check || true
+            IG_ACCESS_TOKEN="" python3 02_departments/creative/ig_publish/ig_publish.py --account $N --dry-run >> 02_departments/creative/ig_publish/ig-check/$N.md 2>&1 || true
+          done
+      - name: Push result
+        run: |
+          git config user.name "gakugym-ai-bot"
+          git config user.email "bot@example.com"
+          git add 02_departments/creative/ig_publish/ig-check/
+          git commit -m "ig connection check" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,3 +1,5 @@
+> 2026-12-29: ①②③も同じ仕組みで自動投稿することになった。トークンの取り方は実際に④で通った方法(PowerShell)を `instagram-api-all-accounts-setup.md` にまとめ直したので、そちらを使うこと。
+
 ---
 title: ④保護者向けアカウント Instagram自動投稿 手順書
 status: 益田さんの作業待ち
@@ -84,10 +86,10 @@ created: 2026-12-28
 - `parents-daily.yml`(毎朝06:40)が台本と動画を作る → `daily/<日付>-00N.mp4` と表紙 `-cover.jpg`
 - 毎日12:50ごろ、その日の④の動画をチャットにお届けする → 益田さんが「OK」「001だけOK」などと返す
   → こちらで台本に `approved: true` を付ける(承認制の期間)
-- `parents-publish.yml` が毎日 **07:30・12:30・19:30(日本時間)** に1本ずつ投稿する
+- `ig-publish.yml`(2026-12-29に4アカウント共通化)が毎日 **07:30・12:30・19:30(日本時間)** に1本ずつ投稿する
   - 承認制: `approved: true` が付いていて、まだ投稿していない動画を古い順に1本
   - 全部自動: 機械チェック・数字の確認に通った(status: review)まだ投稿していない動画を古い順に1本
-  - 切り替えは `02_departments/parents/posting.yml` の `mode`(approval / auto)を書き換えるだけ
+  - 切り替えは `02_departments/creative/ig_publish/accounts.json` の parents の `mode`(approval / auto)を書き換えるだけ
 - 投稿内容: 動画(リール。フィードにも表示)+ 台本の「投稿用キャプション」+ 表紙画像(カバー)
 - 投稿できたら台本に `posted_at` と `ig_media_id` を記録してコミット(同じ動画を二重に投稿しない)
 
@@ -97,5 +99,5 @@ created: 2026-12-28
 - 動画と表紙は、公開リポジトリのファイルURL(raw.githubusercontent.com)をそのまま渡す。
   Instagram側が取り込めなかった場合は、GitHub Pages(`docs/`)に置く方式に切り替える
 - トークン更新: `GET graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token`(発行から24時間以上たった有効なトークンが必要)。
-  `parents-ig-token-refresh.yml` が毎月1日と15日に更新し、`GH_SECRETS_PAT` があれば GitHub の Secret を書き換える
+  `ig-token-refresh.yml` が毎月1日と15日に更新し、`GH_SECRETS_PAT` があれば GitHub の Secret を書き換える
 - 参考: https://developers.facebook.com/documentation/instagram-platform/content-publishing

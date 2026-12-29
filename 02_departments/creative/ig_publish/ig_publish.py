@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Instagram の各アカウントにリールを1本投稿する(ig-publish.yml から呼ぶ)。2026-12-29 ④の publish.py を4アカウント共通にした。
+
+- 設定: 02_departments/creative/ig_publish/accounts.json(アカウントごとの enabled / mode / start_date / sources)
+- 対象: sources の台本(またはキャプションのファイル)のうち、
+    ・ファイル名の日付が start_date 以降・今日以前
+    ・動画ができている(本文の「- リール動画: <パス>」か「- 動画: `<パス>`」)
+    ・まだ投稿していない(posted/<アカウント>.json に無く、frontmatter に posted_at も無い)
+    ・mode: approval なら approved: true、auto なら status が review / approved(=校正担当に合格)
+      (no_frontmatter の source は、動画がある=合格済み〔倍率ランキングはファクトチェック合格後にしか動画にならない〕とみなす)
+  古い順に1本だけ投稿する。1日の上限は max_per_day(既定3)。
+- 投稿: Instagram API with Instagram Login のコンテンツ公開(media_type=REELS)
+    POST /<IG_USER_ID>/media → status_code が FINISHED になるまで待つ → POST /<IG_USER_ID>/media_publish
+    動画・表紙は raw.githubusercontent.com の URL(リポジトリが公開のため)。表紙は <動画>-cover.jpg があれば使う。
+- 結果: posted/<アカウント>.json に記録。frontmatter のある台本には posted_at と ig_media_id も書く(コミットはワークフロー側)
+- 環境変数: IG_ACCESS_TOKEN(無ければ何もせず正常終了)、IG_USER_ID(省略可。無ければトークンから調べる)、GITHUB_REPOSITORY
+- 引数: --account <名前>(必須)/ --dry-run(次に投稿するものを表示するだけ)/ --check(接続確認だけして ig-check/<名前>.md に書く)
+        / --prepare(次に投稿するリールの表紙PNGをJPEGにする。Instagram の表紙はJPEGのみ)
+"""
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+JST = dt.timezone(dt.timedelta(hours=9))
+
+
+def load_conf(name):
+    c = json.load(open(os.path.join(HERE, 'accounts.json'), encoding='utf-8'))
+    if name not in c['accounts']:
+        raise SystemExit(f'accounts.json にアカウント「{name}」がありません({", ".join(c["accounts"])})')
+    a = dict(c['accounts'][name])
+    a['graph_version'] = c.get('graph_version', 'v27.0')
+    return a
+
+
+def frontmatter(text):
+    m = re.match(r'^---\n(.*?)\n---\n', text, re.S)
+    fm = {}
+    if m:
+        for line in m.group(1).splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                fm[k.strip()] = v.strip()
+    return fm
+
+
+def set_frontmatter(text, items):
+    m = re.match(r'^---\n(.*?)\n---\n', text, re.S)
+    if not m:
+        return text
+    body = m.group(1)
+    for k, v in items.items():
+        if re.search(rf'^{k}:', body, re.M):
+            body = re.sub(rf'^{k}:.*$', f'{k}: {v}', body, flags=re.M)
+        else:
+            body += f'\n{k}: {v}'
+    return f'---\n{body}\n---\n' + text[m.end():]
+
+
+def caption_of(text, credit=''):
+    m = re.search(r'## 投稿用キャプション[^\n]*\n+```[a-z]*\n(.*?)\n```', text, re.S)
+    if not m:
+        raise ValueError('「## 投稿用キャプション」のコードブロックが見つかりません')
+    cap = m.group(1).strip()
+    if credit and credit.split(':', 1)[-1].strip() not in cap:
+        cap += '\n\n' + credit
+    if len(cap) > 2200:
+        raise ValueError(f'キャプションが2200文字を超えています({len(cap)}文字)')
+    if cap.count('#') > 30:
+        raise ValueError('ハッシュタグが30個を超えています')
+    return cap
+
+
+def log_path(name):
+    return os.path.join(HERE, 'posted', f'{name}.json')
+
+
+def load_log(name):
+    p = log_path(name)
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+
+def video_of(text):
+    m = re.search(r'^- (?:リール)?動画: `?([^\s`]+\.mp4)`?', text, re.M)
+    return m.group(1) if m else None
+
+
+def candidates(name, a, today):
+    log = load_log(name)
+    out = []
+    for si, src in enumerate(a['sources']):
+        for p in sorted(glob.glob(os.path.join(ROOT, src['drafts']))):
+            rel = os.path.relpath(p, ROOT)
+            m = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(p))
+            if not m or 'sample' in os.path.basename(p):
+                continue
+            d = m.group(1)
+            if d < a.get('start_date', '9999') or d > today or rel in log:
+                continue
+            text = open(p, encoding='utf-8').read()
+            fm = frontmatter(text)
+            if fm.get('posted_at'):
+                continue
+            v = video_of(text)
+            if not v or not os.path.exists(os.path.join(ROOT, v)):
+                continue
+            if src.get('no_frontmatter'):
+                if a.get('mode') == 'approval' and not re.search(r'^approved: true', text, re.M):
+                    continue
+            elif a.get('mode', 'approval') == 'approval':
+                if fm.get('approved') != 'true':
+                    continue
+            elif fm.get('status') not in ('review', 'approved') and fm.get('approved') != 'true':
+                continue
+            out.append((d, si, rel, text, v))
+    out.sort(key=lambda x: (x[0], x[1], x[2]))
+    return out, log
+
+
+def api(method, url, params):
+    data = urllib.parse.urlencode(params).encode() if method == 'POST' else None
+    if method == 'GET':
+        url += '?' + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, data=data, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors='replace')
+        body = body.replace(params.get('access_token', '###'), '***')
+        raise SystemExit(f'Instagram API エラー {e.code}: {body}')
+
+
+def creds():
+    token = (os.environ.get('IG_ACCESS_TOKEN') or '').strip().strip('"\'')
+    uid = (os.environ.get('IG_USER_ID') or '').strip()
+    return token, uid
+
+
+def check(name, a):
+    token, uid = creds()
+    now = dt.datetime.now(JST).strftime('%Y-%m-%d %H:%M')
+    lines = [f'# {a["label"]} Instagram 接続チェック({now} JST)', '']
+    p = a['secret_prefix']
+    if not token:
+        lines.append(f'- NG: Secret({p}_IG_ACCESS_TOKEN)が見つかりません')
+    else:
+        lines.append(f'- 登録されたトークン: 先頭「{token[:4]}」・{len(token)}文字(本来は IGAA で始まる約160〜200文字)')
+        lines.append(f'- 登録されたユーザーID: 先頭「{uid[:4]}」・{len(uid)}文字(本来は 1784… の17桁)')
+        try:
+            me = api('GET', f'https://graph.instagram.com/{a["graph_version"]}/me', {'access_token': token, 'fields': 'user_id,username,account_type,media_count'})
+            lines.append(f'- OK: @{me.get("username")} につながりました(種類: {me.get("account_type")}, 投稿数: {me.get("media_count")})')
+            if not uid:
+                lines.append(f'- OK: {p}_IG_USER_ID は未登録(省略可。トークンから {me.get("user_id")} を使う)')
+            else:
+                ok = str(me.get('user_id')) == uid or str(me.get('id')) == uid
+                lines.append(f'- OK: {p}_IG_USER_ID が一致' if ok else f'- 注意: {p}_IG_USER_ID が /me の user_id と違います(/me は {me.get("user_id")})。Secret を消すか直してください')
+        except SystemExit as e:
+            lines.append(f'- NG: {e}')
+    lines.append(f'- 設定: enabled={a.get("enabled")} mode={a.get("mode")} start_date={a.get("start_date")}')
+    os.makedirs(os.path.join(HERE, 'ig-check'), exist_ok=True)
+    open(os.path.join(HERE, 'ig-check', f'{name}.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    print('\n'.join(lines))
+
+
+def main():
+    args = sys.argv[1:]
+    if '--account' not in args:
+        raise SystemExit('--account <名前> を指定してください')
+    name = args[args.index('--account') + 1]
+    a = load_conf(name)
+    if '--check' in args:
+        return check(name, a)
+    dry, prep = '--dry-run' in args, '--prepare' in args
+    if not a.get('enabled') and not dry:
+        print(f'{a["label"]}: enabled: false なので投稿しません')
+        return
+    now = dt.datetime.now(JST)
+    today = now.strftime('%Y-%m-%d')
+    cands, log = candidates(name, a, today)
+    posted_today = sum(1 for v in log.values() if v.get('posted_at', '').startswith(today))
+    if posted_today >= a.get('max_per_day', 3) and not dry:
+        print(f'{a["label"]}: 今日はもう {posted_today} 本投稿したので終わり')
+        return
+    if not cands:
+        print(f'{a["label"]}: 投稿するものがありません(mode={a.get("mode")}, start_date={a.get("start_date")})')
+        return
+    d, _, rel, text, video = cands[0]
+    try:
+        cap = caption_of(text, a.get('credit', ''))
+    except ValueError as e:
+        raise SystemExit(f'{rel}: {e}')
+    cover_png, cover_jpg = video[:-4] + '-cover.png', video[:-4] + '-cover.jpg'
+    if prep:
+        if not os.path.exists(os.path.join(ROOT, cover_jpg)) and os.path.exists(os.path.join(ROOT, cover_png)):
+            from PIL import Image
+            Image.open(os.path.join(ROOT, cover_png)).convert('RGB').save(os.path.join(ROOT, cover_jpg), quality=90)
+            print('表紙をJPEGにしました:', cover_jpg)
+        return
+    repo = os.environ.get('GITHUB_REPOSITORY', 'masuroom0601-lab/gakugym-ai-vault')
+    raw = f'https://raw.githubusercontent.com/{repo}/main/'
+    video_url = raw + urllib.parse.quote(video)
+    cover_url = raw + urllib.parse.quote(cover_jpg) if os.path.exists(os.path.join(ROOT, cover_jpg)) else None
+    print(f'{a["label"]} 次に投稿: {rel}(候補 {len(cands)} 本)\n動画: {video_url}\n表紙: {cover_url}\n--- キャプション ---\n{cap}\n---')
+    if dry:
+        return
+    token, uid = creds()
+    if not token:
+        print(f'{a["secret_prefix"]}_IG_ACCESS_TOKEN が未登録なので投稿しません')
+        return
+    base = f'https://graph.instagram.com/{a["graph_version"]}'
+    if not uid:   # ユーザーIDの Secret は省略可(トークンから調べる)
+        uid = str(api('GET', f'{base}/me', {'access_token': token, 'fields': 'user_id'})['user_id'])
+    params = {'access_token': token, 'media_type': 'REELS', 'video_url': video_url, 'caption': cap, 'share_to_feed': 'true'}
+    if cover_url:
+        params['cover_url'] = cover_url
+    cid = api('POST', f'{base}/{uid}/media', params)['id']
+    print('コンテナ作成:', cid)
+    status = ''
+    for _ in range(20):   # 最大10分待つ
+        time.sleep(30)
+        st = api('GET', f'{base}/{cid}', {'access_token': token, 'fields': 'status_code,status'})
+        status = st.get('status_code', '')
+        print('状態:', status, st.get('status', ''))
+        if status in ('FINISHED', 'ERROR', 'EXPIRED'):
+            break
+    if status != 'FINISHED':
+        raise SystemExit(f'動画の取り込みが完了しませんでした(status_code={status})')
+    mid = api('POST', f'{base}/{uid}/media_publish', {'access_token': token, 'creation_id': cid})['id']
+    stamp = dt.datetime.now(JST).strftime('%Y-%m-%dT%H:%M:%S+09:00')
+    log[rel] = {'posted_at': stamp, 'ig_media_id': mid, 'video': video}
+    os.makedirs(os.path.dirname(log_path(name)), exist_ok=True)
+    json.dump(log, open(log_path(name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if frontmatter(text):
+        open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(set_frontmatter(text, {'posted_at': stamp, 'ig_media_id': mid}))
+    print(f'投稿しました: {rel} media_id={mid}')
+
+
+if __name__ == '__main__':
+    main()

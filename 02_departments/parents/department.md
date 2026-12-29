@@ -134,12 +134,12 @@ JSONのキー(`/` は改行、`*_hl` は赤くする語。本文に含まれる�
 
 ## 投稿(2026-12-28 益田さん決定: Instagram API で自動投稿。最初の1〜2週間は承認制)
 - 手順書: `01_HQ/setup guides/parents-instagram-auto-post-setup.md`(アカウント作成〜トークン登録は益田さん)
-- `parents-publish.yml` が毎日 07:30・12:30・19:30(JST)に1本ずつ投稿する(`creative/parents_reel/publish.py`)。
+- `ig-publish.yml` が毎日 07:30・12:30・19:30(JST)に1本ずつ投稿する(`creative/ig_publish/ig_publish.py`。2026-12-29に①②③と共通化)。
   動画+「投稿用キャプション」+表紙(`-cover.jpg`)。投稿したら台本に `posted_at`・`ig_media_id` を記録
-- 設定は `posting.yml`: `mode: approval`(台本に `approved: true` が付いた動画だけ)→ 問題が無ければ `mode: auto`
+- 設定は `creative/ig_publish/accounts.json` の parents: `mode: approval`(台本に `approved: true` が付いた動画だけ)→ 問題が無ければ `mode: auto`
   (機械チェック・数字の確認に通った動画を全部)。`enabled: false` で緊急停止
 - 承認制の間は、毎日その日の④の動画をチャットに届け、益田さんの OK をもらった台本に `approved: true` を付けてコミットする
-- トークンは60日有効。`parents-ig-token-refresh.yml` が毎月1日・15日に延長する(`GH_SECRETS_PAT` がある場合)
+- トークンは60日有効。`ig-token-refresh.yml` が毎月1日・15日に4アカウント分延長する(`GH_SECRETS_PAT` がある場合)
 
 ## アカウントアイコン（2026-12-28 確定）
 - 確定版: `icon/icon-final.png`（1080×1080）／ `icon/icon-final-320.png`
