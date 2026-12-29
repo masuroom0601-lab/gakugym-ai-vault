@@ -287,7 +287,7 @@ T.tsukurikata={build(S){
     DIR.camera(t,g,lt,[7,20,2.6]);blink([parent,kid],t);renderer.render(scene,cam);
     let h=titleBlock(S,t,g,lt);
     if(g.kind==='step'){const b=pop(lt,0.02)*fo(lt,g.dur,0.12);
-      const pr=g.problem?`<div class="scene" style="font-size:46px;color:#8f8f8f;margin-top:12px;font-weight:800">困った:${esc(g.problem)}</div>`:'';   // 2026-12-29: 困る→直す
+      const pr=g.problem?`<div class="scene" style="font-size:56px;color:#e2574c;margin-top:14px;font-weight:800">困った!${esc(g.problem)}</div>`:'';   // 2026-12-29: 困る→直す
       h+=`<div class="tag" style="opacity:${b}"><span style="background:#3f9e6e">STEP${g.idx+1}/${nSteps}</span>${pr}<div class="scene" style="font-size:60px;color:#3b2a22;margin-top:14px;font-weight:800;opacity:${g.problem?pop(lt,0.9,0.25):1}">${g.problem?'→ ':''}${esc(g.text)}</div></div>`;}
     h+=endBlock(S,g,lt)+subtitle(g,lt)+`<div class="cap">${esc(S.cap||'※一例です')} / ${S.credit||CREDIT}</div>`+DIR.wipe(g,lt,si);ui.innerHTML=h;
   };}};
