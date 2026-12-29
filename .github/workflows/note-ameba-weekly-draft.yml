@@ -1,5 +1,7 @@
 name: note-ameba-weekly-draft
 
+# 2026-12-29 益田さん指示: Ameba はやめて note だけ。毎週の記事は校正担当に合格したら自動で note に投稿する
+# (generate → proof(proofread-drafts.yml)→ publish(status: approved にして note-ameba-auto-publish を起動))。
 on:
   schedule:
     - cron: '0 21 * * 0'   # 毎週月曜 06:00 JST
@@ -11,11 +13,17 @@ env:
 permissions:
   contents: write
   id-token: write
+  actions: write
 
 jobs:
   generate:
     runs-on: ubuntu-latest
+    outputs:
+      draft: ${{ steps.path.outputs.draft }}
     steps:
+      - id: path
+        run: echo "draft=02_departments/note_ameba/drafts/task-$(date +%F)-note-001.md" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
 
       - name: Generate note/Ameba draft
@@ -37,9 +45,9 @@ jobs:
             保護者向けの学習・子育ての悩みに寄り添う長文記事を、
             department.md の構成(導入→理論的背景→実践ステップ→
             フレーズ変換集→まとめ)に厳密に従って1本作成してください。
-            noteとAmebaで同一原稿として使えるものにしてください。
+            noteに投稿する記事です(2026-12-29からAmebaには投稿しない)。
 
-            frontmatterには既存の項目(department, role, date, status: review, platform,
+            frontmatterには既存の項目(department, role, date, status: draft(校正担当のチェック前), platform: [note],
             subject, theme_source, approved_by)に加えて、以下を必ず入れてください
             (この後 tools/note_ameba/suggest.js が、益田さんの手動投稿用にハッシュタグ・見出し画像を選ぶ材料になります):
             - hashtag_candidates: この記事の内容に関連するハッシュタグ候補を10個(note・Amebaとも1記事10個まで付けられ、上限いっぱい使う。2026-12-29 益田さん指示。#は付けない。
@@ -89,3 +97,36 @@ jobs:
           else
             echo "No changes to commit."
           fi
+
+  proof:
+    needs: generate
+    uses: ./.github/workflows/proofread-drafts.yml
+    with:
+      files: ${{ needs.generate.outputs.draft }}
+      label: note-weekly
+    secrets: inherit
+
+  publish:
+    needs: [generate, proof]
+    if: always() && needs.generate.result == 'success'
+    runs-on: ubuntu-latest
+    env:
+      DRAFT: ${{ needs.generate.outputs.draft }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Approve if proofreading passed, then publish to note
+        run: |
+          [ -f "$DRAFT" ] || { echo "::error::下書きがありません: $DRAFT"; exit 1; }
+          st=$(grep -m1 '^status:' "$DRAFT" | awk '{print $2}')
+          if [ "$st" != "review" ]; then
+            echo "::warning::校正に合格していないため、今週の note は自動投稿しません(status: $st)。$DRAFT の「## 校正担当コメント」を確認してください"
+            exit 0
+          fi
+          sed -i '0,/^status: review$/s//status: approved/; 0,/^approved_by: null$/s//approved_by: 自動(校正担当に合格)/' "$DRAFT"
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          git add "$DRAFT"; git commit -m "note: 校正に合格した今週の記事を自動承認 $(date +%F)"
+          git pull --rebase origin main; git push origin HEAD:main
+          gh workflow run note-ameba-auto-publish.yml --ref main

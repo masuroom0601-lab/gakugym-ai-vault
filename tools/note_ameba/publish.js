@@ -557,7 +557,9 @@ async function main() {
       if (r.imageOk) front.image_source = media.imageSource;
     };
 
-    if (!front.note_published) {
+    // 2026-12-29: Ameba はやめた。frontmatter の platform に無いプラットフォームには投稿しない
+    const plats = Array.isArray(front.platform) ? front.platform : [];
+    if (!front.note_published && plats.some((p) => /note/i.test(p))) {
       try {
         const tags = media.sel.hashtags.note.tags;
         const num = nextNoteNumber(front);
@@ -573,7 +575,7 @@ async function main() {
       }
     }
 
-    if (!front.ameba_published) {
+    if (!front.ameba_published && plats.some((p) => /ameba/i.test(p))) {
       try {
         const tags = media.sel.hashtags.ameba.tags;
         const r = await publishToAmeba(page, { title, body, headerPath: media.headerPath, hashtags: tags });
