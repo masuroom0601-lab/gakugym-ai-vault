@@ -37,20 +37,22 @@ def base(n,t=0.0):
         d.polygon([(x,H),(x+120,H),(x+120+H*0.0+0,H),(x,H)],fill="white")
     # 2026-12-30 益田さん決定(①の運用会議): 「英検〇級」を画面の幅いっぱいに大きく、問題文・選択肢も大きく。
     # 表紙(=最初の画面)はプロフィールの一覧で上下240pxずつ切れて見えるので、大事な文字は y=250〜1680 に収める
-    d.rounded_rectangle((50,250,1030,490),36,fill="#4472c4")
+    d.rounded_rectangle((50,245,1030,465),36,fill="#4472c4")
     lab="英検"+level; fs=190
     while d.textlength(lab,font=f(fs))>900 and fs>90: fs-=6
-    bold(d,(540,370),lab,f(fs),"white","mm",4)
-    sub1,sub2="10秒で解けないと ","英検キツイ"
-    w1=d.textlength(sub1,font=f(60)); w2=d.textlength(sub2,font=f(76)); x0=540-(w1+w2)/2
-    bold(d,(x0,560),sub1,f(60),"#111111","lm",2); bold(d,(x0+w1,560),sub2,f(76),"#e60000","lm",3)
-    d.line((60,630,1020,630),fill="#cccccc",width=4)
+    bold(d,(540,355),lab,f(fs),"white","mm",4)
+    # 2026-12-30 益田さん指示: 「10秒で解けないと英検キツイ」も大きく(ただし「英検〇級」がいちばん大きいまま)
+    # 2行に分けて大きく: 「10秒で解けないと」/「英検キツイ」(赤)。英検キツイは「英検〇級」より小さく(最大0.8倍)
+    s2=min(136,int(fs*0.8)); s1=84
+    bold(d,(540,512),"10秒で解けないと",f(s1),"#111111","mm",3)
+    bold(d,(540,630),"英検キツイ",f(s2),"#e60000","mm",4)
+    d.line((60,715,1020,715),fill="#cccccc",width=4)
     qs=80; ql=wrap(d,q,f(qs),940)
     while len(ql)>3 and qs>62: qs-=4; ql=wrap(d,q,f(qs),940)
-    y=670
+    y=750
     for l in ql:
         bold(d,(70,y),l,f(qs),"#111111","la",3); y+=int(qs*1.32)
-    y=max(y+36,940); oy=y
+    y=max(y+30,1010); oy=y
     os_=72
     while max(d.textlength(o,font=f(os_)) for o in opts)>600 and os_>52: os_-=4
     gap=min(int(os_*1.62),int((1530-oy)/max(1,len(opts))))   # 「答えをコメント欄へ!」にかからないように詰める
