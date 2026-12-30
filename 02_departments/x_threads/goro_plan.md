@@ -66,3 +66,6 @@ x-threads-daily-draft.yml(語呂の日に台本 task-<日付>-goro-001.md)→ go
 2. 音の部分（やや速く）
 3. 音の部分（やや速く／英単語のイントネーションに合わせる）… `goro.hit_stress`（強く読むモーラ番号）を高く・少し長く読ませる。例: complain(com-PLAIN) → 昆布ゼロ円の「ブゼ」= [3,4]
 4. 英単語（ネイティブ・Piper）
+
+## 2026-12-30 平面アイコン版に切りかえ(益田さん決定)
+語呂合わせの動画は、3D(caps.js)をやめて「平面アイコン+決まった枠」に切りかえた。型: goro_kata_memo.md / 台本の書き方: 02_departments/creative/goro_reel/flat/FLAT_FORMAT.md / 作る道具: flat/build.py(HyperFrames)。途中に自然な女声(AivisSpeech:ほのか)の吹き出しを1つ入れる。

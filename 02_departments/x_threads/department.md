@@ -128,3 +128,6 @@ reports_to: 統括担当
   リールを投稿したら同じ動画をストーリーズにも上げる
 - 設定: `02_departments/creative/ig_publish/accounts.json` の eiken
 - コメント欄の一言(2026-12-29 追加): 台本の「## コメント欄に入れる一言」の1行を、投稿直後に自分のアカウントからコメント欄へ書き込む(40文字以内。正解は書かない)。書き忘れたときは accounts.json の comment_default を使う
+
+## 2026-12-30 平面アイコン版に切りかえ(益田さん決定)
+語呂合わせの動画は、3D(caps.js)をやめて「平面アイコン+決まった枠」に切りかえた。型: goro_kata_memo.md / 台本の書き方: 02_departments/creative/goro_reel/flat/FLAT_FORMAT.md / 作る道具: flat/build.py(HyperFrames)。途中に自然な女声(AivisSpeech:ほのか)の吹き出しを1つ入れる。
