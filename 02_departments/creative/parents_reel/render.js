@@ -366,8 +366,10 @@ async function tts(text, id, file, speed, stress) {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('pageerror:', e.message); process.exitCode = 1; });
+  if (process.env.CAPS_DEBUG) page.on('console', m => console.log('page:', m.text()));
   await page.goto(`http://127.0.0.1:${port}/scene.html`);
   await page.waitForFunction('window.loaded === true', null, { timeout: 30000 });
+  if (process.env.CAPS_DEBUG) await page.evaluate(() => { window.CAPS_DEBUG_ON = true; });
   await page.evaluate(s => { window.SCRIPT = s; return window.init(); }, S);
   await page.waitForFunction('window.ready === true', null, { timeout: 60000 });
   const dur = await page.evaluate('window.DURATION');
