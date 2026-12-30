@@ -317,7 +317,8 @@ jobs:
             - set は話に合う場所(outside / kitchen / cafeteria / station / oneroom / plaza / map など)。小物 obj(rain / umbrella / shrimp / mailbox / pan / sign / clock など)で語呂の物を見せる。
             - "felt": true、"narrator": "春日部つむぎ:ノーマル"、"cap": "※語呂合わせは覚え方の一例です"、"bgm" は fluffing-a-duck.mp3 / monkeys-spinning-monkeys.mp3 / carefree.mp3 から1つ。
             - "goro": {"level":"英検${{ steps.kind.outputs.glevel }}","word","mean","reading","line","hit","mean_part"}
-            - 締めの読み上げは自動(2026-12-30 益田さん指示。全部この型): 「語呂の文(ふつうの速さ)」→「音の部分(やや速く)」→「音の部分(やや速く)」→「英単語(ネイティブ)」。
+            - 締めの読み上げは自動(2026-12-30 益田さん指示。全部この型): 「語呂の文(ふつうの速さ)」→「音の部分(やや速く)」→「音の部分(やや速く・英単語のイントネーションに合わせる)」→「英単語(ネイティブ)」。
+              goro に "hit_stress"(必須)を書く: 音の部分を英単語の強く読む所に合わせて高く読ませるモーラ番号(1から数える。ッ・ー・ン・小さいャュョも1つ)の配列。例: complain(com-PLAIN)→ 昆布ゼロ円 = コ・ン・ブ・ゼ・ロ・エ・ン で PLAIN に当たる「ブゼ」→ [3,4]。borrow(BOR-row)→ ボロボロ → [1]。
               loop_nar は書かない。読み間違えやすい字がある時だけ goro に "line_yomi"(語呂の文の読み)と "hit_yomi"(音の部分の読み)を書く(例: 昆布0円 → "昆布ゼロ円")。
             - ナレーションとセリフは VOICEVOX が読むので、読み間違えやすい漢字・記号はひらがなに開く(例: 0円 → ゼロ円 は loop_nar で書く)。
 

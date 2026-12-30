@@ -14,7 +14,10 @@
   "reading": "ボロウ",
   "line": "ボロボロを借りる",
   "hit": "ボロボロ",
-  "mean_part": "借りる"
+  "mean_part": "借りる",
+  "hit_stress": [
+   1
+  ]
  },
  "cast": {
   "a": {

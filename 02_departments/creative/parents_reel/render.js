@@ -36,7 +36,7 @@ function toPhrases(nar) {
   arr = arr.map(x => (typeof x === 'object' && x) ? (x.en && !x.t ? { ...x, t: x.en } : x) : { t: String(x).trim() }).filter(x => x.t && x.t.trim());
   const out = [];
   for (const o of arr) {
-    const p = o.t.trim(), meta = { prop: o.prop, act: o.act, who: o.who, speed: o.speed, en: o.en };
+    const p = o.t.trim(), meta = { prop: o.prop, act: o.act, who: o.who, speed: o.speed, en: o.en, stress: o.stress };
     const plain = p.replace(/\//g, '');
     if (plain.length <= 22 || p.includes('/')) { out.push({ text: p, ...meta }); continue; }
     // 長すぎる時は「、」で分ける(小物・動きの指定は最初のかけらに付ける)
@@ -64,7 +64,7 @@ function buildSegs(S) {
     // 2026-12-30: 語呂合わせ型(S.goro)は、セリフ(say)だけでナレーションの無いカットがある。締めは語呂の文を2回読む(loop_nar は配列も可)
     const segs = S.shots.map(sh => ({ kind: 'shot', shot: sh, nar: sh.nar ? [{ t: sh.nar }] : [], extra: sh.hold || 0 }));
     // 2026-12-30 益田さん指示(語呂合わせの締めは全部この型): 「語呂の文(ふつうの速さ)」→「音の部分(やや速く)」→「音の部分(やや速く)」→「英単語(ネイティブ)」
-    const G = S.goro, loopNar = G ? [{ t: G.line_yomi || G.line, speed: 1.2 }, { t: G.hit_yomi || G.hit, speed: 1.5 }, { t: G.hit_yomi || G.hit, speed: 1.5 }, { en: G.word }]
+    const G = S.goro, loopNar = G ? [{ t: G.line_yomi || G.line, speed: 1.2 }, { t: G.hit_yomi || G.hit, speed: 1.5 }, { t: G.hit_yomi || G.hit, speed: 1.5, stress: G.hit_stress || [] }, { en: G.word }]
       : (Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]).map(x => (x && typeof x === 'object') ? x : { t: x });
     segs.push({ kind: 'loop', nar: loopNar, extra: G ? 0.8 : 0.5 });
     return segs;
@@ -137,7 +137,8 @@ function validateCaps(S, err) {
   const ln = (Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]).map(x => (x && typeof x === 'object') ? (x.t || x.en) : x); if (!S.goro && (!S.loop_nar || ln.some(x => !x || len(x) > 26))) err.push('loop_nar(最後の問い・語呂の文)は1〜26文字');
   if (S.goro) { const G = S.goro; for (const k of ['level', 'word', 'mean', 'line', 'hit', 'reading']) if (!G[k]) err.push(`goro.${k} が無い`);
     if (G.line && G.hit && !G.line.includes(G.hit)) err.push('goro.hit(音の部分)が goro.line に入っていない');
-    if (G.line && !G.line.includes(G.mean_part || G.mean || '')) err.push('goro.mean_part(意味の部分)が goro.line に入っていない'); }
+    if (G.line && !G.line.includes(G.mean_part || G.mean || '')) err.push('goro.mean_part(意味の部分)が goro.line に入っていない');
+    if (G.hit_stress == null) console.warn('注意: goro.hit_stress が無いので、3回目の読み上げは2回目と同じ抑揚になります'); else if (!Array.isArray(G.hit_stress) || G.hit_stress.some(n => !Number.isInteger(n) || n < 1)) err.push('goro.hit_stress は音の部分のモーラ番号(1から)の配列'); }
   const cast = Object.keys(S.cast || {}); if (cast.length > 3) err.push('cast は3人まで');
   for (const [k, d] of Object.entries(S.cast || {})) { if (!['a', 'b', 'c'].includes(k)) err.push(`cast の名前「${k}」は a / b / c`); if (d.look && !['boy', 'girl', 'mom', 'kid', 'dog', 'cat', 'boar', 'squirrel', 'bear', 'rabbit'].includes(d.look)) err.push(`cast.${k}.look は boy/girl/mom/kid/dog/cat/boar/squirrel/bear/rabbit`); if (d.label && len(d.label) > 6) err.push(`cast.${k}.label は6文字まで`); }
   (S.sections || []).forEach((x, i) => { if (x.t && len(x.t) > 10) err.push(`sections[${i}].t は10文字まで`); });
@@ -253,9 +254,17 @@ function ttsEn(text, file) {
   execFileSync(bin, ['-m', model, '-f', file, '--length_scale', '1.1'], { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
   return parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString());
 }
-async function tts(text, id, file, speed) {
+// 2026-12-30 益田さん指示: 3回目の「音の部分」は、英単語のイントネーション(強く読む音節)に合わせて読む。
+// stress は強く読む音(モーラ)の番号(1から。例: complain=com-PLAIN → 昆布ゼロ円の「ブ・ゼ・ロ」= [3,4,5])
+function applyStress(q, stress) {
+  const ms = q.accent_phrases.flatMap(ap => ap.moras); const voiced = ms.filter(m => m.pitch > 0); if (!voiced.length) return;
+  const base = voiced.reduce((a, m) => a + m.pitch, 0) / voiced.length;
+  ms.forEach((m, i) => { if (m.pitch <= 0) return; const on = stress.includes(i + 1); m.pitch = base + (on ? 0.55 : -0.25); if (on) m.vowel_length *= 1.3; });
+}
+async function tts(text, id, file, speed, stress) {
   const base = String(id).startsWith('aivis:') ? AIVIS : VV; id = String(id).replace('aivis:', '');
   const q = await (await fetch(`${base}/audio_query?speaker=${id}&text=${encodeURIComponent(text)}`, { method: 'POST' })).json();
+  if (stress && stress.length) applyStress(q, stress);
   q.speedScale = speed || SPEED; q.prePhonemeLength = 0.02; q.postPhonemeLength = 0.05;
   const r = await fetch(`${base}/synthesis?speaker=${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) });
   if (!r.ok) throw new Error('VOICEVOX synthesis 失敗: ' + r.status);
@@ -298,7 +307,7 @@ async function tts(text, id, file, speed) {
     }
     for (const ph of toPhrases(g.nar)) {
       const file = path.join(wdir, `n${n++}.wav`);
-      const a = noVoice ? [...speakText(ph.text)].length / 9.3 : ph.en ? ttsEn(ph.en, file) : await tts(speakText(ph.text), id, file, ph.speed);
+      const a = noVoice ? [...speakText(ph.text)].length / 9.3 : ph.en ? ttsEn(ph.en, file) : await tts(speakText(ph.text), id, file, ph.speed, ph.stress);
       g.subs.push({ text: subText(ph.text), at: c, dur: a, prop: ph.prop, act: ph.act, who: ph.who || g.defWho });
       if (!noVoice) clips.push({ file, at: t + c + COVER });   // 表紙の分だけ後ろへ
       c += a + GAP;

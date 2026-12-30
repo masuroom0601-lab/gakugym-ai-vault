@@ -16,7 +16,11 @@
   "hit": "昆布0円",
   "mean_part": "不満を言う",
   "line_yomi": "昆布ゼロ円に、不満を言う",
-  "hit_yomi": "昆布ゼロ円"
+  "hit_yomi": "昆布ゼロ円",
+  "hit_stress": [
+   3,
+   4
+  ]
  },
  "cast": {
   "a": {

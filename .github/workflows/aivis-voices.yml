@@ -55,7 +55,8 @@ jobs:
           curl -sf http://127.0.0.1:10101/speakers | python3 -c "import json,sys;d=json.load(sys.stdin);json.dump([{'name':s['name'],'uuid':s.get('speaker_uuid'),'styles':[[x['name'],x['id']] for x in s['styles']]} for s in d],open('02_departments/creative/voices/aivis-installed.json','w'),ensure_ascii=False,indent=1);print(len(d),'speakers')"
           curl -sf "http://127.0.0.1:10101/aivm_models" > /tmp/m.json && python3 -c "import json;d=json.load(open('/tmp/m.json'));json.dump({k:{'name':v['manifest']['name'],'license':v['manifest'].get('license'),'speakers':[s['name'] for s in v['manifest'].get('speakers',[])]} for k,v in d.items()},open('02_departments/creative/voices/aivis-installed-models.json','w'),ensure_ascii=False,indent=1)" || true
           for sort in download like; do
-            curl -sf "https://api.aivis-project.com/v1/aivm-models/search?sort=$sort&limit=40" -o /tmp/s_$sort.json || continue
+            code=$(curl -s -o /tmp/s_$sort.json -w '%{http_code}' "https://api.aivis-project.com/v1/aivm-models/search?sort=$sort&page=1&limit=30")
+            echo "search $sort -> $code"; if [ "$code" != "200" ]; then head -c 600 /tmp/s_$sort.json; echo; continue; fi
             python3 - "$sort" <<'PY'
           import json, sys
           s = sys.argv[1]; d = json.load(open(f"/tmp/s_{s}.json"))
