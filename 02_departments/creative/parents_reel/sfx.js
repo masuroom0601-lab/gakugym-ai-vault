@@ -48,6 +48,8 @@ function events(segs, offset) {
       if (sh.term) add('jaan', g.start + 0.4);
       if (sh.sum) add('kira', g.start + 0.1);
       if (sh.sfx) add(sh.sfx, g.start + 0.1);
+      if (sh.boom) add('don', g.start + 0.05);
+      if (g.kind === 'loop' && segs.some(x => x.shot && x.shot._goro)) add('kira', g.start + 0.5);
       for (const sy of g.says || []) add('pop', g.start + sy.at); });
     return ev.sort((a, b) => a.at - b.at);
   }

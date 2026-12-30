@@ -72,6 +72,19 @@
   .cbub{position:absolute;background:rgba(255,255,255,.92);color:#5a4a42;font-size:42px;padding:12px 30px;border-radius:30px;white-space:nowrap;font-weight:700;}
   .cloop{position:absolute;left:0;right:0;top:560px;text-align:center;font-size:104px;line-height:1.2;color:#fff;background:rgba(40,34,30,.5);padding:30px 10px 40px;-webkit-text-stroke:16px #2b211c;paint-order:stroke fill;}
   .cloopq{position:absolute;left:0;right:0;top:1180px;text-align:center;font-size:64px;color:#ffd23f;-webkit-text-stroke:14px #2b211c;paint-order:stroke fill;}
+  /* 2026-12-30 ①英単語語呂合わせ(caps 型の goro) */
+  .ghead{position:absolute;left:0;right:0;top:150px;text-align:center;}
+  .ghead .lv{background:#ffe500;color:#222;font-size:44px;padding:6px 0;letter-spacing:4px;}
+  .ghead .wd{display:inline-block;background:#fff;padding:4px 36px 8px;margin-top:0;line-height:1.05;}
+  .ghead .wd b{display:block;font-size:96px;color:#e8127d;letter-spacing:1px;} .ghead .wd small{display:block;font-size:44px;color:#222;}
+  .gvt{position:absolute;display:flex;flex-direction:row-reverse;gap:6px;transform:translateX(-50%);}
+  .gvt .col{writing-mode:vertical-rl;font-size:84px;line-height:1.05;color:#ffd800;-webkit-text-stroke:16px #1d1d1d;paint-order:stroke fill;letter-spacing:4px;}
+  .gboom{position:absolute;left:50%;top:46%;font-size:150px;color:#ffd800;-webkit-text-stroke:20px #1d1d1d;paint-order:stroke fill;white-space:nowrap;}
+  .gband{position:absolute;left:0;right:0;top:1150px;background:rgba(236,255,170,.93);text-align:center;padding:26px 10px 40px;}
+  .gband .w{font-size:54px;color:#e8127d;text-align:left;padding-left:60px;line-height:1.1;}
+  .gband .t{font-size:78px;color:#222;line-height:1.3;}
+  .gband .hit{position:relative;display:inline-block;} .gband .hit i{position:absolute;left:0;bottom:-6px;height:14px;background:#e8127d;border-radius:7px;}
+  .gband .mn{color:#e8127d;}
 </style></head>
 <body><img id="photo" style="position:absolute;left:70px;width:940px;top:240px;height:560px;object-fit:cover;border-radius:36px;opacity:0;z-index:1"><div id="ui" style="z-index:2"></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>

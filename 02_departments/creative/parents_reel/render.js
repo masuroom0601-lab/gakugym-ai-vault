@@ -61,8 +61,9 @@ const subText = p => p.replace(/。$/, '');
 function buildSegs(S) {
   // 2026-12-30 益田さん指示: CAPS navi 式(caps 型)。1カット=1フレーズ。最後に出だしの絵へ戻るループ
   if (S.type === 'caps') {
-    const segs = S.shots.map(sh => ({ kind: 'shot', shot: sh, nar: [{ t: sh.nar }], extra: sh.hold || 0 }));
-    segs.push({ kind: 'loop', nar: [{ t: S.loop_nar }], extra: 0.5 });
+    // 2026-12-30: 語呂合わせ型(S.goro)は、セリフ(say)だけでナレーションの無いカットがある。締めは語呂の文を2回読む(loop_nar は配列も可)
+    const segs = S.shots.map(sh => ({ kind: 'shot', shot: sh, nar: sh.nar ? [{ t: sh.nar }] : [], extra: sh.hold || 0 }));
+    segs.push({ kind: 'loop', nar: (Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]).map(t => ({ t })), extra: S.goro ? 0.8 : 0.5 });
     return segs;
   }
   const segs = [{ kind: 'title', nar: S.intro_nar }];
@@ -128,21 +129,24 @@ const CAPS_OBJS = [...CAPS_SRC.slice(CAPS_SRC.indexOf('const OBJ = {')).matchAll
 const CAPS_CAMS = ['wide', 'far', 'two', 'med', 'close', 'low', 'high', 'top', 'side', 'side2', 'orbit', 'dutch', 'obj', 'up', 'sky'];
 function validateCaps(S, err) {
   const len = x => [...String(x || '').replace(/\//g, '')].length, lines = x => String(x || '').split('/');
-  const n = (S.shots || []).length; if (n < 10 || n > 26) err.push('shots は10〜26カット');
+  const n = (S.shots || []).length; if (S.goro ? (n < 3 || n > 8) : (n < 10 || n > 26)) err.push(S.goro ? '語呂合わせは shots 3〜8カット' : 'shots は10〜26カット');
   if (!S.title || lines(S.title).length > 2 || lines(S.title).some(l => [...l].length > 13)) err.push('title は13文字×2行まで');
-  if (!S.loop_nar || len(S.loop_nar) > 26) err.push('loop_nar(最後の問い)は1〜26文字');
+  const ln = Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]; if (!S.loop_nar || ln.some(x => !x || len(x) > 26)) err.push('loop_nar(最後の問い・語呂の文)は1〜26文字');
+  if (S.goro) { const G = S.goro; for (const k of ['level', 'word', 'mean', 'line', 'hit', 'reading']) if (!G[k]) err.push(`goro.${k} が無い`);
+    if (G.line && G.hit && !G.line.includes(G.hit)) err.push('goro.hit(音の部分)が goro.line に入っていない');
+    if (G.line && !G.line.includes(G.mean_part || G.mean || '')) err.push('goro.mean_part(意味の部分)が goro.line に入っていない'); }
   const cast = Object.keys(S.cast || {}); if (cast.length > 3) err.push('cast は3人まで');
-  for (const [k, d] of Object.entries(S.cast || {})) { if (!['a', 'b', 'c'].includes(k)) err.push(`cast の名前「${k}」は a / b / c`); if (d.look && !['boy', 'girl', 'mom', 'kid'].includes(d.look)) err.push(`cast.${k}.look は boy/girl/mom/kid`); if (d.label && len(d.label) > 6) err.push(`cast.${k}.label は6文字まで`); }
+  for (const [k, d] of Object.entries(S.cast || {})) { if (!['a', 'b', 'c'].includes(k)) err.push(`cast の名前「${k}」は a / b / c`); if (d.look && !['boy', 'girl', 'mom', 'kid', 'dog', 'cat', 'boar', 'squirrel', 'bear', 'rabbit'].includes(d.look)) err.push(`cast.${k}.look は boy/girl/mom/kid/dog/cat/boar/squirrel/bear/rabbit`); if (d.label && len(d.label) > 6) err.push(`cast.${k}.label は6文字まで`); }
   (S.sections || []).forEach((x, i) => { if (x.t && len(x.t) > 10) err.push(`sections[${i}].t は10文字まで`); });
   (S.shots || []).forEach((sh, i) => { const at = `shots[${i}]`;
-    if (!sh.nar || len(sh.nar) > 26) err.push(`${at}.nar は1〜26文字: ${sh.nar}`);
+    if (S.goro ? ((!sh.nar && !sh.say) || len(sh.nar) > 26) : (!sh.nar || len(sh.nar) > 26)) err.push(`${at}.nar は1〜26文字(語呂合わせは nar か say のどちらか): ${sh.nar}`);
     if (lines(sh.nar).some(l => [...l.replace(/[。]$/, '')].length > 13)) err.push(`${at}.nar の1行が13文字超(「/」で改行): ${sh.nar}`);
     if (sh.set && !CAPS_SETS.includes(sh.set)) err.push(`${at}.set「${sh.set}」は無い(${CAPS_SETS.join(' ')})`);
     if (sh.cam && !CAPS_CAMS.includes(String(sh.cam).split(':')[0])) err.push(`${at}.cam「${sh.cam}」は無い`);
     for (const o of sh.obj || []) if (!CAPS_OBJS.includes(o.n)) err.push(`${at}.obj「${o.n}」は無い(${CAPS_OBJS.join(' ')})`);
     for (const [k, a] of Object.entries(sh.act || {})) { if (!cast.includes(k)) err.push(`${at}.act の「${k}」は cast にいない`); if (!ACTS.includes(a)) err.push(`${at}.act「${a}」は部品集にない`); }
     for (const k of sh.cast || []) if (!cast.includes(k)) err.push(`${at}.cast の「${k}」は cast にいない`);
-    if (sh.say && (!cast.includes(sh.say.who) || !sh.say.text || len(sh.say.text) > 14)) err.push(`${at}.say は cast の人・14文字まで`);
+    if (sh.say && (!cast.includes(sh.say.who) || !sh.say.text || len(sh.say.text) > (S.goro ? 20 : 14))) err.push(`${at}.say は cast の人・${S.goro ? 20 : 14}文字まで`);
     if (sh.big && (!sh.big.v || len(sh.big.v) > 9)) err.push(`${at}.big.v は1〜9文字`);
     if (sh.src && len(sh.src) > 44) err.push(`${at}.src は44文字まで`);
     for (const m of sh.chat || []) { if (!['kid', 'parent'].includes(m.from) || !m.text || len(m.text) > 16) err.push(`${at}.chat は from: kid|parent、16文字まで`); }
@@ -213,7 +217,8 @@ const VOICES = {
 };
 // 場面の吹き出しのセリフと話す人
 // caps 型: キャラの一言の声(cast.<名前>.voice があればそれ。なければ見た目で決める)
-const CAPS_VOICE = { mom: ['冥鳴ひまり', 'ノーマル'], kid: ['白上虎太郎', 'ふつう'], boy: ['白上虎太郎', 'ふつう'], girl: ['春日部つむぎ', 'ノーマル'] };
+const CAPS_VOICE = { mom: ['冥鳴ひまり', 'ノーマル'], kid: ['白上虎太郎', 'ふつう'], boy: ['白上虎太郎', 'ふつう'], girl: ['春日部つむぎ', 'ノーマル'],
+  dog: ['ずんだもん', 'ノーマル'], cat: ['猫使ビィ', 'ノーマル'], boar: ['玄野武宏', 'ノーマル'], squirrel: ['雨晴はう', 'ノーマル'], bear: ['剣崎雌雄', 'ノーマル'], rabbit: ['四国めたん', 'ノーマル'] };
 function sayOf(S, g) {
   if (S.type === 'caps') return g.shot && g.shot.say ? { who: g.shot.say.who, text: g.shot.say.text } : null;
   if (S.type === 'line') {   // LINE: 子のメッセージは子の声、返信は母の声、そのあと子の反応
@@ -247,10 +252,11 @@ async function tts(text, id, file) {
   }
   const segs = S.type === 'icon' ? [{ kind: 'title', nar: 'あ' }] : buildSegs(S);
   const wdir = fs.mkdtempSync(path.join(os.tmpdir(), 'p4a-'));
-  const id = noVoice ? null : await speakerId();
+  const [nName, nStyle] = S.narrator ? String(S.narrator).split(':') : [SPEAKER_NAME, STYLE_NAME];   // 2026-12-30: 地の文の声を台本で変えられる(語呂合わせは明るい声)
+  const id = noVoice ? null : await speakerId(nName, nStyle || 'ノーマル');
   let t = 0, n = 0;
   const clips = [];   // {file, at}
-  const used = new Set([SPEAKER_NAME]);
+  const used = new Set([S.narrator ? String(S.narrator).split(':')[0] : SPEAKER_NAME]);
   for (const [i, g] of segs.entries()) {
     const lead = i === 0 ? 0.2 : 0.05;   // 場面が切り替わってから声が出るまでの間
     g.start = t; g.subs = [];

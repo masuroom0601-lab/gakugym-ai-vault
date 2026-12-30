@@ -226,6 +226,23 @@ export function createCaps(ctx) {
       const h = box(0.08, 0.6, 0.02, '#3b2a22'); h.position.set(0, 3.25, 0.17); g.add(h); const m = box(0.06, 0.9, 0.02, '#e2574c'); m.position.set(0, 3, 0.18); m.geometry.translate(0, 0.4, 0); g.add(m); g.userData.m = m; return g; },
       tick(g, p, t) { g.userData.m.rotation.z = -t * 3; } },
     board_posters: { make(o) { const g = new THREE.Group(); add(g, box(4, 2.6, 0.15, '#8a5a3c'), 0, 3.2, 0); String(o.p || '新歓・テニス・軽音・ダンス').split(/[・,、]/).slice(0, 4).forEach((l, i) => { const q = panel(l, 0.9, 1.1, { bg: ['#f7e08c', '#f6b3b3', '#b7d7f5', '#c6e8b5'][i], fg: '#3b2a22', w: 256, h: 312, size: 64 }); q.position.set(-1.45 + i * 0.97, 3.2, 0.09); g.add(q); }); return g; } },
+    // 2026-12-30(①英単語語呂合わせ)
+    shrimp: { make() { const g = new THREE.Group(); const inner = new THREE.Group(); g.add(inner); g.userData.inner = inner;   // エビ(p=大きさ。1→0.4 で縮む)
+      for (let i = 0; i < 7; i++) { const a = -0.3 + i * 0.42; const seg = sphere(0.42 - i * 0.04, i % 2 ? '#ff7f50' : '#ff6a3d', 16); seg.scale.set(1, 0.9, 1.1); seg.position.set(Math.cos(a) * 1.1 - 0.4, 0.9 + Math.sin(a) * 1.1, 0); inner.add(seg); }
+      const tail = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.6, 3), mat('#ff4d2e')); tail.position.set(-0.9, 2.0, 0); tail.rotation.z = 2.2; inner.add(tail);
+      for (const s of [-1, 1]) { const e = sphere(0.09, '#222222', 8); e.position.set(0.75, 0.55, 0.32 * s); inner.add(e); }
+      for (const s of [-1, 1]) { const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.4, 4), mat('#ff4d2e')); ant.position.set(1.2, 0.9, 0.15 * s); ant.rotation.z = -0.9; inner.add(ant); } return g; },
+      set(g, v) { g.userData.inner.scale.setScalar(Math.max(0.05, v)); } },
+    umbrella: { make(o) { const g = new THREE.Group(); const col = o.c || '#8f8f8f';   // 傘(o.p が "old" ならボロボロ)
+      const can = new THREE.Mesh(new THREE.ConeGeometry(1.6, 0.8, 8, 1, true), new THREE.MeshStandardMaterial({ color: col, side: THREE.DoubleSide, roughness: 0.8 })); can.position.y = 3.3; g.add(can);
+      if (o.p === 'old') for (let i = 0; i < 3; i++) { const hole = sphere(0.22, '#3b3f48', 8); const a = i * 2.1; hole.scale.set(1, 0.4, 1); hole.position.set(Math.cos(a) * 0.9, 3.05, Math.sin(a) * 0.9); g.add(hole); }
+      add(g, cyl(0.04, 0.04, 2.6, '#5a4136', 8), 0, 2.0, 0); const hd = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.05, 8, 16, Math.PI), mat('#5a4136')); hd.position.set(0.18, 0.72, 0); hd.rotation.z = Math.PI; g.add(hd); return g; } },
+    rain: { make() { const g = new THREE.Group(); g.userData.d = []; for (let i = 0; i < 90; i++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.45, 4), new THREE.MeshBasicMaterial({ color: '#9cc3e8' })); d.userData.s = [((i * 37) % 100) / 100, ((i * 61) % 100) / 100, ((i * 17) % 100) / 100]; g.add(d); g.userData.d.push(d); } return g; },
+      tick(g, p, t) { g.userData.d.forEach(d => { const [a, b, c] = d.userData.s; d.position.set((a - 0.5) * 14, 8 - ((t * 1.6 + b) % 1) * 9, (c - 0.5) * 6); }); } },
+    mailbox: { make(o) { const g = new THREE.Group(); add(g, cyl(0.12, 0.12, 1.6, '#3b3f48', 8), 0, 0.8, 0); const b = box(1.1, 1.4, 0.9, o.c || '#e2574c'); b.position.y = 2.2; g.add(b);
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.9, 16, 1, false, 0, Math.PI), mat(o.c || '#e2574c')); top.rotation.z = Math.PI / 2; top.rotation.y = Math.PI / 2; top.position.y = 2.9; g.add(top);
+      add(g, box(0.7, 0.08, 0.05, '#222222'), 0, 2.55, 0.46); return g; } },
+    pan: { make() { const g = new THREE.Group(); add(g, cyl(1.3, 1.1, 0.3, '#2f3136', 24), 0, 0.9, 0); const h = box(1.6, 0.12, 0.2, '#2f3136'); h.position.set(2.0, 1.0, 0); g.add(h); add(g, box(2.2, 0.9, 1.4, '#c9c2b8'), 0, 0.3, 0); return g; } },
     money_stack: { make() { const g = new THREE.Group(); for (let i = 0; i < 3; i++) add(g, box(0.95, 0.34, 0.55, BILL), 0, 0.17 + i * 0.36, 0); add(g, box(0.97, 1.1, 0.12, '#f2c230'), 0, 0.55, 0); return g; } },
   };
   function o_c(c) { return c; }
@@ -234,11 +251,35 @@ export function createCaps(ctx) {
   // ---------- キャラ ----------
   // S.cast: {"a": {"look":"boy","body":"#3f7fd6","label":"高卒","glasses":true}, "b": {...}}。look: boy / girl / mom / kid
   const chars = {};
+  // 2026-12-30 益田さん指示(①英単語語呂合わせ): 動物のキャラ。人のキャラと同じ体に、耳・鼻・しっぽ・牙を足す
+  const ANIMALS = { dog: { fur: '#d9a15b', belly: '#f3d3a3' }, cat: { fur: '#f2b36b', belly: '#fff1dc' }, boar: { fur: '#d8a6a0', belly: '#f0cfc9' },
+    squirrel: { fur: '#b8743d', belly: '#f3d6ae' }, bear: { fur: '#8d6244', belly: '#d9b38c' }, rabbit: { fur: '#f4f1ec', belly: '#ffffff' } };
+  function mkAnimal(look, d) {
+    const A = ANIMALS[look]; const fur = d.body || A.fur;
+    const c = makeChar({ body: fur, head: fur, hair: fur, scale: d.scale || 0.9 });
+    if (c.headG.children[1]) c.headG.children[1].visible = false;   // 人の髪(帽子のように見える)は消す
+    const H = c.headG; const ear = (x, y, z, sx, sy, sz, col, rz = 0) => { const e = sphere(0.32, col || fur, 16); e.scale.set(sx, sy, sz); e.position.set(x, y, z); e.rotation.z = rz; H.add(e); return e; };
+    const snout = sphere(0.36, A.belly, 20); snout.scale.set(1.1, 0.75, 0.8); snout.position.set(0, -0.28, 0.78); H.add(snout);
+    const nose = sphere(0.11, look === 'boar' ? '#c9827a' : '#3a2a24', 12); nose.position.set(0, -0.2, 1.05); if (look === 'boar') nose.scale.set(1.6, 1.1, 0.8); H.add(nose);
+    if (look === 'dog') { ear(-1.05, 0.1, 0.05, 0.55, 1.25, 0.6, '#a9733c', 0.35); ear(1.05, 0.1, 0.05, 0.55, 1.25, 0.6, '#a9733c', -0.35); }
+    if (look === 'cat') { for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.55, 12), mat(fur)); e.position.set(0.55 * s, 0.95, -0.05); e.rotation.z = -0.3 * s; H.add(e); }
+      for (const s of [-1, 1]) for (const k of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.55, 4), mat('#5a4136')); w.rotation.z = Math.PI / 2 + 0.15 * k; w.position.set(0.5 * s, -0.3 + 0.06 * k, 0.86); H.add(w); } }
+    if (look === 'boar') { ear(-0.62, 0.78, 0, 0.5, 0.7, 0.4, null, 0.4); ear(0.62, 0.78, 0, 0.5, 0.7, 0.4, null, -0.4);
+      for (const s of [-1, 1]) { const tk = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.35, 8), mat('#fffaf0')); tk.position.set(0.25 * s, -0.42, 0.98); tk.rotation.x = -0.6; H.add(tk); } }
+    if (look === 'squirrel') { ear(-0.55, 0.9, 0, 0.35, 0.6, 0.3, null, 0.3); ear(0.55, 0.9, 0, 0.35, 0.6, 0.3, null, -0.3);
+      const tail = sphere(0.7, fur, 20); tail.scale.set(0.7, 1.4, 0.7); tail.position.set(0, 1.6, -0.75); c.g.add(tail); }
+    if (look === 'bear') { ear(-0.7, 0.75, 0, 0.45, 0.45, 0.35); ear(0.7, 0.75, 0, 0.45, 0.45, 0.35); }
+    if (look === 'rabbit') { ear(-0.3, 1.25, 0, 0.32, 1.3, 0.3, null, 0.1); ear(0.3, 1.25, 0, 0.32, 1.3, 0.3, null, -0.1); }
+    if (d.hat === 'chef') { const ht = cyl(0.55, 0.5, 0.6, '#ffffff'); ht.position.set(0, 1.15, -0.05); H.add(ht); const pf = sphere(0.62, '#ffffff', 16); pf.scale.set(1, 0.6, 1); pf.position.set(0, 1.5, -0.05); H.add(pf); }
+    if (d.hat === 'police') { const ht = cyl(0.75, 0.8, 0.35, '#2f3f7a'); ht.position.set(0, 0.95, -0.05); H.add(ht); const br = cyl(0.9, 0.9, 0.06, '#1f2a55'); br.position.set(0, 0.8, 0.15); H.add(br); }
+    return c;
+  }
   function mkCast(k, d) {
     const look = d.look || 'boy';
     const c = look === 'mom' ? makeChar({ body: d.body || '#7fb7a4', hair: '#4a352c', apron: '#fff4e6', ladle: true, scale: d.scale || 1.0, bun: true })
       : look === 'kid' ? makeChar({ body: d.body || '#f2a65a', hair: '#3a2a24', scale: d.scale || 0.85 })
       : look === 'girl' ? makeChar({ body: d.body || '#e88fb0', hair: d.hair || '#4a2f25', scale: d.scale || 0.88, bun: true })
+      : ANIMALS[look] ? mkAnimal(look, d)
       : makeChar({ body: d.body || '#5b8fd6', hair: d.hair || '#2b1d17', scale: d.scale || 0.9 });
     if (d.glasses) for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 20), mat('#222222')); r.position.set(0.33 * s, 0.02, 0.93); c.headG.add(r); }
     c.key = k; c.def = d; scene.add(c.g); chars[k] = c; return c;
@@ -283,9 +324,15 @@ export function createCaps(ctx) {
     else P(mx + sw, 4.6, 19 + push, mx, 2.8, 0);
   }
 
+  // 羊毛フェルト風(S.felt): 全部の物の表面を細かいけば立ちにして、つやを消す
+  function feltify() { S_ref._felted = true; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const im = x.createImageData(256, 256);
+    for (let i = 0; i < im.data.length; i += 4) { const v = 128 + ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 127; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0);
+    const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(6, 6);
+    scene.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && !o.material.map) { o.material.bumpMap = tx; o.material.bumpScale = 0.6; o.material.roughness = 1; o.material.needsUpdate = true; } }); }
+  let S_ref = {};
   // ---------- 組み立て ----------
   function build(S) {
-    rug.visible = false;
+    rug.visible = false; S_ref = S;
     for (const [k, d] of Object.entries(S.cast || {})) mkCast(k, d);
     const keys = Object.keys(chars);
     // カットの一覧(render.js の buildSegs が S.shots から segs を作る。seg.shot に shot が入る)
@@ -303,7 +350,9 @@ export function createCaps(ctx) {
 
     return (t) => {
       const { g, lt, i: si } = segAt(S, t); const isLoop = g.kind === 'loop';
-      const sh = isLoop ? { ...first, obj: first.obj, act: {}, say: null, big: null, card: null, src: null } : (g.shot || {});
+      const last = shots[shots.length - 2] || first;   // 語呂合わせ型は、最後のカットの絵のまま締めの帯を出す
+      const sh = isLoop ? { ...(S.goro ? last : first), act: S.goro ? (last.act || {}) : {}, say: null, boom: null, big: null, card: null, src: null } : (g.shot || {});
+      if (S.felt && !S_ref._felted) feltify();
       useSet(sh.set || first.set || 'plaza');
       if (sh.sign !== undefined && SETS[curSet] && SETS[curSet].g.userData.sign) SETS[curSet].g.userData.sign(sh.sign);
       else if (SETS[curSet] && SETS[curSet].g.userData.sign && SETS[curSet].g.userData._def === undefined) SETS[curSet].g.userData._def = true;
@@ -338,7 +387,9 @@ export function createCaps(ctx) {
       let h = '';
       // 題(出だしの数カットは上に小さく。title_shots で何カット出すか)
       const ts = S.title_shots === undefined ? 2 : S.title_shots;
-      if (!isLoop && si < ts) { const o = si === 0 ? pop(lt, 0.02, 0.25) : 1;
+      // 語呂合わせ型(①): 上に「英検〇級」の黄色い帯と、単語+意味の白い札(ずっと出す)
+      if (S.goro) { const G = S.goro; h += `<div class="ghead"><div class="lv">${esc(G.level)}</div><div class="wd"><b>${esc(G.word)}</b><small>「${esc(G.mean)}」</small></div></div>`; }
+      if (!isLoop && si < ts && !S.goro) { const o = si === 0 ? pop(lt, 0.02, 0.25) : 1;
         const ser = S.episode ? `${S.series || 'わが家の受験ノート'} 第${S.episode}話` : S.series;   // ④は話数つき(parents-daily.yml が episode を入れる)
         h += `<div class="ctitle" style="opacity:${o}">${ser ? `<div class="ser">${esc(ser)}</div>` : ''}${hlText(S.title, S.title_hl, 'red')}</div>`; }
       // 項目の札(左上・出しっぱなし)
@@ -366,14 +417,25 @@ export function createCaps(ctx) {
         const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 1.05 * c.base, c.g.position.z + 0.7 * c.base));
         if (p.x > 60 && p.x < W - 60 && p.y > 300 && p.y < 1700) h += `<div class="clab" style="left:${p.x}px;top:${p.y}px;background:${colorOf(c.def.lc || c.def.body, SEC)}">${esc(lb)}</div>`; }
       // キャラの小さな一言
-      if (sh.say && chars[sh.say.who] && !sh.chat) {   /* LINE の画面を出すカットでは、一言は画面の中に書く */ const c = chars[sh.say.who]; const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 3.6 * c.base, c.g.position.z));
+      // 語呂合わせ型: セリフは縦書きの大きな文字(黄色+黒フチ)。キャラの左右の空いている側に出す
+      if (S.goro && sh.say && chars[sh.say.who]) { const c = chars[sh.say.who]; const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 2.4 * c.base, c.g.position.z));
+        const side = sh.say.side || (p.x < W / 2 ? 'r' : 'l'); const cols = String(sh.say.text).split('/');
+        const x = side === 'r' ? Math.min(W - 70, p.x + 260) : Math.max(70, p.x - 260); const n = clamp((lt - 0.12) / Math.max(0.3, (g.sayDur || 1) * 0.8));
+        let shown = Math.ceil([...cols.join('')].length * n);
+        const html = cols.map(col => { const a = [...col]; const k = Math.max(0, Math.min(a.length, shown)); shown -= a.length; return `<div class="col">${esc(a.slice(0, k).join(''))}</div>`; }).join('');
+        h += `<div class="gvt" style="left:${x}px;top:370px">${html}</div>`; }
+      if (S.goro && sh.boom) { const b = pop(lt, 0.05, 0.2); h += `<div class="gboom" style="transform:translate(-50%,-50%) rotate(-8deg) scale(${b})">${esc(sh.boom)}</div>`; }
+      if (sh.say && chars[sh.say.who] && !sh.chat && !S.goro) {   /* LINE の画面を出すカットでは、一言は画面の中に書く */ const c = chars[sh.say.who]; const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 3.6 * c.base, c.g.position.z));
         const b = pop(lt, 0.12, 0.2); h += `<div class="cbub" style="left:${clamp(p.x, 220, W - 220)}px;top:${clamp(p.y, 420, 1080)}px;transform:translate(-50%,-100%) scale(${b})">${esc(sh.say.text)}</div>`; }
       // 字幕+出どころ
-      if (!isLoop) { const c = [...(g.subs || [])].reverse().find(x => lt >= x.at - 0.02);
+      if (!isLoop && !S.goro) { const c = [...(g.subs || [])].reverse().find(x => lt >= x.at - 0.02);
         if (c) { const nl = c.text.split('/').length; h += `<div class="csub" style="top:${SUB_TOP}px">${hlText(c.text, sh.hl, sh.hlc)}</div>`;
           if (sh.src) h += `<div class="csrc" style="top:${SUB_TOP + nl * 80 + 14}px">${esc(sh.src)}</div>`; } }
       // ループ: 出だしの絵に戻り、題を大きく
-      if (isLoop) { const e = pop(lt, 0.05, 0.3);
+      if (isLoop && S.goro) { const G = S.goro; const e = pop(lt, 0.02, 0.2); const u = clamp((lt - 0.5) / 0.6);   // 締めの帯: 語呂の文。音の部分に赤い下線が引かれ、意味の部分は赤
+        const line = esc(G.line).replace(esc(G.hit), `<span class="hit">${esc(G.hit)}<i style="width:${u * 100}%"></i></span>`).replace(esc(G.mean_part || G.mean), `<span class="mn">${esc(G.mean_part || G.mean)}</span>`);
+        h += `<div class="gband" style="opacity:${e}">${lt > 0.9 ? `<div class="w">${esc(G.word)}</div>` : ''}<div class="t">${line}</div></div>`; }
+      else if (isLoop) { const e = pop(lt, 0.05, 0.3);
         h += `<div class="cloop" style="transform:scale(${e})">${hlText(S.loop_title || S.title, S.title_hl, 'red')}</div>`;
         if (S.loop_q) h += `<div class="cloopq" style="opacity:${clamp((lt - 0.4) / 0.2)}">${esc(S.loop_q)}</div>`; }
       h += `<div class="cap">${esc(S.cap || '')}${S.cap ? ' / ' : ''}${S.credit || ''}</div>`;

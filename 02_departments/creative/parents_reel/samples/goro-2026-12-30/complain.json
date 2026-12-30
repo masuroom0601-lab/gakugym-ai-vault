@@ -1,0 +1,118 @@
+{
+ "type": "caps",
+ "felt": true,
+ "title": "complain",
+ "cover": "complain/不満を言う",
+ "cover_hl": "complain",
+ "narrator": "春日部つむぎ:ノーマル",
+ "bgm": "monkeys-spinning-monkeys.mp3",
+ "cap": "※語呂合わせは覚え方の一例です",
+ "goro": {
+  "level": "英検2級",
+  "word": "complain",
+  "mean": "不満を言う",
+  "reading": "コンプレイン",
+  "line": "昆布0円に不満を言う",
+  "hit": "昆布0円",
+  "mean_part": "不満を言う"
+ },
+ "cast": {
+  "a": {
+   "look": "cat"
+  },
+  "b": {
+   "look": "boar",
+   "hat": "chef"
+  }
+ },
+ "loop_nar": [
+  "昆布、ゼロ円に、不満を言う",
+  "コンプレイン、不満を言う"
+ ],
+ "shots": [
+  {
+   "set": "kitchen",
+   "cam": "wide",
+   "act": {
+    "b": "wave"
+   },
+   "say": {
+    "who": "b",
+    "text": "今日の定食は/昆布だけ!0円!"
+   },
+   "obj": [
+    {
+     "n": "sign",
+     "x": 0,
+     "z": -2.6,
+     "p": "昆布定食 0円",
+     "c": "#2f9e6a"
+    }
+   ]
+  },
+  {
+   "set": "kitchen",
+   "cam": "close",
+   "who": "a",
+   "act": {
+    "a": "shocked"
+   },
+   "say": {
+    "who": "a",
+    "text": "昆布だけニャ!?"
+   },
+   "obj": [
+    {
+     "n": "sign",
+     "x": 0,
+     "z": -2.6,
+     "p": "昆布定食 0円",
+     "c": "#2f9e6a"
+    }
+   ]
+  },
+  {
+   "set": "kitchen",
+   "cam": "dutch",
+   "who": "a",
+   "act": {
+    "a": "angry"
+   },
+   "boom": "昆布0円!?",
+   "say": {
+    "who": "a",
+    "text": "ごはんも/つけるニャ!"
+   },
+   "obj": [
+    {
+     "n": "sign",
+     "x": 0,
+     "z": -2.6,
+     "p": "昆布定食 0円",
+     "c": "#2f9e6a"
+    }
+   ]
+  },
+  {
+   "set": "kitchen",
+   "cam": "two",
+   "act": {
+    "a": "angry",
+    "b": "bow"
+   },
+   "say": {
+    "who": "b",
+    "text": "0円なのに/文句言われた…"
+   },
+   "obj": [
+    {
+     "n": "sign",
+     "x": 0,
+     "z": -2.6,
+     "p": "昆布定食 0円",
+     "c": "#2f9e6a"
+    }
+   ]
+  }
+ ]
+}
