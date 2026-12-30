@@ -111,7 +111,7 @@ jobs:
           grep -Eq '^status: (review|approved)' "$F" || { echo "校正担当の合格前(スキップ)。台本の「校正担当コメント」を参照"; exit 0; }
           export PIPER_BIN=$(command -v piper) PIPER_MODEL=$HOME/piper/en_US-ljspeech-high.onnx
           python3 02_departments/creative/goro_reel/flat/build.py "$F" "$OUT" | tee /tmp/render.log
-          export VOICE_CREDIT="$(grep -m1 '^クレジット: ' /tmp/render.log | sed 's/^クレジット: /音声: /')"
+          export VOICE_CREDIT="$(grep -m1 '^クレジット: ' /tmp/render.log | sed 's/^クレジット: //')"
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
           python3 -c "import sys; sys.exit(0 if 7.0<=float('$DUR')<=14.5 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }
           # キャプションの {{BGM}} を作者の表記に(BGM は台本の JSON の bgm)
