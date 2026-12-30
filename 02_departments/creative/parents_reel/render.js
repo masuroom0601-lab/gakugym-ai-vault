@@ -214,7 +214,7 @@ function parseVoice(v, defStyle = 'ノーマル') { const p = String(v).split(':
 async function speakerId(name = SPEAKER_NAME, style = STYLE_NAME) {
   if (String(name).startsWith('aivis:')) {
     if (!SPK_A) SPK_A = await (await fetch(AIVIS + '/speakers')).json();
-    const nm = name.slice(6); const sp = SPK_A.find(x => x.name === nm) || (nm === '' ? SPK_A[0] : null); if (!sp) throw new Error('AivisSpeech に ' + nm + ' がいません(いる話者: ' + SPK_A.map(x => x.name).join(' / ') + ')');
+    const nm = name.slice(6); const sp = SPK_A.find(x => x.name === nm) || SPK_A.find(x => nm && x.name.startsWith(nm)) || (nm === '' ? SPK_A[0] : null);   // dopoiro さんの声は「ほのか(~…)」のように長い名前 if (!sp) throw new Error('AivisSpeech に ' + nm + ' がいません(いる話者: ' + SPK_A.map(x => x.name).join(' / ') + ')');
     return 'aivis:' + (sp.styles.find(x => x.name === style) || sp.styles[0]).id;
   }
   if (!SPK) SPK = await (await fetch(VV + '/speakers')).json();

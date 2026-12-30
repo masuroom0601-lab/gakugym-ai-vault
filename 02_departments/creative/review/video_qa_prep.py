@@ -28,7 +28,9 @@ for i, pair in enumerate(sys.argv[2:], 1):
         if model is None:
             from faster_whisper import WhisperModel
             model = WhisperModel("small", device="cpu", compute_type="int8")
-        segs, _ = model.transcribe(os.path.join(d, "a.wav"), language="ja", vad_filter=False)
+        import wave, numpy as np   # faster-whisper の音声読み込み(PyAV)は版の組み合わせで失敗するので、WAV を自分で読む
+        w = wave.open(os.path.join(d, "a.wav")); pcm = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+        segs, _ = model.transcribe(pcm, language="ja", vad_filter=False)
         tr = "\n".join(f"[{s.start:5.1f}-{s.end:5.1f}] {s.text.strip()}" for s in segs)
     except Exception as e:
         tr = f"(聞き取りに失敗: {e})"

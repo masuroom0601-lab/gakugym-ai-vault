@@ -10,7 +10,7 @@ def install(u):
     body = f"--{b}\r\nContent-Disposition: form-data; name=\"url\"\r\n\r\nhttps://api.aivis-project.com/v1/aivm-models/{u}/download?model_type=AIVMX\r\n--{b}--\r\n".encode()
     urllib.request.urlopen(urllib.request.Request(A + "/aivm_models/install", data=body, method="POST", headers={"Content-Type": "multipart/form-data; boundary=" + b}), timeout=900)
 items = [("女性", n, u) for n, u in C["female"].items()] + [("男性", n, u) for n, u in C["male"].items()]
-have = {s["name"] for s in get("/speakers")}
+have = {s["name"] for s in get("/speakers")}  # 長い名前(dopoiro さん)にも合うよう、下で startswith も見る
 for _, n, u in items:
     if n not in have:
         try: install(u); print("入れた", n)

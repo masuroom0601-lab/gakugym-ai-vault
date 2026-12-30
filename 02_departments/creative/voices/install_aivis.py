@@ -23,7 +23,7 @@ for p in sys.argv[1:]:
     need |= {v.split(":")[1] for v in vs if v.startswith("aivis:")}
 
 have = {s["name"] for s in json.load(urllib.request.urlopen(AIVIS + "/speakers"))}
-for name in sorted(need - have):
+for name in sorted(n for n in need if not any(h == n or h.startswith(n) for h in have)):
     u = G["models"].get(name)
     if not u: print("モデル UUID が goro_voices.json に無い:", name); continue
     b = "----" + uuid.uuid4().hex
