@@ -132,6 +132,8 @@ def candidates(name, a, today):
             fm = frontmatter(text)
             if fm.get('posted_at'):
                 continue
+            if fm.get('test') == 'true':   # 2026-12-30: 通し確認用の台本は投稿しない
+                continue
             if any(fm.get(k) != v for k, v in src.get('where', {}).items()):   # 例: reel_format が canva_7rules のものだけ
                 continue
             v = video_of(text)
