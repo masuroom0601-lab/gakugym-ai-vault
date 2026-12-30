@@ -32,6 +32,7 @@ jobs:
           TZ: Asia/Tokyo
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}   # 2026-12-30: TikTok の新しいリフレッシュトークンを Secret に書き戻す
           SOUGOU_TIKTOK_REFRESH_TOKEN: ${{ secrets.SOUGOU_TIKTOK_REFRESH_TOKEN }}
           SUMAHO_TIKTOK_REFRESH_TOKEN: ${{ secrets.SUMAHO_TIKTOK_REFRESH_TOKEN }}
         run: python3 02_departments/creative/ig_publish/post_prep.py

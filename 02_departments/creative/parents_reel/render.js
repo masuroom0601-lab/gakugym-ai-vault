@@ -45,6 +45,8 @@ function toPhrases(nar) {
     if (cur) out.push({ text: cur, ...(first ? meta : {}) });
   }
   return out.map(o => {
+    // 2026-12-30: 「/」で区切った1行が12文字を超えるときは、機械で改行し直す(校正で不合格にしないため)
+    if (o.text.includes('/') && o.text.split('/').some(l => [...l.replace(/[。]$/, '')].length > 12)) o = { ...o, text: o.text.replace(/\//g, '') };
     const q = o.text; if (q.includes('/') || q.replace(/[。]$/, '').length <= 12) return o;
     const mid = q.length / 2; let best = -1;
     [...q].forEach((c, i) => { if (c === '、' && (best < 0 || Math.abs(i + 1 - mid) < Math.abs(best - mid))) best = i + 1; });

@@ -25,6 +25,7 @@ jobs:
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}   # 2026-12-30: TikTok の新しいリフレッシュトークンを Secret に書き戻す
           SUMAHO_TIKTOK_REFRESH_TOKEN: ${{ secrets.SUMAHO_TIKTOK_REFRESH_TOKEN }}
           VIDEO: ${{ inputs.video }}
           TOKEN_ONLY: ${{ inputs.token_only }}

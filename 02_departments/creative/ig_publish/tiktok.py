@@ -48,6 +48,19 @@ def access_token(prefix):
     r = _req('POST', f'{API}/v2/oauth/token/', {'client_key': key, 'client_secret': sec, 'grant_type': 'refresh_token', 'refresh_token': rt})
     if not r.get('access_token'):
         raise SystemExit(f'TikTok のトークン更新に失敗: {str(r)[:300]}')
+    # 2026-12-30: TikTok は更新のたびに新しいリフレッシュトークンを返し、古いものは使えなくなる。
+    # 新しいものを GitHub の Secret に書き戻す(GH_SECRETS_PAT = Secrets の読み書きだけ許可したトークン が必要)
+    new = r.get('refresh_token', '')
+    if new and new != rt:
+        print(f'::add-mask::{new}')
+        name = f'{prefix}_TIKTOK_REFRESH_TOKEN' if os.environ.get(f'{prefix}_TIKTOK_REFRESH_TOKEN') else 'TIKTOK_REFRESH_TOKEN'
+        pat, repo = os.environ.get('GH_SECRETS_PAT', ''), os.environ.get('GITHUB_REPOSITORY', '')
+        if pat and repo:
+            import subprocess
+            p = subprocess.run(['gh', 'secret', 'set', name, '--repo', repo, '--body', new], env=dict(os.environ, GH_TOKEN=pat), capture_output=True, text=True)
+            print(f'TikTok: 新しいリフレッシュトークンを {name} に保存しました' if p.returncode == 0 else f'::warning::TikTok: 新しいリフレッシュトークンを保存できませんでした: {p.stderr[:200]}')
+        else:
+            print(f'::warning::TikTok: 新しいリフレッシュトークンが発行されましたが、GH_SECRETS_PAT が無いため保存できません。次回はトークンが使えなくなります')
     return r['access_token']
 
 

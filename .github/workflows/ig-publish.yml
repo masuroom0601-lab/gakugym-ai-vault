@@ -74,6 +74,7 @@ jobs:
           IG_USER_ID: ${{ secrets[format('{0}_IG_USER_ID', matrix.prefix)] }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}   # 2026-12-30: TikTok の新しいリフレッシュトークンを Secret に書き戻す
           TIKTOK_REFRESH_TOKEN: ${{ secrets[format('{0}_TIKTOK_REFRESH_TOKEN', matrix.prefix)] }}   # アカウントごとの <PREFIX>_TIKTOK_REFRESH_TOKEN
         run: |
           if [ "${{ github.event.inputs.comments_only }}" = "true" ]; then
