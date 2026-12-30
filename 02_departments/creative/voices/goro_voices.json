@@ -1,24 +1,49 @@
 {
- "_note": "2026-12-30 益田さん指示: 機械っぽい声をやめ、AivisSpeech(自然な声)に。語呂合わせ動画(goro)の動物・人・地の文の声。モデルは全部 AivisHub の ACML 1.0(商用可)。models は話者名→AivisHub のモデル UUID(動画を作る時にこの中から使う分だけ入れる)",
+ "_note": "2026-12-30 益田さん指示: 機械っぽい声をやめ、AivisSpeech(自然な声)に。語呂合わせ動画(goro)の動物・人・地の文の声。モデルは全部 AivisHub の ACML 1.0(商用可)。models は話者名→AivisHub のモデル UUID(動画を作る時にこの中から使う分だけ入れる)。ネコは益田さん指示で前の声(VOICEVOX 猫使ビィ)に戻した",
  "voices": {
-  "bear": ["aivis:阿井田 茂", "ノーマル"],
-  "boar": ["aivis:TANAKA", "ノーマル"],
-  "cat": ["aivis:澤原 玄二郎", "ノーマル"],
-  "dog": ["aivis:fumifumi", "ノーマル"],
-  "squirrel": ["aivis:コハク", "ノーマル"],
-  "rabbit": ["aivis:まお", "ノーマル"]
+  "bear": [
+   "aivis:阿井田 茂",
+   "ノーマル"
+  ],
+  "boar": [
+   "aivis:TANAKA",
+   "ノーマル"
+  ],
+  "dog": [
+   "aivis:fumifumi",
+   "ノーマル"
+  ],
+  "squirrel": [
+   "aivis:コハク",
+   "ノーマル"
+  ],
+  "rabbit": [
+   "aivis:まお",
+   "ノーマル"
+  ]
  },
  "goro_humans": {
-  "boy": ["aivis:にせ", "ノーマル"],
-  "girl": ["aivis:まい", "ノーマル"],
-  "kid": ["aivis:コハク", "ノーマル"],
-  "mom": ["aivis:morioki", "ノーマル"]
+  "boy": [
+   "aivis:にせ",
+   "ノーマル"
+  ],
+  "girl": [
+   "aivis:まい",
+   "ノーマル"
+  ],
+  "kid": [
+   "aivis:コハク",
+   "ノーマル"
+  ],
+  "mom": [
+   "aivis:morioki",
+   "ノーマル"
+  ]
  },
  "goro_narrator": "aivis:るな:ノーマル",
  "models": {
   "阿井田 茂": "47e53151-a378-46f3-abee-ce13aa07feb1",
   "TANAKA": "470a41e2-863f-4bf2-8a20-bf7cde0d8f7b",
-  "澤原 玄二郎": "2e1fdde8-d089-42d7-b64f-cf89952b1bdc",
   "fumifumi": "71e72188-2726-4739-9aa9-39567396fb2a",
   "コハク": "22e8ed77-94fe-4ef2-871f-a86f94e9a579",
   "まお": "a59cb814-0083-4369-8542-f51a29e72af7",
