@@ -16,11 +16,13 @@
    "slots": {},
    "next_unassigned": "2027-01-07",
    "tiktok_sent": {
-    "2026-12-29": "v_inbox_file~v2.7724585225141127169"
+    "2026-12-29": "v_inbox_file~v2.7724585225141127169",
+    "2026-12-30": "v_inbox_file~v2.7725088637284616213"
    },
    "tiktok_start": "2026-12-30",
    "tiktok_early": {
-    "2026-12-29": "02_departments/sumaho_habit/drafts/task-2026-12-29-sumaho-001.md"
+    "2026-12-29": "02_departments/sumaho_habit/drafts/task-2026-12-29-sumaho-001.md",
+    "2026-12-30": "02_departments/creative/ranking/captions/2026-12-27-ritsumei-general.md"
    }
   }
  }
