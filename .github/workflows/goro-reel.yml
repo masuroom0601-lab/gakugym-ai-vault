@@ -3,7 +3,7 @@ name: goro-reel
 # 2026-12-30 益田さん決定: ①英検アカウントの新シリーズ「英単語語呂合わせ」。
 # 投稿の順番は クイズ→語呂→爆速英単語 の3日周期(post_kind.py が goro の日に動く)。
 # 台本(x-threads-daily-draft が作る task-<日付>-goro-001.md。caps 型の goro)→ 校正(proofread-drafts.yml)→ 合格したら動画。
-# 絵は自前の3D(creative/parents_reel/caps.js。動物キャラ・フェルト風)。声は VOICEVOX、英語の発音は Piper(LJSpeech・パブリックドメイン)。
+# 絵は自前の3D(creative/parents_reel/caps.js。動物キャラ・フェルト風)。声は AivisSpeech(goro_voices.json)、英語の発音は Piper(LJSpeech・パブリックドメイン)。
 # 作り方の整理: 02_departments/x_threads/goro_plan.md
 
 on:
@@ -71,6 +71,10 @@ jobs:
         image: voicevox/voicevox_engine:cpu-0.26.2
         ports:
           - 50021:50021
+      aivis:   # 2026-12-30: 動物・人・地の文の声は AivisSpeech(creative/voices/goro_voices.json)
+        image: ghcr.io/aivis-project/aivisspeech-engine:cpu-latest
+        ports:
+          - 10101:10101
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,6 +101,11 @@ jobs:
             [ -f ~/piper/$f ] || curl -sfL -o ~/piper/$f "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/high/$f"
           done
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
+      - name: AivisSpeech voices
+        run: |
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:10101/version && break; sleep 5; done
+          F="${{ needs.prep.outputs.draft }}"
+          [ -f "$F" ] && python3 02_departments/creative/voices/install_aivis.py "$F" || echo "台本なし"
       - name: Render
         run: |
           D="${{ needs.prep.outputs.date }}"; F="${{ needs.prep.outputs.draft }}"; OUT="02_departments/creative/goro_reel/daily/goro-${D}.mp4"

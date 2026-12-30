@@ -233,7 +233,8 @@ const VOICES = {
 // 2026-12-30: 動物などの声は環境変数 CAPS_VOICE_JSON({"dog":["aivis:名前","スタイル"],…})や creative/voices/goro_voices.json で上書きできる
 const CAPS_VOICE = { mom: ['冥鳴ひまり', 'ノーマル'], kid: ['白上虎太郎', 'ふつう'], boy: ['白上虎太郎', 'ふつう'], girl: ['春日部つむぎ', 'ノーマル'],
   dog: ['白上虎太郎', 'ふつう'], cat: ['猫使ビィ', 'ノーマル'], boar: ['玄野武宏', 'ノーマル'], squirrel: ['雨晴はう', 'ノーマル'], bear: ['剣崎雌雄', 'ノーマル'], rabbit: ['もち子さん', 'ノーマル'] };
-try { const f = path.join(__dirname, '..', 'voices', 'goro_voices.json'); if (fs.existsSync(f)) Object.assign(CAPS_VOICE, JSON.parse(fs.readFileSync(f, 'utf8')).voices || {}); } catch (e) { console.error('goro_voices.json:', e.message); }
+let GORO_V = {};   // 語呂合わせ(goro)だけの人の声・地の文の声(goro_humans / goro_narrator)
+try { const f = path.join(__dirname, '..', 'voices', 'goro_voices.json'); if (fs.existsSync(f)) { GORO_V = JSON.parse(fs.readFileSync(f, 'utf8')); Object.assign(CAPS_VOICE, GORO_V.voices || {}); } } catch (e) { console.error('goro_voices.json:', e.message); }
 if (process.env.CAPS_VOICE_JSON) Object.assign(CAPS_VOICE, JSON.parse(process.env.CAPS_VOICE_JSON));   // 2026-12-30 益田さん: 人に近い声にする(ずんだもん・四国めたんは使わない)
 function sayOf(S, g) {
   if (S.type === 'caps') return g.shot && g.shot.say ? { who: g.shot.say.who, text: g.shot.say.text } : null;
@@ -261,10 +262,18 @@ function applyStress(q, stress) {
   const base = voiced.reduce((a, m) => a + m.pitch, 0) / voiced.length;
   ms.forEach((m, i) => { if (m.pitch <= 0) return; const on = stress.includes(i + 1); m.pitch = base + (on ? 0.55 : -0.25); if (on) m.vowel_length *= 1.3; });
 }
+// AivisSpeech はモーラごとの高さを使わず、アクセントの位置(どこで下がるか)で抑揚を決める。
+// そこで「強く読む最後のモーラの直後で下がる」アクセントにする(例 ボロボロ [1] → ボ＼ロボロ、昆布ゼロ円 [3,4] → コンブゼ＼ロエン)
+function applyStressAccent(q, stress) {
+  const last = Math.max(...stress); let off = 0;
+  for (const ap of q.accent_phrases) { const n = ap.moras.length;
+    if (last > off && last <= off + n) { ap.accent = last - off; break; }
+    off += n; }
+}
 async function tts(text, id, file, speed, stress) {
   const base = String(id).startsWith('aivis:') ? AIVIS : VV; id = String(id).replace('aivis:', '');
   const q = await (await fetch(`${base}/audio_query?speaker=${id}&text=${encodeURIComponent(text)}`, { method: 'POST' })).json();
-  if (stress && stress.length) applyStress(q, stress);
+  if (stress && stress.length) (base === AIVIS ? applyStressAccent : applyStress)(q, stress);
   q.speedScale = speed || SPEED; q.prePhonemeLength = 0.02; q.postPhonemeLength = 0.05;
   const r = await fetch(`${base}/synthesis?speaker=${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) });
   if (!r.ok) throw new Error('VOICEVOX synthesis 失敗: ' + r.status);
@@ -284,6 +293,7 @@ async function tts(text, id, file, speed, stress) {
   }
   const segs = S.type === 'icon' ? [{ kind: 'title', nar: 'あ' }] : buildSegs(S);
   const wdir = fs.mkdtempSync(path.join(os.tmpdir(), 'p4a-'));
+  if (S.goro && GORO_V.goro_narrator) S.narrator = GORO_V.goro_narrator;
   const [nName, nStyle] = S.narrator ? parseVoice(S.narrator) : [SPEAKER_NAME, STYLE_NAME];   // 2026-12-30: 地の文の声を台本で変えられる(語呂合わせは明るい声)
   const id = noVoice ? null : await speakerId(nName, nStyle || 'ノーマル');
   let t = 0, n = 0;
@@ -297,7 +307,7 @@ async function tts(text, id, file, speed, stress) {
     g.says = [];
     for (const say of (s0 ? (Array.isArray(s0) ? s0 : [s0]) : [])) {   // 吹き出し・LINEのセリフをキャラの声で(字幕は出さない)
       let v = VOICES[say.who];
-      if (S.type === 'caps') { const d = (S.cast || {})[say.who] || {}; const [nm, sty] = d.voice ? parseVoice(d.voice) : CAPS_VOICE[d.look || 'boy']; v = { name: nm, style: sty || 'ノーマル' }; }
+      if (S.type === 'caps') { const d = (S.cast || {})[say.who] || {}; const [nm, sty] = d.voice ? parseVoice(d.voice) : ((S.goro && (GORO_V.goro_humans || {})[d.look || 'boy']) || CAPS_VOICE[d.look || 'boy']); v = { name: nm, style: sty || 'ノーマル' }; }
       const st = (v.mood && v.mood[say.mood]) || v.style;
       const file = path.join(wdir, `n${n++}.wav`);
       const a = noVoice ? [...speakText(say.text)].length / 8 : await tts(speakText(say.text), await speakerId(v.name, st), file);

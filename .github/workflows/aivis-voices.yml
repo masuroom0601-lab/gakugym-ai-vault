@@ -80,6 +80,7 @@ jobs:
           python3 -m pip install -q piper-tts; mkdir -p ~/piper
           for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json; do curl -sfL -o ~/piper/$f "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/high/$f"; done
           export PIPER_BIN=$(command -v piper) PIPER_MODEL=$HOME/piper/en_US-ljspeech-high.onnx
+          python3 ../voices/install_aivis.py samples/goro-2026-12-30/*.json
           for j in samples/goro-2026-12-30/*.json; do node render.js "$j" "${j%.json}.mp4" || echo "失敗 $j"; done
       - name: Commit
         run: |

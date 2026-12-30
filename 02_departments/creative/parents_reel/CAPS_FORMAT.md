@@ -69,6 +69,7 @@
 - shots は3〜8カット。`nar` は無くてよく、`say`(20文字まで、「/」で縦の列を分ける)が**縦書きの大きなセリフ**になる(顔に重ならない場所に自動で置く)。`boom` で大きな効果文字。
 - 気持ちのマーク: act から自動(angry→💢、shocked→びっくり線、tremble/tired→汗、slump→しょんぼり、cheer/dance→キラキラ、think→?)。`"emo": {"a":"anger"}` で直接指定、`"none"` で消す。種類: anger / sweat / shock / sad / joy / question / heart。
 - 締め(自動): 最後のカットの絵の上に黄緑の帯で語呂の文。音の部分(hit)に赤い下線が伸び、意味の部分(mean_part)は赤字。
+- 声(2026-12-30〜): 動物・人・地の文は AivisSpeech(`creative/voices/goro_voices.json`。全部 ACML 1.0)。動画を作る時に `voices/install_aivis.py` が使う声のモデルだけ入れる。AivisSpeech はモーラごとの高さを使わないので、`hit_stress` は「強く読む最後のモーラの直後で下がる」アクセントとして効かせる
 - 締めの読み上げは自動: 語呂の文(速さ1.2)→音の部分(1.5)→音の部分(1.5・`hit_stress` のモーラを高く長めに＝英単語のイントネーション)→英単語(Piper・LJSpeech の英語の声。PIPER_BIN / PIPER_MODEL が必要)。読み間違えやすい字は goro の `line_yomi` / `hit_yomi` で読みを指定。loop_nar は書かない。
 - 声: `voice` に `aivis:話者名:スタイル` と書くと AivisSpeech で読む(AIVIS_URL。既定 http://127.0.0.1:10101)。動物ごとの既定の声は creative/voices/goro_voices.json で上書き。
 - `"felt": true` でフェルト風の表面。`"narrator": "春日部つむぎ:ノーマル"` で地の文の声を変える。
