@@ -3,6 +3,7 @@ python3 video_qa_prep.py 出力フォルダ 台本.md=動画.mp4 [台本.md=動�
 作るもの(動画ごとに 出力フォルダ/<番号>/):
   cover.jpg     … 最初の画面(表紙)
   sheet-*.jpg   … 1.5秒ごとの画面を 4×3 に並べた一覧(左上→右下の順。各コマの左上に秒数)
+  zone-*.jpg    … 同じ一覧に、Instagram の UI で隠れる場所(review/safe_zone.json)を赤く重ねたもの
   transcript.txt… 声の聞き取り(faster-whisper small・日本語。聞き取りの間違いも混ざる)
   info.txt      … 長さ・音の大きさ(LUFS)・台本のパス
 """
@@ -23,6 +24,18 @@ for i, pair in enumerate(sys.argv[2:], 1):
     sh("ffmpeg", "-loglevel", "error", "-y", "-i", video, "-vf",
        f"fps=1/1.5,scale=360:-1,drawtext=fontfile={FONT}:text='%{{pts\\:hms}}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=4x3",
        os.path.join(d, "sheet-%02d.jpg"))
+    # 2026-12-30 益田さん指示: Instagram の UI で隠れる場所(review/safe_zone.json)を赤い枠で重ねた一覧も作る。文字・絵が枠に入っていないかを見る
+    SZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "safe_zone.json"), encoding="utf-8"))
+    k = 360 / SZ["W"]
+    boxes = ",".join(f"drawbox=x={int(z['x0']*k)}:y={int(z['y0']*k)}:w={int((z['x1']-z['x0'])*k)}:h={int((z['y1']-z['y0'])*k)}:color=red@0.28:t=fill" for z in SZ["zones"])
+    sh("ffmpeg", "-loglevel", "error", "-y", "-i", video, "-vf",
+       f"fps=1/1.5,scale=360:-1,{boxes},drawtext=fontfile={FONT}:text='%{{pts\\:hms}}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=4x3",
+       os.path.join(d, "zone-%02d.jpg"))
+    lay = video[:-4] + ".layout.json"
+    zone_txt = "(描画時の記録なし。zone-*.jpg を目で見て判断)"
+    if os.path.exists(lay):
+        iss = json.load(open(lay, encoding="utf-8")).get("issues", [])
+        zone_txt = "なし" if not iss else "\n".join(f"- [{x['level']}] {x['t0']}〜{x['t1']}秒 {x['what']} → {x['zone']}" for x in iss)
     sh("ffmpeg", "-loglevel", "error", "-y", "-i", video, "-ar", "16000", "-ac", "1", os.path.join(d, "a.wav"))
     try:
         if model is None:
@@ -36,7 +49,7 @@ for i, pair in enumerate(sys.argv[2:], 1):
         tr = f"(聞き取りに失敗: {e})"
     os.remove(os.path.join(d, "a.wav"))
     open(os.path.join(d, "transcript.txt"), "w", encoding="utf-8").write(tr + "\n")
-    open(os.path.join(d, "info.txt"), "w", encoding="utf-8").write(f"台本: {draft}\n動画: {video}\n長さ: {dur:.1f}秒\n音の大きさ: {lufs}(目安 -14 LUFS 前後)\n")
+    open(os.path.join(d, "info.txt"), "w", encoding="utf-8").write(f"台本: {draft}\n動画: {video}\n長さ: {dur:.1f}秒\n音の大きさ: {lufs}(目安 -14 LUFS 前後)\nInstagram の隠れる場所との重なり(描画時の自動チェック。ng は文字、warn はキャラ・物・名札):\n{zone_txt}\n")
     index.append((draft, video, d))
 with open(os.path.join(out, "index.txt"), "w", encoding="utf-8") as f:
     for draft, video, d in index: f.write(f"{d}\t{draft}\t{video}\n")

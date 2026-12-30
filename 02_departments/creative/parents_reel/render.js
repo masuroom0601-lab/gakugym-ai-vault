@@ -377,9 +377,44 @@ async function tts(text, id, file, speed, stress) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p4-'));
   const times = flag === '--stills' ? stillArg.split(',').map(Number) : [...Array(Math.round(dur * fps)).keys()].map(i => i / fps);
   let i = 0;
+  // 2026-12-30 益田さん指示: 文字・キャラ・物が Instagram の UI(review/safe_zone.json)と重なっていないかを、描きながら調べる
+  const SZ = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'review', 'safe_zone.json'), 'utf8'));
+  const layout = [];
   for (const t of times) {
     await page.evaluate(t => window.setTime(t), t);
+    if (flag !== '--stills' && i % 15 === 0) layout.push({ t: +t.toFixed(2), ...(await page.evaluate(ex => {
+      const texts = []; const ui = document.getElementById('ui');
+      if (ui) { const tw = document.createTreeWalker(ui, NodeFilter.SHOW_TEXT); let n;
+        while ((n = tw.nextNode())) { const s = n.textContent.trim(); if (!s) continue; const el = n.parentElement;
+          if (ex.some(c => el.closest('.' + c))) continue;
+          let op = 1; for (let e = el; e && e !== document.body; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity || 1);
+          if (op < 0.2) continue; const rg = document.createRange(); rg.selectNodeContents(n);
+          const soft = !!el.closest('.clab');   // キャラの名札(キャラと一緒に動く)は注意どまり
+          for (const r of rg.getClientRects()) if (r.width > 2 && r.height > 2) texts.push({ s: s.slice(0, 20), soft, r: { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom } }); } }
+      const cr = window.CAPS_RECTS || { chars: [], objs: [] };
+      return { texts, chars: cr.chars.filter(c => c.r), objs: (cr.objs || []).filter(Boolean) };
+    }, SZ.exempt_classes || [])) });
     await page.screenshot({ path: path.join(tmp, `f${String(i++).padStart(5, '0')}.png`), omitBackground: S.bg === 'transparent' });
+  }
+  if (flag !== '--stills') {
+    const hit = (r, z) => Math.min(r.x1, z.x1) - Math.max(r.x0, z.x0) > 4 && Math.min(r.y1, z.y1) - Math.max(r.y0, z.y0) > 4;
+    const issues = [];
+    for (const L of layout) {
+      for (const z of SZ.zones) {
+        for (const x of L.texts) if (hit(x.r, z)) issues.push({ t: L.t, level: x.soft ? 'warn' : 'ng', what: (x.soft ? '名札' : '文字') + `「${x.s}」`, zone: z.name });
+        // キャラ・物は少し重なるのは許す(全体の3割以上が入ったら注意)
+        for (const [what, r] of [...L.chars.map(c => ['キャラ ' + c.k, c.r]), ...L.objs.map(o => ['物', o])]) {
+          const ov = Math.max(0, Math.min(r.x1, z.x1) - Math.max(r.x0, z.x0)) * Math.max(0, Math.min(r.y1, z.y1) - Math.max(r.y0, z.y0));
+          const area = Math.max(1, (r.x1 - r.x0) * (r.y1 - r.y0)); if (ov / area > 0.3) issues.push({ t: L.t, level: 'warn', what, zone: z.name }); }
+      }
+    }
+    // 同じ物が続けて引っかかったら1行にまとめる
+    const merged = []; for (const x of issues) { const p = merged.find(m => m.what === x.what && m.zone === x.zone && x.t - m.t1 <= 0.6); if (p) p.t1 = x.t; else merged.push({ ...x, t0: x.t, t1: x.t }); }
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out.replace(/\.mp4$/, '.layout.json'), JSON.stringify({ zones: SZ.zones, issues: merged.map(({ t, ...m }) => m) }, null, 1));
+    S.safe_zone_ng = merged.filter(m => m.level === 'ng').length;
+    if (merged.length) console.log('::warning::Instagram の隠れる場所と重なり: ' + merged.slice(0, 12).map(m => `${m.t0}〜${m.t1}秒 ${m.what} → ${m.zone}`).join(' / '));
+    else console.log('Instagram の隠れる場所との重なり: なし');
   }
   await browser.close(); server.close();
   if (flag === '--stills') {
@@ -405,12 +440,12 @@ async function tts(text, id, file, speed, stress) {
       const bgmFile = S.bgm ? path.join(__dirname, '..', 'bgm', 'tracks', path.basename(S.bgm)) : '';
       if (bgmFile && fs.existsSync(bgmFile)) {
         ains.push('-stream_loop', '-1', '-i', bgmFile); const bi = clips.length + 1;
-        // 2026-12-30(CAPS navi の分析): caps 型は BGM をずっと流し、項目の変わり目とループの直前だけ 0.3〜0.45 秒ピタッと止める
+        // 2026-12-30(CAPS navi の分析)で項目の変わり目・ループ直前に BGM を止めていたが、
+        // 同日 益田さん「BGMが一瞬途切れるのが気になる」→ 自動では止めない。台本で "pause": true と書いたカットの前だけ止める
         let stops = '';
-        if (S.type === 'caps') { const w = []; let prev;
-          S.segs.forEach((g, i) => { const sec = g.shot ? (g.shot.sec !== undefined ? g.shot.sec : prev) : prev;
-            if (i > 0 && (g.kind === 'loop' || (g.shot && (g.shot.pause || (sec !== prev && sec !== undefined && sec !== null))))) { const at = g.start + COVER; w.push(`between(t,${(at - (g.kind === 'loop' ? 0.45 : 0.32)).toFixed(2)},${at.toFixed(2)})`); }
-            prev = sec; });
+        if (S.type === 'caps') { const w = [];
+          S.segs.forEach((g, i) => {
+            if (i > 0 && g.shot && g.shot.pause) { const at = g.start + COVER; w.push(`between(t,${(at - 0.32).toFixed(2)},${at.toFixed(2)})`); } });
           if (w.length) stops = `,volume=0:enable='${w.join('+')}'`; S.bgm_stops = w.length; }
         const bv = S.type === 'caps' ? 0.2 : 0.16, ratio = S.type === 'caps' ? 3 : 5;
         mix += `,asplit=2[vo][sc];[${bi}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${bv},afade=t=in:d=0.6${stops}[bg0];[bg0][sc]sidechaincompress=threshold=0.015:ratio=${ratio}:attack=15:release=350[bg];[vo][bg]amix=inputs=2:normalize=0:duration=first[amx]`;

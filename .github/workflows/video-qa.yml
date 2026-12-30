@@ -73,7 +73,7 @@ jobs:
             あなたは「学ジム」動画制作事業部の完成動画チェック担当AIです。
             まず 02_departments/creative/review/department.md を読み、そのルールに厳密に従ってください。
             今回チェックする動画の材料は .qa/index.txt に1行ずつ(材料のフォルダ / 台本 / 動画)。
-            各フォルダの info.txt・transcript.txt を読み、cover.jpg と sheet-*.jpg を全部 Read で見てください。
+            各フォルダの info.txt・transcript.txt を読み、cover.jpg と sheet-*.jpg と zone-*.jpg(Instagram の UI で隠れる場所を赤く重ねたもの)を全部 Read で見てください。
             そのうえで台本(JSON の場面・せりふ・字幕、キャプション)と見比べ、department.md の「チェック項目」で判定し、
             「判定の書き方」どおりに台本を更新し、02_departments/creative/review/video_qa_log.md に追記してください。
             台本の本文・JSON・キャプションは書き換えない(判定と記録だけ)。

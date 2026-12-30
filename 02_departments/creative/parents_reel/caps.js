@@ -98,7 +98,8 @@ export function createCaps(ctx) {
       add(g, box(18, y + 0.02, 1.7, '#b98f62'), 0, (y + 0.02) / 2, z);
       add(g, box(16, 0.12, 0.6, '#d9b385'), 0, y + 1.25, z + 0.3); add(g, box(16, 0.9, 0.08, '#c49a6c'), 0, y + 0.75, z + 0.58);
       for (let k = 0; k < 7; k++) if ((i * 3 + k) % 3 === 0) add(g, mob(['#6f87b5', '#d98b5f', '#8fb36a', '#b77fc0'][(i + k) % 4], 0.7), -6.5 + k * 2.1, y + 0.1, z - 0.15); }
-    const bd = signBoard(g, '', 0, 7.2, -11.9, 9, 2.6, { bg: '#2f5d4a', fg: '#ffffff', res: 2 });
+    const bd = signBoard(g, '', 0, 6.3, -11.9, 9, 2.6,   // 2026-12-30: Instagram の上のヘッダーをよけて下げた
+      { bg: '#2f5d4a', fg: '#ffffff', res: 2 });
     g.userData.sign = (t) => { bd.material.map = textTex(t, { bg: '#2f5d4a', fg: '#ffffff', w: 800, h: 256 }); }; } };
   SETS.library = { bg: '#efe3cf', floor: '#b79b78', light: 1.55, make(g) {   // 図書館
     wallBack(g, '#e8dcc6', -8);
@@ -113,8 +114,9 @@ export function createCaps(ctx) {
     wallBack(g, '#efe4d2', -7);
     add(g, box(14, 1.3, 1.2, '#d9d4cc'), 0, 0.65, -5.6);
     const menus = ['日替わり定食', 'カレー', 'うどん', 'ラーメン'];
-    menus.forEach((m, i) => signBoard(g, m, -4.5 + i * 3, 4.3, -6.9, 2.6, 1.0, { bg: ['#e2574c', '#f2a23a', '#5b8fd6', '#3f9e6e'][i], fg: '#ffffff', res: 2 }));
-    const head = signBoard(g, '学食', 0, 6.0, -6.9, 3.6, 1.0, { bg: '#ffffff', fg: '#3b2a22', res: 2 });
+    menus.forEach((m, i) => signBoard(g, m, -4.5 + i * 3, 3.5, -6.9, 2.6, 1.0, { bg: ['#e2574c', '#f2a23a', '#5b8fd6', '#3f9e6e'][i], fg: '#ffffff', res: 2 }));
+    const head = signBoard(g, '学食', 0, 4.65, -6.9, 3.6, 1.0,   // 2026-12-30: 上の札(その2 など)と重ならないよう下げた
+      { bg: '#ffffff', fg: '#3b2a22', res: 2 });
     g.userData.sign = (t) => { head.material.map = textTex(t, { bg: '#ffffff', fg: '#3b2a22', w: 920, h: 256 }); };
     for (const x of [-5, 5]) { add(g, box(3.6, 0.12, 1.4, '#e8e2d8'), x, 1.2, -2.2); for (const z of [-3.1, -1.3]) add(g, box(3.2, 0.6, 0.4, '#5b8fd6'), x, 0.5, z); }
     add(g, mob('#d98b5f', 0.75), -5.6, 0, -3.3); add(g, mob('#8fb36a', 0.75), 5.4, 0, -3.3); } };
@@ -152,7 +154,8 @@ export function createCaps(ctx) {
     wallBack(g, '#e3ecf0', -6);
     add(g, box(8, 0.15, 1.6, '#f5f7f8'), 0, 1.6, -3.8); add(g, box(8, 1.55, 1.5, '#8fa3ad'), 0, 0.78, -3.8);
     for (const [x, c] of [[-2.8, '#7fd3e8'], [-1.6, '#f6a6b2'], [1.2, '#b5e48c'], [2.6, '#ffd166']]) { const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.35, 0.8, 16), new THREE.MeshStandardMaterial({ color: c, transparent: true, opacity: 0.8 })); fl.position.set(x, 2.1, -3.8); g.add(fl); }
-    const mon = signBoard(g, '実験中', 0, 3.4, -4.4, 2.4, 1.5, { bg: '#1d2a36', fg: '#6ee7b7', res: 2 }); add(g, box(2.6, 1.7, 0.1, '#2b2b2b'), 0, 3.4, -4.5);
+    // 2026-12-30: 真ん中だとキャラの頭と上の数字に隠れたので、左に寄せた
+    const mon = signBoard(g, '実験中', -2.7, 3.4, -4.4, 2.4, 1.5, { bg: '#1d2a36', fg: '#6ee7b7', res: 2 }); add(g, box(2.6, 1.7, 0.1, '#2b2b2b'), -2.7, 3.4, -4.5);
     g.userData.sign = (t) => { mon.material.map = textTex(t, { bg: '#1d2a36', fg: '#6ee7b7', w: 410, h: 256 }); };
     for (let i = 0; i < 3; i++) add(g, box(2.2, 0.1, 0.6, '#b0bec5'), 4.8, 2.5 + i * 1.1, -5.6); } };
   SETS.space = { sky: ['#05060f', '#141a3a'], floor: '#05060f', light: 1.2, night: true, noFloor: true, make(g) {   // 宇宙
@@ -305,6 +308,7 @@ export function createCaps(ctx) {
     const mx = list.length ? list.reduce((s, c) => s + c.g.position.x, 0) / list.length : 0;
     const f = focus ? head(focus) : { x: mx, y: 2.3, z: 0 }; const sw = Math.sin(t * 0.4) * 0.2;
     const [n, arg] = String(name || 'wide').split(':');
+    // 2026-12-30: 上の文字(題・札・数字)は Instagram の上のヘッダーをよけて 220px より下に置く(review/safe_zone.json)。
     // 2026-12-30 試作の確認: キャラは画面の33〜63%に収め、字幕(62%)は足もとにかかる程度にする
     if (n === 'wide') P(mx * 0.3 + sw, 5.2, 21 + push * 1.5, mx * 0.3, 1.6, 0);
     else if (n === 'far') P(sw, 8, 30 + push * 2, 0, 3.2, -3);                   // 場所を見せる引き
@@ -417,16 +421,26 @@ export function createCaps(ctx) {
       // 昔の部品集(props.js の小物)も使える: "prop": "clock"
       const focus = chars[sh.who] || chars[on[0]];
       camShot(isLoop ? (first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), lt, t, sh);
+      // 2026-12-30 益田さん指摘「縦動画の左右の端でキャラが見切れている」: 寄りのカメラで、話していない人が
+      // 画面の左右の端にかかる(一部だけ映る)なら、そのカットではその人を映さない。カットの最初で1回だけ決める
+      // 見切れの判定は、カメラが寄りきった後(カットの最後)の位置で行う(寄る途中で判定すると、寄りきった時に見切れる)
+      const camEnd = () => { camShot(isLoop ? (first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), Math.max(lt, 0.6), t, sh); cam.updateMatrixWorld(true); };
+      const camNow = () => { camShot(isLoop ? (first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), lt, t, sh); cam.updateMatrixWorld(true); };
+      cam.updateMatrixWorld(true);
+      if (!sh._cut) { camEnd(); sh._cut = {}; const M = 24;
+        on.forEach(k => { const c = chars[k]; if (c === focus) return; /* 話している人(中心の人)は消さない */ c.g.updateMatrixWorld(true); const r = objRect(c.g);
+          if (r && ((r.x0 < M && r.x1 > M) || (r.x1 > W - M && r.x0 < W - M))) sh._cut[k] = true; }); camNow(); }
+      on.forEach(k => { if (sh._cut[k]) chars[k].g.visible = false; });
       // 物が画面の端で見切れないよう、横にずらす(カットごとに最初の1回だけ決める。雨など画面いっぱいの物は除く)
-      const objRects = []; cam.updateMatrixWorld(true);
+      const objRects = [];
       (sh.obj || []).forEach(o => { const id = o.id || o.n; const ob = objs[id]; if (!ob || !ob.m.visible) return;
         sh._dx = sh._dx || {};
-        if (sh._dx[id] === undefined) { const sc = ob.m.scale.x, py = ob.m.position.y; ob.m.scale.setScalar(o.s || 1); ob.m.position.y = o.y || 0; ob.m.updateMatrixWorld(true);
+        if (sh._dx[id] === undefined) { camEnd(); const sc = ob.m.scale.x, py = ob.m.position.y; ob.m.scale.setScalar(o.s || 1); ob.m.position.y = o.y || 0; ob.m.updateMatrixWorld(true);
           let dx = 0; const r = objRect(ob.m);
           if (r && r.x1 - r.x0 < W * 0.8) { const M = 40;
             for (let i = 0; i < 30; i++) { ob.m.position.x = (o.x || 0) + dx; ob.m.updateMatrixWorld(true); const q = objRect(ob.m);
               if (q.x0 < M) dx += 0.1; else if (q.x1 > W - M) dx -= 0.1; else break; } }
-          sh._dx[id] = dx; ob.m.scale.setScalar(sc); ob.m.position.y = py; }
+          sh._dx[id] = dx; ob.m.scale.setScalar(sc); ob.m.position.y = py; camNow(); }
         ob.m.position.x = (o.x || 0) + sh._dx[id];
         const sc2 = ob.m.scale.x, py2 = ob.m.position.y; ob.m.scale.setScalar(o.s || 1); ob.m.position.y = o.y || 0; ob.m.updateMatrixWorld(true);   // テロップよけは出きった大きさで測る
         const r = objRect(ob.m); if (r && r.x1 - r.x0 < W * 0.8) objRects.push(r);
@@ -445,16 +459,16 @@ export function createCaps(ctx) {
       // 項目の札(左上・出しっぱなし)
       const sc = secOf[si]; if (!isLoop && sc !== null && sc !== undefined && S.sections && S.sections[sc]) { const s = S.sections[sc];
         const fresh = si === 0 || secOf[si - 1] !== sc; const o = fresh ? pop(lt, 0.02, 0.2) : 1;
-        h += `<div class="csec" style="top:${si < ts ? 330 : 120}px;transform:scale(${o})"><span class="no" style="background:${colorOf(s.c, SEC)}">${esc(s.no || `その${sc + 1}`)}</span>${s.t ? `<span class="tx">${esc(s.t)}</span>` : ''}</div>`; }
+        h += `<div class="csec" style="top:${si < ts ? 450 : 230}px;transform:scale(${o})"><span class="no" style="background:${colorOf(s.c, SEC)}">${esc(s.no || `その${sc + 1}`)}</span>${s.t ? `<span class="tx">${esc(s.t)}</span>` : ''}</div>`; }
       // 大きな数字
       if (sh.big) { const b = sh.big; const fresh = !(shots[si - 1] && shots[si - 1].big && shots[si - 1].big.v === b.v); const o = fresh ? pop(lt, 0.05, 0.25) : 1;
-        h += `<div class="cbig" style="top:${si < ts ? 340 : sc !== null && sc !== undefined ? 200 : 150}px">${b.l ? `<div class="l">${esc(b.l)}</div>` : ''}<div class="v" style="color:${colorOf(b.c || 'white', COL)};transform:scale(${o})">${esc(b.v)}</div></div>`; }
+        h += `<div class="cbig" style="top:${si < ts ? 450 : sc !== null && sc !== undefined ? 310 : 260}px">${b.l ? `<div class="l">${esc(b.l)}</div>` : ''}<div class="v" style="color:${colorOf(b.c || 'white', COL)};transform:scale(${o})">${esc(b.v)}</div></div>`; }
       // 説明カード(1〜2枚): [{"h":"説1","t":"力がつく","i":"💪"}]
       if (sh.card) { const cs = Array.isArray(sh.card) ? sh.card : [sh.card];
         h += `<div class="ccards">${cs.map((c, i) => `<div class="cc" style="transform:scale(${pop(lt, 0.1 + i * 0.35, 0.25)})"><div class="h" style="background:${colorOf(c.c || 'orange', SEC)}">${esc(c.h || '')}</div>${c.i ? `<div class="i">${esc(c.i)}</div>` : ''}<div class="t">${hlText(c.t || '', c.hl)}</div></div>`).join('')}</div>`; }
       // LINE の画面(④の LINE 回): "chat": [{"from":"kid","text":"E判定だった"},{"from":"parent","text":"..."}]。最後のメッセージがポンと出る
       if (sh.chat) { const ms = sh.chat; const o = (si > 0 && shots[si - 1].chat) ? 1 : pop(lt, 0.02, 0.25);
-        h += `<div class="phone" style="top:${sh.big ? 370 : 250}px;height:${sh.big ? 680 : 760}px;transform:scale(${o});transform-origin:50% 0"><div class="ph-head">‹ ${esc(S.kid_name || 'はると')}</div><div class="ph-body">${ms.map((m, i) => { const k = i === ms.length - 1 ? pop(lt, 0.15, 0.2) : 1;
+        h += `<div class="phone" style="top:${sh.big ? 480 : 360}px;height:${sh.big ? 640 : 720}px;transform:scale(${o});transform-origin:50% 0"><div class="ph-head">‹ ${esc(S.kid_name || 'はると')}</div><div class="ph-body">${ms.map((m, i) => { const k = i === ms.length - 1 ? pop(lt, 0.15, 0.2) : 1;
           return `<div class="m ${m.from === 'parent' ? 'p' : 'k'}" style="transform:scale(${k})">${esc(m.text)}</div>`; }).join('')}${sh.read ? `<div class="rd">既読</div>` : ''}</div></div>`; }
       // 用語カード: {"field":"行動経済学","word":"ナッジ","yomi":"..."}
       if (sh.term) { const tm = sh.term; const e = pop(lt, 0.05, 0.3), w = pop(lt, 0.25, 0.3);
@@ -463,7 +477,7 @@ export function createCaps(ctx) {
       if (sh.sum) { const e = pop(lt, 0.05, 0.3); h += `<div class="csum" style="transform:scale(${e})"><div class="h">${esc(sh.sum.h || 'この動画のまとめ')}</div><div class="t">${hlText(sh.sum.t, sh.sum.hl, 'red')}</div></div>`; }
       // 人の札(高卒/大卒 など)
       const farCam = !/^(close|med|low|dutch)/.test(String(sh.cam || 'wide')) || isLoop;
-      if (farCam) for (const k of on) { const c = chars[k]; const lb = (sh.labels || {})[k] !== undefined ? sh.labels[k] : c.def.label; if (!lb || sh.nolabel) continue;
+      if (farCam) for (const k of on) { const c = chars[k]; if (!c.g.visible) continue; const lb = (sh.labels || {})[k] !== undefined ? sh.labels[k] : c.def.label; if (!lb || sh.nolabel) continue;
         const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 1.05 * c.base, c.g.position.z + 0.7 * c.base));
         if (p.x > 60 && p.x < W - 60 && p.y > 300 && p.y < 1700) h += `<div class="clab" style="left:${p.x}px;top:${p.y}px;background:${colorOf(c.def.lc || c.def.body, SEC)}">${esc(lb)}</div>`; }
       // キャラの小さな一言
@@ -519,6 +533,8 @@ export function createCaps(ctx) {
         if (S.loop_q) h += `<div class="cloopq" style="opacity:${clamp((lt - 0.4) / 0.2)}">${esc(S.loop_q)}</div>`; }
       h += `<div class="cap">${esc(S.cap || '')}${S.cap ? ' / ' : ''}${S.credit || ''}</div>`;
       ui.innerHTML = h;
+      // 2026-12-30: Instagram の隠れる場所(UI)と重なっていないかを render.js が調べるため、キャラと物の画面上の四角を残す
+      window.CAPS_RECTS = { chars: on.filter(k => chars[k].g.visible).map(k => ({ k, r: objRect(chars[k].g) })), objs: objRects };
     };
   }
   return { build, SET_NAMES: [...Object.keys(SETS), ...OLD], OBJ_NAMES };
