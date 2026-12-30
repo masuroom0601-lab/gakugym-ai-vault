@@ -145,6 +145,7 @@ function validateCaps(S, err) {
     if (sh.say && (!cast.includes(sh.say.who) || !sh.say.text || len(sh.say.text) > 14)) err.push(`${at}.say は cast の人・14文字まで`);
     if (sh.big && (!sh.big.v || len(sh.big.v) > 9)) err.push(`${at}.big.v は1〜9文字`);
     if (sh.src && len(sh.src) > 44) err.push(`${at}.src は44文字まで`);
+    for (const m of sh.chat || []) { if (!['kid', 'parent'].includes(m.from) || !m.text || len(m.text) > 16) err.push(`${at}.chat は from: kid|parent、16文字まで`); }
     if (sh.sec !== undefined && sh.sec !== null && !(S.sections || [])[sh.sec]) err.push(`${at}.sec が sections に無い`);
   });
 }

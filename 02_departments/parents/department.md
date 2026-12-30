@@ -20,6 +20,13 @@ reports_to: 統括担当
   - @caps_navi_app(大学の案内所|CAPS navi): 可愛い立体アニメ風の短尺。「〇〇別 あるある」「〇〇はどう作る?」
     「数字で見る」。あるあるは「創作です」と明記、数字には出典(調査名・年・人数)を必ず書く。1日3〜5本
 
+## 動画の作り方: CAPS navi 式の caps 型(2026-12-30 益田さん決定)
+- 2026-12-31 の台本から、④の動画は全部 **caps 型**で作る(書き方: `02_departments/creative/parents_reel/CAPS_FORMAT.md`、分析: `02_departments/creative/caps_navi_analysis.md`、お手本: `creative/parents_reel/samples/caps-2026-12-30/parents.json`)。
+- 中身の型(taipu / sa / tsukurikata / line / ranking / number)と主軸の構成(NG→OK→研究→用語→まとめ)はそのまま。見せ方だけ変える:
+  1カット=1フレーズで2〜3秒ごとに場所・カメラを変える / 「困った」で始めない / 数字は上に大きく・出どころは字幕の下に小さく / 左上にタイプの札 / 終わりは1カット目に戻るループ+保護者への問い。
+- JSON の "type" は "caps"、中身の型は frontmatter の reel_type。下の「投稿メニュー」「台本の書式」にある旧 JSON のキー(types・explain・term など)は 2026-12-30 までの書き方。
+- 音: BGM は流しっぱなしで、タイプの変わり目とループの直前で一瞬止まる(自動)。音量は -14 LUFS にそろえる(自動)。
+
 ## 主軸の構成(2026-12-29 益田さん決定)
 タイプ別で保護者を取り上げる動画は、必ずこの構成にする(001 は毎日この型 `taipu`):
 1. **タイプ別に NG例 → OK例**(親の一言。タイプを2〜3個、各タイプに NG・OK を1つずつ以上)

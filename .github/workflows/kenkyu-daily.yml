@@ -6,13 +6,13 @@ name: kenkyu-daily
 # ③の投稿の順番は 7選 → 倍率ランキング → 大学・学部研究 の3日サイクル(2027-01-07 から。accounts.json の sumaho.cycle)。
 # 作る日: 2026-12-31 を起点に3日おき(12/31・1/3・1/6・1/9…)。gakumon と daigaku を交互
 # 台本(Claude)→ 数字・出典の確認(別のClaude)→ 校正担当(proofread-drafts.yml)→ 合格したものだけ three.js で動画
-# (④保護者向けと同じ creative/parents_reel/ の部品。キャラは高校生2人。ナレーションと効果音あり、BGMなし=投稿時にアプリで流行曲を付ける)
+# 2026-12-30〜 CAPS navi 式の caps 型(creative/parents_reel/caps.js、書き方は CAPS_FORMAT.md)。キャラは大学生・高校生。ナレーション・効果音・小さなBGM(区切りで止める)あり
 # ルール: 02_departments/sumaho_habit/department.md の「大学・学部研究」
 
 on:
-  # 2026-12-30 益田さん「構成が単調・大学らしい場面にならない」→ 作り直すまで予約実行を止める(手動実行は残す)
-  # schedule:
-  #   - cron: '20 22 * * *'   # 毎日07:20 JST(作る日でなければ何もしない)
+  # 2026-12-30 益田さん「構成が単調・大学らしい場面にならない」→ CAPS navi 式の caps 型で作り直し、試作OKのため予約実行を再開
+  schedule:
+    - cron: '20 22 * * *'   # 毎日07:20 JST(作る日でなければ何もしない)
   workflow_dispatch:
     inputs:
       date:
@@ -81,34 +81,42 @@ jobs:
             - 03_assets/brand-guide.md
             - 02_departments/sumaho_habit/kenkyu/kenkyu-*.md(過去の回。学問・大学を重ねない)
 
-            ## gakumon(〇〇学の紹介)
-            CAPS navi の人気リール(「潜水艦はどう作る?」「スキー場はどう作る?」「時計を持って回ればタイムマシン?」)の型:
-            - タイトルは身近な物の「〇〇はどう作る?」か、思わず気になる問い(「〜したら、どうなる?」)。前置きなしで1文目から本題
-            - 一番シンプルな形から始めて、「困った(problem)→ 直す(label)」を2〜4回くり返す(steps)
-            - 意外な数字を1つ(fact)。WebSearch / WebFetch で公的機関・大学・研究機関・メーカー公式などの出典を開いて確かめ、
-              台本本文に「出典URL: <URL>」「出典の該当箇所: <抜き出し>」を書く。確かめられない数字は使わない
-            - 最後は「こういうことを考えるのが〇〇学」(field)。キャプションに、その学問を学べる学部・学科の例を1行(例: 工学部の機械工学科など)
-            - JSON: {"type":"gakumon","cast":"students","no_char_voice":true,"series":"大学・学部研究","title","title_hl","cover","cover_hl","field",
-              "intro_nar":[...],"steps":[{"problem","label","nar":[...]}],"fact":{"big","text","hl","source","nar":[...]},"end","end_hl","end_nar":[...]}
+            【2026-12-30 益田さん指示: CAPS navi 式の「caps 型」で書く】
+            書き方は 02_departments/creative/parents_reel/CAPS_FORMAT.md(必ず全部読む)。分析は 02_departments/creative/caps_navi_analysis.md。
+            お手本: 02_departments/creative/parents_reel/samples/caps-2026-12-30/gakumon.json(学問紹介)と daigaku.json(大学紹介)。
+            - JSON の "type" は "caps"。1カット=1フレーズ(nar 26文字まで・1行13文字まで・「/」で改行)。カットは15〜22個、全体で38〜50秒
+            - カットごとに set(場所)か cam(カメラ)を変える。同じ set は3カットまで(その間はカメラを変える)
+            - 「困った」をくり返さない。「でも」「ところが」「そこで」で話を転がす。1カット目は一番意外な一文(前置きなし)
+            - 数字は big(上に大きく)や obj(money_tower の柱など)で見せ、出どころは src に書く
+            - 最後は自動で1カット目に戻る(ループ)。loop_nar と loop_q は見ている高校生への問い
+            - cast は大学生・高校生(look は boy / girl。服の色は青 #3f7fd6・オレンジ #e8862c・緑 #2f9e6a など。3人まで)。キャラの一言は say(14文字まで)
+            - 全カットの半分以上に act(動き)を入れる。部品集にない名前・set・cam・obj は使わない(機械チェックで止まる)
+            - series は「○○学ってなに?」(gakumon)か「大学研究」(daigaku)。cap は「※数字は出典より」など
+            - 送客・学ジムの宣伝はしない(③のルール)
 
-            ## daigaku(大学の紹介)
-            - 大学は、キャンパス写真がある15校から選ぶ(uni.campus に書く名前): keio 慶應義塾 / waseda 早稲田 / sophia 上智 / tus 東京理科 / icu 国際基督教 /
-              meiji 明治 / aoyama 青山学院 / rikkyo 立教 / chuo 中央 / hosei 法政 / gakushuin 学習院 / kansai 関西 / kwansei 関西学院 / doshisha 同志社 / ritsumei 立命館
-            - タイトルは「〇〇大学って、どんな大学?」や「〇〇大学の、意外な〜」など。points は3〜4個(学部の数・学生数・キャンパスの場所・特色ある学部や制度・有名な建物など)。
-              数字は大学公式サイト・大学ポートレート・文部科学省などで確かめ、台本本文に「出典URL」「出典の該当箇所」を書く(年度も)。
-              偏差値・難易度・就職の順位など、出典があいまいなものや優劣をつける表現は書かない。他大学と比べてけなさない
-            - fit: 「こんな人に向いてる」(12文字×3行まで。押しつけにならない言い方)
-            - JSON: {"type":"daigaku","cast":"students","no_char_voice":true,"series":"大学・学部研究","title","title_hl","cover","cover_hl",
-              "intro_nar":[...],"uni":{"name","campus","text","hl","nar":[...]},"points":[{"label","big","text","hl","nar":[...]}],"fit":{"text","hl","nar":[...]},"end","end_hl","end_nar":[...]}
+            ## gakumon(〇〇学の紹介)。次の2つの型のどちらかで作る
+            - A 逆転型(CAPS「大卒と高卒、一生でもらう額の差」型): 常識の問い → 数字で比べる(big・money_tower)→「ところが」で逆転 → なぜ?(card で説1・説2)
+              →「これが〇〇学です」→ 学べる学部の例。経済・社会・心理・教育・法などに向く
+            - B 検証型(CAPS「タイムマシンの作り方」型): 「〇〇の作り方」「〇〇したらどうなる?」→「でも〜 → そこで〜」を4〜6回(big の数字が段々大きくなる)
+              →「これは本当に行われた実験です(src)」→「これが〇〇学です」→ 学べる学部の例。理工・医・農・情報などに向く
+            - term で学問の用語を1つ見せてよい(実在する用語だけ)
+            - 数字・実験・用語は WebSearch / WebFetch で公的機関・大学・研究機関・論文などの出典を開いて確かめ、台本本文に「出典URL: <URL>」「出典の該当箇所: <抜き出し>」を書く。
+              確かめられないものは使わない
+
+            ## daigaku(大学の紹介)。「○○別 ○○大学1年生」型(CAPS「仕送り別 大学1年生」「通学時間別」型)で作る
+            - 例: キャンパス別 / 学部別 / 通学方法別 / サークル別 / 1年生の時間割別 など。sections は3つ+おまけ1つまで、それぞれ違う色
+            - 1カット目は campus(far)で「〇〇大学には、〇つの学部がある」などの大きな事実。sign にその大学の名前(例: 早稲田大学)を入れると門の名札になる
+            - 各項目は 3〜4カットで、場所を変える(lecture 大教室 / library / cafeteria 学食 / lab / station 最寄り駅 / clubroom 掲示板 / oneroom 一人暮らし / map 地図 など)
+            - 学部・キャンパス・駅・学生数・制度などは、大学公式サイト・大学ポートレート・文部科学省などで確かめ、台本本文に「出典URL」「出典の該当箇所」(年度も)を書く。
+              偏差値・難易度・就職の順位など、優劣をつける表現は書かない。他大学と比べてけなさない
+            - campus のセットは「時計塔と大講堂のある」大学らしい場所。実在の建物の名前をナレーションで言うのはよいが、セットがその建物そのものだとは言わない
 
             ## 共通
-            - 長さは30〜50秒。ナレーションは短いフレーズの配列(1フレーズ20文字以内、12文字を超えたら「/」で2行に)。合計250〜400文字。VOICEVOX が読むので英字・記号はひらがなに開く
-            - フレーズは {"t","prop","act","who"}(who は kid か parent。どちらも高校生のキャラ)。各場面に最低1つ prop か act、1本に全身の動きを3種類以上
-            - cover は9文字×2行まで、title は13文字×2行まで、end は12文字×3行まで
-            - ```json ブロックは1つだけ。frontmatter: status: draft / reel_format: kenkyu / kenkyu_type: ${{ steps.t.outputs.kind }}
+            - ナレーションは VOICEVOX が読むので英字・記号はひらがなに開く
+            - cover は9文字×2行まで、title は13文字×2行まで
+            - ```json ブロックは1つだけ。frontmatter: status: draft / reel_format: caps / kenkyu_type: ${{ steps.t.outputs.kind }}
             - 「## 投稿用キャプション」(コードブロック): 1行目 タイトル、2行目 見ている高校生への問いかけ、本文2〜3行、出どころの1行、
-              ハッシュタグちょうど5個(#学ジム は付けない)、最後に「声: VOICEVOX:青山龍星」(daigaku は写真の出典の1行も。動画の下と同じ表記)
-            - 「## 投稿メモ」に「BGM: おすすめの流行曲(アプリで付ける)」と書く
+              ハッシュタグちょうど5個(#学ジム は付けない)、最後の2行に「音声: VOICEVOX:青山龍星ほか」と「{{BGM}}」(そのまま書く。動画を作るときにBGMの作者の表記に置きかわる)
 
             ファイル: ${{ steps.t.outputs.file }}
             最後にコミット・プッシュ:
@@ -135,8 +143,8 @@ jobs:
             --allowedTools "Read,Edit,Glob,Grep,WebFetch,WebSearch,Bash(ls *),Bash(git *)"
           prompt: |
             あなたは「学ジム」の校正担当AIです。${{ steps.t.outputs.file }} が無ければ何もせず終わってください。
-            ある場合、台本の「出典URL」を実際に開き、JSON の数字・事実(gakumon なら fact と steps の説明、daigaku なら uni と points の数字・年度)が
-            出典と合っているか、学問の名前(field)が内容と合っているかを WebSearch / WebFetch で確かめてください。
+            ある場合、台本の「出典URL」を実際に開き、JSON(caps 型。各カットの nar・big・src・card・term・obj の値)の数字・事実・年度
+            (gakumon なら実験・研究・用語、daigaku なら学部・キャンパス・駅・数字)が出典と合っているか、学問の名前が内容と合っているかを WebSearch / WebFetch で確かめてください。
             合っていれば frontmatter に `factcheck: ok`、合わない・確かめられなければ `factcheck: ng` を足し、本文の最後に「## 数字の確認」節で内容を書く。
             自分で数字を直さない。最後にコミット・プッシュ:
             git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
@@ -185,6 +193,18 @@ jobs:
           [ -f "$F" ] || { echo "台本なし"; exit 0; }
           grep -Eq '^status: (review|approved)' "$F" || { echo "校正担当の合格前(スキップ)"; exit 0; }
           grep -q '^factcheck: ok' "$F" || { echo "数字の確認が通っていない(スキップ)"; exit 0; }
+          # 2026-12-30: 小さなBGM(Kevin MacLeod / CC BY 4.0)。回ごとに順番。キャプションの {{BGM}} を作者の表記にする
+          python3 - "$F" <<'PY'
+          import json, re, sys, glob
+          p = sys.argv[1]; t = open(p, encoding="utf-8").read()
+          bj = json.load(open("02_departments/creative/bgm/tracks.json", encoding="utf-8")); order = bj.get("kenkyu_order") or [x["file"] for x in bj["tracks"]]
+          m = re.search(r"^bgm:\s*(\S+)", t, re.M)
+          f = m.group(1) if m else order[len(glob.glob("02_departments/creative/kenkyu_reel/daily/*.mp4")) % len(order)]
+          if not m: t = re.sub(r"^---\n", "---\nbgm: %s\n" % f, t, count=1)
+          title = next((x["title"] for x in bj["tracks"] if x["file"] == f), f)
+          t = t.replace("{{BGM}}", bj["credit_format"].format(title=title))
+          open(p, "w", encoding="utf-8").write(t); print("BGM:", f)
+          PY
           node 02_departments/creative/parents_reel/render.js "$F" "$OUT"
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
           python3 -c "import sys; sys.exit(0 if 20.0<=float('$DUR')<=75.0 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }

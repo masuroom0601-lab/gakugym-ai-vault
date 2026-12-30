@@ -339,7 +339,8 @@ export function createCaps(ctx) {
       // 題(出だしの数カットは上に小さく。title_shots で何カット出すか)
       const ts = S.title_shots === undefined ? 2 : S.title_shots;
       if (!isLoop && si < ts) { const o = si === 0 ? pop(lt, 0.02, 0.25) : 1;
-        h += `<div class="ctitle" style="opacity:${o}">${S.series ? `<div class="ser">${esc(S.series)}</div>` : ''}${hlText(S.title, S.title_hl, 'red')}</div>`; }
+        const ser = S.episode ? `${S.series || 'わが家の受験ノート'} 第${S.episode}話` : S.series;   // ④は話数つき(parents-daily.yml が episode を入れる)
+        h += `<div class="ctitle" style="opacity:${o}">${ser ? `<div class="ser">${esc(ser)}</div>` : ''}${hlText(S.title, S.title_hl, 'red')}</div>`; }
       // 項目の札(左上・出しっぱなし)
       const sc = secOf[si]; if (!isLoop && sc !== null && sc !== undefined && S.sections && S.sections[sc]) { const s = S.sections[sc];
         const fresh = si === 0 || secOf[si - 1] !== sc; const o = fresh ? pop(lt, 0.02, 0.2) : 1;
@@ -350,6 +351,10 @@ export function createCaps(ctx) {
       // 説明カード(1〜2枚): [{"h":"説1","t":"力がつく","i":"💪"}]
       if (sh.card) { const cs = Array.isArray(sh.card) ? sh.card : [sh.card];
         h += `<div class="ccards">${cs.map((c, i) => `<div class="cc" style="transform:scale(${pop(lt, 0.1 + i * 0.35, 0.25)})"><div class="h" style="background:${colorOf(c.c || 'orange', SEC)}">${esc(c.h || '')}</div>${c.i ? `<div class="i">${esc(c.i)}</div>` : ''}<div class="t">${hlText(c.t || '', c.hl)}</div></div>`).join('')}</div>`; }
+      // LINE の画面(④の LINE 回): "chat": [{"from":"kid","text":"E判定だった"},{"from":"parent","text":"..."}]。最後のメッセージがポンと出る
+      if (sh.chat) { const ms = sh.chat; const o = (si > 0 && shots[si - 1].chat) ? 1 : pop(lt, 0.02, 0.25);
+        h += `<div class="phone" style="top:${sh.big ? 370 : 250}px;height:${sh.big ? 680 : 760}px;transform:scale(${o});transform-origin:50% 0"><div class="ph-head">‹ ${esc(S.kid_name || 'はると')}</div><div class="ph-body">${ms.map((m, i) => { const k = i === ms.length - 1 ? pop(lt, 0.15, 0.2) : 1;
+          return `<div class="m ${m.from === 'parent' ? 'p' : 'k'}" style="transform:scale(${k})">${esc(m.text)}</div>`; }).join('')}${sh.read ? `<div class="rd">既読</div>` : ''}</div></div>`; }
       // 用語カード: {"field":"行動経済学","word":"ナッジ","yomi":"..."}
       if (sh.term) { const tm = sh.term; const e = pop(lt, 0.05, 0.3), w = pop(lt, 0.25, 0.3);
         h += `<div class="cterm" style="transform:scale(${e})"><div class="f">これを${esc(tm.field)}で</div>${tm.yomi ? `<div class="y" style="opacity:${w}">${esc(tm.yomi)}</div>` : ''}<div class="w" style="transform:scale(${w});font-size:${Math.min(112, Math.floor(860 / Math.max(1, [...tm.word].length)))}px">${esc(tm.word)}</div><div class="f">と言います</div></div>`; }
@@ -361,7 +366,7 @@ export function createCaps(ctx) {
         const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 1.05 * c.base, c.g.position.z + 0.7 * c.base));
         if (p.x > 60 && p.x < W - 60 && p.y > 300 && p.y < 1700) h += `<div class="clab" style="left:${p.x}px;top:${p.y}px;background:${colorOf(c.def.lc || c.def.body, SEC)}">${esc(lb)}</div>`; }
       // キャラの小さな一言
-      if (sh.say && chars[sh.say.who]) { const c = chars[sh.say.who]; const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 3.6 * c.base, c.g.position.z));
+      if (sh.say && chars[sh.say.who] && !sh.chat) {   /* LINE の画面を出すカットでは、一言は画面の中に書く */ const c = chars[sh.say.who]; const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 3.6 * c.base, c.g.position.z));
         const b = pop(lt, 0.12, 0.2); h += `<div class="cbub" style="left:${clamp(p.x, 220, W - 220)}px;top:${clamp(p.y, 420, 1080)}px;transform:translate(-50%,-100%) scale(${b})">${esc(sh.say.text)}</div>`; }
       // 字幕+出どころ
       if (!isLoop) { const c = [...(g.subs || [])].reverse().find(x => lt >= x.at - 0.02);
