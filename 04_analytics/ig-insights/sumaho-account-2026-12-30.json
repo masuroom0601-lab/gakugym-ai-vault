@@ -1,0 +1,763 @@
+{
+ "profile": {
+  "user_id": "17841430003027370",
+  "username": "massu_smartphone",
+  "name": "まっすー | 受験生のためのモチベ補給室@学ジム",
+  "biography": "\\スマホがやめられない受験生集合🙌/\n勉強したいのについスマホに手が伸びてしまう……それ、意志が弱いんじゃないんです！\n成績不良で通信制高校転校→スマホ依存克服でGMARCH合格の私が、スマホに”使われる”側から、スマホを”勉強のために操る”仕組みの作り方を伝授！\n↓志望校研究できるオプチャはこちら",
+  "website": "https://00m.in/oZEmW",
+  "followers_count": 593,
+  "follows_count": 415,
+  "media_count": 42,
+  "id": "29600613622965716"
+ },
+ "days": [
+  {
+   "date": "11/15",
+   "profile_views": 10,
+   "accounts_engaged": 3,
+   "views": 62,
+   "follow_follower": 3,
+   "follow_non_follower": 4,
+   "reach": 26,
+   "reach_follower": 25,
+   "reach_non_follower": 1
+  },
+  {
+   "date": "11/16",
+   "profile_views": 7,
+   "accounts_engaged": 3,
+   "views": 434,
+   "follow_follower": 4,
+   "follow_non_follower": 4,
+   "reach": 348,
+   "reach_non_follower": 309,
+   "reach_follower": 39
+  },
+  {
+   "date": "11/17",
+   "profile_views": 33,
+   "accounts_engaged": 40,
+   "views": 3624,
+   "follow_follower": 11,
+   "follow_non_follower": 1,
+   "reach": 3072,
+   "reach_non_follower": 3028,
+   "reach_follower": 48
+  },
+  {
+   "date": "11/18",
+   "profile_views": 17,
+   "accounts_engaged": 10,
+   "views": 897,
+   "follow_follower": 13,
+   "follow_non_follower": 2,
+   "reach": 695,
+   "reach_non_follower": 657,
+   "reach_follower": 34
+  },
+  {
+   "date": "11/19",
+   "profile_views": 11,
+   "accounts_engaged": 8,
+   "views": 391,
+   "follow_follower": 7,
+   "follow_non_follower": 2,
+   "reach": 236,
+   "reach_non_follower": 201,
+   "reach_follower": 36
+  },
+  {
+   "date": "11/20",
+   "profile_views": 5,
+   "accounts_engaged": 1,
+   "views": 257,
+   "follow_follower": 5,
+   "follow_non_follower": 3,
+   "reach": 143,
+   "reach_follower": 37,
+   "reach_non_follower": 106
+  },
+  {
+   "date": "11/21",
+   "profile_views": 2,
+   "accounts_engaged": 2,
+   "views": 72,
+   "follow_follower": 4,
+   "follow_non_follower": 1,
+   "reach": 33,
+   "reach_follower": 16,
+   "reach_non_follower": 17
+  },
+  {
+   "date": "11/22",
+   "profile_views": 26,
+   "accounts_engaged": 45,
+   "views": 21618,
+   "follow_follower": 16,
+   "follow_non_follower": 3,
+   "reach": 12350,
+   "reach_non_follower": 12323,
+   "reach_follower": 56
+  },
+  {
+   "date": "11/23",
+   "profile_views": 37,
+   "accounts_engaged": 43,
+   "views": 26921,
+   "follow_follower": 9,
+   "follow_non_follower": 5,
+   "reach": 14914,
+   "reach_follower": 53,
+   "reach_non_follower": 14874
+  },
+  {
+   "date": "11/24",
+   "profile_views": 13,
+   "accounts_engaged": 18,
+   "views": 4910,
+   "follow_follower": 8,
+   "follow_non_follower": 0,
+   "reach": 2730,
+   "reach_non_follower": 2663,
+   "reach_follower": 64
+  },
+  {
+   "date": "11/25",
+   "profile_views": 26,
+   "accounts_engaged": 24,
+   "views": 3450,
+   "follow_follower": 16,
+   "follow_non_follower": 0,
+   "reach": 1887,
+   "reach_non_follower": 1833,
+   "reach_follower": 57
+  },
+  {
+   "date": "11/26",
+   "profile_views": 12,
+   "accounts_engaged": 8,
+   "views": 632,
+   "follow_follower": 7,
+   "follow_non_follower": 2,
+   "reach": 294,
+   "reach_follower": 44,
+   "reach_non_follower": 249
+  },
+  {
+   "date": "11/27",
+   "profile_views": 15,
+   "accounts_engaged": 32,
+   "views": 3668,
+   "follow_follower": 4,
+   "follow_non_follower": 1,
+   "reach": 2237,
+   "reach_non_follower": 2204,
+   "reach_follower": 41
+  },
+  {
+   "date": "11/28",
+   "profile_views": 22,
+   "accounts_engaged": 26,
+   "views": 1798,
+   "follow_follower": 2,
+   "follow_non_follower": 0,
+   "reach": 1011,
+   "reach_non_follower": 943,
+   "reach_follower": 58
+  },
+  {
+   "date": "11/29",
+   "profile_views": 5,
+   "accounts_engaged": 16,
+   "views": 969,
+   "follow_follower": 1,
+   "follow_non_follower": 3,
+   "reach": 593,
+   "reach_non_follower": 555,
+   "reach_follower": 42
+  },
+  {
+   "date": "11/30",
+   "profile_views": 9,
+   "accounts_engaged": 17,
+   "views": 1032,
+   "follow_follower": 0,
+   "follow_non_follower": 1,
+   "reach": 635,
+   "reach_non_follower": 588,
+   "reach_follower": 46
+  },
+  {
+   "date": "12/01",
+   "profile_views": 7,
+   "accounts_engaged": 9,
+   "views": 800,
+   "follow_follower": 2,
+   "follow_non_follower": 0,
+   "reach": 546,
+   "reach_follower": 47,
+   "reach_non_follower": 498
+  },
+  {
+   "date": "12/02",
+   "profile_views": 4,
+   "accounts_engaged": 4,
+   "views": 237,
+   "follow_follower": 0,
+   "follow_non_follower": 1,
+   "reach": 114,
+   "reach_follower": 33,
+   "reach_non_follower": 81
+  },
+  {
+   "date": "12/03",
+   "profile_views": 2,
+   "accounts_engaged": 14,
+   "views": 584,
+   "follow_follower": 3,
+   "follow_non_follower": 3,
+   "reach": 406,
+   "reach_follower": 51,
+   "reach_non_follower": 354
+  },
+  {
+   "date": "12/04",
+   "profile_views": 6,
+   "accounts_engaged": 22,
+   "views": 1729,
+   "follow_follower": 2,
+   "follow_non_follower": 1,
+   "reach": 1382,
+   "reach_non_follower": 1330,
+   "reach_follower": 46
+  },
+  {
+   "date": "12/05",
+   "profile_views": 2,
+   "accounts_engaged": 5,
+   "views": 446,
+   "follow_follower": 0,
+   "follow_non_follower": 2,
+   "reach": 335,
+   "reach_follower": 43,
+   "reach_non_follower": 288
+  },
+  {
+   "date": "12/06",
+   "profile_views": 3,
+   "accounts_engaged": 4,
+   "views": 169,
+   "follow_follower": 3,
+   "follow_non_follower": 2,
+   "reach": 97,
+   "reach_follower": 30,
+   "reach_non_follower": 67
+  },
+  {
+   "date": "12/07",
+   "profile_views": 3,
+   "accounts_engaged": 7,
+   "views": 353,
+   "follow_follower": 0,
+   "follow_non_follower": 1,
+   "reach": 218,
+   "reach_non_follower": 176,
+   "reach_follower": 42
+  },
+  {
+   "date": "12/08",
+   "profile_views": 6,
+   "accounts_engaged": 40,
+   "views": 5153,
+   "follow_follower": 2,
+   "follow_non_follower": 2,
+   "reach": 3360,
+   "reach_follower": 48,
+   "reach_non_follower": 3289
+  },
+  {
+   "date": "12/09",
+   "profile_views": 134,
+   "accounts_engaged": 678,
+   "views": 80925,
+   "follow_follower": 60,
+   "follow_non_follower": 1,
+   "reach": 51600,
+   "reach_follower": 57,
+   "reach_non_follower": 51572
+  },
+  {
+   "date": "12/10",
+   "profile_views": 50,
+   "accounts_engaged": 294,
+   "views": 25483,
+   "follow_follower": 24,
+   "follow_non_follower": 2,
+   "reach": 15785,
+   "reach_follower": 29,
+   "reach_non_follower": 16041
+  },
+  {
+   "date": "12/11",
+   "profile_views": 38,
+   "accounts_engaged": 198,
+   "views": 17260,
+   "follow_follower": 8,
+   "follow_non_follower": 2,
+   "reach": 10276,
+   "reach_follower": 21,
+   "reach_non_follower": 10221
+  },
+  {
+   "date": "12/12",
+   "profile_views": 30,
+   "accounts_engaged": 159,
+   "views": 14158,
+   "follow_follower": 8,
+   "follow_non_follower": 0,
+   "reach": 8781,
+   "reach_follower": 17,
+   "reach_non_follower": 8763
+  },
+  {
+   "date": "12/13",
+   "profile_views": 21,
+   "accounts_engaged": 102,
+   "views": 10820,
+   "follow_follower": 4,
+   "follow_non_follower": 1,
+   "reach": 6898,
+   "reach_non_follower": 6975,
+   "reach_follower": 13
+  },
+  {
+   "date": "12/14",
+   "profile_views": 24,
+   "accounts_engaged": 139,
+   "views": 19997,
+   "follow_follower": 11,
+   "follow_non_follower": 2,
+   "reach": 13280,
+   "reach_follower": 58,
+   "reach_non_follower": 13786
+  },
+  {
+   "date": "12/15",
+   "profile_views": 119,
+   "accounts_engaged": 393,
+   "views": 35534,
+   "follow_follower": 17,
+   "follow_non_follower": 1,
+   "reach": 21975,
+   "reach_non_follower": 21861,
+   "reach_follower": 81
+  },
+  {
+   "date": "12/16",
+   "profile_views": 70,
+   "accounts_engaged": 201,
+   "views": 18216,
+   "follow_follower": 18,
+   "follow_non_follower": 1,
+   "reach": 12351,
+   "reach_non_follower": 12316,
+   "reach_follower": 74
+  },
+  {
+   "date": "12/17",
+   "profile_views": 43,
+   "accounts_engaged": 359,
+   "views": 15679,
+   "follow_follower": 8,
+   "follow_non_follower": 1,
+   "reach": 10479,
+   "reach_follower": 72,
+   "reach_non_follower": 10367
+  },
+  {
+   "date": "12/18",
+   "profile_views": 32,
+   "accounts_engaged": 390,
+   "views": 15269,
+   "follow_follower": 6,
+   "follow_non_follower": 4,
+   "reach": 9839,
+   "reach_follower": 75,
+   "reach_non_follower": 9780
+  },
+  {
+   "date": "12/19",
+   "profile_views": 32,
+   "accounts_engaged": 293,
+   "views": 14905,
+   "follow_follower": 10,
+   "follow_non_follower": 6,
+   "reach": 9655,
+   "reach_follower": 62,
+   "reach_non_follower": 9587
+  },
+  {
+   "date": "12/20",
+   "profile_views": 36,
+   "accounts_engaged": 268,
+   "views": 13554,
+   "follow_follower": 5,
+   "follow_non_follower": 2,
+   "reach": 8704,
+   "reach_non_follower": 8595,
+   "reach_follower": 67
+  },
+  {
+   "date": "12/21",
+   "profile_views": 16,
+   "accounts_engaged": 183,
+   "views": 7998,
+   "follow_follower": 6,
+   "follow_non_follower": 0,
+   "reach": 5197,
+   "reach_non_follower": 5166,
+   "reach_follower": 60
+  },
+  {
+   "date": "12/22",
+   "profile_views": 16,
+   "accounts_engaged": 130,
+   "views": 8016,
+   "follow_follower": 5,
+   "follow_non_follower": 1,
+   "reach": 5195,
+   "reach_non_follower": 5129,
+   "reach_follower": 57
+  },
+  {
+   "date": "12/23",
+   "profile_views": 37,
+   "accounts_engaged": 176,
+   "views": 14818,
+   "follow_follower": 15,
+   "follow_non_follower": 0,
+   "reach": 10538,
+   "reach_follower": 77,
+   "reach_non_follower": 10445
+  },
+  {
+   "date": "12/24",
+   "profile_views": 23,
+   "accounts_engaged": 187,
+   "views": 19006,
+   "follow_follower": 8,
+   "follow_non_follower": 1,
+   "reach": 13289,
+   "reach_non_follower": 13205,
+   "reach_follower": 66
+  },
+  {
+   "date": "12/25",
+   "profile_views": 9,
+   "accounts_engaged": 113,
+   "views": 5948,
+   "follow_follower": 2,
+   "follow_non_follower": 1,
+   "reach": 4139,
+   "reach_follower": 59,
+   "reach_non_follower": 4235
+  },
+  {
+   "date": "12/26",
+   "profile_views": 51,
+   "accounts_engaged": 159,
+   "views": 12392,
+   "follow_follower": 12,
+   "follow_non_follower": 3,
+   "reach": 8585,
+   "reach_follower": 78,
+   "reach_non_follower": 8446
+  },
+  {
+   "date": "12/27",
+   "profile_views": 44,
+   "accounts_engaged": 88,
+   "views": 7131,
+   "follow_follower": 16,
+   "follow_non_follower": 1,
+   "reach": 5180,
+   "reach_follower": 89,
+   "reach_non_follower": 4946
+  },
+  {
+   "date": "12/28",
+   "profile_views": 18,
+   "accounts_engaged": 28,
+   "views": 2541,
+   "follow_follower": 6,
+   "follow_non_follower": 3,
+   "reach": 1670,
+   "reach_follower": 68,
+   "reach_non_follower": 1588
+  },
+  {
+   "date": "12/29",
+   "profile_views": 22,
+   "accounts_engaged": 24,
+   "views": 1622,
+   "reach": 1036,
+   "reach_follower": 45,
+   "reach_non_follower": 993
+  }
+ ],
+ "demographics": {
+  "engaged_audience_demographics/age": {
+   "13-17": 864,
+   "18-24": 240,
+   "25-34": 207,
+   "35-44": 559,
+   "45-54": 1604,
+   "55-64": 285,
+   "65+": 35
+  },
+  "engaged_audience_demographics/gender": {
+   "F": 1097,
+   "M": 252,
+   "U": 2445
+  },
+  "follower_demographics/age": {
+   "13-17": 184,
+   "18-24": 70,
+   "25-34": 60,
+   "35-44": 65,
+   "45-54": 145,
+   "55-64": 43,
+   "65+": 11
+  },
+  "follower_demographics/gender": {
+   "F": 124,
+   "M": 107,
+   "U": 347
+  }
+ },
+ "skips": [
+  {
+   "date": "12/29 08:00",
+   "cap": "学習院で一番倍率が高い入試、知ってる?",
+   "views": 187,
+   "skip_rate": 77.4
+  },
+  {
+   "date": "12/28 08:20",
+   "cap": "学習院で一番倍率が高い学部・学科、知ってる?",
+   "views": 2362,
+   "skip_rate": 61.8
+  },
+  {
+   "date": "12/27 08:00",
+   "cap": "受験期、いちばん近くで支えてくれているのは親。わかっていても",
+   "views": 12710,
+   "skip_rate": 58.4
+  },
+  {
+   "date": "12/26 06:45",
+   "cap": "頑張っているのに成績が伸びない…その原因は、努力不足じゃなく",
+   "views": 2097,
+   "skip_rate": 64.3
+  },
+  {
+   "date": "12/25 06:40",
+   "cap": "法政で一番倍率が高い学部・学科、知ってる?",
+   "views": 214,
+   "skip_rate": 75
+  },
+  {
+   "date": "12/24 06:30",
+   "cap": "スマホをやめられないのは、意志が弱いからじゃありません📱",
+   "views": 12028,
+   "skip_rate": 59.6
+  },
+  {
+   "date": "12/23 06:30",
+   "cap": "中央の総合型選抜で一番倍率が高いのは?",
+   "views": 262,
+   "skip_rate": 75.1
+  },
+  {
+   "date": "12/22 06:30",
+   "cap": "中央で一番倍率が高い学部・方式、知ってる?",
+   "views": 242,
+   "skip_rate": 74
+  },
+  {
+   "date": "12/21 06:30",
+   "cap": "これ、受験前に知っておきたかった…と言われがちな「大学受験の",
+   "views": 273,
+   "skip_rate": 48.2
+  },
+  {
+   "date": "12/20 08:00",
+   "cap": "立教で、自由選抜入試の倍率が一番高い学部・学科、知ってる?",
+   "views": 245,
+   "skip_rate": 75.5
+  },
+  {
+   "date": "12/19 07:00",
+   "cap": "立教で一番倍率が高い学部・学科、知ってる?",
+   "views": 396,
+   "skip_rate": 64.4
+  },
+  {
+   "date": "12/18 06:30",
+   "cap": "休日をどう使うかで、受験生の1週間の差がつきます📚",
+   "views": 1960,
+   "skip_rate": 63
+  },
+  {
+   "date": "12/17 09:41",
+   "cap": "明治の総合型選抜で一番倍率が高いのは?",
+   "views": 226,
+   "skip_rate": 69.8
+  },
+  {
+   "date": "12/16 06:30",
+   "cap": "明治で一番倍率が高い学部・方式、知ってる?",
+   "views": 8161,
+   "skip_rate": 49.4
+  },
+  {
+   "date": "12/15 06:25",
+   "cap": "12月、焦って「あれもこれも」になっていませんか?😳",
+   "views": 95871,
+   "skip_rate": 51
+  },
+  {
+   "date": "12/14 19:12",
+   "cap": "ICUで一番倍率が高い総合型選抜、知ってる?",
+   "views": 222,
+   "skip_rate": 77.9
+  },
+  {
+   "date": "12/09 08:30",
+   "cap": "ICUで一番倍率が高い入試方式、知ってる?",
+   "views": 288,
+   "skip_rate": 79
+  },
+  {
+   "date": "12/09 07:00",
+   "cap": "高3になってから「もっと早くやっておけば…」と後悔しないため",
+   "views": 268388,
+   "skip_rate": 45
+  },
+  {
+   "date": "12/08 10:44",
+   "cap": "長押しで止めて、出た名言を今日の合言葉に📖",
+   "views": 274,
+   "skip_rate": 79.6
+  },
+  {
+   "date": "12/06 09:25",
+   "cap": "東京理科大で一番倍率が高い学科、知ってる?",
+   "views": 283,
+   "skip_rate": 73.1
+  },
+  {
+   "date": "12/05 08:42",
+   "cap": "テストまであと3日。もう遅い…と諦める前に、やることを絞りま",
+   "views": 1859,
+   "skip_rate": 70.7
+  },
+  {
+   "date": "12/04 08:39",
+   "cap": "どれになったかな？",
+   "views": 549,
+   "skip_rate": 66
+  },
+  {
+   "date": "12/02 12:50",
+   "cap": "上智で一番倍率が高い学科、知ってる?",
+   "views": 544,
+   "skip_rate": 63.1
+  },
+  {
+   "date": "12/01 08:20",
+   "cap": "共テで差がつく「多義語」、丸暗記してない?📖",
+   "views": 395,
+   "skip_rate": 72.7
+  },
+  {
+   "date": "11/30 06:57",
+   "cap": "画面を長押しして、止まった名言が今日のあなたへのひと言📖",
+   "views": 259,
+   "skip_rate": 88.2
+  },
+  {
+   "date": "11/29 08:56",
+   "cap": "上智で一番倍率が高い学科、知ってる?",
+   "views": 251,
+   "skip_rate": 83.8
+  },
+  {
+   "date": "11/28 08:33",
+   "cap": "勉強時間は同じくらいなのに、なぜか成績に差がつく。その理由は",
+   "views": 7070,
+   "skip_rate": 50.8
+  },
+  {
+   "date": "11/26 10:51",
+   "cap": "慶應の総合型選抜で一番倍率が高いのは?",
+   "views": 230,
+   "skip_rate": 85.6
+  },
+  {
+   "date": "11/25 08:36",
+   "cap": "帰宅後のダラダラ、今日で終わりにしませんか?",
+   "views": 1512,
+   "skip_rate": 56.6
+  },
+  {
+   "date": "11/23 18:40",
+   "cap": "慶應で一番倍率が高い学部・方式、知ってる?",
+   "views": 784,
+   "skip_rate": 67.9
+  },
+  {
+   "date": "11/22 21:41",
+   "cap": "受験期、いちばん近くで支えてくれているのは親かもしれません。",
+   "views": 70438,
+   "skip_rate": 37.9
+  },
+  {
+   "date": "11/21 07:39",
+   "cap": "LINEが気になって勉強に戻れないのは、意志が弱いからじゃな",
+   "views": 176,
+   "skip_rate": 88.4
+  },
+  {
+   "date": "11/20 08:18",
+   "cap": "早稲田の総合型選抜で一番倍率が高いのは?",
+   "views": 398,
+   "skip_rate": 77.5
+  },
+  {
+   "date": "11/19 07:36",
+   "cap": "朝イチのスマホで、1日の集中力が決まってしまうかも。",
+   "views": 281,
+   "skip_rate": 80.9
+  },
+  {
+   "date": "11/18 09:04",
+   "cap": "スマホがやめられないのは、意志が弱いからじゃない。",
+   "views": 253,
+   "skip_rate": 92.1
+  },
+  {
+   "date": "11/17 07:07",
+   "cap": "早稲田で一番倍率が高い学科・方式、知ってる?",
+   "views": 4604,
+   "skip_rate": 51
+  },
+  {
+   "date": "11/03 11:15",
+   "cap": "3個以上当てはまったきみ、意志が弱いわけじゃありません。仕組",
+   "views": 349,
+   "skip_rate": 74.9
+  }
+ ],
+ "errors": []
+}
