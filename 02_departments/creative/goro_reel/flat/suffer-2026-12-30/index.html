@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #fbf3df;   /* 砂の色の背景 */
+        --sand: #e9c98b;
+        --ink: #1d1d1d;
+        --accent: #e4007f;   /* 英単語・意味の赤紫 */
+        --line: #e60033;     /* 下線の赤 */
+        --band: #e6f5b0;     /* 締めの帯 */
+        --yellow: #ffe100;
+        --font-display: "Noto Sans JP", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-display); background: var(--ground); overflow: hidden; }
+      .abs { position: absolute; }
+      /* ずっと出す枠 */
+      #topband { left: 0; top: 292px; width: 1080px; height: 80px; background: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; color: var(--ink); letter-spacing: 2px; }
+      #card { left: 240px; top: 392px; width: 600px; height: 200px; background: #fff; border-radius: 26px; border: 5px solid var(--ink); box-shadow: 0 10px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #card .w { font-size: 112px; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: 1px; font-family: "Poppins", var(--font-display); }
+      #card .m { font-size: 64px; font-weight: 900; color: var(--ink); line-height: 1.2; margin-top: 6px; }
+      /* 場面 */
+      .scene { left: 0; top: 0; width: 1080px; height: 1920px; }
+      /* 最初の字幕(横) */
+      .cap { left: 120px; top: 1060px; width: 768px; text-align: center; font-size: 110px; font-weight: 900; color: #fff; -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; }
+      .cap.ja { font-size: 100px; }
+      /* セリフ(縦書き) */
+      .vt { top: 650px; writing-mode: vertical-rl; text-orientation: upright; font-size: 88px; font-weight: 900; line-height: 1.05; letter-spacing: 4px; color: var(--yellow); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; }
+      .vt span { display: inline-block; }
+      /* 締めの帯 */
+      #band { left: 0; top: 1000px; width: 1080px; height: 240px; background: var(--band); }
+      #bandtext { left: 150px; top: 1100px; white-space: nowrap; text-align: left; font-size: 72px; font-weight: 900; color: var(--ink); line-height: 1; }
+      #bandtext .hl { color: var(--accent); }
+      .ul { left: 0; height: 12px; background: var(--line); border-radius: 6px; transform-origin: left center; }
+      #engl { font-size: 64px; font-weight: 900; color: var(--accent); font-family: "Poppins", var(--font-display); line-height: 1; }
+      #credit { left: 120px; top: 1700px; width: 840px; text-align: center; font-size: 28px; color: #6b6150; font-weight: 400; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8.78" data-width="1080" data-height="1920">
+
+      <!-- 場面A 0〜2.5秒: 太陽と暑さ・赤い矢印 -->
+      <div id="sceneA" class="clip scene abs" data-start="0" data-duration="2.5" data-track-index="0">
+        <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <ellipse cx="540" cy="1330" rx="540" ry="190" fill="#e9c98b"/>
+          <g id="sunA" transform="translate(360 830) scale(0.82)">
+            <g id="raysA" stroke="#ff9d00" stroke-width="22" stroke-linecap="round">
+              <line x1="0" y1="-215" x2="0" y2="-275"/><line x1="0" y1="215" x2="0" y2="275"/>
+              <line x1="-215" y1="0" x2="-275" y2="0"/><line x1="215" y1="0" x2="275" y2="0"/>
+              <line x1="152" y1="152" x2="195" y2="195"/><line x1="-152" y1="-152" x2="-195" y2="-195"/>
+              <line x1="152" y1="-152" x2="195" y2="-195"/><line x1="-152" y1="152" x2="-195" y2="195"/>
+            </g>
+            <circle r="180" fill="#ffb400" stroke="#1d1d1d" stroke-width="10"/>
+            <circle r="128" fill="#ffd23f"/>
+          </g>
+          <g id="heatA" fill="none" stroke="#ff7a00" stroke-width="12" stroke-linecap="round" opacity="0.85">
+            <path d="M220 1420 q30 -40 0 -80 q-30 -40 0 -80"/>
+            <path d="M540 1440 q30 -40 0 -80 q-30 -40 0 -80"/>
+            <path d="M860 1420 q30 -40 0 -80 q-30 -40 0 -80"/>
+          </g>
+          <!-- アカシアの木 -->
+          <g transform="translate(160 1240)">
+            <rect x="-14" y="-170" width="28" height="170" fill="#7a4a1e"/>
+            <ellipse cx="0" cy="-185" rx="120" ry="40" fill="#5f9e3a" stroke="#1d1d1d" stroke-width="6"/>
+          </g>
+        </svg>
+        <svg id="arrowA" class="abs" style="left:560px;top:900px" width="200" height="220" viewBox="0 0 220 220">
+          <path d="M200 200 L70 70 L70 130 M70 70 L130 70" fill="none" stroke="#1d1d1d" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M200 200 L70 70 L70 130 M70 70 L130 70" fill="none" stroke="#e60033" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="faceA" class="abs" style="left:420px;top:960px" width="200" height="200" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="86" fill="#ffcf9e" stroke="#1d1d1d" stroke-width="8"/>
+          <circle cx="70" cy="92" r="9" fill="#1d1d1d"/><circle cx="130" cy="92" r="9" fill="#1d1d1d"/>
+          <path d="M72 140 q28 -20 56 0" fill="none" stroke="#1d1d1d" stroke-width="8" stroke-linecap="round"/>
+          <path d="M160 40 q14 24 0 36 q-14 -12 0 -36z" fill="#4fb3ff" stroke="#1d1d1d" stroke-width="4"/>
+        </svg>
+      </div>
+
+      <!-- 場面B 2.5〜5.12秒: 空の水筒・ぐったりした顔 -->
+      <div id="sceneB" class="clip scene abs" data-start="2.5" data-duration="2.62" data-track-index="0">
+        <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <ellipse cx="540" cy="1360" rx="540" ry="200" fill="#e9c98b"/>
+          <g transform="translate(400 700)">
+            <circle r="70" fill="#ffb400" stroke="#1d1d1d" stroke-width="7"/>
+          </g>
+        </svg>
+        <svg id="bottleB" class="abs" style="left:130px;top:640px" width="200" height="380" viewBox="0 0 200 380">
+          <rect x="70" y="10" width="60" height="50" rx="10" fill="#4fb3ff" stroke="#1d1d1d" stroke-width="8"/>
+          <rect x="30" y="60" width="140" height="300" rx="36" fill="#eaf6ff" stroke="#1d1d1d" stroke-width="8"/>
+          <rect x="44" y="330" width="112" height="16" rx="8" fill="#9ed6ff"/>
+        </svg>
+        <svg id="faceB" class="abs" style="left:200px;top:930px" width="300" height="300" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="86" fill="#ffcf9e" stroke="#1d1d1d" stroke-width="6"/>
+          <path d="M58 92 l24 6 M142 92 l-24 6" stroke="#1d1d1d" stroke-width="8" stroke-linecap="round"/>
+          <path d="M70 146 q30 -22 60 0" fill="none" stroke="#1d1d1d" stroke-width="7" stroke-linecap="round"/>
+          <g id="dropsB" fill="#4fb3ff" stroke="#1d1d1d" stroke-width="4">
+            <path d="M166 54 q12 22 0 32 q-12 -10 0 -32z"/>
+            <path d="M32 60 q10 18 0 27 q-10 -9 0 -27z"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 場面C 5.12〜8.78秒: 締め -->
+      <div id="sceneC" class="clip scene abs" data-start="5.12" data-duration="3.66" data-track-index="0">
+        <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g transform="translate(330 790)">
+            <circle r="105" fill="#ffb400" stroke="#1d1d1d" stroke-width="8"/>
+            <circle r="72" fill="#ffd23f"/>
+          </g>
+          <g transform="translate(540 960) scale(0.9)">
+            <rect x="-14" y="-150" width="28" height="150" fill="#7a4a1e"/>
+            <ellipse cx="0" cy="-165" rx="110" ry="36" fill="#5f9e3a" stroke="#1d1d1d" stroke-width="6"/>
+          </g>
+          <g transform="translate(690 880)">
+            <circle r="80" fill="#ffcf9e" stroke="#1d1d1d" stroke-width="6"/>
+            <path d="M-40 -8 l22 6 M40 -8 l-22 6" stroke="#1d1d1d" stroke-width="7" stroke-linecap="round"/>
+            <path d="M-26 38 q26 -18 52 0" fill="none" stroke="#1d1d1d" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div id="band" class="abs"></div>
+        <div id="bandwrap" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+          <div id="bandtext" class="abs"><span id="hit">サファ</span>リで<span class="hl">苦しむ</span></div>
+          <div id="ul1" class="ul abs" style="left:150px;top:1190px;width:216px"></div>
+          <div id="ul2" class="ul abs" style="left:150px;top:1208px;width:216px"></div>
+          <div id="engl" class="abs" style="left:150px;top:1012px">suffer</div>
+        </div>
+      </div>
+
+      <!-- ずっと出す枠 -->
+      <div id="frame" class="clip abs" data-start="0" data-duration="8.78" data-track-index="2" style="left:0;top:0;width:1080px;height:1920px">
+        <div id="topband" class="abs">英検準2級〜2級　頻出語</div>
+        <div id="card" class="abs"><div class="w">suffer</div><div class="m">「苦しむ」</div></div>
+        <div id="credit" class="abs" data-layout-allow-safe-zone>音声: VOICEVOX:青山龍星 / 英語の発音: Piper(LJSpeech) / Music: "Fluffing a Duck" Kevin MacLeod (incompetech.com) / CC BY 4.0</div>
+      </div>
+
+      <!-- 字幕(声に合わせる。時刻は whisper-caption で確かめた区切り) -->
+      <div id="c1" class="clip cap abs" data-start="0.0" data-duration="0.93" data-track-index="3"><span>suffer</span></div>
+      <div id="c2" class="clip cap ja abs" data-start="0.93" data-duration="0.75" data-track-index="3"><span>苦しむ</span></div>
+      <div id="v1" class="clip vt abs" data-start="1.68" data-duration="0.82" data-track-index="3" style="left:650px"><span>暑すぎる…</span></div>
+      <div id="v2" class="clip vt abs" data-start="2.55" data-duration="1.22" data-track-index="3" style="left:650px"><span>水も</span></div>
+      <div id="v3" class="clip vt abs" data-start="3.21" data-duration="0.56" data-track-index="4" style="left:530px"><span>ない！</span></div>
+      <div id="v4" class="clip vt abs" data-start="3.77" data-duration="1.35" data-track-index="3" style="left:650px"><span>サファリって</span></div>
+      <div id="v5" class="clip vt abs" data-start="4.70" data-duration="0.42" data-track-index="4" style="left:530px"><span>つらい…</span></div>
+
+      <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="8.78" data-track-index="5" data-volume="1"></audio>
+      <audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="8.78" data-track-index="6" data-volume="0.16"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t) => tl.fromTo(sel, { scale: 0.3, opacity: 0, transformOrigin: "50% 0%" }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(2)" }, t);
+      // 場面A
+      tl.fromTo("#raysA", { rotation: 0, svgOrigin: "0 0" }, { rotation: 20, duration: 2.5, ease: "none" }, 0);
+      tl.fromTo("#heatA", { y: 0 }, { y: -30, duration: 2.5, ease: "sine.inOut" }, 0);
+      tl.fromTo("#arrowA", { x: 30, y: 30, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.25, ease: "power2.out" }, 0.05);
+      tl.to("#arrowA", { x: 12, y: 12, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.3);
+      tl.to("#arrowA", { opacity: 0, duration: 0.15 }, 1.55);
+      tl.fromTo("#faceA", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 1.68);
+      // 場面B
+      tl.fromTo("#bottleB", { y: 120, scale: 0.4, opacity: 0, transformOrigin: "50% 100%" }, { y: 0, scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, 2.55);
+      tl.fromTo("#faceB", { rotation: 0, transformOrigin: "50% 100%" }, { rotation: -12, y: 40, duration: 0.5, ease: "power2.inOut" }, 3.77);
+      tl.fromTo("#dropsB", { y: 0, opacity: 1 }, { y: 30, opacity: 0.4, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.in" }, 2.6);
+      // 字幕(セリフ)
+      pop("#c1 span", 0.0); pop("#c2 span", 0.93);
+      ["#v1", "#v2", "#v3", "#v4", "#v5"].forEach(s => pop(s + " span", +document.querySelector(s).dataset.start));
+      // 締めの帯: 0.2秒でふわっと → 文字 → 下線(サファ)→ 二重線 → 英単語
+      tl.fromTo("#band", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, 5.12);
+      tl.fromTo("#bandtext", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 5.31);
+      tl.fromTo("#ul1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 6.88);
+      tl.fromTo("#ul2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 7.51);
+      tl.fromTo("#engl", { scale: 0.3, opacity: 0, transformOrigin: "0% 100%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 8.16);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
