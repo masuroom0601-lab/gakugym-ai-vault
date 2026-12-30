@@ -10,8 +10,9 @@ name: kenkyu-daily
 # ルール: 02_departments/sumaho_habit/department.md の「大学・学部研究」
 
 on:
-  schedule:
-    - cron: '20 22 * * *'   # 毎日07:20 JST(作る日でなければ何もしない)
+  # 2026-12-30 益田さん「構成が単調・大学らしい場面にならない」→ 作り直すまで予約実行を止める(手動実行は残す)
+  # schedule:
+  #   - cron: '20 22 * * *'   # 毎日07:20 JST(作る日でなければ何もしない)
   workflow_dispatch:
     inputs:
       date:
