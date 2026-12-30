@@ -21,6 +21,26 @@ on:
         description: '聴き比べ動画を作る(creative/voices/audition_candidates.json の声)'
         type: boolean
         default: false
+      say_text:
+        description: '1行だけ読ませる(例: 苦しいよ〜！)。結果は creative/voices/say/<say_name>.wav'
+        required: false
+        default: ''
+      say_speaker:
+        description: '読ませる声(goro_voices.json の models にある名前。例: ほのか)'
+        required: false
+        default: 'ほのか'
+      say_style:
+        description: 'スタイル名(空ならノーマル)'
+        required: false
+        default: ''
+      say_name:
+        description: '保存するファイル名(拡張子なし)'
+        required: false
+        default: 'line'
+      say_speed:
+        description: '速さ(1.0=ふつう)'
+        required: false
+        default: '1.0'
 
 permissions:
   contents: write
@@ -91,6 +111,34 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic)
           python3 02_departments/creative/voices/audition.py 02_departments/creative/voices/audition-2026-12-30.mp4
+      - name: Say one line
+        if: inputs.say_text != ''
+        env:
+          TXT: ${{ inputs.say_text }}
+          SPK: ${{ inputs.say_speaker }}
+          STY: ${{ inputs.say_style }}
+          NAME: ${{ inputs.say_name }}
+          SPEED: ${{ inputs.say_speed }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.parse, urllib.request, uuid
+          A = "http://127.0.0.1:10101"; G = json.load(open("02_departments/creative/voices/goro_voices.json", encoding="utf-8"))
+          spk, sty = os.environ["SPK"], os.environ["STY"] or "ノーマル"
+          name = re.sub(r"[^0-9A-Za-z_-]", "_", os.environ["NAME"]) or "line"
+          have = json.load(urllib.request.urlopen(A + "/speakers"))
+          if not any(s["name"].startswith(spk) for s in have):
+              b = "----" + uuid.uuid4().hex; u = G["models"][spk]
+              body = f"--{b}\r\nContent-Disposition: form-data; name=\"url\"\r\n\r\nhttps://api.aivis-project.com/v1/aivm-models/{u}/download?model_type=AIVMX\r\n--{b}--\r\n".encode()
+              urllib.request.urlopen(urllib.request.Request(A + "/aivm_models/install", data=body, method="POST", headers={"Content-Type": "multipart/form-data; boundary=" + b}), timeout=900)
+              have = json.load(urllib.request.urlopen(A + "/speakers"))
+          sp = next(s for s in have if s["name"].startswith(spk)); st = next((x for x in sp["styles"] if x["name"] == sty), sp["styles"][0])
+          print("話者:", sp["name"], "スタイル:", st["name"], [x["name"] for x in sp["styles"]])
+          q = json.load(urllib.request.urlopen(urllib.request.Request(f"{A}/audio_query?speaker={st['id']}&text=" + urllib.parse.quote(os.environ["TXT"]), method="POST")))
+          q["speedScale"] = float(os.environ["SPEED"] or 1)
+          os.makedirs("02_departments/creative/voices/say", exist_ok=True)
+          open(f"02_departments/creative/voices/say/{name}.wav", "wb").write(urllib.request.urlopen(urllib.request.Request(f"{A}/synthesis?speaker={st['id']}", data=json.dumps(q).encode(), headers={"Content-Type": "application/json"})).read())
+          print("ok", name)
+          PY
       - name: Commit
         run: |
           git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
