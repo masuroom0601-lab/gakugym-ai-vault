@@ -162,8 +162,10 @@ def cover(t):
     uni = data["university"]
     for txt, y, font, col in [(uni, 760, fit(d, uni, 130, 960), "white"), ("学部別", 930, f(110), accent), ("倍率ランキング", 1080, f(120), accent)]:
         d.text((540, y), txt, font=font, fill=col, anchor="mm", stroke_width=10, stroke_fill=ink)
-    d.rounded_rectangle((170, 1250, 910, 1360), 55, fill="white", outline=ink, width=6)
-    bold(d, (540, 1305), "あなたの志望学部は何倍?", f(54), RED, "mm", 2)
+    # 2026-12-30 益田さん指示(12/28の週次提案2): 「あなたの志望学部は何倍?」→ 1位の倍率を見せる一言に変更
+    hook = f"最高倍率{maxr:.1f}倍!?"
+    d.rounded_rectangle((170, 1245, 910, 1365), 60, fill="white", outline=ink, width=6)
+    bold(d, (540, 1305), hook, fit(d, hook, 72, 660), RED, "mm", 2)
     if bgp is not None and (data.get("campus_photo") or {}).get("credit"):
         cr = data["campus_photo"]["credit"]
         d.text((W // 2, 1770), cr, font=fit(d, cr, 22, W - 80), fill="#c5cbe0", anchor="mm")
