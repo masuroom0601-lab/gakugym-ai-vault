@@ -42,7 +42,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="8.78" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9.98" data-width="1080" data-height="1920">
 
       <!-- 場面A 0〜2.5秒: 太陽と暑さ・赤い矢印 -->
       <div id="sceneA" class="clip scene abs" data-start="0" data-duration="2.5" data-track-index="0">
@@ -82,10 +82,10 @@
       </div>
 
       <!-- 場面B 2.5〜5.12秒: 空の水筒・ぐったりした顔 -->
-      <div id="sceneB" class="clip scene abs" data-start="2.5" data-duration="2.62" data-track-index="0">
+      <div id="sceneB" class="clip scene abs" data-start="2.5" data-duration="3.83" data-track-index="0">
         <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
           <ellipse cx="540" cy="1360" rx="540" ry="200" fill="#e9c98b"/>
-          <g transform="translate(400 700)">
+          <g id="sunB" transform="translate(400 700)">
             <circle r="70" fill="#ffb400" stroke="#1d1d1d" stroke-width="7"/>
           </g>
         </svg>
@@ -105,8 +105,20 @@
         </svg>
       </div>
 
+      <!-- 2026-12-30 益田さん指示: 途中に自然な女声の「苦しいよ〜！」と吹き出し -->
+      <div id="bubble" class="clip abs" data-start="5.31" data-duration="1.02" data-track-index="1" style="left:0;top:0;width:1080px;height:1920px">
+        <svg id="bubbleShape" class="abs" style="left:130px;top:690px" width="540" height="260" viewBox="0 0 540 260">
+          <path d="M40 10 H500 a30 30 0 0 1 30 30 V150 a30 30 0 0 1 -30 30 H250 L215 245 L200 180 H40 a30 30 0 0 1 -30 -30 V40 a30 30 0 0 1 30 -30 z" fill="#ffffff" stroke="#1d1d1d" stroke-width="8" stroke-linejoin="round"/>
+        </svg>
+        <div id="bubbleText" class="abs" style="left:140px;top:735px;width:520px;text-align:center;font-size:76px;font-weight:900;color:#1d1d1d;line-height:1">苦しいよ〜！</div>
+        <svg id="tears" class="abs" style="left:200px;top:930px" width="300" height="300" viewBox="0 0 200 200">
+          <path d="M62 104 q-8 26 0 44 q8 -18 0 -44z" fill="#4fb3ff" stroke="#1d1d1d" stroke-width="3"/>
+          <path d="M138 104 q-8 26 0 44 q8 -18 0 -44z" fill="#4fb3ff" stroke="#1d1d1d" stroke-width="3"/>
+        </svg>
+      </div>
+
       <!-- 場面C 5.12〜8.78秒: 締め -->
-      <div id="sceneC" class="clip scene abs" data-start="5.12" data-duration="3.66" data-track-index="0">
+      <div id="sceneC" class="clip scene abs" data-start="6.33" data-duration="3.65" data-track-index="0">
         <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
           <g transform="translate(330 790)">
             <circle r="105" fill="#ffb400" stroke="#1d1d1d" stroke-width="8"/>
@@ -132,10 +144,10 @@
       </div>
 
       <!-- ずっと出す枠 -->
-      <div id="frame" class="clip abs" data-start="0" data-duration="8.78" data-track-index="2" style="left:0;top:0;width:1080px;height:1920px">
+      <div id="frame" class="clip abs" data-start="0" data-duration="9.98" data-track-index="2" style="left:0;top:0;width:1080px;height:1920px">
         <div id="topband" class="abs">英検準2級〜2級　頻出語</div>
         <div id="card" class="abs"><div class="w">suffer</div><div class="m">「苦しむ」</div></div>
-        <div id="credit" class="abs" data-layout-allow-safe-zone>音声: VOICEVOX:青山龍星 / 英語の発音: Piper(LJSpeech) / Music: "Fluffing a Duck" Kevin MacLeod (incompetech.com) / CC BY 4.0</div>
+        <div id="credit" class="abs" data-layout-allow-safe-zone>音声: VOICEVOX:青山龍星 / AivisSpeech:ほのか(声は x.com/dopoiro のAI) / 英語の発音: Piper(LJSpeech) / Music: "Fluffing a Duck" Kevin MacLeod (incompetech.com) / CC BY 4.0</div>
       </div>
 
       <!-- 字幕(声に合わせる。時刻は whisper-caption で確かめた区切り) -->
@@ -144,11 +156,11 @@
       <div id="v1" class="clip vt abs" data-start="1.68" data-duration="0.82" data-track-index="3" style="left:650px"><span>暑すぎる…</span></div>
       <div id="v2" class="clip vt abs" data-start="2.55" data-duration="1.22" data-track-index="3" style="left:650px"><span>水も</span></div>
       <div id="v3" class="clip vt abs" data-start="3.21" data-duration="0.56" data-track-index="4" style="left:530px"><span>ない！</span></div>
-      <div id="v4" class="clip vt abs" data-start="3.77" data-duration="1.35" data-track-index="3" style="left:650px"><span>サファリって</span></div>
-      <div id="v5" class="clip vt abs" data-start="4.70" data-duration="0.42" data-track-index="4" style="left:530px"><span>つらい…</span></div>
+      <div id="v4" class="clip vt abs" data-start="3.77" data-duration="1.54" data-track-index="3" style="left:650px"><span>サファリって</span></div>
+      <div id="v5" class="clip vt abs" data-start="4.70" data-duration="0.61" data-track-index="4" style="left:530px"><span>つらい…</span></div>
 
-      <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="8.78" data-track-index="5" data-volume="1"></audio>
-      <audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="8.78" data-track-index="6" data-volume="0.16"></audio>
+      <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="9.98" data-track-index="5" data-volume="1"></audio>
+      <audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="9.98" data-track-index="6" data-volume="0.16"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -164,15 +176,21 @@
       tl.fromTo("#bottleB", { y: 120, scale: 0.4, opacity: 0, transformOrigin: "50% 100%" }, { y: 0, scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, 2.55);
       tl.fromTo("#faceB", { rotation: 0, transformOrigin: "50% 100%" }, { rotation: -12, y: 40, duration: 0.5, ease: "power2.inOut" }, 3.77);
       tl.fromTo("#dropsB", { y: 0, opacity: 1 }, { y: 30, opacity: 0.4, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.in" }, 2.6);
+      // 吹き出し(5.31秒〜)
+      tl.to("#bottleB", { opacity: 0, duration: 0.15 }, 5.16);
+      tl.to("#sunB", { opacity: 0, duration: 0.15 }, 5.16);
+      tl.fromTo("#bubbleShape, #bubbleText", { scale: 0.3, opacity: 0, transformOrigin: "35% 100%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 5.31);
+      tl.fromTo("#tears", { y: -10, opacity: 0 }, { y: 20, opacity: 1, duration: 0.5, ease: "power1.in" }, 5.35);
+      tl.to("#faceB", { x: 8, duration: 0.06, yoyo: true, repeat: 7, ease: "none" }, 5.35);
       // 字幕(セリフ)
       pop("#c1 span", 0.0); pop("#c2 span", 0.93);
       ["#v1", "#v2", "#v3", "#v4", "#v5"].forEach(s => pop(s + " span", +document.querySelector(s).dataset.start));
       // 締めの帯: 0.2秒でふわっと → 文字 → 下線(サファ)→ 二重線 → 英単語
-      tl.fromTo("#band", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, 5.12);
-      tl.fromTo("#bandtext", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 5.31);
-      tl.fromTo("#ul1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 6.88);
-      tl.fromTo("#ul2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 7.51);
-      tl.fromTo("#engl", { scale: 0.3, opacity: 0, transformOrigin: "0% 100%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 8.16);
+      tl.fromTo("#band", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, 6.33);
+      tl.fromTo("#bandtext", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 6.52);
+      tl.fromTo("#ul1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 8.09);
+      tl.fromTo("#ul2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 8.72);
+      tl.fromTo("#engl", { scale: 0.3, opacity: 0, transformOrigin: "0% 100%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 9.37);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
