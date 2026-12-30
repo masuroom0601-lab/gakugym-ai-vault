@@ -223,3 +223,8 @@ Instagram/TikTok部署のreviewフォルダと連動
 - `.github/workflows/instagram-checkup-reel.yml`: 台本のfrontmatterに
   `reel_format: checkup`がある日だけ動く(通常のTips週はこれまで通りCanva
   Routineが処理するためスキップされる)
+
+## 動画制作事業部(2026-12-30〜)
+益田さん指示「動画制作全般、必要なら事業部をつくり各AIで役割を分けて連携して」により、リール動画は
+台本担当AI → 校正担当AI → 声・映像(render.js)→ **完成動画チェック担当AI** → 投稿 → 分析担当AI の分担で作る。
+役割と完成動画チェックのルール: `02_departments/creative/review/department.md`(記録: `review/video_qa_log.md`)

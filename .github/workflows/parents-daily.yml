@@ -83,6 +83,7 @@ jobs:
             【2026-12-30 益田さん指示: 台本は全部 CAPS navi 式の「caps 型」で書く】
             JSON の "type" は必ず "caps"。中身の型(taipu / sa / tsukurikata / line / ranking / number)は frontmatter の reel_type に書く。
             書き方は 02_departments/creative/parents_reel/CAPS_FORMAT.md(必ず全部読む)。お手本: 02_departments/creative/parents_reel/samples/caps-2026-12-30/parents.json。
+            02_departments/creative/review/video_qa_log.md(完成動画チェック担当の記録)の最近20行も読み、指摘された失敗(読み間違い・文字の重なりなど)を今回の台本でくり返さない。
             分析の要点(02_departments/creative/caps_navi_analysis.md):
             - 1カット=1フレーズ(nar 26文字まで・1行13文字まで・「/」で改行)。カットは14〜22個、全体で35〜50秒(読み上げは1.35倍速。1カット約2〜2.5秒)
             - カットごとに set(場所)か cam(カメラ)を変える。同じ set は3カットまで続けてよい(その間はカメラを変える)。家族の家(living / kitchen / study / bedroom)だけでなく、
@@ -200,6 +201,8 @@ jobs:
   render:
     needs: [drafts, proof]
     if: always() && needs.drafts.outputs.todo != '' && needs.drafts.result == 'success'
+    outputs:
+      qa_pairs: ${{ steps.qa.outputs.pairs }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     services:
@@ -287,3 +290,21 @@ jobs:
           git commit -m "parents reels ${D}:${MADE}" || { echo "コミットするものなし"; exit 0; }
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Pairs for video check
+        id: qa
+        if: always()
+        run: |
+          git pull -q origin main || true
+          D="${{ needs.drafts.outputs.date }}"; P=""
+          for S in ${{ needs.drafts.outputs.todo }}; do V="02_departments/creative/parents_reel/daily/${D}-${S}.mp4"; [ -f "$V" ] && P="$P 02_departments/parents/drafts/reel-${D}-${S}.md=$V"; done
+          echo "pairs=$P" >> "$GITHUB_OUTPUT"
+
+  # 2026-12-30: 動画制作事業部の完成動画チェック担当(02_departments/creative/review/department.md)
+  qa:
+    needs: [render]
+    if: always() && needs.render.outputs.qa_pairs != ''
+    uses: ./.github/workflows/video-qa.yml
+    with:
+      pairs: ${{ needs.render.outputs.qa_pairs }}
+      label: parents-daily
+    secrets: inherit

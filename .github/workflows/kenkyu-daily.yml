@@ -83,6 +83,7 @@ jobs:
 
             【2026-12-30 益田さん指示: CAPS navi 式の「caps 型」で書く】
             書き方は 02_departments/creative/parents_reel/CAPS_FORMAT.md(必ず全部読む)。分析は 02_departments/creative/caps_navi_analysis.md。
+            02_departments/creative/review/video_qa_log.md(完成動画チェック担当の記録)の最近20行も読み、指摘された失敗(読み間違い・文字の重なりなど)を今回の台本でくり返さない。
             お手本: 02_departments/creative/parents_reel/samples/caps-2026-12-30/gakumon.json(学問紹介)と daigaku.json(大学紹介)。
             - JSON の "type" は "caps"。1カット=1フレーズ(nar 26文字まで・1行13文字まで・「/」で改行)。カットは15〜22個、全体で38〜50秒
             - カットごとに set(場所)か cam(カメラ)を変える。同じ set は3カットまで(その間はカメラを変える)
@@ -164,6 +165,8 @@ jobs:
   render:
     needs: [draft, proof]
     if: always() && needs.draft.outputs.go == 'true' && needs.draft.result == 'success'
+    outputs:
+      qa_pairs: ${{ steps.qa.outputs.pairs }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     services:
@@ -213,3 +216,20 @@ jobs:
           git add 02_departments/sumaho_habit/kenkyu/ 02_departments/creative/kenkyu_reel/daily/
           git commit -m "kenkyu reel ${D}" || exit 0
           git pull --rebase origin main; git push origin HEAD:main
+      - name: Pairs for video check
+        id: qa
+        if: always()
+        run: |
+          git pull -q origin main || true
+          D="${{ needs.draft.outputs.date }}"; V="02_departments/creative/kenkyu_reel/daily/${D}.mp4"
+          [ -f "$V" ] && echo "pairs=${{ needs.draft.outputs.file }}=$V" >> "$GITHUB_OUTPUT" || true
+
+  # 2026-12-30: 動画制作事業部の完成動画チェック担当(02_departments/creative/review/department.md)
+  qa:
+    needs: [render]
+    if: always() && needs.render.outputs.qa_pairs != ''
+    uses: ./.github/workflows/video-qa.yml
+    with:
+      pairs: ${{ needs.render.outputs.qa_pairs }}
+      label: kenkyu-daily
+    secrets: inherit

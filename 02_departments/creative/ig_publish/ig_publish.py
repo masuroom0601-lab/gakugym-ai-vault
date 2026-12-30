@@ -147,6 +147,8 @@ def candidates(name, a, today):
                 continue
             if fm.get('factcheck') == 'ng':   # 数字の確認に通らなかった台本(④003など)は自動でも出さない
                 continue
+            if fm.get('video_qa') == 'ng':   # 2026-12-30: 完成動画チェック担当が「出せない」と判定した動画は出さない
+                continue
             out.append((d, si, rel, text, v, src.get('type', 'reel'), src))
     out.sort(key=lambda x: (x[0], x[1], x[2]))
     return out, log

@@ -294,6 +294,7 @@ jobs:
             まず次を読むこと:
             - 02_departments/x_threads/goro_plan.md(このシリーズの型・決まりごと)
             - 02_departments/creative/parents_reel/CAPS_FORMAT.md(台本 JSON の書き方。caps 型)
+            - 02_departments/creative/review/video_qa_log.md(完成動画チェック担当の記録)の最近20行も読み、指摘された失敗(読み間違い・文字の重なりなど)を今回の台本でくり返さない。
             - お手本: 02_departments/creative/parents_reel/samples/goro-2026-12-30/borrow.json と complain.json
             - 02_departments/x_threads/department.md と 03_assets/brand-guide.md
             - 過去の語呂の台本 02_departments/x_threads/drafts/task-*-goro-001.md(単語・語呂を重ねない)
