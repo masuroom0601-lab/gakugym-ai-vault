@@ -292,37 +292,29 @@ jobs:
             今日の級: 英検${{ steps.kind.outputs.glevel }}
 
             まず次を読むこと:
-            - 02_departments/x_threads/goro_plan.md(このシリーズの型・決まりごと)
-            - 02_departments/creative/parents_reel/CAPS_FORMAT.md(台本 JSON の書き方。caps 型)
+            - 02_departments/x_threads/goro_kata_memo.md(このシリーズの型。2026-12-30 益田さん決定の「平面アイコン+決まった枠」)
+            - 02_departments/creative/goro_reel/flat/FLAT_FORMAT.md(台本 JSON の書き方・絵の描き方。必ず全部読む)
+            - お手本: 02_departments/creative/goro_reel/flat/sample-suffer.json(益田さん OK の動画と同じ中身)
             - 02_departments/creative/review/video_qa_log.md(完成動画チェック担当の記録)の最近20行も読み、指摘された失敗(読み間違い・文字の重なりなど)を今回の台本でくり返さない。
-            - お手本: 02_departments/creative/parents_reel/samples/goro-2026-12-30/borrow.json と complain.json
-            - 02_departments/x_threads/department.md と 03_assets/brand-guide.md
+            - 02_departments/x_threads/goro_plan.md、02_departments/x_threads/department.md、03_assets/brand-guide.md
             - 過去の語呂の台本 02_departments/x_threads/drafts/task-*-goro-001.md(単語・語呂を重ねない)
 
             ## 単語の選び方
             - 02_departments/creative/vocab_reel/wordbank/ の今日の級のリスト(3級=3kyu.md、準2級=pre2.md、準2級プラス=pre2plus.md、2級=2kyu.md、準1級=pre1.md)から1語選ぶ。
-            - **自然な語呂が作れる単語だけ**を選ぶ(2026-12-30 益田さん:「無理矢理感がある語呂はだめ」)。候補を5語以上出して、語呂の自然さで1語に絞る。
-              過去の語呂の台本で使った単語は使わない。
+            - **自然な語呂が作れる単語だけ**を選ぶ(2026-12-30 益田さん:「無理矢理感がある語呂はだめ」)。候補を5語以上出して、語呂の自然さで1語に絞る。過去の語呂の台本で使った単語は使わない。
 
             ## 語呂の作り方(最重要)
-            - 英単語の発音(カタカナの読み reading)と、日本語の語呂の「音の部分」(hit)がはっきり似ていること。
-              例: borrow(ボロウ)→「**ボロボロ**を借りる」/ complain(コンプレイン)→「**昆布0円**に不満を言う」/ shrink(シュリンク)→「**シュリンプ**が縮む」
-            - 語呂の文(line)は「音の部分 + 意味の部分(mean_part)」で、意味の部分は単語の意味そのもの。短く(15文字前後まで)、声に出して自然な日本語にする。
-            - 他の本・アカウントの有名な語呂をそのまま使わない(自分で作る)。下品・差別・暴力的・人を傷つける語呂は使わない。
-            - 意味は英検の頻出の意味(辞書の第一義)にする。
+            - 英単語の発音と、日本語の語呂の「音の部分」(goro.hit)がはっきり似ていること。例: suffer(サファー)→「**サファ**リで苦しむ」/ borrow(ボロウ)→「**ボロボロ**を借りる」
+            - 語呂の文(goro.line)は「音の部分 + 意味の部分(goro.mean_part)」で11文字まで。意味の部分は単語の意味そのもの。声に出して自然な日本語にする。
+            - 他の本・アカウントの有名な語呂をそのまま使わない(自分で作る)。下品・差別・暴力的・人を傷つける語呂は使わない。意味は英検の頻出の意味(辞書の第一義)。
+            - goro.hit_stress(必須): 英単語の強く読む音節に当たる、音の部分のモーラ番号(1から。ッ・ー・ン・小さいャュョも1つ)。例: suffer(SUF-fer)→ サファ → [1]。
 
-            ## 寸劇(shots)の作り方
-            - 3〜5カット、全体で9〜14秒。語呂の場面を、動物キャラ(dog / cat / boar / squirrel / bear / rabbit。1〜2匹)の短い寸劇で見せる。
-              最後のカットで「音の部分」をキャラがセリフか boom(大きな効果文字)で言う。ナレーション(nar)は基本なし、セリフ(say。20文字まで・「/」で縦の列を分ける)で進める。
-            - 動物の気持ちが出るカットでは act を入れる(怒り=angry → 💢、驚き=shocked、困る=tremble → 汗、喜び=cheer など。マークは自動で顔の右上に出る。emo で直接指定もできる)。
-            - set は話に合う場所(outside / kitchen / cafeteria / station / oneroom / plaza / map など)。小物 obj(rain / umbrella / shrimp / mailbox / pan / sign / clock など)で語呂の物を見せる。
-            - "felt": true、"narrator": "春日部つむぎ:ノーマル"、"cap": "※語呂合わせは覚え方の一例です"、"bgm" は fluffing-a-duck.mp3 / monkeys-spinning-monkeys.mp3 / carefree.mp3 から1つ。
-            - "goro": {"level":"英検${{ steps.kind.outputs.glevel }}","word","mean","reading","line","hit","mean_part"}
-            - 締めの読み上げは自動(2026-12-30 益田さん指示。全部この型): 「語呂の文(ふつうの速さ)」→「音の部分(やや速く)」→「音の部分(やや速く・英単語のイントネーションに合わせる)」→「英単語(ネイティブ)」。
-              お話は常識とかみ合うように(2026-12-30 益田さん指摘: 「昆布定食」なのに「ごはんもつけて」は矛盾。定食にはごはんが付く)。看板・せりふ・状況を書いたら、見る人が「ん?」と引っかからないか読み直す。
-              goro に "hit_stress"(必須)を書く: 音の部分を英単語の強く読む所に合わせて高く読ませるモーラ番号(1から数える。ッ・ー・ン・小さいャュョも1つ)の配列。例: complain(com-PLAIN)→ 昆布ゼロ円 = コ・ン・ブ・ゼ・ロ・エ・ン で PLAIN に当たる「ブゼ」→ [3,4]。borrow(BOR-row)→ ボロボロ → [1]。
-              loop_nar は書かない。読み間違えやすい字がある時だけ goro に "line_yomi"(語呂の文の読み)と "hit_yomi"(音の部分の読み)を書く(例: 昆布0円 → "昆布ゼロ円")。
-            - ナレーションとセリフは VOICEVOX が読むので、読み間違えやすい漢字・記号はひらがなに開く(例: 0円 → ゼロ円 は loop_nar で書く)。
+            ## お話(scenes)の作り方
+            - 2場面。語呂の場面を、図形とアイコンだけの絵と、ナレーションのセリフ(縦書きテロップ)で見せる。全体で9〜11秒になる。
+              1場面目: 語呂の状況と大事な物(arrow で指す)。2場面目: 困る・驚くなど気持ちが動く。最後に女声の一言(female)で気持ちを言う(2026-12-30 益田さん: 人間らしい自然な女声の吹き出しがあると好感が持てる)。
+            - お話は常識とかみ合うように(2026-12-30 益田さん指摘: 「昆布定食」なのに「ごはんもつけて」は矛盾)。看板・せりふ・状況を書いたら、見る人が「ん?」と引っかからないか読み直す。
+            - 絵は FLAT_FORMAT.md の「置いてよい場所」を必ず守る(SNS のボタン・テロップと重ならない)。実在の人・ロゴ・既存キャラは描かない。
+            - bgm は fluffing-a-duck.mp3 / monkeys-spinning-monkeys.mp3 / carefree.mp3 から1つ。level は "英検${{ steps.kind.outputs.glevel }}"。
 
             ## ファイル
             02_departments/x_threads/drafts/task-<今日の日付YYYY-MM-DD>-goro-001.md を次の書式で作る:
@@ -338,7 +330,7 @@ jobs:
 
             ## 台本
             ```json
-            (caps 型の goro の JSON。ブロックは1つだけ)
+            (FLAT_FORMAT.md の goro_flat の JSON。ブロックは1つだけ)
             ```
 
             ## 選定メモ

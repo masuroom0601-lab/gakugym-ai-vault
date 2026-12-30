@@ -162,16 +162,18 @@ jobs:
                  不合格にするのは、内容の誤り・NG表現・出典の不一致・部品集にない小物/動きの名前・JSONの形式の誤りなど、直さないと出せないものだけ
                  (数字・順位・出典は別の担当が出典ページと照合済み。factcheck: ng なら不合格)
 
-            11. 【x_threads の英単語語呂合わせ(task-*-goro-001.md)のみ、2026-12-30追加】
-               02_departments/x_threads/goro_plan.md と 02_departments/creative/parents_reel/CAPS_FORMAT.md を読み、次を確かめる:
-               - 単語の意味(goro.mean)が辞書の第一義として正しいか、級(level)に合った単語か。キャプションの例文の英語が正しいか(誤りがあれば要修正)
-               - 語呂の「音の部分」(goro.hit)が単語の読み(goro.reading)とはっきり似ているか。無理矢理な語呂なら要修正(益田さん:「無理矢理感がある語呂はだめ」)
-               - goro.line に hit と mean_part が入っているか。下品・差別・暴力的・人を傷つける語呂でないか
-               - 締めの読み上げは自動(語呂の文→音の部分×2→英単語)。goro.line / hit に読み間違えやすい字(数字・記号など)があるのに line_yomi / hit_yomi が無ければ推奨として指摘
-               - お話の筋が常識と食い違っていないか(例: 「定食」なのに「ごはんもつけて」と文句を言う → 定食にはごはんが付くので矛盾。看板・せりふ・状況がかみ合っているか)。食い違いは不合格
+            11. 【x_threads の英単語語呂合わせ(task-*-goro-001.md)のみ。2026-12-30〜 平面アイコン版(goro_flat)】
+               02_departments/x_threads/goro_kata_memo.md と 02_departments/creative/goro_reel/flat/FLAT_FORMAT.md を読み、次を確かめる:
+               - 単語の意味(mean)が辞書の第一義として正しいか、級(level)に合った単語か。キャプションの例文の英語が正しいか(誤りがあれば要修正)
+               - 語呂の「音の部分」(goro.hit)が英単語の発音とはっきり似ているか。無理矢理な語呂なら要修正(益田さん:「無理矢理感がある語呂はだめ」)
+               - goro.line(11文字まで)に hit と mean_part が入っているか。下品・差別・暴力的・人を傷つける語呂でないか
                - goro.hit_stress が、英単語の強く読む音節に当たる音の部分のモーラ(1から数える)になっているか。ずれていれば修正版を出す
-               - shots が3〜5カット、say が20文字以内、set・cam・obj・act の名前が一覧にあるか、JSON の形式が正しいか
-               - ハッシュタグちょうど5個(#学ジム なし)、「音声: VOICEVOX」の行と {{BGM}} の行があるか
+               - 読み間違えやすい字(数字・記号・難読の漢字)に yomi(line_yomi / hit_yomi / セリフの {"t","yomi"} / mean_yomi)が無ければ推奨として指摘
+               - お話の筋が常識と食い違っていないか(例: 「定食」なのに「ごはんもつけて」は矛盾)。食い違いは不合格
+               - "type": "goro_flat"、scenes が2〜3場面、セリフは1場面1〜3つ・1列6文字まで・「/」で2列まで、female.t が8文字まで、JSON の形式が正しいか
+               - 絵(svg / end_svg)が図形だけで、<script>・画像・リンク・<text> が無いか。実在の人・ロゴ・既存キャラを描いていないか。
+                 FLAT_FORMAT.md の「置いてよい場所」から大きく外れていないか(外れていれば推奨として指摘)
+               - ハッシュタグちょうど5個(#学ジム なし)、キャプションの最後の2行が「{{VOICE}}」と「{{BGM}}」か
             10. 【kenkyu(③大学・学部研究 kenkyu-*.md)のみ、2026-12-30追加】
                02_departments/sumaho_habit/department.md の「大学・学部研究」と 02_departments/creative/parents_reel/CAPS_FORMAT.md を読み、次を確かめる:
                - "type": "caps" で、shots が14〜22カット、set・cam・obj・act の名前が一覧にあるか。JSON の形式が正しいか

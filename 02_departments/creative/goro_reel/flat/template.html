@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <!-- 英単語語呂合わせ(平面アイコン版)のひな形。build.py が {{...}} を埋める。型: 02_departments/x_threads/goro_kata_memo.md -->
+    <style>
+      :root {
+        --ground: #fbf3df; --ink: #1d1d1d; --accent: #e4007f; --line: #e60033; --band: #e6f5b0; --yellow: #ffe100;
+        --font-display: "Noto Sans JP", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-display); background: var(--ground); overflow: hidden; }
+      .abs { position: absolute; }
+      .scene { left: 0; top: 0; width: 1080px; height: 1920px; }
+      /* ずっと出す枠(SNS のボタンにかからない高さ) */
+      #topband { left: 0; top: 292px; width: 1080px; height: 80px; background: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; color: var(--ink); letter-spacing: 2px; }
+      #card { left: 240px; top: 392px; width: 600px; height: 200px; background: #fff; border-radius: 26px; border: 5px solid var(--ink); box-shadow: 0 10px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #card .w { font-size: 112px; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: 1px; font-family: "Poppins", var(--font-display); white-space: nowrap; }
+      #card .m { font-size: 64px; font-weight: 900; color: var(--ink); line-height: 1.2; margin-top: 6px; white-space: nowrap; }
+      /* 最初の字幕 */
+      .cap { left: 120px; top: 1060px; width: 768px; text-align: center; font-size: 110px; font-weight: 900; color: #fff; -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; white-space: nowrap; }
+      .cap.ja { font-size: 100px; }
+      .cap span, .vt span { display: inline-block; }
+      /* セリフ(縦書き) */
+      .vt { top: 650px; writing-mode: vertical-rl; text-orientation: upright; font-size: 88px; font-weight: 900; line-height: 1.05; letter-spacing: 4px; color: var(--yellow); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; }
+      /* 締めの帯 */
+      #band { left: 0; top: 1000px; width: 1080px; height: 240px; background: var(--band); }
+      #bandtext { left: 150px; top: 1100px; white-space: nowrap; font-weight: 900; color: var(--ink); line-height: 1; }
+      #bandtext .hl { color: var(--accent); }
+      #hit { position: relative; display: inline-block; }
+      .ul { position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: var(--line); border-radius: 6px; transform-origin: left center; }
+      #engl { position: absolute; left: 0; bottom: calc(100% + 6px); font-size: 64px; font-weight: 900; color: var(--accent); font-family: "Poppins", var(--font-display); line-height: 1; white-space: nowrap; }
+      #credit { left: 120px; top: 1700px; width: 840px; text-align: center; font-size: 28px; color: #6b6150; font-weight: 400; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
+{{PARTS}}
+      <div id="frame" class="clip abs" data-start="0" data-duration="{{TOTAL}}" data-track-index="2" style="left:0;top:0;width:1080px;height:1920px">
+        <div id="topband" class="abs">{{LEVEL}}　頻出語</div>
+        <div id="card" class="abs"><div class="w" style="font-size:{{WORD_FS}}px">{{WORD}}</div><div class="m" style="font-size:{{MEAN_FS}}px">「{{MEAN}}」</div></div>
+        <div id="credit" class="abs" data-layout-allow-safe-zone>{{CREDIT}}</div>
+      </div>
+      <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="{{VOICE_DUR}}" data-track-index="5" data-volume="1"></audio>
+      <audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="{{TOTAL}}" data-track-index="6" data-volume="0.16"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t) => tl.fromTo(sel, { scale: 0.3, opacity: 0, transformOrigin: "50% 0%" }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(2)" }, t);
+      {{ANIMS}}
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

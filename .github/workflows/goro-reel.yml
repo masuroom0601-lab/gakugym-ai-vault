@@ -3,7 +3,7 @@ name: goro-reel
 # 2026-12-30 益田さん決定: ①英検アカウントの新シリーズ「英単語語呂合わせ」。
 # 投稿の順番は クイズ→語呂→爆速英単語 の3日周期(post_kind.py が goro の日に動く)。
 # 台本(x-threads-daily-draft が作る task-<日付>-goro-001.md。caps 型の goro)→ 校正(proofread-drafts.yml)→ 合格したら動画。
-# 絵は自前の3D(creative/parents_reel/caps.js。動物キャラ・フェルト風)。声は AivisSpeech(goro_voices.json)、英語の発音は Piper(LJSpeech・パブリックドメイン)。
+# 2026-12-30〜 絵は平面アイコン+決まった枠(HyperFrames。creative/goro_reel/flat/build.py・型メモ x_threads/goro_kata_memo.md)。声は AivisSpeech(goro_voices.json)、英語の発音は Piper(LJSpeech・パブリックドメイン)。
 # 作り方の整理: 02_departments/x_threads/goro_plan.md
 
 on:
@@ -90,33 +90,30 @@ jobs:
           path: ~/piper
           key: piper-ljspeech-high-v1
       - name: Install dependencies
-        working-directory: 02_departments/creative/parents_reel
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
-          npm ci
-          npm i --no-save playwright@1.63.0
-          npx playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic fonts-noto-cjk
           python3 -m pip install -q piper-tts
           mkdir -p ~/piper
           for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json; do
             [ -f ~/piper/$f ] || curl -sfL -o ~/piper/$f "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/high/$f"
           done
+          cd 02_departments/creative/goro_reel/flat && npm i --no-save gsap@3.15.0 && npx -y hyperframes@0.10.82 --version && npx -y hyperframes@0.10.82 browser ensure || true
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
       - name: AivisSpeech voices
         run: |
           for i in $(seq 1 120); do curl -sf http://127.0.0.1:10101/version && break; sleep 5; done
           F="${{ needs.prep.outputs.draft }}"
-          [ -f "$F" ] && python3 02_departments/creative/voices/install_aivis.py "$F" || echo "台本なし"
+          echo "女声のモデルは build.py が必要な時に入れる"
       - name: Render
         run: |
           D="${{ needs.prep.outputs.date }}"; F="${{ needs.prep.outputs.draft }}"; OUT="02_departments/creative/goro_reel/daily/goro-${D}.mp4"
           grep -Eq '^status: (review|approved)' "$F" || { echo "校正担当の合格前(スキップ)。台本の「校正担当コメント」を参照"; exit 0; }
           export PIPER_BIN=$(command -v piper) PIPER_MODEL=$HOME/piper/en_US-ljspeech-high.onnx
-          node 02_departments/creative/parents_reel/render.js "$F" "$OUT" | tee /tmp/render.log
+          python3 02_departments/creative/goro_reel/flat/build.py "$F" "$OUT" | tee /tmp/render.log
           export VOICE_CREDIT="$(grep -m1 '^クレジット: ' /tmp/render.log | sed 's/^クレジット: /音声: /')"
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
-          python3 -c "import sys; sys.exit(0 if 7.0<=float('$DUR')<=20.0 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }
+          python3 -c "import sys; sys.exit(0 if 7.0<=float('$DUR')<=14.5 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }
           # キャプションの {{BGM}} を作者の表記に(BGM は台本の JSON の bgm)
           python3 - "$F" <<'PY'
           import json, re, sys
