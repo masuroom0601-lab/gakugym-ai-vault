@@ -235,6 +235,18 @@ const CAPS_VOICE = { mom: ['冥鳴ひまり', 'ノーマル'], kid: ['白上虎�
   dog: ['白上虎太郎', 'ふつう'], cat: ['猫使ビィ', 'ノーマル'], boar: ['玄野武宏', 'ノーマル'], squirrel: ['雨晴はう', 'ノーマル'], bear: ['剣崎雌雄', 'ノーマル'], rabbit: ['もち子さん', 'ノーマル'] };
 let GORO_V = {};   // 語呂合わせ(goro)だけの人の声・地の文の声(goro_humans / goro_narrator)
 try { const f = path.join(__dirname, '..', 'voices', 'goro_voices.json'); if (fs.existsSync(f)) { GORO_V = JSON.parse(fs.readFileSync(f, 'utf8')); Object.assign(CAPS_VOICE, GORO_V.voices || {}); } } catch (e) { console.error('goro_voices.json:', e.message); }
+// caps の登場人物の声。語呂合わせ(goro)は 2026-12-30 益田さん指示で「2人(2匹)いたら必ず女性1人・男性1人」:
+// 1人目は look どおり、2人目が1人目と同じ性別なら goro_pair の反対の性別の声に替える
+function castVoice(S, who) {
+  const pick = d => d.voice ? parseVoice(d.voice) : ((S.goro && (GORO_V.goro_humans || {})[d.look || 'boy']) || CAPS_VOICE[d.look || 'boy']);
+  const d = (S.cast || {})[who] || {}; let v = pick(d);
+  if (S.goro && !d.voice && GORO_V.gender && GORO_V.goro_pair) {
+    const keys = Object.keys(S.cast || {}), sex = x => GORO_V.gender[String(x[0]).replace('aivis:', '')];
+    const k = keys.indexOf(who);
+    if (k >= 1) { const first = pick(S.cast[keys[0]]); if (sex(first) && sex(first) === sex(v)) v = GORO_V.goro_pair[sex(first) === 'f' ? 'm' : 'f']; }
+  }
+  return v;
+}
 if (process.env.CAPS_VOICE_JSON) Object.assign(CAPS_VOICE, JSON.parse(process.env.CAPS_VOICE_JSON));   // 2026-12-30 益田さん: 人に近い声にする(ずんだもん・四国めたんは使わない)
 function sayOf(S, g) {
   if (S.type === 'caps') return g.shot && g.shot.say ? { who: g.shot.say.who, text: g.shot.say.text } : null;
@@ -307,7 +319,7 @@ async function tts(text, id, file, speed, stress) {
     g.says = [];
     for (const say of (s0 ? (Array.isArray(s0) ? s0 : [s0]) : [])) {   // 吹き出し・LINEのセリフをキャラの声で(字幕は出さない)
       let v = VOICES[say.who];
-      if (S.type === 'caps') { const d = (S.cast || {})[say.who] || {}; const [nm, sty] = d.voice ? parseVoice(d.voice) : ((S.goro && (GORO_V.goro_humans || {})[d.look || 'boy']) || CAPS_VOICE[d.look || 'boy']); v = { name: nm, style: sty || 'ノーマル' }; }
+      if (S.type === 'caps') { const d = (S.cast || {})[say.who] || {}; const [nm, sty] = castVoice(S, say.who); v = { name: nm, style: sty || 'ノーマル' }; }
       const st = (v.mood && v.mood[say.mood]) || v.style;
       const file = path.join(wdir, `n${n++}.wav`);
       const a = noVoice ? [...speakText(say.text)].length / 8 : await tts(speakText(say.text), await speakerId(v.name, st), file);
@@ -329,6 +341,8 @@ async function tts(text, id, file, speed, stress) {
   const vv = [...used].filter(x => !String(x).startsWith('aivis:')), av = [...used].filter(x => String(x).startsWith('aivis:')).map(x => x.slice(6));
   S.credit = (vv.length ? 'VOICEVOX:' + vv.join('・') : '') + (av.length ? (vv.length ? ' / ' : '') + 'AivisSpeech:' + av.join('・') : '');
   if (segs.some(g => (g.nar || []).some(x => x && x.en))) S.credit += ' / 英語の発音: Piper(LJSpeech)';
+  const extra = [...new Set(av.map(n => (GORO_V.credit_extra || {})[n]).filter(Boolean))]; if (extra.length) S.credit += ' / ' + extra.join(' / ');
+  console.log('クレジット: ' + S.credit);
   // 2026-12-29 益田さん指示: 効果音を多用する(sfx.js。NG=ブブー・OK=ピンポン・小物=ポン・驚き=ドン・用語=ジャーン など)
   if (!noVoice && S.type !== 'icon' && !S.no_sfx) {
     const SFX = require('./sfx'); const sf = SFX.make(wdir); const ev = SFX.events(segs, COVER);

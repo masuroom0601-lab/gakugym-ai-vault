@@ -111,7 +111,8 @@ jobs:
           D="${{ needs.prep.outputs.date }}"; F="${{ needs.prep.outputs.draft }}"; OUT="02_departments/creative/goro_reel/daily/goro-${D}.mp4"
           grep -Eq '^status: (review|approved)' "$F" || { echo "校正担当の合格前(スキップ)。台本の「校正担当コメント」を参照"; exit 0; }
           export PIPER_BIN=$(command -v piper) PIPER_MODEL=$HOME/piper/en_US-ljspeech-high.onnx
-          node 02_departments/creative/parents_reel/render.js "$F" "$OUT"
+          node 02_departments/creative/parents_reel/render.js "$F" "$OUT" | tee /tmp/render.log
+          export VOICE_CREDIT="$(grep -m1 '^クレジット: ' /tmp/render.log | sed 's/^クレジット: /音声: /')"
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
           python3 -c "import sys; sys.exit(0 if 7.0<=float('$DUR')<=20.0 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }
           # キャプションの {{BGM}} を作者の表記に(BGM は台本の JSON の bgm)
@@ -122,6 +123,8 @@ jobs:
           if m:
               title = next((x["title"] for x in bj["tracks"] if x["file"] == m.group(1)), m.group(1)); t = t.replace("{{BGM}}", bj["credit_format"].format(title=title))
           else: t = t.replace("{{BGM}}\n", "")
+          import os; vc = os.environ.get("VOICE_CREDIT", "")
+          t = t.replace("{{VOICE}}", vc) if vc else t.replace("{{VOICE}}\n", "")
           line = "- リール動画: 02_departments/creative/goro_reel/daily/" + p.split("task-")[1].replace("-goro-001.md", "").join(["goro-", ".mp4"])
           if line not in t: t = t.rstrip("\n") + ("\n" if "## リール動画" in t else "\n\n## リール動画\n") + line + "\n"
           open(p, "w", encoding="utf-8").write(t)

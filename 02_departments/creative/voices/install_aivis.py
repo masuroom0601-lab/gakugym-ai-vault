@@ -15,7 +15,7 @@ need = set()
 for p in sys.argv[1:]:
     S = script(p); goro = bool(S.get("goro"))
     vs = [S.get("narrator") or ""]
-    if goro: vs.append(G.get("goro_narrator", ""))
+    if goro: vs += [G.get("goro_narrator", "")] + [v[0] for v in G.get("goro_pair", {}).values()]
     for d in (S.get("cast") or {}).values():
         if d.get("voice"): vs.append(d["voice"])
         look = d.get("look", "boy"); v = (goro and G.get("goro_humans", {}).get(look)) or G["voices"].get(look)
