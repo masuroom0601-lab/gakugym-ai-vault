@@ -24,19 +24,6 @@
    "look": "bear"
   }
  },
- "loop_nar": [
-  {
-   "t": "ボロボロを、借りる",
-   "speed": 0.95
-  },
-  {
-   "t": "ボロボロを借りる",
-   "speed": 1.6
-  },
-  {
-   "en": "borrow"
-  }
- ],
  "shots": [
   {
    "set": "outside",

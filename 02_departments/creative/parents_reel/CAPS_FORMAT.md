@@ -69,7 +69,8 @@
 - shots は3〜8カット。`nar` は無くてよく、`say`(20文字まで、「/」で縦の列を分ける)が**縦書きの大きなセリフ**になる(顔に重ならない場所に自動で置く)。`boom` で大きな効果文字。
 - 気持ちのマーク: act から自動(angry→💢、shocked→びっくり線、tremble/tired→汗、slump→しょんぼり、cheer/dance→キラキラ、think→?)。`"emo": {"a":"anger"}` で直接指定、`"none"` で消す。種類: anger / sweat / shock / sad / joy / question / heart。
 - 締め(自動): 最後のカットの絵の上に黄緑の帯で語呂の文。音の部分(hit)に赤い下線が伸び、意味の部分(mean_part)は赤字。
-- `loop_nar` は `[{"t":"ゆっくり","speed":0.95},{"t":"速く","speed":1.6},{"en":"英単語"}]`。`en` は Piper(LJSpeech)の英語の声で読む(PIPER_BIN / PIPER_MODEL が必要)。
+- 締めの読み上げは自動: 語呂の文(速さ1.2)→音の部分(1.5)→音の部分(1.5)→英単語(Piper・LJSpeech の英語の声。PIPER_BIN / PIPER_MODEL が必要)。読み間違えやすい字は goro の `line_yomi` / `hit_yomi` で読みを指定。loop_nar は書かない。
+- 声: `voice` に `aivis:話者名:スタイル` と書くと AivisSpeech で読む(AIVIS_URL。既定 http://127.0.0.1:10101)。動物ごとの既定の声は creative/voices/goro_voices.json で上書き。
 - `"felt": true` でフェルト風の表面。`"narrator": "春日部つむぎ:ノーマル"` で地の文の声を変える。
 - 動物の cast: `look` に dog / cat / boar / squirrel / bear / rabbit(`hat`: chef / police)。声は 犬=白上虎太郎、猫=猫使ビィ、イノシシ=玄野武宏、リス=雨晴はう、クマ=剣崎雌雄、うさぎ=もち子さん(`voice` で変えられる)。
 - 物: shrimp(p=大きさ。1→0.4で縮む)/ umbrella(p "old" でボロボロ)/ rain / mailbox / pan

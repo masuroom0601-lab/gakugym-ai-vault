@@ -1,0 +1,88 @@
+name: aivis-voices
+
+# 2026-12-30 益田さん指示: 語呂合わせのキャラの声が機械っぽい → AivisSpeech(自然な声のエンジン。VOICEVOX と同じ使い方)を使う。
+# このワークフローは手動実行のみ:
+#  1. AivisSpeech Engine を起動し、入っている声の一覧と、AivisHub の人気モデル一覧(名前・ライセンス・スタイル)を
+#     02_departments/creative/voices/ に保存する(この会話の環境からは AivisHub に直接つながらないため)
+#  2. install に AivisHub のモデル UUID(カンマ区切り)を入れると、そのモデルを入れてから一覧を取る
+#  3. render を true にすると、語呂合わせの試作(samples/goro-2026-12-30/*.json)を creative/voices/goro_voices.json の声で作り直す
+on:
+  workflow_dispatch:
+    inputs:
+      install:
+        description: '入れる AivisHub モデルの UUID(カンマ区切り。空なら入れない)'
+        required: false
+        default: ''
+      render:
+        description: '語呂合わせの試作を作り直す'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      aivis:
+        image: ghcr.io/aivis-project/aivisspeech-engine:cpu-latest
+        ports:
+          - 10101:10101
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wait for engines
+        run: |
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:10101/version && break; sleep 5; done; echo
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done; echo
+      - name: Install models
+        if: inputs.install != ''
+        run: |
+          for u in $(echo "${{ inputs.install }}" | tr ',' ' '); do
+            echo "install $u"
+            curl -sf -X POST "http://127.0.0.1:10101/aivm_models/install" -F "url=https://api.aivis-project.com/v1/aivm-models/$u/download?model_type=AIVMX" && echo ok || echo "失敗: $u"
+          done
+      - name: Save lists
+        run: |
+          mkdir -p 02_departments/creative/voices
+          curl -sf http://127.0.0.1:10101/speakers | python3 -c "import json,sys;d=json.load(sys.stdin);json.dump([{'name':s['name'],'uuid':s.get('speaker_uuid'),'styles':[[x['name'],x['id']] for x in s['styles']]} for s in d],open('02_departments/creative/voices/aivis-installed.json','w'),ensure_ascii=False,indent=1);print(len(d),'speakers')"
+          curl -sf "http://127.0.0.1:10101/aivm_models" > /tmp/m.json && python3 -c "import json;d=json.load(open('/tmp/m.json'));json.dump({k:{'name':v['manifest']['name'],'license':v['manifest'].get('license'),'speakers':[s['name'] for s in v['manifest'].get('speakers',[])]} for k,v in d.items()},open('02_departments/creative/voices/aivis-installed-models.json','w'),ensure_ascii=False,indent=1)" || true
+          for sort in download like; do
+            curl -sf "https://api.aivis-project.com/v1/aivm-models/search?sort=$sort&limit=40" -o /tmp/s_$sort.json || continue
+            python3 - "$sort" <<'PY'
+          import json, sys
+          s = sys.argv[1]; d = json.load(open(f"/tmp/s_{s}.json"))
+          out = []
+          for m in d.get("aivm_models", []):
+              out.append({"uuid": m.get("aivm_model_uuid"), "name": m.get("name"), "license": m.get("license_type"), "downloads": m.get("total_download_count"), "likes": m.get("like_count"),
+                          "desc": (m.get("description") or "")[:140], "speakers": [{"name": sp.get("name"), "styles": [st.get("name") for st in sp.get("styles", [])]} for sp in m.get("speakers", [])]})
+          json.dump(out, open(f"02_departments/creative/voices/aivishub-{s}.json", "w"), ensure_ascii=False, indent=1); print(s, len(out))
+          PY
+          done
+      - uses: actions/setup-node@v4
+        if: inputs.render
+        with:
+          node-version: '22'
+      - name: Render goro samples
+        if: inputs.render
+        run: |
+          cd 02_departments/creative/parents_reel
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+          npm ci; npm i --no-save playwright@1.63.0; npx playwright install --with-deps chromium
+          python3 -m pip install -q piper-tts; mkdir -p ~/piper
+          for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json; do curl -sfL -o ~/piper/$f "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/high/$f"; done
+          export PIPER_BIN=$(command -v piper) PIPER_MODEL=$HOME/piper/en_US-ljspeech-high.onnx
+          for j in samples/goro-2026-12-30/*.json; do node render.js "$j" "${j%.json}.mp4" || echo "失敗 $j"; done
+      - name: Commit
+        run: |
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          git add 02_departments/creative/voices/ 02_departments/creative/parents_reel/samples/ || true
+          git commit -m "aivis voices list / goro samples" || exit 0
+          git pull --rebase origin main; git push origin HEAD:main
