@@ -1,0 +1,39 @@
+name: ig-insights
+
+# 2026-12-30 追加(①英検アカウントの運用会議のため): 自分のアカウントのリールの数字を Instagram API から直接取る(vidIQ のクレジット切れの代わり)。
+# 出力: 04_analytics/ig-insights/<account>-<日付>.md(+ .json、表紙の縮小画像)
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: 'eiken / sougou / sumaho / parents'
+        required: true
+        default: 'eiken'
+      limit:
+        description: '何本さかのぼるか'
+        required: false
+        default: '80'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch
+        env:
+          EIKEN_IG_ACCESS_TOKEN: ${{ secrets.EIKEN_IG_ACCESS_TOKEN }}
+          SOUGOU_IG_ACCESS_TOKEN: ${{ secrets.SOUGOU_IG_ACCESS_TOKEN }}
+          SUMAHO_IG_ACCESS_TOKEN: ${{ secrets.SUMAHO_IG_ACCESS_TOKEN }}
+          PARENTS_IG_ACCESS_TOKEN: ${{ secrets.PARENTS_IG_ACCESS_TOKEN }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 02_departments/creative/ig_publish/ig_insights.py --account "${{ inputs.account }}" --limit "${{ inputs.limit }}"
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          git add 04_analytics/ig-insights/
+          git commit -m "ig insights ${{ inputs.account }}" || exit 0
+          git pull --rebase origin main; git push origin HEAD:main
