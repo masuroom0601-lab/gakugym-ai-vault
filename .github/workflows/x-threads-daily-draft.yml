@@ -33,6 +33,9 @@ jobs:
           if [ $((N % 7)) -eq 6 ]; then MODE=sequel; LV=""; else MODE=normal; LV=${PAT[$(( (N - N/7) % 6 ))]}; fi
           echo "クイズの通し番号=$N 種類=$MODE 級=$LV"
           echo "qmode=$MODE" >> "$GITHUB_OUTPUT"; echo "qlevel=$LV" >> "$GITHUB_OUTPUT"
+          # 2026-12-30 益田さん決定: 語呂合わせの級は 3級→準2級→準2級プラス→2級→準1級 を順番に回す
+          GN=$(ls 02_departments/x_threads/drafts/ | grep -E '^task-.*-goro-001\.md$' | wc -l)
+          GL=(3級 準2級 準2級プラス 2級 準1級); echo "glevel=${GL[$((GN % 5))]}" >> "$GITHUB_OUTPUT"
 
       - name: Install tools for question line check
         if: steps.kind.outputs.kind == 'quiz'
@@ -274,4 +277,89 @@ jobs:
             git config user.email "bot@example.com"
             git add 02_departments/x_threads/drafts/
             git commit -m "爆速英単語 台本 $(date +%F)"
+            git push
+
+      - name: Generate goro reel draft (英単語語呂合わせ)
+        # 2026-12-30 益田さん決定: 新シリーズ。クイズ→語呂→爆速英単語 の3日周期。動画は goro-reel.yml が校正の合格後に作る
+        if: steps.kind.outputs.kind == 'goro'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --allowedTools "Read,Write,Glob,Grep,Bash(git *)"
+          prompt: |
+            あなたは「学ジム」のX/Threads担当AIです(①英検アカウント担当)。今日は新シリーズ「英単語語呂合わせ」のリール台本を1本作ります。
+            今日の級: 英検${{ steps.kind.outputs.glevel }}
+
+            まず次を読むこと:
+            - 02_departments/x_threads/goro_plan.md(このシリーズの型・決まりごと)
+            - 02_departments/creative/parents_reel/CAPS_FORMAT.md(台本 JSON の書き方。caps 型)
+            - お手本: 02_departments/creative/parents_reel/samples/goro-2026-12-30/borrow.json と complain.json
+            - 02_departments/x_threads/department.md と 03_assets/brand-guide.md
+            - 過去の語呂の台本 02_departments/x_threads/drafts/task-*-goro-001.md(単語・語呂を重ねない)
+
+            ## 単語の選び方
+            - 02_departments/creative/vocab_reel/wordbank/ の今日の級のリスト(3級=3kyu.md、準2級=pre2.md、準2級プラス=pre2plus.md、2級=2kyu.md、準1級=pre1.md)から1語選ぶ。
+            - **自然な語呂が作れる単語だけ**を選ぶ(2026-12-30 益田さん:「無理矢理感がある語呂はだめ」)。候補を5語以上出して、語呂の自然さで1語に絞る。
+              過去の語呂の台本で使った単語は使わない。
+
+            ## 語呂の作り方(最重要)
+            - 英単語の発音(カタカナの読み reading)と、日本語の語呂の「音の部分」(hit)がはっきり似ていること。
+              例: borrow(ボロウ)→「**ボロボロ**を借りる」/ complain(コンプレイン)→「**昆布0円**に不満を言う」/ shrink(シュリンク)→「**シュリンプ**が縮む」
+            - 語呂の文(line)は「音の部分 + 意味の部分(mean_part)」で、意味の部分は単語の意味そのもの。短く(15文字前後まで)、声に出して自然な日本語にする。
+            - 他の本・アカウントの有名な語呂をそのまま使わない(自分で作る)。下品・差別・暴力的・人を傷つける語呂は使わない。
+            - 意味は英検の頻出の意味(辞書の第一義)にする。
+
+            ## 寸劇(shots)の作り方
+            - 3〜5カット、全体で9〜14秒。語呂の場面を、動物キャラ(dog / cat / boar / squirrel / bear / rabbit。1〜2匹)の短い寸劇で見せる。
+              最後のカットで「音の部分」をキャラがセリフか boom(大きな効果文字)で言う。ナレーション(nar)は基本なし、セリフ(say。20文字まで・「/」で縦の列を分ける)で進める。
+            - 動物の気持ちが出るカットでは act を入れる(怒り=angry → 💢、驚き=shocked、困る=tremble → 汗、喜び=cheer など。マークは自動で顔の右上に出る。emo で直接指定もできる)。
+            - set は話に合う場所(outside / kitchen / cafeteria / station / oneroom / plaza / map など)。小物 obj(rain / umbrella / shrimp / mailbox / pan / sign / clock など)で語呂の物を見せる。
+            - "felt": true、"narrator": "春日部つむぎ:ノーマル"、"cap": "※語呂合わせは覚え方の一例です"、"bgm" は fluffing-a-duck.mp3 / monkeys-spinning-monkeys.mp3 / carefree.mp3 から1つ。
+            - "goro": {"level":"英検${{ steps.kind.outputs.glevel }}","word","mean","reading","line","hit","mean_part"}
+            - "loop_nar" は必ずこの3つ(2026-12-30 益田さん指示: ゆっくり→速く→ネイティブの発音):
+              [{"t":"<語呂の文。読点で区切ってゆっくり>","speed":0.95},{"t":"<語呂の文>","speed":1.6},{"en":"<英単語>"}]
+            - ナレーションとセリフは VOICEVOX が読むので、読み間違えやすい漢字・記号はひらがなに開く(例: 0円 → ゼロ円 は loop_nar で書く)。
+
+            ## ファイル
+            02_departments/x_threads/drafts/task-<今日の日付YYYY-MM-DD>-goro-001.md を次の書式で作る:
+            ---
+            department: x_threads
+            role: X/Threads担当
+            date: <今日の日付>
+            status: draft
+            type: 英単語語呂合わせ
+            level: ${{ steps.kind.outputs.glevel }}
+            word: <英単語>
+            ---
+
+            ## 台本
+            ```json
+            (caps 型の goro の JSON。ブロックは1つだけ)
+            ```
+
+            ## 選定メモ
+            (候補にした単語と、この語呂を選んだ理由。読みと音の部分がどう似ているか。過去の語呂と重複なし)
+
+            ## 投稿用キャプション(Instagram 概要欄にそのまま貼る)
+            ```
+            (1行目: 【英単語語呂合わせ】<英単語>=<意味>(英検<級>)。2行目: 語呂の文。空行のあと例文1つ(英文+和訳。英検の頻出の使い方)。
+            「保存して、通学中に見返してね」などの保存訴求。ハッシュタグちょうど5個(#学ジム は付けない)。
+            最後の2行に「音声: VOICEVOX:春日部つむぎ ほか / 英語の発音: Piper(LJSpeech)」と「{{BGM}}」(そのまま書く))
+            ```
+
+            ## コメント欄に入れる一言
+            ```
+            (投稿直後に自分のアカウントからコメント欄へ書き込む1行。40文字以内・絵文字1つまで。例「この語呂、覚えられた?「覚えた」とコメントしてね👇」)
+            ```
+
+            ## リール動画
+            (goro-reel.yml が校正担当の合格後に動画を作り、ここにファイルパスを記録する)
+
+            statusは必ず "draft" で保存すること。最後に以下でコミット・プッシュする:
+            git config user.name "gakugym-ai-bot"
+            git config user.email "bot@example.com"
+            git add 02_departments/x_threads/drafts/
+            git commit -m "英単語語呂合わせ 台本 $(date +%F)"
+            git pull --rebase origin main
             git push

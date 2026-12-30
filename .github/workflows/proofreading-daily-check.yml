@@ -162,6 +162,14 @@ jobs:
                  不合格にするのは、内容の誤り・NG表現・出典の不一致・部品集にない小物/動きの名前・JSONの形式の誤りなど、直さないと出せないものだけ
                  (数字・順位・出典は別の担当が出典ページと照合済み。factcheck: ng なら不合格)
 
+            11. 【x_threads の英単語語呂合わせ(task-*-goro-001.md)のみ、2026-12-30追加】
+               02_departments/x_threads/goro_plan.md と 02_departments/creative/parents_reel/CAPS_FORMAT.md を読み、次を確かめる:
+               - 単語の意味(goro.mean)が辞書の第一義として正しいか、級(level)に合った単語か。キャプションの例文の英語が正しいか(誤りがあれば要修正)
+               - 語呂の「音の部分」(goro.hit)が単語の読み(goro.reading)とはっきり似ているか。無理矢理な語呂なら要修正(益田さん:「無理矢理感がある語呂はだめ」)
+               - goro.line に hit と mean_part が入っているか。下品・差別・暴力的・人を傷つける語呂でないか
+               - loop_nar が「ゆっくり(speed 0.95)→速く(speed 1.6)→英語({"en":単語})」の3つになっているか
+               - shots が3〜5カット、say が20文字以内、set・cam・obj・act の名前が一覧にあるか、JSON の形式が正しいか
+               - ハッシュタグちょうど5個(#学ジム なし)、「音声: VOICEVOX」の行と {{BGM}} の行があるか
             10. 【kenkyu(③大学・学部研究 kenkyu-*.md)のみ、2026-12-30追加】
                02_departments/sumaho_habit/department.md の「大学・学部研究」と 02_departments/creative/parents_reel/CAPS_FORMAT.md を読み、次を確かめる:
                - "type": "caps" で、shots が14〜22カット、set・cam・obj・act の名前が一覧にあるか。JSON の形式が正しいか

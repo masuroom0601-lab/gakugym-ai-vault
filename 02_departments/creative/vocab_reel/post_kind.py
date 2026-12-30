@@ -4,7 +4,7 @@
 2つのリールを1日おきに交互に投稿する。2026-11-14(クイズ)を起点に、
 偶数日目=quiz、奇数日目=vocab。日付はJSTで判定する。
 
-使い方: python3 post_kind.py [YYYY-MM-DD]  → quiz または vocab を出力
+使い方: python3 post_kind.py [YYYY-MM-DD]  → quiz / goro / vocab を出力
 """
 import datetime as dt, sys
 
@@ -20,7 +20,8 @@ TRIAL_END = dt.date(2027, 1, 4)
 # 2026-12-29 益田さん決定: ①の Instagram 自動投稿(2026-12-31〜、1日1本)を「クイズ→クイズ→爆速英単語」の3日サイクルにする。
 # 作る日もそれに合わせる(2026-12-31=quiz, 1/1=quiz, 1/2=vocab, …)。この日以降は上の試行・交互より優先する
 CYCLE_START = dt.date(2026, 12, 31)
-CYCLE = ["quiz", "quiz", "vocab"]
+# 2026-12-30 益田さん決定: 新シリーズ「英単語語呂合わせ」を足して「クイズ→語呂→爆速英単語」の3日周期に(12/31=quiz, 1/1=goro, 1/2=vocab)
+CYCLE = ["quiz", "goro", "vocab"]
 
 
 def kind(day):

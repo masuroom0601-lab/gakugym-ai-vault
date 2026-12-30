@@ -324,6 +324,26 @@ export function createCaps(ctx) {
     else P(mx + sw, 4.6, 19 + push, mx, 2.8, 0);
   }
 
+  // 2026-12-30 益田さん指示: 動物の気持ちが分かるマーク(怒り💢・汗・びっくり・しょんぼり・うれしい・はてな・ハート)。顔の右上に出す
+  const EMO_OF_ACT = { angry: 'anger', facepalm: 'anger', shocked: 'shock', fall: 'shock', panic: 'sweat', tremble: 'sweat', tired: 'sweat', slump: 'sad', cry: 'sad',
+    cheer: 'joy', happy: 'joy', dance: 'joy', clap: 'joy', proud: 'joy', think: 'question', look: 'question', giggle: 'heart' };
+  function emoSVG(kind, size, t) {
+    const pulse = 1 + 0.12 * Math.sin(t * 10), sz = size * pulse;
+    const svg = (inner, vb = 100) => `<svg width="${sz}" height="${sz}" viewBox="0 0 ${vb} ${vb}" style="overflow:visible">${inner}</svg>`;
+    if (kind === 'anger') { const arc = (r) => `<path d="M 20 42 Q 42 42 42 20" transform="rotate(${r} 50 50)" fill="none" stroke="#e8122b" stroke-width="13" stroke-linecap="round"/>`;
+      return svg(`<g stroke="#ffffff" stroke-width="22" fill="none" opacity=".9">${[0, 90, 180, 270].map(r => `<path d="M 20 42 Q 42 42 42 20" transform="rotate(${r} 50 50)" stroke-linecap="round"/>`).join('')}</g>${[0, 90, 180, 270].map(arc).join('')}`); }
+    if (kind === 'sweat') return svg(`<path d="M50 8 C 30 45, 22 60, 30 76 A 24 24 0 0 0 70 76 C 78 60, 70 45, 50 8 Z" fill="#7cc6f2" stroke="#1d5f8a" stroke-width="6"/><ellipse cx="40" cy="64" rx="6" ry="10" fill="#ffffff" opacity=".8"/>`);
+    if (kind === 'shock') return svg(`${[-35, 0, 35].map(r => `<line x1="50" y1="70" x2="50" y2="10" transform="rotate(${r} 50 90)" stroke="#1d1d1d" stroke-width="10" stroke-linecap="round"/>`).join('')}`);
+    if (kind === 'sad') return svg(`${[25, 50, 75].map(x => `<line x1="${x}" y1="10" x2="${x}" y2="80" stroke="#3a5aa8" stroke-width="9" stroke-linecap="round"/>`).join('')}`);
+    if (kind === 'joy') return svg(`${[[50, 50, 1], [20, 22, .55], [82, 78, .5]].map(([x, y, k]) => `<path d="M ${x} ${y - 38 * k} Q ${x} ${y} ${x + 38 * k} ${y} Q ${x} ${y} ${x} ${y + 38 * k} Q ${x} ${y} ${x - 38 * k} ${y} Q ${x} ${y} ${x} ${y - 38 * k} Z" fill="#ffd800" stroke="#c48a00" stroke-width="4"/>`).join('')}`);
+    if (kind === 'question') return `<div style="font-size:${sz}px;line-height:1;color:#ffd800;-webkit-text-stroke:${sz * 0.12}px #1d1d1d;paint-order:stroke fill">?</div>`;
+    if (kind === 'heart') return svg(`<path d="M50 85 C 10 55, 10 20, 32 15 C 42 13, 48 20, 50 28 C 52 20, 58 13, 68 15 C 90 20, 90 55, 50 85 Z" fill="#ff5c8a" stroke="#b3123f" stroke-width="5"/>`);
+    return '';
+  }
+  // 顔の位置(画面上の円)。テロップが顔に重ならないようにするために使う
+  const _hv = new THREE.Vector3();
+  function faceBox(c) { c.headG.getWorldPosition(_hv); const p = proj(_hv.clone()); const q = proj(_hv.clone().add(new THREE.Vector3(1.0 * c.base, 0, 0))); return { x: p.x, y: p.y, r: Math.max(40, Math.hypot(q.x - p.x, q.y - p.y)) }; }
+  const hitsFace = (faces, x0, y0, x1, y1) => faces.some(f => f.x + f.r > x0 && f.x - f.r < x1 && f.y + f.r > y0 && f.y - f.r < y1);
   // 羊毛フェルト風(S.felt): 全部の物の表面を細かいけば立ちにして、つやを消す
   function feltify() { S_ref._felted = true; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const im = x.createImageData(256, 256);
     for (let i = 0; i < im.data.length; i += 4) { const v = 128 + ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 127; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0);
@@ -418,13 +438,23 @@ export function createCaps(ctx) {
         if (p.x > 60 && p.x < W - 60 && p.y > 300 && p.y < 1700) h += `<div class="clab" style="left:${p.x}px;top:${p.y}px;background:${colorOf(c.def.lc || c.def.body, SEC)}">${esc(lb)}</div>`; }
       // キャラの小さな一言
       // 語呂合わせ型: セリフは縦書きの大きな文字(黄色+黒フチ)。キャラの左右の空いている側に出す
-      if (S.goro && sh.say && chars[sh.say.who]) { const c = chars[sh.say.who]; const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 2.4 * c.base, c.g.position.z));
-        const side = sh.say.side || (p.x < W / 2 ? 'r' : 'l'); const cols = String(sh.say.text).split('/');
-        const x = side === 'r' ? Math.min(W - 70, p.x + 260) : Math.max(70, p.x - 260); const n = clamp((lt - 0.12) / Math.max(0.3, (g.sayDur || 1) * 0.8));
+      const faces = on.map(k => faceBox(chars[k]));
+      if (S.goro && sh.say && chars[sh.say.who]) { const c = chars[sh.say.who]; const fc = faceBox(c); const cols = String(sh.say.text).split('/');
+        const n = clamp((lt - 0.12) / Math.max(0.3, (g.sayDur || 1) * 0.8));
+        const colH = Math.max(...cols.map(x => [...x].length)) * 90 + 20, wid = cols.length * 96, top = 410;
+        // 話している人に近い順に、縦書きの列を置ける場所を探す(どの顔にも重ならない場所)
+        const cand = [fc.x + fc.r + wid / 2 + 20, fc.x - fc.r - wid / 2 - 20, W - wid / 2 - 24, wid / 2 + 24].map(x => clamp(x, wid / 2 + 16, W - wid / 2 - 16));
+        const x = cand.find(x => !hitsFace(faces, x - wid / 2, top, x + wid / 2, top + colH)) ?? (fc.x < W / 2 ? W - wid / 2 - 24 : wid / 2 + 24);
         let shown = Math.ceil([...cols.join('')].length * n);
         const html = cols.map(col => { const a = [...col]; const k = Math.max(0, Math.min(a.length, shown)); shown -= a.length; return `<div class="col">${esc(a.slice(0, k).join(''))}</div>`; }).join('');
-        h += `<div class="gvt" style="left:${x}px;top:370px">${html}</div>`; }
-      if (S.goro && sh.boom) { const b = pop(lt, 0.05, 0.2); h += `<div class="gboom" style="transform:translate(-50%,-50%) rotate(-8deg) scale(${b})">${esc(sh.boom)}</div>`; }
+        h += `<div class="gvt" style="left:${x}px;top:${top}px">${html}</div>`; }
+      if (S.goro && sh.boom) { const b = pop(lt, 0.05, 0.2); const bw = [...sh.boom].length * 150, bh = 190;
+        const ys = [0.30, 0.62, 0.74, 0.46].map(k => k * 1920); const y = ys.find(y => !hitsFace(faces, W / 2 - bw / 2, y - bh / 2, W / 2 + bw / 2, y + bh / 2)) ?? ys[0];
+        h += `<div class="gboom" style="top:${y}px;transform:translate(-50%,-50%) rotate(-8deg) scale(${b})">${esc(sh.boom)}</div>`; }
+      // 気持ちのマーク(goro 型は act から自動。emo で指定・"none" で消す)
+      for (const [i, k] of on.entries()) { const em = (sh.emo || {})[k] !== undefined ? sh.emo[k] : (S.goro ? EMO_OF_ACT[(sh.act || {})[k]] : null); if (!em || em === 'none') continue;
+        const f = faces[i]; const size = f.r * 0.85; const e = pop(lt, 0.1, 0.2);
+        h += `<div style="position:absolute;left:${f.x + f.r * 0.72}px;top:${f.y - f.r * 0.78}px;transform:translate(-50%,-50%) scale(${e})">${emoSVG(em, size, t)}</div>`; }
       if (sh.say && chars[sh.say.who] && !sh.chat && !S.goro) {   /* LINE の画面を出すカットでは、一言は画面の中に書く */ const c = chars[sh.say.who]; const p = proj(new THREE.Vector3(c.g.position.x, c.g.position.y + 3.6 * c.base, c.g.position.z));
         const b = pop(lt, 0.12, 0.2); h += `<div class="cbub" style="left:${clamp(p.x, 220, W - 220)}px;top:${clamp(p.y, 420, 1080)}px;transform:translate(-50%,-100%) scale(${b})">${esc(sh.say.text)}</div>`; }
       // 字幕+出どころ

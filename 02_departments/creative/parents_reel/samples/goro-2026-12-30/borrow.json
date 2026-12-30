@@ -1,13 +1,135 @@
 {
-  "type": "caps", "felt": true, "title": "borrow", "cover": "borrow/借りる", "cover_hl": "borrow",
-  "narrator": "春日部つむぎ:ノーマル", "bgm": "fluffing-a-duck.mp3", "cap": "※語呂合わせは覚え方の一例です",
-  "goro": {"level": "英検3級", "word": "borrow", "mean": "借りる", "reading": "ボロウ", "line": "ボロ傘を借りる", "hit": "ボロ傘", "mean_part": "借りる"},
-  "cast": {"a": {"look": "dog"}, "b": {"look": "bear"}},
-  "loop_nar": ["ボロ傘を、借りる", "ボロウ、借りる"],
-  "shots": [
-    {"set": "outside", "cam": "wide", "cast": ["a"], "pos": {"a": [-0.8, 0.6]}, "obj": [{"n": "rain"}], "act": {"a": "tremble"}, "say": {"who": "a", "text": "雨だワン…/傘がないワン"}},
-    {"set": "outside", "cam": "two", "obj": [{"n": "rain"}, {"n": "umbrella", "x": 2.6, "z": 0.6, "p": "old", "c": "#9a9a9a"}], "act": {"b": "approach"}, "say": {"who": "b", "text": "これ、ボロいけど/使うクマ?"}},
-    {"set": "outside", "cam": "close", "who": "a", "cast": ["a"], "obj": [{"n": "rain"}], "act": {"a": "shocked"}, "boom": "ボロ傘!?", "say": {"who": "a", "text": "ボロ傘ワン"}},
-    {"set": "outside", "cam": "wide", "obj": [{"n": "rain"}, {"n": "umbrella", "x": -1.7, "z": 0.2, "p": "old", "c": "#9a9a9a"}], "act": {"a": "cheer", "b": "wave"}, "say": {"who": "a", "text": "ボロ傘でも/借りるワン!"}}
-  ]
+ "type": "caps",
+ "felt": true,
+ "title": "borrow",
+ "cover": "borrow/借りる",
+ "cover_hl": "borrow",
+ "narrator": "春日部つむぎ:ノーマル",
+ "bgm": "fluffing-a-duck.mp3",
+ "cap": "※語呂合わせは覚え方の一例です",
+ "goro": {
+  "level": "英検3級",
+  "word": "borrow",
+  "mean": "借りる",
+  "reading": "ボロウ",
+  "line": "ボロボロを借りる",
+  "hit": "ボロボロ",
+  "mean_part": "借りる"
+ },
+ "cast": {
+  "a": {
+   "look": "dog"
+  },
+  "b": {
+   "look": "bear"
+  }
+ },
+ "loop_nar": [
+  {
+   "t": "ボロボロを、借りる",
+   "speed": 0.95
+  },
+  {
+   "t": "ボロボロを借りる",
+   "speed": 1.6
+  },
+  {
+   "en": "borrow"
+  }
+ ],
+ "shots": [
+  {
+   "set": "outside",
+   "cam": "wide",
+   "cast": [
+    "a"
+   ],
+   "pos": {
+    "a": [
+     -0.8,
+     0.6
+    ]
+   },
+   "obj": [
+    {
+     "n": "rain"
+    }
+   ],
+   "act": {
+    "a": "tremble"
+   },
+   "say": {
+    "who": "a",
+    "text": "雨だワン…/傘がないワン"
+   }
+  },
+  {
+   "set": "outside",
+   "cam": "two",
+   "obj": [
+    {
+     "n": "rain"
+    },
+    {
+     "n": "umbrella",
+     "x": 2.6,
+     "z": 0.6,
+     "p": "old",
+     "c": "#9a9a9a"
+    }
+   ],
+   "act": {
+    "b": "approach"
+   },
+   "say": {
+    "who": "b",
+    "text": "ボロボロだけど/使うクマ?"
+   }
+  },
+  {
+   "set": "outside",
+   "cam": "close",
+   "who": "a",
+   "cast": [
+    "a"
+   ],
+   "obj": [
+    {
+     "n": "rain"
+    }
+   ],
+   "act": {
+    "a": "shocked"
+   },
+   "boom": "ボロボロ!?",
+   "say": {
+    "who": "a",
+    "text": "ボロボロだワン"
+   }
+  },
+  {
+   "set": "outside",
+   "cam": "wide",
+   "obj": [
+    {
+     "n": "rain"
+    },
+    {
+     "n": "umbrella",
+     "x": -1.7,
+     "z": 0.2,
+     "p": "old",
+     "c": "#9a9a9a"
+    }
+   ],
+   "act": {
+    "a": "cheer",
+    "b": "wave"
+   },
+   "say": {
+    "who": "a",
+    "text": "ボロボロでも/借りるワン!"
+   }
+  }
+ ]
 }

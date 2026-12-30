@@ -1,0 +1,123 @@
+name: goro-reel
+
+# 2026-12-30 益田さん決定: ①英検アカウントの新シリーズ「英単語語呂合わせ」。
+# 投稿の順番は クイズ→語呂→爆速英単語 の3日周期(post_kind.py が goro の日に動く)。
+# 台本(x-threads-daily-draft が作る task-<日付>-goro-001.md。caps 型の goro)→ 校正(proofread-drafts.yml)→ 合格したら動画。
+# 絵は自前の3D(creative/parents_reel/caps.js。動物キャラ・フェルト風)。声は VOICEVOX、英語の発音は Piper(LJSpeech・パブリックドメイン)。
+# 作り方の整理: 02_departments/x_threads/goro_plan.md
+
+on:
+  schedule:
+    - cron: '50 21 * * *'   # 毎日 06:50 JST(フォールバック)
+  workflow_run:
+    workflows: ["x-threads-daily-draft"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日(YYYY-MM-DD)。空なら今日(JST)'
+        required: false
+
+env:
+  TZ: Asia/Tokyo
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: goro-reel
+  cancel-in-progress: false
+
+jobs:
+  prep:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.t.outputs.skip }}
+      draft: ${{ steps.t.outputs.draft }}
+      date: ${{ steps.t.outputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Decide target
+        id: t
+        run: |
+          D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date +%F)
+          DRAFT="02_departments/x_threads/drafts/task-${D}-goro-001.md"
+          OUT="02_departments/creative/goro_reel/daily/goro-${D}.mp4"
+          echo "date=$D" >> "$GITHUB_OUTPUT"; echo "draft=$DRAFT" >> "$GITHUB_OUTPUT"
+          if [ ! -f "$DRAFT" ]; then echo "台本が無い(語呂の日ではない)"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ -f "$OUT" ]; then echo "生成済み"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
+  proof:
+    needs: prep
+    if: needs.prep.outputs.skip == 'false'
+    uses: ./.github/workflows/proofread-drafts.yml
+    with:
+      files: ${{ needs.prep.outputs.draft }}
+      label: eiken-goro
+    secrets: inherit
+
+  reel:
+    needs: [prep, proof]
+    if: always() && needs.prep.outputs.skip == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cache English voice (Piper LJSpeech)
+        uses: actions/cache@v4
+        with:
+          path: ~/piper
+          key: piper-ljspeech-high-v1
+      - name: Install dependencies
+        working-directory: 02_departments/creative/parents_reel
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+          npm ci
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          python3 -m pip install -q piper-tts
+          mkdir -p ~/piper
+          for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json; do
+            [ -f ~/piper/$f ] || curl -sfL -o ~/piper/$f "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/high/$f"
+          done
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
+      - name: Render
+        run: |
+          D="${{ needs.prep.outputs.date }}"; F="${{ needs.prep.outputs.draft }}"; OUT="02_departments/creative/goro_reel/daily/goro-${D}.mp4"
+          grep -Eq '^status: (review|approved)' "$F" || { echo "校正担当の合格前(スキップ)。台本の「校正担当コメント」を参照"; exit 0; }
+          export PIPER_BIN=$(command -v piper) PIPER_MODEL=$HOME/piper/en_US-ljspeech-high.onnx
+          node 02_departments/creative/parents_reel/render.js "$F" "$OUT"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
+          python3 -c "import sys; sys.exit(0 if 7.0<=float('$DUR')<=20.0 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }
+          # キャプションの {{BGM}} を作者の表記に(BGM は台本の JSON の bgm)
+          python3 - "$F" <<'PY'
+          import json, re, sys
+          p = sys.argv[1]; t = open(p, encoding="utf-8").read()
+          m = re.search(r'"bgm":\s*"([^"]+)"', t); bj = json.load(open("02_departments/creative/bgm/tracks.json", encoding="utf-8"))
+          if m:
+              title = next((x["title"] for x in bj["tracks"] if x["file"] == m.group(1)), m.group(1)); t = t.replace("{{BGM}}", bj["credit_format"].format(title=title))
+          else: t = t.replace("{{BGM}}\n", "")
+          line = "- リール動画: 02_departments/creative/goro_reel/daily/" + p.split("task-")[1].replace("-goro-001.md", "").join(["goro-", ".mp4"])
+          if line not in t: t = t.rstrip("\n") + ("\n" if "## リール動画" in t else "\n\n## リール動画\n") + line + "\n"
+          open(p, "w", encoding="utf-8").write(t)
+          PY
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          git add 02_departments/x_threads/drafts/ 02_departments/creative/goro_reel/daily/
+          git commit -m "goro reel ${D}" || exit 0
+          git pull --rebase origin main; git push origin HEAD:main

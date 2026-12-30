@@ -33,10 +33,10 @@ const LINE = 11;
 // フレーズは文字列か {t, prop, act, who}(小物・動きの指定。props.js)。戻り値は {text, prop, act, who} の配列
 function toPhrases(nar) {
   let arr = Array.isArray(nar) ? nar : String(nar).split(/(?<=[。!?!?])/);
-  arr = arr.map(x => (typeof x === 'object' && x) ? x : { t: String(x).trim() }).filter(x => x.t && x.t.trim());
+  arr = arr.map(x => (typeof x === 'object' && x) ? (x.en && !x.t ? { ...x, t: x.en } : x) : { t: String(x).trim() }).filter(x => x.t && x.t.trim());
   const out = [];
   for (const o of arr) {
-    const p = o.t.trim(), meta = { prop: o.prop, act: o.act, who: o.who };
+    const p = o.t.trim(), meta = { prop: o.prop, act: o.act, who: o.who, speed: o.speed, en: o.en };
     const plain = p.replace(/\//g, '');
     if (plain.length <= 22 || p.includes('/')) { out.push({ text: p, ...meta }); continue; }
     // 長すぎる時は「、」で分ける(小物・動きの指定は最初のかけらに付ける)
@@ -63,7 +63,7 @@ function buildSegs(S) {
   if (S.type === 'caps') {
     // 2026-12-30: 語呂合わせ型(S.goro)は、セリフ(say)だけでナレーションの無いカットがある。締めは語呂の文を2回読む(loop_nar は配列も可)
     const segs = S.shots.map(sh => ({ kind: 'shot', shot: sh, nar: sh.nar ? [{ t: sh.nar }] : [], extra: sh.hold || 0 }));
-    segs.push({ kind: 'loop', nar: (Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]).map(t => ({ t })), extra: S.goro ? 0.8 : 0.5 });
+    segs.push({ kind: 'loop', nar: (Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]).map(x => (x && typeof x === 'object') ? x : { t: x }), extra: S.goro ? 0.8 : 0.5 });
     return segs;
   }
   const segs = [{ kind: 'title', nar: S.intro_nar }];
@@ -131,7 +131,7 @@ function validateCaps(S, err) {
   const len = x => [...String(x || '').replace(/\//g, '')].length, lines = x => String(x || '').split('/');
   const n = (S.shots || []).length; if (S.goro ? (n < 3 || n > 8) : (n < 10 || n > 26)) err.push(S.goro ? '語呂合わせは shots 3〜8カット' : 'shots は10〜26カット');
   if (!S.title || lines(S.title).length > 2 || lines(S.title).some(l => [...l].length > 13)) err.push('title は13文字×2行まで');
-  const ln = Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]; if (!S.loop_nar || ln.some(x => !x || len(x) > 26)) err.push('loop_nar(最後の問い・語呂の文)は1〜26文字');
+  const ln = (Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]).map(x => (x && typeof x === 'object') ? (x.t || x.en) : x); if (!S.loop_nar || ln.some(x => !x || len(x) > 26)) err.push('loop_nar(最後の問い・語呂の文)は1〜26文字');
   if (S.goro) { const G = S.goro; for (const k of ['level', 'word', 'mean', 'line', 'hit', 'reading']) if (!G[k]) err.push(`goro.${k} が無い`);
     if (G.line && G.hit && !G.line.includes(G.hit)) err.push('goro.hit(音の部分)が goro.line に入っていない');
     if (G.line && !G.line.includes(G.mean_part || G.mean || '')) err.push('goro.mean_part(意味の部分)が goro.line に入っていない'); }
@@ -218,7 +218,7 @@ const VOICES = {
 // 場面の吹き出しのセリフと話す人
 // caps 型: キャラの一言の声(cast.<名前>.voice があればそれ。なければ見た目で決める)
 const CAPS_VOICE = { mom: ['冥鳴ひまり', 'ノーマル'], kid: ['白上虎太郎', 'ふつう'], boy: ['白上虎太郎', 'ふつう'], girl: ['春日部つむぎ', 'ノーマル'],
-  dog: ['ずんだもん', 'ノーマル'], cat: ['猫使ビィ', 'ノーマル'], boar: ['玄野武宏', 'ノーマル'], squirrel: ['雨晴はう', 'ノーマル'], bear: ['剣崎雌雄', 'ノーマル'], rabbit: ['四国めたん', 'ノーマル'] };
+  dog: ['白上虎太郎', 'ふつう'], cat: ['猫使ビィ', 'ノーマル'], boar: ['玄野武宏', 'ノーマル'], squirrel: ['雨晴はう', 'ノーマル'], bear: ['剣崎雌雄', 'ノーマル'], rabbit: ['もち子さん', 'ノーマル'] };   // 2026-12-30 益田さん: 人に近い声にする(ずんだもん・四国めたんは使わない)
 function sayOf(S, g) {
   if (S.type === 'caps') return g.shot && g.shot.say ? { who: g.shot.say.who, text: g.shot.say.text } : null;
   if (S.type === 'line') {   // LINE: 子のメッセージは子の声、返信は母の声、そのあと子の反応
@@ -231,9 +231,16 @@ function sayOf(S, g) {
   if (g.kind === 'sa_b' && g.text) return { who: 'b', text: g.text };
   return null;
 }
-async function tts(text, id, file) {
+// 2026-12-30 益田さん指示(①語呂合わせ): 締めは「ゆっくり→速く→ネイティブの発音」。英語は Piper(声: LJSpeech・パブリックドメイン)で読む
+function ttsEn(text, file) {
+  const bin = process.env.PIPER_BIN || 'piper', model = process.env.PIPER_MODEL;
+  if (!model || !fs.existsSync(model)) throw new Error('英語の発音に PIPER_MODEL(en_US-ljspeech-high.onnx)が必要です');
+  execFileSync(bin, ['-m', model, '-f', file, '--length_scale', '1.1'], { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
+  return parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString());
+}
+async function tts(text, id, file, speed) {
   const q = await (await fetch(`${VV}/audio_query?speaker=${id}&text=${encodeURIComponent(text)}`, { method: 'POST' })).json();
-  q.speedScale = SPEED; q.prePhonemeLength = 0.02; q.postPhonemeLength = 0.05;
+  q.speedScale = speed || SPEED; q.prePhonemeLength = 0.02; q.postPhonemeLength = 0.05;
   const r = await fetch(`${VV}/synthesis?speaker=${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) });
   if (!r.ok) throw new Error('VOICEVOX synthesis 失敗: ' + r.status);
   fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
@@ -275,7 +282,7 @@ async function tts(text, id, file) {
     }
     for (const ph of toPhrases(g.nar)) {
       const file = path.join(wdir, `n${n++}.wav`);
-      const a = noVoice ? [...speakText(ph.text)].length / 9.3 : await tts(speakText(ph.text), id, file);
+      const a = noVoice ? [...speakText(ph.text)].length / 9.3 : ph.en ? ttsEn(ph.en, file) : await tts(speakText(ph.text), id, file, ph.speed);
       g.subs.push({ text: subText(ph.text), at: c, dur: a, prop: ph.prop, act: ph.act, who: ph.who || g.defWho });
       if (!noVoice) clips.push({ file, at: t + c + COVER });   // 表紙の分だけ後ろへ
       c += a + GAP;
@@ -285,6 +292,7 @@ async function tts(text, id, file) {
   }
   S.segs = segs;
   S.credit = 'VOICEVOX:' + [...used].join('・');
+  if (segs.some(g => (g.nar || []).some(x => x && x.en))) S.credit += ' / 英語の発音: Piper(LJSpeech)';
   // 2026-12-29 益田さん指示: 効果音を多用する(sfx.js。NG=ブブー・OK=ピンポン・小物=ポン・驚き=ドン・用語=ジャーン など)
   if (!noVoice && S.type !== 'icon' && !S.no_sfx) {
     const SFX = require('./sfx'); const sf = SFX.make(wdir); const ev = SFX.events(segs, COVER);

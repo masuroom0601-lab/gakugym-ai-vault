@@ -108,6 +108,10 @@ reports_to: 統括担当
 ## 禁止事項
 03_assets/brand-guide.md のNG表現ルールに準拠
 
+## ①の新シリーズ「英単語語呂合わせ」(2026-12-30 益田さん決定)
+- 投稿は **クイズ→語呂→爆速英単語 の3日周期**(2026-12-31〜)。級は3級→準2級→準2級プラス→2級→準1級を順番に。
+- 作り方・決まりごとは `goro_plan.md`。台本は caps 型の goro(`creative/parents_reel/CAPS_FORMAT.md`)。動画は goro-reel.yml。
+
 ## ①の運用会議の決定(2026-12-30 益田さん)
 12/10を境に1万回を超えなくなったため、9月以降の全リールの数字(`04_analytics/ig-insights/eiken-2026-12-30.md`。ig-insights.yml で Instagram API から取得)を分析して決めた。
 1. **問題の選び方**: 1万回を超えたのは 3級・準2級・準2級プラスの「みんなが迷うひっかけ」の文法・語法問題だけ(talks/talked 13.1万、borrow/lend 12.7万、be good at 8.7万、have never eaten 6.1万 など)。

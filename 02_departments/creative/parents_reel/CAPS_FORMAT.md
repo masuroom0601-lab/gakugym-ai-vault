@@ -62,3 +62,14 @@
 
 ## 物(obj)
 `money_tower` 札束の柱(p=億円。1億=4段。帯の色は c) / `pole` 1億・2億・3億の目盛りの柱 / `chalkboard` 黒板(p=文字) / `resume` 履歴書(p=学歴の文字) / `envelope` 封筒(p=札の文字、c=札の色) / `departure` 発車表示(p) / `digital` デジタル時計(p) / `phone_call` ビデオ通話のスマホ(p=相手の名前) / `shoes` 玄関にあふれる靴 / `sign` 立て看板(p、c) / `ring` 大きなレールの輪 / `clock` 大きな時計 / `board_posters` 掲示板(p=「・」区切り) / `money_stack` 札束 / `pin` 地図のピン(p=地名、c)
+
+## 語呂合わせ型(①英単語語呂合わせ。2026-12-30 追加)
+全体に `"goro": {"level","word","mean","reading","line","hit","mean_part"}` を入れると語呂合わせ型になる。
+- 上に黄色い帯(英検〇級)と白い札(英単語+「意味」)がずっと出る。題の帯・字幕・左上の札は出ない。
+- shots は3〜8カット。`nar` は無くてよく、`say`(20文字まで、「/」で縦の列を分ける)が**縦書きの大きなセリフ**になる(顔に重ならない場所に自動で置く)。`boom` で大きな効果文字。
+- 気持ちのマーク: act から自動(angry→💢、shocked→びっくり線、tremble/tired→汗、slump→しょんぼり、cheer/dance→キラキラ、think→?)。`"emo": {"a":"anger"}` で直接指定、`"none"` で消す。種類: anger / sweat / shock / sad / joy / question / heart。
+- 締め(自動): 最後のカットの絵の上に黄緑の帯で語呂の文。音の部分(hit)に赤い下線が伸び、意味の部分(mean_part)は赤字。
+- `loop_nar` は `[{"t":"ゆっくり","speed":0.95},{"t":"速く","speed":1.6},{"en":"英単語"}]`。`en` は Piper(LJSpeech)の英語の声で読む(PIPER_BIN / PIPER_MODEL が必要)。
+- `"felt": true` でフェルト風の表面。`"narrator": "春日部つむぎ:ノーマル"` で地の文の声を変える。
+- 動物の cast: `look` に dog / cat / boar / squirrel / bear / rabbit(`hat`: chef / police)。声は 犬=白上虎太郎、猫=猫使ビィ、イノシシ=玄野武宏、リス=雨晴はう、クマ=剣崎雌雄、うさぎ=もち子さん(`voice` で変えられる)。
+- 物: shrimp(p=大きさ。1→0.4で縮む)/ umbrella(p "old" でボロボロ)/ rain / mailbox / pan
