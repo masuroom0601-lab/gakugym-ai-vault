@@ -13,6 +13,10 @@ on:
         description: 'トークンが使えるかだけ確かめる(動画は送らない)'
         type: boolean
         default: false
+      secrets_only:
+        description: 'Secret が登録されているかだけ確かめる(TikTok には接続しない。鍵を使わない)'
+        type: boolean
+        default: false
 
 jobs:
   send:
@@ -29,7 +33,14 @@ jobs:
           SUMAHO_TIKTOK_REFRESH_TOKEN: ${{ secrets.SUMAHO_TIKTOK_REFRESH_TOKEN }}
           VIDEO: ${{ inputs.video }}
           TOKEN_ONLY: ${{ inputs.token_only }}
+          SECRETS_ONLY: ${{ inputs.secrets_only }}
+          REPO: ${{ github.repository }}
         run: |
+          if [ "$SECRETS_ONLY" = "true" ]; then   # 2026-12-30: 鍵を使わずに、登録の有無と PAT の権限だけ見る
+            for n in SUMAHO_TIKTOK_REFRESH_TOKEN TIKTOK_CLIENT_KEY TIKTOK_CLIENT_SECRET GH_SECRETS_PAT; do eval v=\$$n; [ -n "$v" ] && echo "$n: 登録あり" || echo "$n: 未登録"; done
+            if [ -n "$GH_SECRETS_PAT" ]; then GH_TOKEN="$GH_SECRETS_PAT" gh secret list --repo "$REPO" >/dev/null 2>&1 && echo "GH_SECRETS_PAT: Secret を読み書きできる権限あり" || echo "GH_SECRETS_PAT: 権限が足りない(Secrets の Read and write が必要)"; fi
+            exit 0
+          fi
           [ -n "$SUMAHO_TIKTOK_REFRESH_TOKEN" ] || { echo "::error::SUMAHO_TIKTOK_REFRESH_TOKEN が未登録"; exit 1; }
           if [ "$TOKEN_ONLY" = "true" ]; then
             cd 02_departments/creative/ig_publish && python3 -c "import tiktok;t=tiktok.access_token('SUMAHO');print('トークンOK' if t else 'トークンなし')"; exit 0
