@@ -4,8 +4,10 @@
   "sougou": {
    "start": "2027-01-01",
    "cutoff": "2026-12-30",
-   "slots": {},
-   "next_unassigned": "2027-01-01",
+   "slots": {
+    "2027-01-01": "02_departments/sougou/drafts/reel7-2026-12-30-001.md"
+   },
+   "next_unassigned": "2027-01-02",
    "tiktok_sent": {}
   },
   "sumaho": {
