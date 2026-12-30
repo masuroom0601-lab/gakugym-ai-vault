@@ -59,6 +59,12 @@ const subText = p => p.replace(/。$/, '');
 
 // 台本 → 場面の並び(kind ごと)。nar がナレーション
 function buildSegs(S) {
+  // 2026-12-30 益田さん指示: CAPS navi 式(caps 型)。1カット=1フレーズ。最後に出だしの絵へ戻るループ
+  if (S.type === 'caps') {
+    const segs = S.shots.map(sh => ({ kind: 'shot', shot: sh, nar: [{ t: sh.nar }], extra: sh.hold || 0 }));
+    segs.push({ kind: 'loop', nar: [{ t: S.loop_nar }], extra: 0.5 });
+    return segs;
+  }
   const segs = [{ kind: 'title', nar: S.intro_nar }];
   if (S.type === 'iikae') for (const p of S.pairs) {
     segs.push({ kind: 'bad', text: p.bad, nar: p.bad_nar, scene: p.scene });
@@ -115,10 +121,38 @@ const KIT_SRC = fs.readFileSync(path.join(__dirname, 'props.js'), 'utf8');
 const PROPS = [...KIT_SRC.matchAll(/^\s*P\.(\w+) = \{/gm)].map(m => m[1]);
 const WHOS = ['kid', 'parent', 'a', 'b'];
 const ACTS = [...KIT_SRC.slice(KIT_SRC.indexOf('const A = {')).matchAll(/^\s{4}(\w+): \(c/gm)].map(m => m[1]);
+// caps 型のセット・物の名前(caps.js と direction.js から読む)
+const CAPS_SRC = fs.readFileSync(path.join(__dirname, 'caps.js'), 'utf8'), DIR_SRC = fs.readFileSync(path.join(__dirname, 'direction.js'), 'utf8');
+const CAPS_SETS = [...new Set([...CAPS_SRC.matchAll(/SETS\.(\w+) = \{/g), ...DIR_SRC.matchAll(/SETS\.(\w+) = \{/g)].map(m => m[1]))];
+const CAPS_OBJS = [...CAPS_SRC.slice(CAPS_SRC.indexOf('const OBJ = {')).matchAll(/^\s{4}(\w+): \{ make/gm)].map(m => m[1]);
+const CAPS_CAMS = ['wide', 'far', 'two', 'med', 'close', 'low', 'high', 'top', 'side', 'side2', 'orbit', 'dutch', 'obj', 'up', 'sky'];
+function validateCaps(S, err) {
+  const len = x => [...String(x || '').replace(/\//g, '')].length, lines = x => String(x || '').split('/');
+  const n = (S.shots || []).length; if (n < 10 || n > 26) err.push('shots は10〜26カット');
+  if (!S.title || lines(S.title).length > 2 || lines(S.title).some(l => [...l].length > 13)) err.push('title は13文字×2行まで');
+  if (!S.loop_nar || len(S.loop_nar) > 26) err.push('loop_nar(最後の問い)は1〜26文字');
+  const cast = Object.keys(S.cast || {}); if (cast.length > 3) err.push('cast は3人まで');
+  for (const [k, d] of Object.entries(S.cast || {})) { if (!['a', 'b', 'c'].includes(k)) err.push(`cast の名前「${k}」は a / b / c`); if (d.look && !['boy', 'girl', 'mom', 'kid'].includes(d.look)) err.push(`cast.${k}.look は boy/girl/mom/kid`); if (d.label && len(d.label) > 6) err.push(`cast.${k}.label は6文字まで`); }
+  (S.sections || []).forEach((x, i) => { if (x.t && len(x.t) > 10) err.push(`sections[${i}].t は10文字まで`); });
+  (S.shots || []).forEach((sh, i) => { const at = `shots[${i}]`;
+    if (!sh.nar || len(sh.nar) > 26) err.push(`${at}.nar は1〜26文字: ${sh.nar}`);
+    if (lines(sh.nar).some(l => [...l.replace(/[。]$/, '')].length > 13)) err.push(`${at}.nar の1行が13文字超(「/」で改行): ${sh.nar}`);
+    if (sh.set && !CAPS_SETS.includes(sh.set)) err.push(`${at}.set「${sh.set}」は無い(${CAPS_SETS.join(' ')})`);
+    if (sh.cam && !CAPS_CAMS.includes(String(sh.cam).split(':')[0])) err.push(`${at}.cam「${sh.cam}」は無い`);
+    for (const o of sh.obj || []) if (!CAPS_OBJS.includes(o.n)) err.push(`${at}.obj「${o.n}」は無い(${CAPS_OBJS.join(' ')})`);
+    for (const [k, a] of Object.entries(sh.act || {})) { if (!cast.includes(k)) err.push(`${at}.act の「${k}」は cast にいない`); if (!ACTS.includes(a)) err.push(`${at}.act「${a}」は部品集にない`); }
+    for (const k of sh.cast || []) if (!cast.includes(k)) err.push(`${at}.cast の「${k}」は cast にいない`);
+    if (sh.say && (!cast.includes(sh.say.who) || !sh.say.text || len(sh.say.text) > 14)) err.push(`${at}.say は cast の人・14文字まで`);
+    if (sh.big && (!sh.big.v || len(sh.big.v) > 9)) err.push(`${at}.big.v は1〜9文字`);
+    if (sh.src && len(sh.src) > 44) err.push(`${at}.src は44文字まで`);
+    if (sh.sec !== undefined && sh.sec !== null && !(S.sections || [])[sh.sec]) err.push(`${at}.sec が sections に無い`);
+  });
+}
 
 // 台本の機械チェック(文字数など)。問題があれば止める
 function validate(S) {
   const err = [], len = x => [...String(x || '').replace(/\//g, '')].length;
+  if (S.type === 'caps') { validateCaps(S, err); if (err.length) throw new Error('台本チェックで不合格:\n- ' + err.join('\n- ')); return; }
   const lines = x => String(x || '').split('/');
   if (!['iikae', 'aruaru', 'number', 'sa', 'tsukurikata', 'ranking', 'taipu', 'line', 'gakumon', 'daigaku'].includes(S.type)) err.push('type が不正');
   if (S.type === 'gakumon') { const n = (S.steps || []).length; if (n < 2 || n > 4) err.push('steps は2〜4個'); if (!S.field) err.push('field(〇〇学)が無い');
@@ -177,7 +211,10 @@ const VOICES = {
   b: { name: '剣崎雌雄', style: 'ノーマル', label: '子ども' },
 };
 // 場面の吹き出しのセリフと話す人
+// caps 型: キャラの一言の声(cast.<名前>.voice があればそれ。なければ見た目で決める)
+const CAPS_VOICE = { mom: ['冥鳴ひまり', 'ノーマル'], kid: ['白上虎太郎', 'ふつう'], boy: ['白上虎太郎', 'ふつう'], girl: ['春日部つむぎ', 'ノーマル'] };
 function sayOf(S, g) {
+  if (S.type === 'caps') return g.shot && g.shot.say ? { who: g.shot.say.who, text: g.shot.say.text } : null;
   if (S.type === 'line') {   // LINE: 子のメッセージは子の声、返信は母の声、そのあと子の反応
     if (g.kind === 'chat') return (g.msgs || []).map(m => ({ who: m.from, text: m.text }));
     if (g.kind === 'bad' || g.kind === 'good') return [{ who: 'parent', text: g.text }, { who: 'kid', text: g.reaction, mood: g.kind === 'bad' ? 'sad' : 'happy' }];
@@ -220,7 +257,9 @@ async function tts(text, id, file) {
     const s0 = S.no_char_voice ? null : sayOf(S, g);
     g.says = [];
     for (const say of (s0 ? (Array.isArray(s0) ? s0 : [s0]) : [])) {   // 吹き出し・LINEのセリフをキャラの声で(字幕は出さない)
-      const v = VOICES[say.who]; const st = (v.mood && v.mood[say.mood]) || v.style;
+      let v = VOICES[say.who];
+      if (S.type === 'caps') { const d = (S.cast || {})[say.who] || {}; const [nm, sty] = d.voice ? String(d.voice).split(':') : CAPS_VOICE[d.look || 'boy']; v = { name: nm, style: sty || 'ノーマル' }; }
+      const st = (v.mood && v.mood[say.mood]) || v.style;
       const file = path.join(wdir, `n${n++}.wav`);
       const a = noVoice ? [...speakText(say.text)].length / 8 : await tts(speakText(say.text), await speakerId(v.name, st), file);
       if (!noVoice) clips.push({ file, at: t + c + 0.15 + COVER }); g.says.push({ at: c + 0.15, dur: a, who: say.who }); used.add(v.name);
@@ -299,8 +338,18 @@ async function tts(text, id, file) {
       const bgmFile = S.bgm ? path.join(__dirname, '..', 'bgm', 'tracks', path.basename(S.bgm)) : '';
       if (bgmFile && fs.existsSync(bgmFile)) {
         ains.push('-stream_loop', '-1', '-i', bgmFile); const bi = clips.length + 1;
-        mix += `,asplit=2[vo][sc];[${bi}:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.16,afade=t=in:d=0.6[bg0];[bg0][sc]sidechaincompress=threshold=0.015:ratio=5:attack=15:release=350[bg];[vo][bg]amix=inputs=2:normalize=0:duration=first[aout]`;
-      } else mix += '[aout]';
+        // 2026-12-30(CAPS navi の分析): caps 型は BGM をずっと流し、項目の変わり目とループの直前だけ 0.3〜0.45 秒ピタッと止める
+        let stops = '';
+        if (S.type === 'caps') { const w = []; let prev;
+          S.segs.forEach((g, i) => { const sec = g.shot ? (g.shot.sec !== undefined ? g.shot.sec : prev) : prev;
+            if (i > 0 && (g.kind === 'loop' || (g.shot && (g.shot.pause || (sec !== prev && sec !== undefined && sec !== null))))) { const at = g.start + COVER; w.push(`between(t,${(at - (g.kind === 'loop' ? 0.45 : 0.32)).toFixed(2)},${at.toFixed(2)})`); }
+            prev = sec; });
+          if (w.length) stops = `,volume=0:enable='${w.join('+')}'`; S.bgm_stops = w.length; }
+        const bv = S.type === 'caps' ? 0.2 : 0.16, ratio = S.type === 'caps' ? 3 : 5;
+        mix += `,asplit=2[vo][sc];[${bi}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${bv},afade=t=in:d=0.6${stops}[bg0];[bg0][sc]sidechaincompress=threshold=0.015:ratio=${ratio}:attack=15:release=350[bg];[vo][bg]amix=inputs=2:normalize=0:duration=first[amx]`;
+      } else mix += '[amx]';
+      // 2026-12-30(CAPS navi の分析): CAPS は約 -11 LUFS、こちらは -22〜-24 LUFS で小さく聞こえていた。SNS の目安 -14 LUFS にそろえる
+      mix += ';[amx]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]';
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, ...ains, '-filter_complex', mix, '-map', '0:v', '-map', '[aout]', '-shortest',
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', out]);
     }

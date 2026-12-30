@@ -1,0 +1,63 @@
+# caps 型(CAPS navi 式)の台本の書き方
+
+2026-12-30 作成。CAPS navi の10万回再生リール5本の分析(`../caps_navi_analysis.md`)をもとにした型。
+描画は `caps.js`(セット・物・テロップ)+ `scene.html` の `T.caps` + `render.js`(声・BGM・効果音)。
+④保護者(タイプ別・NG→OK→研究→用語→まとめ)も、③大学・学部研究(学問紹介・大学紹介)も、この型で書ける。
+
+## 決まりごと
+- **1カット=1フレーズ**(`nar` 26文字まで、1行13文字まで、「/」で改行)。カットは10〜26個、全体で35〜50秒。
+- カットごとに `set`(場所)と `cam`(カメラ)を変える。同じ場所が続くときはカメラを変える。
+- 「困った」は使わない。話は「でも」「ところが」「そこで」で転がす。
+- 数字は `big`(上に大きく)か `obj`(柱など)で絵にする。出どころは `src`(字幕のすぐ下に小さく)。
+- 最後は自動で出だしのカットに戻る(ループ)。`loop_nar` にコメントを誘う問いを書く。
+- BGM は流しっぱなし。項目(`sec`)が変わるカットの直前と、ループの直前で自動的に0.3〜0.45秒止まる。`"pause": true` で任意のカットの前でも止められる。
+- 効果音は自動: 数字・カード・一言が出る時「ポン」、用語は「ジャーン」、まとめは「キラーン」、ループは「ヒューン↑」。`"sfx": "don"` などで足せる。
+
+## 全体の項目
+| 項目 | 内容 |
+|---|---|
+| `type` | `"caps"` |
+| `series` | 題の上の小さな文字(例: わが家の受験ノート / ○○学ってなに? / 大学研究) |
+| `title` / `title_hl` | 題(13文字×2行まで)と赤くする語 |
+| `cover` / `cover_hl` | 表紙(サムネ)の文字(9文字×2行まで) |
+| `title_shots` | 題を上に出しておくカット数(既定2) |
+| `cast` | 登場人物 a / b / c(3人まで)。`look`: boy / girl / mom / kid、`body`(服の色)、`label`(胸の札・6文字まで)、`lc`(札の色)、`glasses`、`voice`("名前:スタイル") |
+| `sections` | 左上の札の一覧。`{"no":"その1","t":"早稲田キャンパス","c":"blue"}`。色: blue / orange / green / pink / purple / red / gray / navy |
+| `loop_nar` / `loop_q` | 最後の問い(声)と、ループの画面に出す問い |
+| `loop_title` | ループで大きく出す題(省略すると title) |
+| `bgm` | `../bgm/tracks/` のファイル名 |
+| `cap` | 画面のいちばん下の小さな注意書き(※例は創作です など) |
+
+## カット(`shots` の1つ)の項目
+| 項目 | 内容 |
+|---|---|
+| `nar` | ナレーション(=字幕)。必須 |
+| `set` | 場所(下の表) |
+| `cam` | カメラ(下の表)。`who` で寄る人を決める |
+| `cast` | このカットに出る人(例 `["a"]`。`[]` で人なし)。省略で全員 |
+| `pos` | 立ち位置 `{"a":[x,z]}`(x: -3〜3、z: -1〜2) |
+| `act` | 動き `{"a":"run"}`(props.js の動き38種: jump cheer slump turn walk_out walk_in nod shake sleep hide think point cry panic approach proud happy run sit fall bow clap angry tremble wave look lie write facepalm shocked stretch dance tired peek dash_in spin pray giggle) |
+| `mood` | 気分 `{"b":"sad"}`(happy / proud / sad / down / sleepy / panic) |
+| `sec` | 左上の札(sections の番号)。次に変わるまで出しっぱなし |
+| `hl` / `hlc` | 字幕で色を変える語(複数は「|」区切り)と色(red / yellow / blue / green など) |
+| `big` | 上の大きな数字 `{"l":"見出し","v":"10万分の3秒","c":"yellow"}`(v は9文字まで) |
+| `src` | 出どころ(44文字まで) |
+| `say` | キャラの小さな一言(その人の声で読む) `{"who":"a","text":"え、そうなの?"}`(14文字まで) |
+| `card` | 説明カード1〜2枚 `[{"h":"説1","i":"!","t":"力が/つく","c":"orange"}]` |
+| `term` | 用語カード `{"field":"心理学","word":"成長マインドセット","yomi":"せいちょう…"}` |
+| `sum` | まとめカード `{"h":"この動画のまとめ","t":"能力より/続けた行動を/ほめる","hl":"行動"}` |
+| `obj` | 物(下の表)`[{"n":"money_tower","id":"t1","x":-1,"z":-1,"p":"2.2","c":"#3f7fd6"}]`。同じ id を次のカットにも書くと出たまま続き、p(高さ)は前の値から伸びる |
+| `sign` | その場所の看板の文字を変える(駅の発車表示・黒板・学食の看板・掲示板のポスター「・」区切り・大学の門の名札 など) |
+| `pause` | true でこのカットの直前にBGMを止める |
+| `sfx` | 足したい効果音(pop / don / jaan / kira / boing / clap / dash / down / chime / rise) |
+
+## 場所(set)
+新しく作ったもの(caps.js): `plaza` 広場(夕方の街) / `station` 駅のホーム / `train` 電車の中 / `lecture` 大教室(階段教室・黒板) / `library` 図書館 / `cafeteria` 学食 / `famires` ファミレス(夜) / `oneroom` ワンルーム(夜景の窓) / `clubroom` サークルの掲示板 / `office` 会社のビル / `lab` 研究室 / `space` 宇宙 / `map` 見下ろしの町(cam は top / high) / `campus` 時計塔と大講堂・レンガの門のキャンパス(早稲田「風」。実在の建物の複製ではない) / `citynight` 夜の街(横断歩道)
+
+これまでのもの(direction.js): `living` 居間 / `kitchen` 台所 / `study` 勉強部屋 / `bedroom` 寝室 / `outside` 外 / `classroom` 教室 / `juku` 塾 / `shrine` 神社 / `gate` 校門 / `night` 夜道
+
+## カメラ(cam)
+`wide` 全体 / `far` 場所が分かる引き / `two` 2人 / `med` 上半身 / `close` 顔(`who` の人) / `low` あおり / `high` 見下ろし / `top` 真上に近い見下ろし(地図) / `side` `side2` 斜め / `orbit` 回り込み / `dutch` 傾き(驚き) / `obj` 物の全体(柱グラフなど) / `up` 物を見上げる / `sky` 背景の高い所(時計塔)を見上げる
+
+## 物(obj)
+`money_tower` 札束の柱(p=億円。1億=4段。帯の色は c) / `pole` 1億・2億・3億の目盛りの柱 / `chalkboard` 黒板(p=文字) / `resume` 履歴書(p=学歴の文字) / `envelope` 封筒(p=札の文字、c=札の色) / `departure` 発車表示(p) / `digital` デジタル時計(p) / `phone_call` ビデオ通話のスマホ(p=相手の名前) / `shoes` 玄関にあふれる靴 / `sign` 立て看板(p、c) / `ring` 大きなレールの輪 / `clock` 大きな時計 / `board_posters` 掲示板(p=「・」区切り) / `money_stack` 札束 / `pin` 地図のピン(p=地名、c)

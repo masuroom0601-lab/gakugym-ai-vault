@@ -1,0 +1,42 @@
+{
+  "type": "caps",
+  "series": "わが家の受験ノート",
+  "title": "実は逆効果だった/ほめ言葉",
+  "title_hl": "逆効果",
+  "cover": "実は逆効果/だったほめ言葉",
+  "cover_hl": "逆効果",
+  "bgm": "carefree.mp3",
+  "cap": "※例は創作です",
+  "title_shots": 2,
+  "cast": {
+    "a": {"look": "mom", "label": "お母さん", "lc": "green"},
+    "b": {"look": "kid", "label": "はると", "lc": "orange"}
+  },
+  "sections": [
+    {"no": "その1", "t": "模試がよかった日", "c": "blue"},
+    {"no": "その2", "t": "結果が悪かった日", "c": "orange"},
+    {"no": "その3", "t": "難問が解けた日", "c": "green"},
+    {"no": "研究では", "c": "navy"}
+  ],
+  "loop_q": "あなたの家は、どのタイプ?",
+  "loop_nar": "あなたの家は、/どのタイプだった?",
+  "shots": [
+    {"set": "living", "cam": "wide", "nar": "実は、ほめ言葉が/逆効果だった。", "act": {"b": "shocked"}, "hl": "逆効果"},
+    {"set": "living", "cam": "two", "nar": "3つの場面で、/比べてみよう。", "act": {"a": "point"}},
+    {"set": "study", "cam": "wide", "sec": 0, "nar": "模試の結果が/よかった日。", "act": {"b": "proud"}},
+    {"set": "study", "cam": "close", "who": "a", "nar": "つい言いがちな/ひとこと。", "say": {"who": "a", "text": "やっぱり頭いいね"}, "big": {"v": "NG", "c": "red"}, "act": {"a": "cheer"}},
+    {"set": "study", "cam": "two", "nar": "ほめる先を、/続けたことに変える。", "say": {"who": "a", "text": "毎日続けた成果だね"}, "big": {"v": "OK", "c": "green"}, "act": {"b": "nod"}, "hl": "続けたこと", "hlc": "green"},
+    {"set": "kitchen", "cam": "wide", "sec": 1, "nar": "結果が/悪かった日。", "act": {"b": "slump"}},
+    {"set": "kitchen", "cam": "close", "who": "a", "nar": "ため息まじりに/言ってしまう。", "say": {"who": "a", "text": "やっぱり向いてない"}, "big": {"v": "NG", "c": "red"}, "act": {"a": "facepalm"}},
+    {"set": "kitchen", "cam": "two", "nar": "かわりに、/次の一手を一緒に。", "say": {"who": "a", "text": "次の作戦、考えよう"}, "big": {"v": "OK", "c": "green"}, "act": {"b": "nod"}, "hl": "次の一手", "hlc": "green"},
+    {"set": "bedroom", "cam": "wide", "sec": 2, "nar": "難問が/解けた日。", "act": {"b": "dance"}},
+    {"set": "bedroom", "cam": "close", "who": "a", "nar": "思わず出る、/最大のほめ言葉。", "say": {"who": "a", "text": "天才じゃない?"}, "big": {"v": "NG", "c": "red"}, "act": {"a": "clap"}},
+    {"set": "bedroom", "cam": "two", "nar": "粘った過程を、/言葉にする。", "say": {"who": "a", "text": "最後まで粘ったね"}, "big": {"v": "OK", "c": "green"}, "act": {"b": "cheer"}, "hl": "粘った過程", "hlc": "green"},
+    {"set": "lecture", "cam": "wide", "sec": 3, "sign": "ほめ方の研究", "nar": "1998年の、/有名な研究があります。", "cast": [], "src": "出どころ: Mueller & Dweck(1998)"},
+    {"set": "classroom", "cam": "wide", "nar": "小学5年生を、/約400人調べた。", "cast": ["b"], "big": {"l": "調べた子ども", "v": "約400人", "c": "yellow"}, "src": "出どころ: Mueller & Dweck(1998)"},
+    {"set": "plaza", "cam": "wide", "nar": "ほめ方で、失敗後の/やる気が変わった。", "card": [{"h": "能力をほめる", "i": "↓", "t": "失敗のあと/やる気が下がる", "c": "red"}, {"h": "努力をほめる", "i": "↑", "t": "次の学び方を/探しやすい", "c": "green"}]},
+    {"set": "lab", "cam": "wide", "nar": "心理学では、/成長マインドセット。", "cast": [], "term": {"field": "心理学", "word": "成長マインドセット", "yomi": "せいちょうまいんどせっと"}},
+    {"set": "living", "cam": "two", "nar": "ほめるなら、/結果より行動。", "sum": {"t": "能力より/続けた行動を/ほめる", "hl": "行動"}},
+    {"set": "living", "cam": "wide", "nar": "今日の一言、/見直してみて。", "act": {"a": "nod", "b": "wave"}}
+  ]
+}

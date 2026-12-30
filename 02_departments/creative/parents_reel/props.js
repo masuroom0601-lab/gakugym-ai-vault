@@ -281,5 +281,5 @@ export function createKit(ctx) {
       if (!moved) return;
     }
   }
-  return { prepare, update, PROP_NAMES: Object.keys(P), ACT_NAMES: Object.keys(A), anchorOf: n => (P[String(n || '').split(':')[0]] || {}).anchor };
+  return { prepare, update, A, P, PROP_NAMES: Object.keys(P), ACT_NAMES: Object.keys(A), anchorOf: n => (P[String(n || '').split(':')[0]] || {}).anchor };
 }

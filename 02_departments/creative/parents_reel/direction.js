@@ -157,7 +157,9 @@ export function createDirector(ctx) {
   }
   let curSet = null;
   function useSet(name) {
-    if (curSet === name) return; curSet = name; const s = SETS[name];
+    if (curSet === name) return; curSet = name;
+    if (!name || !SETS[name]) { for (const k of Object.keys(SETS)) SETS[k].g.visible = false; return; }   // 2026-12-30: caps 型が自分のセットを使うとき
+    const s = SETS[name];
     for (const k of Object.keys(SETS)) SETS[k].g.visible = k === name;
     scene.background = new THREE.Color(s.bg); floor.material.color.set(s.floor); rug.material.color.set(s.rug);
     rug.visible = !['outside', 'shrine', 'gate', 'night'].includes(name); hemi.intensity = s.light; sun.intensity = s.night ? 1.4 : 2.2; sun.color.set(s.night ? '#cdd6ff' : '#ffffff');
@@ -328,5 +330,5 @@ export function createDirector(ctx) {
     return `<div style="position:absolute;inset:0;background:#3b2a22;-webkit-mask:radial-gradient(circle at 50% 46%, transparent ${r}px, #000 ${r + 2}px);mask:radial-gradient(circle at 50% 46%, transparent ${r}px, #000 ${r + 2}px)"></div>`;
   }
 
-  return { stage, camera, headScreen, wipe, plan, setKit, far, SET_NAMES: Object.keys(SETS) };
+  return { stage, camera, headScreen, wipe, plan, setKit, far, useSet, SET_NAMES: Object.keys(SETS) };
 }

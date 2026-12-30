@@ -16,7 +16,8 @@ const SOUNDS = {
   boing: ['0.8*sin(2*PI*(260+180*sin(2*PI*9*t))*t)*exp(-4*t)', 0.5, 0.35],                        // ボヨン(跳ねる・喜ぶ)
   clap: ['(random(0)*2-1)*(exp(-60*t)+gte(t,0.16)*exp(-60*(t-0.16))+gte(t,0.32)*exp(-60*(t-0.32)))', 0.5, 0.35],   // パチパチ
   dash: ['(random(0)*2-1)*pow(sin(PI*t/0.5),2)*(0.5+0.5*sin(2*PI*30*t))', 0.5, 0.25],             // ダダッ(走る)
-  down: ['0.7*sin(2*PI*(420-300*t)*t)*exp(-2*t)', 0.8, 0.3],                                     // しょぼん(落ち込む)
+  down: ['0.7*sin(2*PI*(420-300*t)*t)*exp(-2*t)', 0.8, 0.3],
+  rise: ['0.5*sin(2*PI*(300*t+900*t*t))*min(1,t*8)*min(1,(0.75-t)*10)', 0.75, 0.28],             // ヒューン↑(ループに戻る。2026-12-30 caps 型)                                     // しょぼん(落ち込む)
 };
 
 function make(dir) {
@@ -38,6 +39,18 @@ const ACT_SFX = { shocked: 'don', fall: 'don', panic: 'don', clap: 'clap', cheer
 function events(segs, offset) {
   const ev = [];
   const add = (name, at) => { at += offset; if (!ev.some(e => e.name === name && Math.abs(e.at - at) < 0.3)) ev.push({ name, at }); };   // 同じ音が近すぎるときだけ重ねない
+  // 2026-12-30 caps 型(CAPS navi 式): カットは素早く切り替わるので「シュッ」は入れない。カード・数字・一言が出る時だけ「ポン」、用語は「ジャーン」、ループに戻る時は「ヒューン↑」
+  if (segs.some(g => g.kind === 'shot')) {
+    segs.forEach((g, i) => { const sh = g.shot || {}; const pv = (segs[i - 1] || {}).shot || {};
+      if (g.kind === 'loop') add('rise', g.start - 0.2);
+      if (sh.big && !(pv.big && pv.big.v === sh.big.v)) add('pop', g.start + 0.05);
+      (Array.isArray(sh.card) ? sh.card : sh.card ? [sh.card] : []).forEach((c, k) => add('pop', g.start + 0.1 + k * 0.35));
+      if (sh.term) add('jaan', g.start + 0.4);
+      if (sh.sum) add('kira', g.start + 0.1);
+      if (sh.sfx) add(sh.sfx, g.start + 0.1);
+      for (const sy of g.says || []) add('pop', g.start + sy.at); });
+    return ev.sort((a, b) => a.at - b.at);
+  }
   segs.forEach((g, i) => {
     if (i > 0) add('whoosh', g.start);
     // 2026-12-29 益田さん指示: ブブー(buzzer)は耳心地が良くないので使わない

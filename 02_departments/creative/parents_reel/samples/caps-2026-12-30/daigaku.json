@@ -1,0 +1,294 @@
+{
+ "type": "caps",
+ "series": "大学研究",
+ "title": "キャンパス別/早稲田大学1年生",
+ "title_hl": "早稲田大学1年生",
+ "cover": "キャンパス別/早稲田1年生",
+ "cover_hl": "早稲田",
+ "bgm": "life-of-riley.mp3",
+ "cap": "※学部・キャンパスは大学公式サイトより",
+ "cast": {
+  "a": {
+   "look": "boy",
+   "body": "#3f7fd6",
+   "label": "早稲田",
+   "lc": "blue"
+  },
+  "b": {
+   "look": "girl",
+   "body": "#e8862c",
+   "label": "戸山",
+   "lc": "orange"
+  },
+  "c": {
+   "look": "boy",
+   "body": "#2f9e6a",
+   "label": "西早稲田",
+   "lc": "green",
+   "glasses": true
+  }
+ },
+ "sections": [
+  {
+   "no": "その1",
+   "t": "早稲田キャンパス",
+   "c": "blue"
+  },
+  {
+   "no": "その2",
+   "t": "戸山キャンパス",
+   "c": "orange"
+  },
+  {
+   "no": "その3",
+   "t": "西早稲田キャンパス",
+   "c": "green"
+  },
+  {
+   "no": "おまけ",
+   "t": "所沢キャンパス",
+   "c": "purple"
+  }
+ ],
+ "loop_q": "あなたなら、どのキャンパス?",
+ "loop_nar": "あなたなら、/どのキャンパス?",
+ "shots": [
+  {
+   "set": "campus",
+   "cam": "far",
+   "sign": "大学",
+   "nar": "早稲田大学には、/13の学部がある。",
+   "big": {
+    "l": "学部の数",
+    "v": "13学部",
+    "c": "yellow"
+   },
+   "src": "出どころ: 早稲田大学公式サイト",
+   "act": {
+    "a": "wave",
+    "b": "wave",
+    "c": "wave"
+   }
+  },
+  {
+   "set": "campus",
+   "cam": "wide",
+   "nar": "学部によって、/通うキャンパスが違う。",
+   "hl": "キャンパス"
+  },
+  {
+   "set": "campus",
+   "cam": "sky",
+   "sec": 0,
+   "nar": "その1、/早稲田キャンパス。",
+   "cast": [
+    "a"
+   ]
+  },
+  {
+   "set": "campus",
+   "cam": "two",
+   "nar": "政治経済、法、商など/6つの学部が集まる。",
+   "cast": [
+    "a"
+   ],
+   "act": {
+    "a": "point"
+   },
+   "big": {
+    "v": "6学部",
+    "c": "yellow"
+   },
+   "hl": "6つの学部",
+   "hlc": "yellow"
+  },
+  {
+   "set": "lecture",
+   "cam": "wide",
+   "sign": "政治学入門",
+   "nar": "大教室の授業も/たくさんある。",
+   "cast": [
+    "a"
+   ],
+   "act": {
+    "a": "write"
+   }
+  },
+  {
+   "set": "campus",
+   "cam": "sky",
+   "nar": "シンボルは、/時計塔のある大隈講堂。",
+   "cast": [
+    "a"
+   ],
+   "pos": {
+    "a": [
+     -2.2,
+     1.5
+    ]
+   },
+   "act": {
+    "a": "look"
+   },
+   "hl": "大隈講堂"
+  },
+  {
+   "set": "library",
+   "cam": "two",
+   "sec": 1,
+   "nar": "その2、/戸山キャンパス。",
+   "cast": [
+    "b"
+   ],
+   "act": {
+    "b": "wave"
+   }
+  },
+  {
+   "set": "library",
+   "cam": "close",
+   "who": "b",
+   "nar": "文学部と、/文化構想学部。",
+   "cast": [
+    "b"
+   ],
+   "big": {
+    "v": "2学部",
+    "c": "yellow"
+   },
+   "hl": "文学部|文化構想学部",
+   "hlc": [
+    "yellow",
+    "yellow"
+   ]
+  },
+  {
+   "set": "cafeteria",
+   "cam": "two",
+   "sign": "学食",
+   "nar": "早稲田キャンパスから/歩いてすぐの距離。",
+   "cast": [
+    "a",
+    "b"
+   ],
+   "act": {
+    "a": "wave",
+    "b": "giggle"
+   },
+   "say": {
+    "who": "b",
+    "text": "お昼いっしょに"
+   }
+  },
+  {
+   "set": "lab",
+   "cam": "two",
+   "sec": 2,
+   "sign": "実験中",
+   "nar": "その3、/西早稲田キャンパス。",
+   "cast": [
+    "c"
+   ],
+   "act": {
+    "c": "think"
+   }
+  },
+  {
+   "set": "lab",
+   "cam": "close",
+   "who": "c",
+   "nar": "基幹・創造・先進、/理工の3学部。",
+   "cast": [
+    "c"
+   ],
+   "big": {
+    "v": "理工3学部",
+    "c": "yellow"
+   }
+  },
+  {
+   "set": "lab",
+   "cam": "med",
+   "who": "c",
+   "nar": "実験の授業が/多いのが特徴。",
+   "cast": [
+    "c"
+   ],
+   "act": {
+    "c": "write"
+   }
+  },
+  {
+   "set": "station",
+   "cam": "wide",
+   "sign": "副都心線 西早稲田",
+   "nar": "最寄りは、副都心線の/西早稲田駅。",
+   "cast": [
+    "c"
+   ],
+   "act": {
+    "c": "run"
+   },
+   "hl": "西早稲田駅"
+  },
+  {
+   "set": "map",
+   "cam": "top",
+   "sec": 3,
+   "nar": "おまけ、/所沢キャンパス。",
+   "cast": [],
+   "obj": [
+    {
+     "n": "pin",
+     "x": 0,
+     "z": -1,
+     "p": "所沢キャンパス",
+     "c": "#8a5ad6"
+    }
+   ]
+  },
+  {
+   "set": "map",
+   "cam": "high",
+   "nar": "場所は、/埼玉県所沢市。",
+   "cast": [],
+   "obj": [
+    {
+     "n": "pin",
+     "x": 0,
+     "z": -1,
+     "p": "埼玉県所沢市",
+     "c": "#8a5ad6"
+    }
+   ],
+   "hl": "埼玉県"
+  },
+  {
+   "set": "clubroom",
+   "cam": "wide",
+   "sign": "人間科学・スポーツ科学",
+   "nar": "人間科学部と、/スポーツ科学部。",
+   "cast": [
+    "a",
+    "b",
+    "c"
+   ],
+   "act": {
+    "a": "jump",
+    "b": "cheer",
+    "c": "clap"
+   }
+  },
+  {
+   "set": "campus",
+   "cam": "far",
+   "nar": "同じ大学でも、/毎日はこんなに違う。",
+   "act": {
+    "a": "nod",
+    "b": "nod",
+    "c": "nod"
+   },
+   "hl": "こんなに違う"
+  }
+ ]
+}
