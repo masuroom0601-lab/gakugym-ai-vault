@@ -33,6 +33,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg >/dev/null
           python3 02_departments/creative/ig_publish/ig_insights.py --account "${{ inputs.account }}" --limit "${{ inputs.limit }}"
+          python3 02_departments/creative/ig_publish/ig_account.py --account "${{ inputs.account }}" || echo "アカウント全体の数字は取れず"   # 2026-12-30 追加: プロフィール表示・フォロー・年齢性別・3秒スキップ率
           git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
           git add 04_analytics/ig-insights/
           git commit -m "ig insights ${{ inputs.account }}" || exit 0
