@@ -97,7 +97,7 @@
           }
         },
         {
-          "drafts": "02_departments/creative/ranking/captions/20*.md",
+          "drafts": "02_departments/creative/ranking/captions/20*-general.md",
           "type": "ranking",
           "no_frontmatter": true
         },

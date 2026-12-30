@@ -9,6 +9,8 @@ q = json.load(open(f"{ROOT}/sougou/ranking/queue.json", encoding="utf-8"))["item
 for it in q:
     if it.get("done"):
         continue
+    if it.get("kind") != "general":   # 2026-12-30 益田さん決定: 総合型・公募推薦は伸びないため、一般選抜だけ作る
+        continue
     if glob.glob(f"{ROOT}/creative/ranking/daily/*-{it['slug']}-{it['kind']}.mp4"):
         continue
     data = f"{ROOT}/sougou/ranking/data/{it['slug']}-{it['kind']}.json"
