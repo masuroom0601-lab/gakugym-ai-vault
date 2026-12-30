@@ -35,26 +35,34 @@ def base(n,t=0.0):
     for k in range(-H,W,360):
         x=k+((t*60)%360)
         d.polygon([(x,H),(x+120,H),(x+120+H*0.0+0,H),(x,H)],fill="white")
-    d.rounded_rectangle((80,110,350,240),10,fill="#4472c4")
-    bold(d,(215,175),"英検",f(60),"white","mm",1)
-    bold(d,(380,175),level+"レベル",f(78),"#e60000","lm",2)
-    bold(d,(80,330),"受験英語",f(64),"#111111","la",2)
-    bold(d,(80,420),"10秒で解けないと",f(76),"#111111","la",2)
-    bold(d,(80,520),"英検キツイ",f(110),"#e60000","la",3)
-    d.line((80,660,1000,660),fill="#cccccc",width=4)
-    y=720
-    for l in wrap(d,q,f(58),920):
-        bold(d,(80,y),l,f(58),"#111111","la",2); y+=84
-    y=max(y+50,1000); oy=y
+    # 2026-12-30 益田さん決定(①の運用会議): 「英検〇級」を画面の幅いっぱいに大きく、問題文・選択肢も大きく。
+    # 表紙(=最初の画面)はプロフィールの一覧で上下240pxずつ切れて見えるので、大事な文字は y=250〜1680 に収める
+    d.rounded_rectangle((50,250,1030,490),36,fill="#4472c4")
+    lab="英検"+level; fs=190
+    while d.textlength(lab,font=f(fs))>900 and fs>90: fs-=6
+    bold(d,(540,370),lab,f(fs),"white","mm",4)
+    sub1,sub2="10秒で解けないと ","英検キツイ"
+    w1=d.textlength(sub1,font=f(60)); w2=d.textlength(sub2,font=f(76)); x0=540-(w1+w2)/2
+    bold(d,(x0,560),sub1,f(60),"#111111","lm",2); bold(d,(x0+w1,560),sub2,f(76),"#e60000","lm",3)
+    d.line((60,630,1020,630),fill="#cccccc",width=4)
+    qs=80; ql=wrap(d,q,f(qs),940)
+    while len(ql)>3 and qs>62: qs-=4; ql=wrap(d,q,f(qs),940)
+    y=670
+    for l in ql:
+        bold(d,(70,y),l,f(qs),"#111111","la",3); y+=int(qs*1.32)
+    y=max(y+36,940); oy=y
+    os_=72
+    while max(d.textlength(o,font=f(os_)) for o in opts)>600 and os_>52: os_-=4
+    gap=min(int(os_*1.62),int((1530-oy)/max(1,len(opts))))   # 「答えをコメント欄へ!」にかからないように詰める
     for o in opts:
-        bold(d,(110,y),o,f(54),"#111111","la",2); y+=100
-    # countdown badge
-    by=oy  # カウントダウン枠は選択肢と同じ高さ(問題文が長くても重ならない)
-    d.rounded_rectangle((720,by,1000,by+300),24,fill="#e8eefc",outline="#4472c4",width=6)
-    d.ellipse((770,by+50,950,by+230),outline="#4472c4",width=6)
-    bold(d,(860,by+140),str(n),f(120),"#111111","mm",3)
-    d.rounded_rectangle((80,1620,780,1740),40,fill="#4472c4")
-    bold(d,(430,1680),"答えをコメント欄へ!",f(54),"white","mm",1)
+        bold(d,(90,y),o,f(os_),"#111111","la",2); y+=gap
+    # カウントダウン(選択肢の右。右端のいいね等のボタンにかからない位置)
+    by=oy
+    d.rounded_rectangle((700,by,940,by+260),24,fill="#e8eefc",outline="#4472c4",width=6)
+    d.ellipse((740,by+40,900,by+200),outline="#4472c4",width=6)
+    bold(d,(820,by+120),str(n),f(110),"#111111","mm",3)
+    d.rounded_rectangle((90,1560,800,1670),40,fill="#4472c4")
+    bold(d,(445,1615),"答えをコメント欄へ!",f(54),"white","mm",1)
     return im
 def plain_bg():
     # 2026-10-22: endcard_bg()から文字描画を分離(endcard_frame/cta_frameの両方が
