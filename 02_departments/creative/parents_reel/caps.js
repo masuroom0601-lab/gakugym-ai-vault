@@ -344,6 +344,22 @@ export function createCaps(ctx) {
   const _hv = new THREE.Vector3();
   function faceBox(c) { c.headG.getWorldPosition(_hv); const p = proj(_hv.clone()); const q = proj(_hv.clone().add(new THREE.Vector3(1.0 * c.base, 0, 0))); return { x: p.x, y: p.y, r: Math.max(40, Math.hypot(q.x - p.x, q.y - p.y)) }; }
   const hitsFace = (faces, x0, y0, x1, y1) => faces.some(f => f.x + f.r > x0 && f.x - f.r < x1 && f.y + f.r > y0 && f.y - f.r < y1);
+  // 2026-12-30 益田さん指摘(傘が見切れる・テロップが看板に重なる): 物の画面上の四角(8つの角を画面に写した範囲)
+  const _bx = new THREE.Box3(), _cv = new THREE.Vector3();
+  function objRect(m) { _bx.setFromObject(m); if (_bx.isEmpty()) return null; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let i = 0; i < 8; i++) { _cv.set(i & 1 ? _bx.max.x : _bx.min.x, i & 2 ? _bx.max.y : _bx.min.y, i & 4 ? _bx.max.z : _bx.min.z); const p = proj(_cv.clone()); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    return { x0, y0, x1, y1 }; }
+  // 縦書きの数字(1〜2けた)と「!?」「!!」は横に並べて1文字分に(縦中横)。3けた以上・英字は立てて並べる(2026-12-30 益田さん指摘: 0 が横向き)
+  const tcy = t => esc(t).replace(/(?<![0-9])[0-9]{1,2}(?![0-9])|[!?！？]{2}/g, m => `<span class="tcy">${m}</span>`);
+  // 縦書きの列を rows 文字までで折り返す。なるべく助詞・記号の後ろで切り、「!」「ー」などが列の頭に来ないようにする
+  function wrapCol(a, rows) { const out = []; let i = 0; const SOFT = 'のはがをにもでとへやね、。!?！？…', HEAD = '!?！？ー、。…っゃゅょァィゥェォャュョッ';
+    while (i < a.length) { let n = Math.min(rows, a.length - i);
+      if (i + n < a.length) { for (let j = n; j >= Math.max(2, n - 2); j--) if (SOFT.includes(a[i + j - 1])) { n = j; break; } }
+      while (i + n < a.length && HEAD.includes(a[i + n]) && n < rows + 1) n++;   // 次の列の頭が記号なら、この列に入れる(1文字だけはみ出してよい)
+      if (a.length - (i + n) === 1 && n <= rows + 1) n++;   // 最後に1文字だけ残るなら、この列に入れる
+      out.push(a.slice(i, i + n).join('')); i += n; }
+    return out; }
+  const hitsRect = (rs, x0, y0, x1, y1) => rs.some(r => r.x1 > x0 && r.x0 < x1 && r.y1 > y0 && r.y0 < y1);
   // 羊毛フェルト風(S.felt): 全部の物の表面を細かいけば立ちにして、つやを消す
   function feltify() { S_ref._felted = true; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const im = x.createImageData(256, 256);
     for (let i = 0; i < im.data.length; i += 4) { const v = 128 + ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 127; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0);
@@ -401,6 +417,20 @@ export function createCaps(ctx) {
       // 昔の部品集(props.js の小物)も使える: "prop": "clock"
       const focus = chars[sh.who] || chars[on[0]];
       camShot(isLoop ? (first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), lt, t, sh);
+      // 物が画面の端で見切れないよう、横にずらす(カットごとに最初の1回だけ決める。雨など画面いっぱいの物は除く)
+      const objRects = []; cam.updateMatrixWorld(true);
+      (sh.obj || []).forEach(o => { const id = o.id || o.n; const ob = objs[id]; if (!ob || !ob.m.visible) return;
+        sh._dx = sh._dx || {};
+        if (sh._dx[id] === undefined) { const sc = ob.m.scale.x, py = ob.m.position.y; ob.m.scale.setScalar(o.s || 1); ob.m.position.y = o.y || 0; ob.m.updateMatrixWorld(true);
+          let dx = 0; const r = objRect(ob.m);
+          if (r && r.x1 - r.x0 < W * 0.8) { const M = 40;
+            for (let i = 0; i < 30; i++) { ob.m.position.x = (o.x || 0) + dx; ob.m.updateMatrixWorld(true); const q = objRect(ob.m);
+              if (q.x0 < M) dx += 0.1; else if (q.x1 > W - M) dx -= 0.1; else break; } }
+          sh._dx[id] = dx; ob.m.scale.setScalar(sc); ob.m.position.y = py; }
+        ob.m.position.x = (o.x || 0) + sh._dx[id];
+        const sc2 = ob.m.scale.x, py2 = ob.m.position.y; ob.m.scale.setScalar(o.s || 1); ob.m.position.y = o.y || 0; ob.m.updateMatrixWorld(true);   // テロップよけは出きった大きさで測る
+        const r = objRect(ob.m); if (r && r.x1 - r.x0 < W * 0.8) objRects.push(r);
+        ob.m.scale.setScalar(sc2); ob.m.position.y = py2; ob.m.updateMatrixWorld(true); });
       blink(on.map(k => chars[k]), t); renderer.render(scene, cam);
 
       // ---- テロップ ----
@@ -441,15 +471,34 @@ export function createCaps(ctx) {
       const faces = on.map(k => faceBox(chars[k]));
       if (S.goro && sh.say && chars[sh.say.who]) { const c = chars[sh.say.who]; const fc = faceBox(c); const cols = String(sh.say.text).split('/');
         const n = clamp((lt - 0.12) / Math.max(0.3, (g.sayDur || 1) * 0.8));
-        const colH = Math.max(...cols.map(x => [...x].length)) * 90 + 20, wid = cols.length * 96, top = 410;
-        // 話している人に近い順に、縦書きの列を置ける場所を探す(どの顔にも重ならない場所)
-        const cand = [fc.x + fc.r + wid / 2 + 20, fc.x - fc.r - wid / 2 - 20, W - wid / 2 - 24, wid / 2 + 24].map(x => clamp(x, wid / 2 + 16, W - wid / 2 - 16));
-        const x = cand.find(x => !hitsFace(faces, x - wid / 2, top, x + wid / 2, top + colH)) ?? (fc.x < W / 2 ? W - wid / 2 - 24 : wid / 2 + 24);
-        let shown = Math.ceil([...cols.join('')].length * n);
-        const html = cols.map(col => { const a = [...col]; const k = Math.max(0, Math.min(a.length, shown)); shown -= a.length; return `<div class="col">${esc(a.slice(0, k).join(''))}</div>`; }).join('');
+        const top = 410, maxLen = Math.max(...cols.map(x => [...x].length));
+        // 順番: 顔にも物(看板など)にも重ならない所を、大きさ 100%→80%→65% で探す → 無ければ 100% で顔だけ避ける
+        // 置き場所と大きさはカットごとに1回だけ決める(途中で跳ねないように)。表紙(1.6秒目の絵を借りる)の時は決めない
+        if (!sh._gvt || window.CAPS_IN_COVER) {
+          const tryAt = (k, withObj) => { const colH = maxLen * 90 * k + 20, wid = cols.length * 96 * k;
+            const fz = faces.map(f => ({ x: f.x, y: f.y, r: f.r * 1.15 }));   // 動いても重ならないよう少し広めに
+            const free = x => !hitsFace(fz, x - wid / 2, top, x + wid / 2, top + colH) && (!withObj || !hitsRect(objRects, x - wid / 2, top, x + wid / 2, top + colH));
+            const cand = [fc.x + fc.r + wid / 2 + 20, fc.x - fc.r - wid / 2 - 20, W - wid / 2 - 24, wid / 2 + 24].map(x => clamp(x, wid / 2 + 16, W - wid / 2 - 16));
+            const fine = Array.from({ length: 17 }, (_, i) => wid / 2 + 16 + i * (W - wid - 32) / 16);
+            const x = cand.find(free) ?? fine.find(free); return x === undefined ? null : { x, k }; };
+          // 横に置き場所が無い時: 列を短く折り返して(列を増やして)、頭より上の空いている所に置く
+          const tryWrap = k => { const headTop = Math.min(...faces.map(f => f.y - f.r * 1.15)); const rows = Math.floor((headTop - 30 - top - 20) / (90 * k));
+            if (!(rows >= 3)) return null; const cs = cols.flatMap(c => wrapCol([...c], rows));
+            const colH = Math.min(rows, Math.max(...cs.map(x => [...x].length))) * 90 * k + 20, wid = cs.length * 96 * k; if (wid > W - 40) return null;
+            const free = x => !hitsRect(objRects, x - wid / 2, top, x + wid / 2, top + colH) && !hitsFace(faces, x - wid / 2, top, x + wid / 2, top + colH);
+            const xs = [fc.x, ...Array.from({ length: 17 }, (_, i) => wid / 2 + 16 + i * (W - wid - 32) / 16)].map(x => clamp(x, wid / 2 + 16, W - wid / 2 - 16)).sort((p, q) => Math.abs(p - fc.x) - Math.abs(q - fc.x));   // 話している人に近い所から
+            const x = xs.find(free); return x === undefined ? null : { x, k, cols: cs }; };
+          const wid1 = cols.length * 96;
+          const pick = tryAt(1, true) || tryAt(0.8, true) || tryAt(0.65, true) || tryWrap(0.8) || tryWrap(0.65) || tryAt(1, false) || { x: fc.x < W / 2 ? W - wid1 / 2 - 24 : wid1 / 2 + 24, k: 1 };
+          if (window.CAPS_IN_COVER) sh._gvtCover = pick; else sh._gvt = pick;
+        }
+        const { x, k: gk, cols: wcols } = window.CAPS_IN_COVER ? sh._gvtCover : sh._gvt;
+        if (window.CAPS_DEBUG_ON && lt < 0.05) console.log(JSON.stringify({ si, x, gk, faces: faces.map(f => [f.x | 0, f.y | 0, f.r | 0]), objs: objRects.map(r => [r.x0 | 0, r.y0 | 0, r.x1 | 0, r.y1 | 0]) }));
+        let shown = Math.ceil([...cols.join('')].length * n);   // 折り返しても字数は同じ
+        const html = (wcols || cols).map(col => { const a = [...col]; const k = Math.max(0, Math.min(a.length, shown)); shown -= a.length; return `<div class="col" style="font-size:${Math.round(84 * gk)}px;-webkit-text-stroke:${Math.round(16 * gk)}px #1d1d1d">${tcy(a.slice(0, k).join(''))}</div>`; }).join('');
         h += `<div class="gvt" style="left:${x}px;top:${top}px">${html}</div>`; }
       if (S.goro && sh.boom) { const b = pop(lt, 0.05, 0.2); const bw = [...sh.boom].length * 150, bh = 190;
-        const ys = [0.30, 0.62, 0.74, 0.46].map(k => k * 1920); const y = ys.find(y => !hitsFace(faces, W / 2 - bw / 2, y - bh / 2, W / 2 + bw / 2, y + bh / 2)) ?? ys[0];
+        const ys = [0.30, 0.62, 0.74, 0.46].map(k => k * 1920); const okY = (y, o) => !hitsFace(faces, W / 2 - bw / 2, y - bh / 2, W / 2 + bw / 2, y + bh / 2) && (!o || !hitsRect(objRects, W / 2 - bw / 2, y - bh / 2, W / 2 + bw / 2, y + bh / 2)); const y = ys.find(y => okY(y, true)) ?? ys.find(y => okY(y, false)) ?? ys[0];
         h += `<div class="gboom" style="top:${y}px;transform:translate(-50%,-50%) rotate(-8deg) scale(${b})">${esc(sh.boom)}</div>`; }
       // 気持ちのマーク(goro 型は act から自動。emo で指定・"none" で消す)
       for (const [i, k] of on.entries()) { const em = (sh.emo || {})[k] !== undefined ? sh.emo[k] : (S.goro ? EMO_OF_ACT[(sh.act || {})[k]] : null); if (!em || em === 'none') continue;

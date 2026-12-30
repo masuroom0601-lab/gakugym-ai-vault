@@ -78,7 +78,8 @@
   .ghead .wd{display:inline-block;background:#fff;padding:4px 36px 8px;margin-top:0;line-height:1.05;}
   .ghead .wd b{display:block;font-size:96px;color:#e8127d;letter-spacing:1px;} .ghead .wd small{display:block;font-size:44px;color:#222;}
   .gvt{position:absolute;display:flex;flex-direction:row-reverse;gap:6px;transform:translateX(-50%);}
-  .gvt .col{writing-mode:vertical-rl;font-size:84px;line-height:1.05;color:#ffd800;-webkit-text-stroke:16px #1d1d1d;paint-order:stroke fill;letter-spacing:4px;}
+  .gvt .tcy{text-combine-upright:all;letter-spacing:0;}
+  .gvt .col{writing-mode:vertical-rl;text-orientation:upright;font-size:84px;line-height:1.05;color:#ffd800;-webkit-text-stroke:16px #1d1d1d;paint-order:stroke fill;letter-spacing:4px;}
   .gboom{position:absolute;left:50%;top:46%;font-size:150px;color:#ffd800;-webkit-text-stroke:20px #1d1d1d;paint-order:stroke fill;white-space:nowrap;}
   .gband{position:absolute;left:0;right:0;top:1150px;background:rgba(236,255,170,.93);text-align:center;padding:26px 10px 40px;}
   .gband .w{font-size:54px;color:#e8127d;text-align:left;padding-left:60px;line-height:1.1;}
@@ -430,6 +431,6 @@ window.init=async function(){const S=window.SCRIPT;const tp=T[S.type];if(!tp)thr
   kit=createKit({scene,mat,sphere,capsule,makeCloud,makeStars,makeDesk,makeDrops,makeZ,eob,clamp});DIR.setKit(kit);
   frame=tp.build(S);kit.prepare(S);window.PROP_NAMES=kit.PROP_NAMES;window.ACT_NAMES=kit.ACT_NAMES;window.ready=true;};
 window.COVER=0.3;
-window.setTime=t=>{const S=window.SCRIPT;if(S.type==='icon'){frame(t);return;}if(t<window.COVER){frame(1.6);ui.innerHTML=coverHTML(S);return;}frame(t-window.COVER);};
+window.setTime=t=>{const S=window.SCRIPT;if(S.type==='icon'){frame(t);return;}if(t<window.COVER){window.CAPS_IN_COVER=1;frame(1.6);window.CAPS_IN_COVER=0;ui.innerHTML=coverHTML(S);return;}frame(t-window.COVER);};
 window.loaded=true;
 </script></body></html>
