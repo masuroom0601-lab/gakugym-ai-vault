@@ -305,6 +305,27 @@ def backfill_comments(name, a):
         json.dump(log, open(log_path(name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
+def is_holiday(day):
+    """土日と日本の祝日(jpholiday が入っていれば祝日も。無ければ土日だけ)"""
+    if day.weekday() >= 5:
+        return True
+    try:
+        import jpholiday
+        return bool(jpholiday.is_holiday(day))
+    except ImportError:
+        return False
+
+
+def post_target(day, pt):
+    """2026-12-31 益田さん指示: ①は 1/7 までは毎日 8:00、1/8 からは平日 6:30・休日(土日祝) 8:00 に投稿が終わるようにする"""
+    if pt.get('until') and str(day) <= pt['until']:
+        hm = pt['until_time']
+    else:
+        hm = pt['holiday'] if is_holiday(day) else pt['weekday']
+    h, m = map(int, hm.split(':'))
+    return dt.datetime(day.year, day.month, day.day, h, m, tzinfo=JST)
+
+
 def main():
     args = sys.argv[1:]
     if '--account' not in args:
@@ -342,8 +363,23 @@ def main():
             print(f'{a["label"]}: 今日の種類({want})で投稿できるものがありません')
             return
         print(f'今日の種類: {want}')
-    if a.get('pick') == 'newest':   # 季節の話題が古くならないよう、新しいものから出す
+    ahead = False
+    if a.get('prepared_ahead'):   # 2026-12-31 益田さん指示: 前日までに作って、まだ投稿していない動画を出す(当日の作成の遅れに左右されない)
+        older = [c for c in cands if c[0] < today]
+        if older:
+            cands = sorted(older, key=lambda c: (c[0], c[2])); ahead = True   # 古いものから順に
+        else:
+            print('::warning::前日までに作った動画がありません。今日作った動画があればそれを出します')
+    if a.get('pick') == 'newest' and not ahead:   # 季節の話題が古くならないよう、新しいものから出す
         cands.sort(key=lambda c: (c[0], c[2]), reverse=True)
+    if a.get('post_time') and not dry and not prep and not os.environ.get('IG_NO_WAIT'):   # 2026-12-31: 決めた時刻に投稿が終わるようにする
+        target = post_target(now.date(), a['post_time'])
+        if now < target - dt.timedelta(minutes=30):
+            print(f'{a["label"]}: 投稿時刻 {target:%H:%M} の30分前より早いので、今回は投稿しません')
+            return
+        wait = (target - dt.timedelta(minutes=a['post_time'].get('lead_min', 7)) - dt.datetime.now(JST)).total_seconds()
+        if wait > 0:
+            print(f'{a["label"]}: 投稿時刻 {target:%H:%M} に間に合うよう、{int(wait)}秒待ってから投稿します'); sys.stdout.flush(); time.sleep(wait)
     d, _, rel, text, video, _, src = cands[0]
     try:
         cap = caption_of(text, a.get('credit', ''))
