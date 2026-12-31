@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T02:06:07Z",
+  "updated_at": "2026-12-31T01:52:16Z",
   "departments": {
     "hq_director": {
       "todo": 0,
@@ -15,21 +15,21 @@
     },
     "instagram_tiktok": {
       "todo": 1,
-      "review": 57,
+      "review": 0,
       "published_today": 0,
-      "mood": "review"
+      "mood": "working"
     },
     "x_threads": {
       "todo": 29,
-      "review": 69,
+      "review": 2,
       "published_today": 0,
       "mood": "review"
     },
     "note_ameba": {
       "todo": 0,
-      "review": 15,
+      "review": 0,
       "published_today": 0,
-      "mood": "review"
+      "mood": "sleepy"
     },
     "line": {
       "todo": 0,
