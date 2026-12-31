@@ -342,7 +342,7 @@ async function tts(text, id, file, speed, stress) {
   S.segs = segs;
   const vv = [...used].filter(x => !String(x).startsWith('aivis:')), av = [...used].filter(x => String(x).startsWith('aivis:')).map(x => x.slice(6));
   S.credit = (vv.length ? 'VOICEVOX:' + vv.join('・') : '') + (av.length ? (vv.length ? ' / ' : '') + 'AivisSpeech:' + av.join('・') : '');
-  if (segs.some(g => (g.nar || []).some(x => x && x.en))) S.credit += ' / 英語の発音: Piper(LJSpeech)';
+  if (segs.some(g => [].concat(g.nar || []).some(x => x && x.en))) S.credit += ' / 英語の発音: Piper(LJSpeech)';
   const extra = [...new Set(av.map(n => (GORO_V.credit_extra || {})[n]).filter(Boolean))]; if (extra.length) S.credit += ' / ' + extra.join(' / ');
   console.log('クレジット: ' + S.credit);
   // 2026-12-29 益田さん指示: 効果音を多用する(sfx.js。NG=ブブー・OK=ピンポン・小物=ポン・驚き=ドン・用語=ジャーン など)
