@@ -31,13 +31,18 @@ os.makedirs(out, exist_ok=True)
 for pno in sorted(m.PAGES):
     if EP == '08' and pno in (2, 3, 4): continue
     rows = m.PAGES[pno]; text = ' '.join(p[2] + ' ' + ' '.join(p[3]) for r in rows for p in r[1]); atts = []
+    if EP == '12':   # 第12話: 見本の選択は絵の説明だけで決める(セリフ・白紙コマは除く)。白紙コマの説明からはファイル名を消す
+        import re as _re
+        text = ' '.join(p[2] for r in rows for p in r[1] if '【別描き】' not in p[2])
+        rows = [(r[0], [(p[0], p[1], _re.sub(r'(。?)(vol2/\S+?\.png)?(。)?このコマは白紙にする', '。このコマは白紙(空のコマ)にする', _re.sub(r'(\(|、)vol2/ep12/raw/blur/\w+\.png', '', p[2])), p[3]) + tuple(p[4:]) for p in r[1]]) + tuple(r[2:]) for r in rows]
     for key, fl in REFS:
         if key == '美央' and False: pass
         if key in text:
+            if EP == '12' and key == 'イヅル' and pno < 18: fl = [(R5 + 'ref_イヅル.jpg', 'イヅル(少しくせのある黒髪、前髪あり、穏やかな目、グレーのフード付きパーカー。眼鏡なし)')]
             for f, d in fl:
                 if f not in [x[0] for x in atts]: atts.append((f, d))
-    if 'オフィス' in text or (EP == '11' and pno <= 16): atts.append(('vol2_office_ref.png', 'Maspicaのオフィスの背景(デスクの並び・窓・会議スペースはこのとおり)'))
-    if any(w in text for w in ('部室', 'ソファ', 'ドア')) and 'オフィス' not in text and not (EP == '11' and pno <= 16): atts.append(('ref_部室.jpg', 'CAPSの部室の背景(窓・ソファ・テーブルの配置はこのとおり)'))
+    if 'オフィス' in text or (EP == '11' and pno <= 16) or (EP == '12' and pno >= 18): atts.append(('vol2_office_ref.png', 'Maspicaのオフィスの背景(デスクの並び・窓・会議スペースはこのとおり)'))
+    if (any(w in text for w in ('部室', 'ソファ', 'ドア')) or (EP == '12' and 7 <= pno <= 16)) and 'オフィス' not in text and not (EP == '11' and pno <= 16) and not (EP == '12' and pno >= 18): atts.append(('ref_部室.jpg', 'CAPSの部室の背景(窓・ソファ・テーブルの配置はこのとおり)'))
     if EP == '08' and pno == 1: atts.insert(0, ('vol2_cover.png', '2巻の表紙(カラー)。構図・人物の位置・夕方の光はこのとおりに、白黒の漫画の絵にする'))
     att = '\n'.join('%d枚目(添付%d): %s' % (i + 2, i + 2, d) for i, (f, d) in enumerate(atts))
     files = ', '.join(['style_ref_gpt.jpg'] + [f for f, _ in atts])
@@ -54,6 +59,7 @@ for pno in sorted(m.PAGES):
             sl = '・左の境目を斜めにする' if o.get('slant') else ''
             lay.append('  - %s[%s]%s%s: %s' % ('右のコマ' if len(ps) > 1 and n == 1 else ('左のコマ' if len(ps) > 1 and n == len(ps) else ('まん中のコマ' if len(ps) > 1 else 'コマ')), SHOT.get(p[1], p[1]), tag, sl, p[2]))
     extra = ''
+    if EP == '12' and '【別描き】' in text: extra += '\n「【別描き】」と書いたコマは、絵を描かず、枠線だけの【真っ白な空のコマ】にする(あとで私が別の絵を貼る)。そのコマの中に、人物・背景・文字は何も描かない。'
     if 'アドバイザー' in text: extra += '\nアドバイザーは、黒髪をひとつ結びにした眼鏡の女性(紺のスーツ、落ち着いた大人)。このページに出る同一人物なので、全コマで同じ顔・服にそろえる。'
     if EP == '08' and pno == 1: extra = '\nこれは第8話の扉絵(白黒)です。2巻の表紙(別に描いたカラーの絵。01_表紙.md)と同じ構図で、白黒の漫画の絵にしてください。表紙ができてから、その絵を2枚目に添付して描く。'
     open(os.path.join(out, 'p%02d.md' % pno), 'w').write('# 第%d話 %s\n添付する絵(この順): %s\n\n## ChatGPTに貼る文\n' % (int(EP), '8ページと9ページの間の追加ページ(保存名 p23_raw.png)' if EP == '08' and pno == 23 else '6ページと7ページの間の追加ページ(保存名 p24_raw.png)' if EP == '08' and pno == 24 else '%dページ' % pno, files) + HEAD.format(att=att, extra=extra) + '\n【コマ割り】\n' + '\n'.join(lay) + '\n' + TAIL)
