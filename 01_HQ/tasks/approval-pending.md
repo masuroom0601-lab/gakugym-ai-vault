@@ -4,6 +4,7 @@ description: 秘書担当AIが日次で更新する承認待ちリスト(手編�
 
 # 承認待ちリスト
 
-現在承認待ちはありません
+## 2026-12-31時点の承認待ち
 
-(2026-12-30: 溜まっていた141件は、益田さんの指示でまとめて status: archived にした。台本は重複チェックに使うため drafts/ に残してある)
+- 02_departments/x_threads/drafts/task-2026-12-31-goro-001.md
+- 02_departments/x_threads/drafts/task-2026-12-31-quiz-001.md
