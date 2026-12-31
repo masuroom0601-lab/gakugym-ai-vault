@@ -459,10 +459,10 @@ export function createCaps(ctx) {
       // 項目の札(左上・出しっぱなし)
       const sc = secOf[si]; if (!isLoop && sc !== null && sc !== undefined && S.sections && S.sections[sc]) { const s = S.sections[sc];
         const fresh = si === 0 || secOf[si - 1] !== sc; const o = fresh ? pop(lt, 0.02, 0.2) : 1;
-        h += `<div class="csec" style="top:${si < ts ? 450 : 230}px;transform:scale(${o})"><span class="no" style="background:${colorOf(s.c, SEC)}">${esc(s.no || `その${sc + 1}`)}</span>${s.t ? `<span class="tx">${esc(s.t)}</span>` : ''}</div>`; }
+        h += `<div class="csec" style="top:${si < ts ? 505 : 230}px;transform:scale(${o})"><span class="no" style="background:${colorOf(s.c, SEC)}">${esc(s.no || `その${sc + 1}`)}</span>${s.t ? `<span class="tx">${esc(s.t)}</span>` : ''}</div>`; }
       // 大きな数字
       if (sh.big) { const b = sh.big; const fresh = !(shots[si - 1] && shots[si - 1].big && shots[si - 1].big.v === b.v); const o = fresh ? pop(lt, 0.05, 0.25) : 1;
-        h += `<div class="cbig" style="top:${si < ts ? 450 : sc !== null && sc !== undefined ? 310 : 260}px">${b.l ? `<div class="l">${esc(b.l)}</div>` : ''}<div class="v" style="color:${colorOf(b.c || 'white', COL)};transform:scale(${o})">${esc(b.v)}</div></div>`; }
+        h += `<div class="cbig" style="top:${si < ts ? 565 : sc !== null && sc !== undefined ? 310 : 260}px">${b.l ? `<div class="l">${esc(b.l)}</div>` : ''}<div class="v" style="color:${colorOf(b.c || 'white', COL)};transform:scale(${o})">${esc(b.v)}</div></div>`; }
       // 説明カード(1〜2枚): [{"h":"説1","t":"力がつく","i":"💪"}]
       if (sh.card) { const cs = Array.isArray(sh.card) ? sh.card : [sh.card];
         h += `<div class="ccards">${cs.map((c, i) => `<div class="cc" style="transform:scale(${pop(lt, 0.1 + i * 0.35, 0.25)})"><div class="h" style="background:${colorOf(c.c || 'orange', SEC)}">${esc(c.h || '')}</div>${c.i ? `<div class="i">${esc(c.i)}</div>` : ''}<div class="t">${hlText(c.t || '', c.hl)}</div></div>`).join('')}</div>`; }
