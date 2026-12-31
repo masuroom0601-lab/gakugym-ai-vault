@@ -1,7 +1,9 @@
 // ④保護者向けリールの描画。台本(drafts/*.md の ```json ブロック、または .json)を読み、
 // 場面ごとのナレーションを VOICEVOX(青山龍星)で読み上げ、声の長さで場面の時間を決めてから
 // scene.html を Chromium で開いて1コマずつ撮り、ffmpeg で声と合わせて mp4 にする。
-// usage: node render.js <台本.md|.json> <出力.mp4> [--stills 1.5,4.5,...(確認用の静止画だけ)]
+// usage: node render.js <台本.md|.json> <出力.mp4>
+//        node render.js <台本.md|.json> <出力フォルダ> --stills 1.5,4.5,...  確認用。その秒の静止画だけ(cuts と書くと全カット1枚ずつ)+ 全編の重なりチェック
+// 環境変数: RENDER_JOBS(同時に描く数。既定は CPU の数、最大4)
 // 環境変数: VOICEVOX_URL(既定 http://127.0.0.1:50021)。つながらない時は --no-voice で、文字数から時間を見積もる(確認用)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
@@ -363,40 +365,78 @@ async function tts(text, id, file, speed, stress) {
     res.writeHead(200, { 'Content-Type': type }); fs.createReadStream(f).pipe(res);
   }).listen(0);
   const port = server.address().port;
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  page.on('pageerror', e => { console.error('pageerror:', e.message); process.exitCode = 1; });
-  if (process.env.CAPS_DEBUG) page.on('console', m => console.log('page:', m.text()));
-  await page.goto(`http://127.0.0.1:${port}/scene.html`);
-  await page.waitForFunction('window.loaded === true', null, { timeout: 30000 });
-  if (process.env.CAPS_DEBUG) await page.evaluate(() => { window.CAPS_DEBUG_ON = true; });
-  await page.evaluate(s => { window.SCRIPT = s; return window.init(); }, S);
-  await page.waitForFunction('window.ready === true', null, { timeout: 60000 });
+  // 2026-12-31: 3D を CPU で描くため1コマ約0.3秒かかり、しかも1つの Chromium は CPU を1個ほどしか使わない。
+  // そこで Chromium を複数開いてコマを分担する。
+  const browsers = [];
+  const openScene = async () => {
+    const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+    browsers.push(browser);
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    page.on('pageerror', e => { console.error('pageerror:', e.message); process.exitCode = 1; });
+    if (process.env.CAPS_DEBUG) page.on('console', m => console.log('page:', m.text()));
+    // window.NO_DRAW が true の間は、場面の計算だけして色は塗らない(下の drawFrames を参照)
+    await page.addInitScript(() => { const P = WebGL2RenderingContext.prototype;
+      for (const k of ['clear', 'drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
+        const f = P[k]; P[k] = function (...a) { if (!window.NO_DRAW) return f.apply(this, a); }; } });
+    await page.goto(`http://127.0.0.1:${port}/scene.html`);
+    await page.waitForFunction('window.loaded === true', null, { timeout: 30000 });
+    if (process.env.CAPS_DEBUG) await page.evaluate(() => { window.CAPS_DEBUG_ON = true; });
+    await page.evaluate(s => { window.SCRIPT = s; return window.init(); }, S);
+    await page.waitForFunction('window.ready === true', null, { timeout: 60000 });
+    return page;
+  };
+  const page = await openScene();
   const dur = await page.evaluate('window.DURATION');
   const fps = 30;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p4-'));
-  const times = flag === '--stills' ? stillArg.split(',').map(Number) : [...Array(Math.round(dur * fps)).keys()].map(i => i / fps);
-  let i = 0;
+  const stills = flag === '--stills', icon = S.type === 'icon';
+  const total = Math.round(dur * fps);
+  // 描くコマ {n: 動画の何コマ目か, t: 秒, f: 保存する番号}
+  const stillTimes = !stills ? [] : stillArg === 'cuts' ? segs.map(g => g.start + g.dur * 0.75 + COVER) : String(stillArg).split(',').map(Number);
+  if (stillTimes.some(t => !Number.isFinite(t))) throw new Error('--stills には秒(1.5,4.5)か cuts を書く');
+  const shots = !stills ? [...Array(total).keys()].map(n => ({ n, t: n / fps, f: n }))
+    : stillTimes.map((t, f) => icon ? { n: 0, t, f } : { n: Math.max(0, Math.min(total - 1, Math.round(t * fps))), f }).map(x => icon ? x : { ...x, t: x.n / fps });
   // 2026-12-30 益田さん指示: 文字・キャラ・物が Instagram の UI(review/safe_zone.json)と重なっていないかを、描きながら調べる
   const SZ = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'review', 'safe_zone.json'), 'utf8'));
   const layout = [];
-  for (const t of times) {
-    await page.evaluate(t => window.setTime(t), t);
-    if (flag !== '--stills' && i % 15 === 0) layout.push({ t: +t.toFixed(2), ...(await page.evaluate(ex => {
-      const texts = []; const ui = document.getElementById('ui');
-      if (ui) { const tw = document.createTreeWalker(ui, NodeFilter.SHOW_TEXT); let n;
-        while ((n = tw.nextNode())) { const s = n.textContent.trim(); if (!s) continue; const el = n.parentElement;
-          if (ex.some(c => el.closest('.' + c))) continue;
-          let op = 1; for (let e = el; e && e !== document.body; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity || 1);
-          if (op < 0.2) continue; const rg = document.createRange(); rg.selectNodeContents(n);
-          const soft = !!el.closest('.clab');   // キャラの名札(キャラと一緒に動く)は注意どまり
-          for (const r of rg.getClientRects()) if (r.width > 2 && r.height > 2) texts.push({ s: s.slice(0, 20), soft, r: { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom } }); } }
-      const cr = window.CAPS_RECTS || { chars: [], objs: [] };
-      return { texts, chars: cr.chars.filter(c => c.r), objs: (cr.objs || []).filter(Boolean) };
-    }, SZ.exempt_classes || [])) });
-    await page.screenshot({ path: path.join(tmp, `f${String(i++).padStart(5, '0')}.png`), omitBackground: S.bg === 'transparent' });
-  }
-  if (flag !== '--stills') {
+  const readLayout = ex => {
+    const texts = []; const ui = document.getElementById('ui');
+    if (ui) { const tw = document.createTreeWalker(ui, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const s = n.textContent.trim(); if (!s) continue; const el = n.parentElement;
+        if (ex.some(c => el.closest('.' + c))) continue;
+        let op = 1; for (let e = el; e && e !== document.body; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity || 1);
+        if (op < 0.2) continue; const rg = document.createRange(); rg.selectNodeContents(n);
+        const soft = !!el.closest('.clab');   // キャラの名札(キャラと一緒に動く)は注意どまり
+        for (const r of rg.getClientRects()) if (r.width > 2 && r.height > 2) texts.push({ s: s.slice(0, 20), soft, r: { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom } }); } }
+    const cr = window.CAPS_RECTS || { chars: [], objs: [] };
+    return { texts, chars: cr.chars.filter(c => c.r), objs: (cr.objs || []).filter(Boolean) };
+  };
+  // caps.js は「そのカットを最初に描いた時」に、見切れる人を消す・物をずらすなどを決めて使い回す(看板の文字も前のカットから残る)。
+  // だから途中のコマだけを描くと絵が変わってしまう。そこで、どの Chromium も1コマ目から順番に場面の計算をして、
+  // 担当のコマの時だけ色を塗る(計算だけなら1コマ数ミリ秒)。
+  const drawFrames = async (page, mine, withLayout) => {
+    const todo = [...mine].sort((a, b) => a.n - b.n);
+    let next = 0;   // 次に計算するコマ
+    const check = async n => { if (withLayout && n % 15 === 0) layout.push({ t: +(n / fps).toFixed(2), ...(await page.evaluate(readLayout, SZ.exempt_classes || [])) }); };
+    const skipTo = async end => {   // 塗らずに end の手前まで進める(重なりチェックをする係は15コマごとに止まって調べる)
+      while (next < end) {
+        const stop = withLayout ? Math.min(end, Math.ceil(next / 15) * 15 + 1) : end;
+        await page.evaluate(([a, b, fps]) => { window.NO_DRAW = true; for (let n = a; n < b; n++) window.setTime(n / fps); window.NO_DRAW = false; }, [next, stop, fps]);
+        await check(stop - 1); next = stop;
+      }
+    };
+    for (const x of todo) {
+      if (!icon) await skipTo(x.n);
+      await page.evaluate(t => window.setTime(t), x.t);
+      if (!icon && next === x.n) { await check(x.n); next++; }
+      await page.screenshot({ path: path.join(tmp, `f${String(x.f).padStart(5, '0')}.png`), omitBackground: S.bg === 'transparent' });
+    }
+    if (withLayout && !icon) await skipTo(total);
+  };
+  const jobs = Math.max(1, Math.min(shots.length, parseInt(process.env.RENDER_JOBS) || Math.min(4, os.cpus().length)));
+  const pages = [page, ...await Promise.all([...Array(jobs - 1)].map(openScene))];
+  await Promise.all(pages.map((p, k) => drawFrames(p, shots.filter((_, i) => i % jobs === k), k === 0)));
+  if (!icon) {
     const hit = (r, z) => Math.min(r.x1, z.x1) - Math.max(r.x0, z.x0) > 4 && Math.min(r.y1, z.y1) - Math.max(r.y0, z.y0) > 4;
     const issues = [];
     for (const L of layout) {
@@ -410,16 +450,17 @@ async function tts(text, id, file, speed, stress) {
     }
     // 同じ物が続けて引っかかったら1行にまとめる
     const merged = []; for (const x of issues) { const p = merged.find(m => m.what === x.what && m.zone === x.zone && x.t - m.t1 <= 0.6); if (p) p.t1 = x.t; else merged.push({ ...x, t0: x.t, t1: x.t }); }
-    fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out.replace(/\.mp4$/, '.layout.json'), JSON.stringify({ zones: SZ.zones, issues: merged.map(({ t, ...m }) => m) }, null, 1));
+    fs.mkdirSync(stills ? out : path.dirname(out), { recursive: true });
+    fs.writeFileSync(stills ? path.join(out, 'layout.json') : out.replace(/\.mp4$/, '.layout.json'), JSON.stringify({ zones: SZ.zones, issues: merged.map(({ t, ...m }) => m) }, null, 1));
     S.safe_zone_ng = merged.filter(m => m.level === 'ng').length;
     if (merged.length) console.log('::warning::Instagram の隠れる場所と重なり: ' + merged.slice(0, 12).map(m => `${m.t0}〜${m.t1}秒 ${m.what} → ${m.zone}`).join(' / '));
     else console.log('Instagram の隠れる場所との重なり: なし');
   }
-  await browser.close(); server.close();
-  if (flag === '--stills') {
+  await Promise.all(browsers.map(b => b.close())); server.close();
+  if (stills) {
     fs.mkdirSync(out, { recursive: true });
     fs.readdirSync(tmp).forEach(f => fs.copyFileSync(path.join(tmp, f), path.join(out, f)));
+    console.log(`ok ${out} ` + shots.map(x => `f${String(x.f).padStart(5, '0')}.png=${x.t.toFixed(2)}秒`).join(' '));
   } else {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     // 表紙(サムネ)を PNG でも保存(投稿時に「カバー画像」として選ぶ用)
@@ -455,7 +496,7 @@ async function tts(text, id, file, speed, stress) {
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, ...ains, '-filter_complex', mix, '-map', '0:v', '-map', '[aout]', '-shortest',
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', out]);
     }
-    console.log(`ok ${out} duration=${dur}s frames=${times.length}`);
+    console.log(`ok ${out} duration=${dur}s frames=${shots.length}`);
   }
   fs.rmSync(tmp, { recursive: true, force: true }); fs.rmSync(wdir, { recursive: true, force: true });
 })().catch(e => { console.error(e); process.exit(1); });
