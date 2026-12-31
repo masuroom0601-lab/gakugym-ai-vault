@@ -6,7 +6,7 @@ D='digest_p%d.png'; F='final/p%02d.png'
 EP={8:('ep08',[D%1,D%2,D%3] and [F%1,D%1,D%2,D%3]+[F%n for n in (5,6,24,7,8,25,23)+tuple(range(9,18))+(20,21,22)]),
     10:('ep10',[F%n for n in range(1,23) if n!=7]),
     11:('ep11',[F%n for n in range(1,22)]),
-    9:('ep09',[F%n for n in [1,2,24]+list(range(3,8))+[23]+list(range(8,12))+list(range(14,23))])}
+    9:('ep09',[F%n for n in [1,2,24]+list(range(3,6))+[n for n in (25,26) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ep09','final','p%02d.png'%n))]+[6,7]+[23]+list(range(8,12))+list(range(14,23))])}
 for n,(d,pages) in EP.items():
     ims=[]
     for p in pages:
