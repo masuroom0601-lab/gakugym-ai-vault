@@ -32,6 +32,11 @@ env:
 permissions:
   contents: write
 
+# 2026-12-31: ①の時刻指定の投稿(手動実行)と予約実行が重ならないよう、1つずつ順番に動かす(同じ日に2本出さないため)
+concurrency:
+  group: ig-publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     strategy:
@@ -44,7 +49,7 @@ jobs:
           - { account: sougou, prefix: SOUGOU }
           - { account: sumaho, prefix: SUMAHO }
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50   # 2026-12-31: ①は投稿時刻の7分前まで待つ(最大30分ほど)ので長めに
     steps:
       - name: Pick account
         id: g
@@ -82,6 +87,7 @@ jobs:
           elif [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --dry-run
           else
+            python3 -m pip install -q jpholiday || true   # 2026-12-31: ①の投稿時刻(平日 6:30・土日祝 8:00)の祝日判定
             python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }}
             python3 02_departments/creative/ig_publish/ig_publish.py --account ${{ matrix.account }} --backfill-comments || true   # 一言の付け忘れの取り戻し
           fi

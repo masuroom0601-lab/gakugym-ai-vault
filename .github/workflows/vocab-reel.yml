@@ -53,7 +53,7 @@ jobs:
           DRAFT=02_departments/x_threads/drafts/task-${D}-vocab-001.md
           OUT=$V/daily/vocab-${D}.mp4
           echo "src=$DRAFT" >> "$GITHUB_OUTPUT"; echo "out=$OUT" >> "$GITHUB_OUTPUT"; echo "draft=$DRAFT" >> "$GITHUB_OUTPUT"
-          if [ "$(python3 $V/post_kind.py $D)" != "vocab" ]; then echo "今日は英検クイズの日"; echo "go=false" >> "$GITHUB_OUTPUT"
+          if [ "$(python3 $V/post_kind.py --make $D)" != "vocab" ]; then echo "今日は爆速英単語を作る日ではない"; echo "go=false" >> "$GITHUB_OUTPUT"
           elif [ ! -f "$DRAFT" ]; then echo "台本がまだ無い"; echo "go=false" >> "$GITHUB_OUTPUT"
           elif [ -f "$OUT" ] && [ -z "$RD" ]; then echo "生成済み"; echo "go=false" >> "$GITHUB_OUTPUT"
           elif ! grep -Eq "^status: (review|approved)" "$DRAFT"; then echo "校正担当の合格前(status が review でない)"; echo "go=false" >> "$GITHUB_OUTPUT"

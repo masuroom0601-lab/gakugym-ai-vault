@@ -45,6 +45,8 @@
       ],
       "story": true,
       "max_per_day": 1,
+      "prepared_ahead": true,
+      "post_time": { "until": "2027-01-07", "until_time": "08:00", "weekday": "06:30", "holiday": "08:00", "lead_min": 7, "_説明": "2026-12-31 益田さん指示: 1/7 までは毎日 8:00、1/8 からは平日 6:30・休日(土日祝) 8:00 に投稿が終わるようにする。投稿するのは前日までに作った動画(prepared_ahead)。ig-publish は投稿時刻の30分前〜の回だけ投稿し、時刻の7分前まで待ってから投稿する" },
       "pick": "newest",
       "cycle": {
         "start": "2026-12-31",
