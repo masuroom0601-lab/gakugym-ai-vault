@@ -539,6 +539,7 @@ export function createCaps(ctx) {
         const r = objRect(ob.m); if (r && r.x1 - r.x0 < W * 0.8) objRects.push(r);
         ob.m.scale.setScalar(sc2); ob.m.position.y = py2; ob.m.updateMatrixWorld(true); });
       if (S.drift) { const w = sh.whip && !isLoop ? 1 - clamp(lt / 0.16) : 0; renderer.domElement.style.filter = w ? `blur(${(w * 16).toFixed(1)}px)` : ''; cam.rotateY(-0.35 * w * w); }   // whip: 横にふってから場面に入る
+      if (S.cover_down) { if (window.CAPS_IN_COVER) cam.setViewOffset(1080, 1920, 0, -S.cover_down, 1080, 1920); else if (cam.view && cam.view.enabled) cam.clearViewOffset(); }   // 表紙だけ絵を下げる(題の枠が顔にかからないように)
       blink(on.map(k => chars[k]), t); renderer.render(scene, cam);
 
       // ---- テロップ ----

@@ -487,5 +487,6 @@
   }
  ],
  "src_faint": true,
- "loop_cam": "wide"
+ "loop_cam": "wide",
+ "cover_down": 330
 }
