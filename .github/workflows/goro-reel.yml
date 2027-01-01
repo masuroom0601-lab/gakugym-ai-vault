@@ -3,12 +3,14 @@ name: goro-reel
 # 2026-12-30 益田さん決定: ①英検アカウントの新シリーズ「英単語語呂合わせ」。
 # 投稿の順番は クイズ→語呂→爆速英単語 の3日周期(post_kind.py が goro の日に動く)。
 # 台本(x-threads-daily-draft が作る task-<日付>-goro-001.md。caps 型の goro)→ 校正(proofread-drafts.yml)→ 合格したら動画。
-# 2026-12-30〜 絵は平面アイコン+決まった枠(HyperFrames。creative/goro_reel/flat/build.py・型メモ x_threads/goro_kata_memo.md)。声は AivisSpeech(goro_voices.json)、英語の発音は Piper(LJSpeech・パブリックドメイン)。
+# 2027-01-01 益田さん決定: 絵は羊毛フェルト風の3D(Blender。creative/goro_reel/blender/build.py・書き方 BLENDER_FORMAT.md)。平面アイコン版(goro_reel/flat)はやめた。
+# 声は VOICEVOX(語り)と AivisSpeech(犬・クマ)、英語の発音は Piper(LJSpeech・パブリックドメイン)。書き出しに1〜3時間かかるが、投稿は翌日なので間に合う。
 # 作り方の整理: 02_departments/x_threads/goro_plan.md
 
 on:
   schedule:
     - cron: '50 21 * * *'   # 毎日 06:50 JST(フォールバック)
+    - cron: '20 7 * * *'    # 毎日 16:20 JST(昼までの回が失敗していたら、その日のうちに作り直す。できていれば何もしない)
   workflow_run:
     workflows: ["x-threads-daily-draft"]
     types: [completed]
@@ -67,13 +69,13 @@ jobs:
     outputs:
       qa_pairs: ${{ steps.qa.outputs.pairs }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 300
     services:
       voicevox:
         image: voicevox/voicevox_engine:cpu-0.26.2
         ports:
           - 50021:50021
-      aivis:   # 2026-12-30: 動物・人・地の文の声は AivisSpeech(creative/voices/goro_voices.json)
+      aivis:   # 犬・クマの声は AivisSpeech(creative/voices/goro_voices.json)
         image: ghcr.io/aivis-project/aivisspeech-engine:cpu-latest
         ports:
           - 10101:10101
@@ -84,36 +86,71 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Cache English voice (Piper LJSpeech)
+      - name: Cache tools
         uses: actions/cache@v4
         with:
-          path: ~/piper
-          key: piper-ljspeech-high-v1
+          path: |
+            ~/piper
+            ~/.cache/goro-blender
+          key: goro-blender-5.2.5-v1
       - name: Install dependencies
+        run: bash 02_departments/creative/goro_reel/blender/run.sh ci-setup
+      - name: Voices and stills
+        id: st
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic fonts-noto-cjk
-          python3 -m pip install -q piper-tts
-          mkdir -p ~/piper
-          for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json; do
-            [ -f ~/piper/$f ] || curl -sfL -o ~/piper/$f "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/high/$f"
-          done
-          cd 02_departments/creative/goro_reel/flat && npm i --no-save gsap@3.15.0 && npx -y hyperframes@0.10.82 --version && npx -y hyperframes@0.10.82 browser ensure || true
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
-      - name: AivisSpeech voices
-        run: |
-          for i in $(seq 1 120); do curl -sf http://127.0.0.1:10101/version && break; sleep 5; done
+          set -o pipefail
           F="${{ needs.prep.outputs.draft }}"
-          echo "女声のモデルは build.py が必要な時に入れる"
-      - name: Render
-        run: |
-          D="${{ needs.prep.outputs.date }}"; F="${{ needs.prep.outputs.draft }}"; OUT="02_departments/creative/goro_reel/daily/goro-${D}.mp4"
           grep -Eq '^status: (review|approved)' "$F" || { echo "校正担当の合格前(スキップ)。台本の「校正担当コメント」を参照"; exit 0; }
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:50021/version && curl -sf http://127.0.0.1:10101/version && break; sleep 5; done
+          echo "PIPER_BIN=$(command -v piper)" >> "$GITHUB_ENV"; echo "PIPER_MODEL=$HOME/piper/en_US-ljspeech-high.onnx" >> "$GITHUB_ENV"
           export PIPER_BIN=$(command -v piper) PIPER_MODEL=$HOME/piper/en_US-ljspeech-high.onnx
-          python3 02_departments/creative/goro_reel/flat/build.py "$F" "$OUT" | tee /tmp/render.log
+          cp "$F" /tmp/before.md
+          python3 02_departments/creative/goro_reel/blender/build.py "$F" --stills .goro | tee /tmp/stills.log
+          echo "go=true" >> "$GITHUB_OUTPUT"
+      - name: Look at stills and fix the picture (絵の担当)
+        # 3D は書いただけでは見た目が分からないので、書き出す前に静止画を見て、小物・立ち位置・表情を直す(直しは静止画、書き出しは最後に1回)
+        if: steps.st.outputs.go == 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Edit,Bash(python3 02_departments/creative/goro_reel/blender/build.py *)"
+          prompt: |
+            あなたは「学ジム」動画制作事業部の絵の担当AIです。英単語語呂合わせ(3D)の動画を書き出す前に、静止画を見て絵を直します。
+            1. 02_departments/creative/goro_reel/blender/BLENDER_FORMAT.md を読む。台本は ${{ needs.prep.outputs.draft }} の ```json ブロック。
+            2. .goro/stills.jpg を Read で見る(主な場面が時間順に並んでいる)。見本の見た目は 02_departments/creative/goro_reel/blender/sample-borrow.json。
+            3. 次に当てはまる所があれば、台本の JSON の**絵の指定だけ**(props / things / cast / cam / shock / place / weather、セリフの face・pose・act・react)を Edit で直す:
+               - 小物が何か分からない・大きすぎる/小さすぎる・体にめりこむ・宙に浮く・画面の外
+               - 顔が小物や相手にかくれる。キャラが見切れる。最初の場面に動きが無い
+               - 語呂の「音の部分」の物が目立たない。最後の場面で意味が伝わらない
+            4. 直したら次で静止画を作り直し、もう一度見る(最大4回):
+               python3 02_departments/creative/goro_reel/blender/build.py ${{ needs.prep.outputs.draft }} --stills .goro
+            セリフの文・語呂・単語・意味・キャプションは校正ずみなので変えない。コミットはしない。問題が無ければ何も変えずに終わる。
+      - name: Render
+        id: r
+        if: steps.st.outputs.go == 'true'
+        run: |
+          set -o pipefail
+          D="${{ needs.prep.outputs.date }}"; F="${{ needs.prep.outputs.draft }}"; OUT="02_departments/creative/goro_reel/daily/goro-${D}.mp4"
+          # 絵の担当が、校正ずみの文章を変えていたり JSON をこわしていたら、直す前の台本に戻す
+          python3 - /tmp/before.md "$F" <<'PY' || cp /tmp/before.md "$F"
+          import json, re, sys
+          sys.path.insert(0, "02_departments/creative/goro_reel/blender"); import build
+          R = r"```json\s*\n(.*?)\n```"
+          def split(p):
+              t = open(p, encoding="utf-8").read(); S = json.loads(re.search(R, t, re.S).group(1)); build.check(S)
+              return [re.sub(R, "", t, count=1, flags=re.S), [S.get(k) for k in ("type", "level", "word", "mean", "mean_yomi", "goro", "bgm")], [[(l["who"], l["t"], l.get("yomi")) for l in s["lines"]] for s in S["scenes"]]]
+          same = split(sys.argv[1]) == split(sys.argv[2]); print("文章は変わっていない" if same else "文章が変わったので、直す前の台本に戻す"); sys.exit(0 if same else 1)
+          PY
+          python3 02_departments/creative/goro_reel/blender/build.py "$F" --stills .goro | tee /tmp/stills.log   # ここで声が決まる
+          docker stop $(docker ps -q) || true   # 声のソフトを止めて、絵の書き出しに力を回す
+          python3 -u 02_departments/creative/goro_reel/blender/build.py "$F" "$OUT" .goro | tee /tmp/render.log
           export VOICE_CREDIT="$(grep -m1 '^クレジット: ' /tmp/render.log | sed 's/^クレジット: //')"
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
-          python3 -c "import sys; sys.exit(0 if 7.0<=float('$DUR')<=14.5 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }
+          python3 -c "import sys; sys.exit(0 if 7.0<=float('$DUR')<=15.1 else 1)" || { echo "動画の長さが異常 $DUR"; rm -f "$OUT"; exit 1; }
           # キャプションの {{BGM}} を作者の表記に(BGM は台本の JSON の bgm)
           python3 - "$F" <<'PY'
           import json, re, sys

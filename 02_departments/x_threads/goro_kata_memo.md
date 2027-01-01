@@ -1,5 +1,7 @@
 # 英単語語呂合わせ 型メモ(2026-12-30)
 
+> **2027-01-01 益田さん決定: 絵は「平面アイコン」をやめ、羊毛フェルト風の3D(Blender 版)で作る。** 書き方は `02_departments/creative/goro_reel/blender/BLENDER_FORMAT.md`。下のメモのうち、枠・帯・縦書き・声の順番・カタカナ語呂を使わない決まりは、今もそのまま生きている。
+
 参考リール6本(9〜15秒)を、画面(0.1〜0.25秒ごと)・場面の切りかわり(ffmpeg scdet)・音(無音検出・音量)・声(faster-whisper の単語ごとの時刻)で分析した「型」。台本の言葉・絵そのものはまねしない。
 次の語呂合わせ動画は、この型メモのとおりに作る(平面アイコン+決まった枠。作り方は .claude/skills/hyperframes-animation・ffmpeg-cut・whisper-caption)。
 

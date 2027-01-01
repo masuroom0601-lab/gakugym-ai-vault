@@ -3,6 +3,7 @@
 2027-01-01 益田さん決定: 語呂合わせシリーズはこの形式。台本の書き方は BLENDER_FORMAT.md
 
 使い方:
+  python3 build.py 台本(.md か .json) --check                          台本の書き間違いだけ調べる(すぐ終わる)
   python3 build.py 台本(.md か .json) --stills 作業場所 [--no-voice]   主な場面の静止画を一覧にする(数分。直しはこれで確かめる)
   python3 build.py 台本 出力.mp4 [作業場所]                             動画を書き出す(約1時間。同じ作業場所なら続きから)
 要るもの: run.sh setup で入れた道具、ffmpeg、Node.js + Playwright、
@@ -163,6 +164,7 @@ def mix(S, T, W, out):
 
 def main():
     a = [x for x in sys.argv[1:] if x != '--no-voice']; still = '--stills' in a; S = flat.load_script(a[0]); check(S)
+    if '--check' in a: print('台本チェック: 合格'); return
     W = os.path.abspath(a[a.index('--stills') + 1] if still else a[2] if len(a) > 2 else a[1] + '.work'); os.makedirs(W, exist_ok=True); real = '--no-voice' not in sys.argv
     os.environ['NODE_PATH'] = subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip() + os.pathsep + H + '/node_modules'
     key = json.dumps(S, ensure_ascii=False, sort_keys=True); old = open(W + '/key').read() if os.path.exists(W + '/key') else None

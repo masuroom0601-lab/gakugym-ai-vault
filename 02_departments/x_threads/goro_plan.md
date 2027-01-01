@@ -1,5 +1,7 @@
 # ①新シリーズ「英単語語呂合わせ」リールの作り方(2026-12-30)
 
+> **2027-01-01 益田さん決定: 今の作り方は Blender 版**(`02_departments/creative/goro_reel/blender/BLENDER_FORMAT.md`)。下の caps 型・A/B の比較は昔の記録。作るペースと投稿の順番(クイズ→語呂→爆速英単語)は変わらない。級は 準2級→準2級プラス→2級→準1級 の順。
+
 益田さんが送ってくれた参考動画6本(prevent / injure / inevitable / correspond / immortal / decay)を Watch スキルで分析し、
 足りない道具・素材を整理して、作れるようにした。
 

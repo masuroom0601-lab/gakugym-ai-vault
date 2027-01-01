@@ -15,7 +15,7 @@
   - 声は「どの声でもよい」。ただし自然な声が好み。語呂の途中に入る女声の吹き出しは AivisSpeech の「ほのか」に決めた。
   - 話の筋に矛盾を出さない(例: 「定食なのにご飯もつけるニャ」は差し戻された)。
   - 文字の重なり、物の見切れ、数字の向き(「0」が横に倒れる)も差し戻しの対象。
-  - 語呂合わせは無理やり作らない。型は Gemini 版と同じ「平面アイコン+決まった枠」(下の 4 を参照)。
+  - 語呂合わせは無理やり作らない。型は 2027-01-01 から羊毛フェルト風の3D(Blender 版。`02_departments/creative/goro_reel/blender/BLENDER_FORMAT.md`)。平面アイコン版はやめた。
   - 「必要なら事業部を作って、各 AI で役割を分けて連携して」という方針。完成動画チェック担当(video-qa)はこの方針で作った。
 - セキュリティ(必ず守る):
   - トークン、アプリシークレット、Client secret は、チャットに貼らせない・スクリーンショットに写させない。置くのは GitHub Secrets だけ。
@@ -64,7 +64,7 @@
   (Stop フックがプッシュし忘れのコミットを見張っている)
 - GitHub: `gh api` の REST は使える。GraphQL と Secrets のエンドポイントは使えない。Actions の起動や結果確認は `gh api repos/.../actions/...` で行う。
 - 動画を作る道具:
-  - 語呂合わせ(平面型): `02_departments/creative/goro_reel/flat/build.py`。型の説明は `flat/FLAT_FORMAT.md`、見本データは `sample-suffer.json`。本番は `.github/workflows/goro-reel.yml` で動く。
+  - 語呂合わせ(Blender 版。2027-01-01〜): `02_departments/creative/goro_reel/blender/build.py`。説明は `blender/BLENDER_FORMAT.md`、見本は `sample-borrow.json`。平面型(`flat/`)はやめた。本番は `.github/workflows/goro-reel.yml` で動く。
   - 型のメモ: `02_departments/x_threads/goro_kata_memo.md`
   - 完成動画のチェック: `.github/workflows/video-qa.yml`(他のワークフローから呼ばれる)と `02_departments/creative/review/video_qa_prep.py`。結果の記録は `review/video_qa_log.md`。`video_qa: ng` が付いたら投稿しない。
   - 声: VOICEVOX はローカルで `docker start vv`(docker が止まっていたら先に `nohup dockerd &`)。AivisSpeech はローカルからは使えない(通信が止められる)ので Actions の `aivis-voices.yml` で動かす。声の割り当ては `02_departments/creative/voices/goro_voices.json`。

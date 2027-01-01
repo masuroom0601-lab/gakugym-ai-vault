@@ -109,8 +109,8 @@ reports_to: 統括担当
 03_assets/brand-guide.md のNG表現ルールに準拠
 
 ## ①の新シリーズ「英単語語呂合わせ」(2026-12-30 益田さん決定)
-- 投稿は **クイズ→語呂→爆速英単語 の3日周期**(2026-12-31〜)。級は3級→準2級→準2級プラス→2級→準1級を順番に。
-- 作り方・決まりごとは `goro_plan.md`。台本は caps 型の goro(`creative/parents_reel/CAPS_FORMAT.md`)。動画は goro-reel.yml。
+- 投稿は **クイズ→語呂→爆速英単語 の3日周期**(2026-12-31〜)。級は準2級→準2級プラス→2級→準1級を順番に(3級は 2027-01-01 にやめた)。
+- **【2027-01-01 益田さん決定】動画は羊毛フェルト風の3D(Blender 版)で作る。平面アイコン版と caps 型はやめた。** 台本の書き方・お話の決まりは `02_departments/creative/goro_reel/blender/BLENDER_FORMAT.md`。動画は goro-reel.yml が自動で作る。ペースは変えない。
 
 ## ①の運用会議の決定(2026-12-30 益田さん)
 12/10を境に1万回を超えなくなったため、9月以降の全リールの数字(`04_analytics/ig-insights/eiken-2026-12-30.md`。ig-insights.yml で Instagram API から取得)を分析して決めた。
@@ -132,7 +132,7 @@ reports_to: 統括担当
 - コメント欄の一言(2026-12-29 追加): 台本の「## コメント欄に入れる一言」の1行を、投稿直後に自分のアカウントからコメント欄へ書き込む(40文字以内。正解は書かない)。書き忘れたときは accounts.json の comment_default を使う
 
 ## 2026-12-30 平面アイコン版に切りかえ(益田さん決定)
-語呂合わせの動画は、3D(caps.js)をやめて「平面アイコン+決まった枠」に切りかえた。型: goro_kata_memo.md / 台本の書き方: 02_departments/creative/goro_reel/flat/FLAT_FORMAT.md / 作る道具: flat/build.py(HyperFrames)。途中に自然な女声(AivisSpeech:ほのか)の吹き出しを1つ入れる。
+(2027-01-01 に Blender 版へ切りかえ済み。以下は昔の記録)語呂合わせの動画は、3D(caps.js)をやめて「平面アイコン+決まった枠」に切りかえた。型: goro_kata_memo.md / 台本の書き方: 02_departments/creative/goro_reel/flat/FLAT_FORMAT.md / 作る道具: flat/build.py(HyperFrames)。途中に自然な女声(AivisSpeech:ほのか)の吹き出しを1つ入れる。
 
 ## ①の投稿時刻と「前日に作る」方式(2026-12-31 益田さん指示)
 - 投稿が終わる時刻: **1/7 までは毎日 8:00、1/8 からは平日 6:30・休日(土日祝) 8:00**(`creative/ig_publish/accounts.json` の eiken の `post_time`。祝日は jpholiday で判定)。

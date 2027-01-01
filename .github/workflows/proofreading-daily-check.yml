@@ -162,8 +162,8 @@ jobs:
                  不合格にするのは、内容の誤り・NG表現・出典の不一致・部品集にない小物/動きの名前・JSONの形式の誤りなど、直さないと出せないものだけ
                  (数字・順位・出典は別の担当が出典ページと照合済み。factcheck: ng なら不合格)
 
-            11. 【x_threads の英単語語呂合わせ(task-*-goro-001.md)のみ。2026-12-30〜 平面アイコン版(goro_flat)】
-               02_departments/x_threads/goro_kata_memo.md と 02_departments/creative/goro_reel/flat/FLAT_FORMAT.md を読み、次を確かめる:
+            11. 【x_threads の英単語語呂合わせ(task-*-goro-001.md)のみ。2027-01-01〜 羊毛フェルト風の3D・Blender 版(goro_blender)】
+               02_departments/creative/goro_reel/blender/BLENDER_FORMAT.md を読み、次を確かめる:
                - 単語の意味(mean)が辞書の第一義として正しいか、級(level)に合った単語か。キャプションの例文の英語が正しいか(誤りがあれば要修正)
                - 語呂の「音の部分」(goro.hit)が英単語の発音とはっきり似ているか。無理矢理な語呂なら要修正(益田さん:「無理矢理感がある語呂はだめ」)
                - 【2026-12-31 益田さん「語呂の意味が分からなかった」(ceiling=「シーリングは天井」を破棄)】音の部分が英単語をカタカナにしただけ・外来語そのもの
@@ -172,9 +172,10 @@ jobs:
                - goro.hit_stress が、英単語の強く読む音節に当たる音の部分のモーラ(1から数える)になっているか。ずれていれば修正版を出す
                - 読み間違えやすい字(数字・記号・難読の漢字)に yomi(line_yomi / hit_yomi / セリフの {"t","yomi"} / mean_yomi)が無ければ推奨として指摘
                - お話の筋が常識と食い違っていないか(例: 「定食」なのに「ごはんもつけて」は矛盾)。食い違いは不合格
-               - "type": "goro_flat"、scenes が2〜3場面、セリフは1場面1〜3つ・1列6文字まで・「/」で2列まで、female.t が8文字まで、JSON の形式が正しいか
-               - 絵(svg / end_svg)が図形だけで、<script>・画像・リンク・<text> が無いか。実在の人・ロゴ・既存キャラを描いていないか。
-                 FLAT_FORMAT.md の「置いてよい場所」から大きく外れていないか(外れていれば推奨として指摘)
+               - "type": "goro_blender" か(平面アイコンの goro_flat は 2027-01-01 にやめた形式なので不合格)。scenes が2〜3場面、犬とクマの両方にセリフ、セリフは1場面1〜3つ・1列7文字まで・「/」で3列まで、
+                 face / pose / act / enter / where / place の名前が BLENDER_FORMAT.md の一覧にあるか、JSON の形式が正しいか
+               - 語呂の「音の部分」の物が絵(props / things)に出ているか。最後に「意味」が伝わる話か。実在の人・ロゴ・既存キャラを出していないか
+                 (小物の形・大きさ・置き場所は、あとで絵の担当AIが静止画を見て直すので、不合格にしない)
                - ハッシュタグちょうど5個(#学ジム なし)、キャプションの最後の2行が「{{VOICE}}」と「{{BGM}}」か
             10. 【kenkyu(③大学・学部研究 kenkyu-*.md)のみ、2026-12-30追加】
                02_departments/sumaho_habit/department.md の「大学・学部研究」と 02_departments/creative/parents_reel/CAPS_FORMAT.md を読み、次を確かめる:

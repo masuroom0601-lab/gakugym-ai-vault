@@ -296,15 +296,16 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: |
-            --allowedTools "Read,Write,Glob,Grep,Bash(git *)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git *),Bash(python3 02_departments/creative/goro_reel/blender/build.py *)"
           prompt: |
             あなたは「学ジム」のX/Threads担当AIです(①英検アカウント担当)。今日は新シリーズ「英単語語呂合わせ」のリール台本を1本作ります。
             今日の級: 英検${{ steps.kind.outputs.glevel }}
 
             まず次を読むこと:
-            - 02_departments/x_threads/goro_kata_memo.md(このシリーズの型。2026-12-30 益田さん決定の「平面アイコン+決まった枠」)
-            - 02_departments/creative/goro_reel/flat/FLAT_FORMAT.md(台本 JSON の書き方・絵の描き方。必ず全部読む)
-            - お手本: 02_departments/creative/goro_reel/flat/sample-suffer.json(益田さん OK の動画と同じ中身)
+            - 02_departments/creative/goro_reel/blender/BLENDER_FORMAT.md(このシリーズの形式。2027-01-01 益田さん決定の「羊毛フェルト風の3D・Blender 版」。お話の決まりと台本 JSON の書き方。必ず全部読む)
+            - お手本: 02_departments/creative/goro_reel/blender/sample-borrow.json(益田さんが見て決めた動画と同じ話)
+            - 02_departments/x_threads/goro_kata_memo.md の「2026-12-31 追記」(カタカナ語呂は使わない)
+            - 平面アイコン版(goro_flat。creative/goro_reel/flat/)は**やめた形式なので使わない**。過去の台本が goro_flat でも、まねしない。
             - 02_departments/creative/review/video_qa_log.md(完成動画チェック担当の記録)の最近20行も読み、指摘された失敗(読み間違い・文字の重なりなど)を今回の台本でくり返さない。
             - 02_departments/x_threads/goro_plan.md、02_departments/x_threads/department.md、03_assets/brand-guide.md
             - 過去の語呂の台本 02_departments/x_threads/drafts/task-*-goro-001.md(単語・語呂を重ねない)
@@ -323,10 +324,11 @@ jobs:
             - goro.hit_stress(必須): 英単語の強く読む音節に当たる、音の部分のモーラ番号(1から。ッ・ー・ン・小さいャュョも1つ)。例: suffer(SUF-fer)→ サファ → [1]。
 
             ## お話(scenes)の作り方
-            - 2場面。語呂の場面を、図形とアイコンだけの絵と、ナレーションのセリフ(縦書きテロップ)で見せる。全体で9〜11秒になる。
-              1場面目: 語呂の状況と大事な物(arrow で指す)。2場面目: 困る・驚くなど気持ちが動く。最後に女声の一言(female)で気持ちを言う(2026-12-30 益田さん: 人間らしい自然な女声の吹き出しがあると好感が持てる)。
-            - お話は常識とかみ合うように(2026-12-30 益田さん指摘: 「昆布定食」なのに「ごはんもつけて」は矛盾)。看板・せりふ・状況を書いたら、見る人が「ん?」と引っかからないか読み直す。
-            - 絵は FLAT_FORMAT.md の「置いてよい場所」を必ず守る(SNS のボタン・テロップと重ならない)。実在の人・ロゴ・既存キャラは描かない。
+            - 2〜3場面。犬とクマの短いお話で、全体で9〜13秒。BLENDER_FORMAT.md の「お話の決まり」を必ず守る(最初の1秒で何かが動く/音の部分の物が絵に出る/ばかばかしくて笑える/犬とクマの両方にセリフ)。
+            - お話は常識とかみ合うように(2026-12-30 益田さん指摘: 「昆布定食」なのに「ごはんもつけて」は矛盾)。せりふ・状況を書いたら、見る人が「ん?」と引っかからないか読み直す。
+            - 小物は、形の組み合わせを頭の中で組み立てて、シルエットで何か分かるように作る。大きさは犬の背(約1.2)と比べて決める。実在の人・ロゴ・既存キャラは出さない。
+            - 台本のファイルを書いたら、次で点検する。「不合格」が出たら直してやり直し、「合格」になってからコミットする:
+              python3 02_departments/creative/goro_reel/blender/build.py <台本のファイル> --check
             - bgm は fluffing-a-duck.mp3 / monkeys-spinning-monkeys.mp3 / carefree.mp3 から1つ。level は "英検${{ steps.kind.outputs.glevel }}"。
 
             ## ファイル
@@ -343,7 +345,7 @@ jobs:
 
             ## 台本
             ```json
-            (FLAT_FORMAT.md の goro_flat の JSON。ブロックは1つだけ)
+            (BLENDER_FORMAT.md の goro_blender の JSON。ブロックは1つだけ)
             ```
 
             ## 選定メモ
