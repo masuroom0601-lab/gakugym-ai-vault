@@ -92,11 +92,11 @@ node render.js 台本.json 出力フォルダ --stills 5,17.5 --no-voice    # �
 - 物: shrimp(p=大きさ。1→0.4で縮む)/ umbrella(p "old" でボロボロ)/ rain / mailbox / pan
 
 ## 裏技シリーズ(③テストの解き方。2027-01-01 追加)
-お手本: `samples/urawaza/01-minaoshi.json`。決まりと根拠: `../urawaza_analysis.md`。
+お手本: `samples/urawaza/01-minaoshi.json`・`02-markmiss.json`。決まりと根拠: `../urawaza_analysis.md`。
 - 全体に `"drift": 0.35` を書くと、カットの間ずっとカメラが少しずつ寄る。カットに `"whip": 1` で横ぶれの切り替え。`title_shots` は 0(上に立体文字を出すため)。
 - 場所: `exam` 試験会場(`sign` で黒板の字) / `desk` 机の上 / `blue` 青い背景(数字・グラフ用)
 - カメラ: `mark` マークの寄り / `desk` マークシート全体 / `bars` 棒グラフ
-- 物: `word3` 立体の大きな文字(p、c=色、w=幅) / `bar` 棒グラフ(p=％、l=下の名前。同じ id で伸びる。0 なら出ない) / `xmark` 大きな× / `marksheet`(p: keep 迷う・change 消してぬり直す・smudge 消し跡・clean きれい・blank) / `sheets` 答案の束(p=1〜40) / `paper` 論文の紙(p=「/」区切り、上3行が題。実際の題を書く) / `btn` 押せるボタン(at=押される秒)
+- 物: `word3` 立体の大きな文字(p、c=色、w=幅) / `bar` 棒グラフ(p=％、l=下の名前。同じ id で伸びる。0 なら出ない) / `xmark` 大きな× / `marksheet`(p: keep 迷う・change 消してぬり直す・smudge 消し跡・wipe 残った消し跡を消す・clean きれい・blank) / `kamoku` 解答科目の欄(p: blank まだ・zero ぬり忘れて「0点」のはんこ・two 2つぬって「0点」・one 1つだけぬる) / `bango` 受験票と受験番号の欄を見比べる / `sheets` 答案の束(p=1〜40) / `paper` 論文の紙(p=「/」区切り、上3行が題。実際の題を書く) / `btn` 押せるボタン(at=押される秒)
 - 出典(`src`)は動画の中に薄い文字で小さく入れる(2027-01-01 益田さん指示)。全体に `"src_faint": true` を書く。
 
 - 動画の細かい作り方: 効果音は `whip`(シュッ)・`bar`(ポン)・`marksheet`・`btn` に自動で付く。読みを直したいカットは `"yomi"` に読み上げ用の文を書く(字幕は `nar` のまま)。

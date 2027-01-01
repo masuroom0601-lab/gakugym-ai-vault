@@ -55,6 +55,9 @@ function events(segs, offset) {
         if (o.n === 'bar' && parseFloat(o.p) > 0 && !(same && same.p === o.p)) add('pop', g.start + 0.75);
         if (o.n === 'marksheet' && o.p === 'change') { add('whoosh', g.start + 0.35); add('pop', g.start + 1.65); }
         if (o.n === 'marksheet' && o.p === 'clean') add('kira', g.start + 0.2);
+        if (o.n === 'kamoku' && (o.p === 'two' || o.p === 'zero')) add('don', g.start + (o.p === 'two' ? 0.95 : 0.5));
+        if (o.n === 'kamoku' && o.p === 'one') add('pop', g.start + 0.6);
+        if (o.n === 'marksheet' && o.p === 'wipe') add('whoosh', g.start + 0.8);
         if (o.n === 'btn') add('pop', g.start + (o.at || 0.7)); }
       if (g.kind === 'loop' && segs.some(x => x.shot && x.shot._goro)) add('kira', g.start + 0.5);
       for (const sy of g.says || []) add('pop', g.start + sy.at); });
