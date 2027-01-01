@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="node_modules/@fontsource/noto-sans-jp/900.css"><link rel=stylesheet href="node_modules/@fontsource/noto-sans-jp/400.css"><link rel=stylesheet href="node_modules/@fontsource/poppins/900.css">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans JP";font-weight:900;color:#1d1d1d;position:relative}body>*{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px}
+#top{left:0;top:292px;width:1080px;height:80px;background:#ffe100;display:flex;align-items:center;justify-content:center;font-size:46px;letter-spacing:2px}
+#card{left:200px;top:392px;width:680px;height:200px;background:#fff;border-radius:26px;border:5px solid #1d1d1d;box-shadow:0 10px 0 #1d1d1d;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
+#w{font:900 102px/.95 Poppins;color:#e4007f;margin-top:-8px}#m{font-size:60px;line-height:1.15;margin-top:4px}
+.c{position:absolute;writing-mode:vertical-rl;text-orientation:upright;line-height:1.12;letter-spacing:2px;color:#ffe100;-webkit-text-stroke:16px #1d1d1d;paint-order:stroke fill;white-space:nowrap;transform-origin:50% 0}.tcy{text-combine-upright:all}
+.cap{position:absolute;left:0;width:1080px;text-align:center;color:#fff;-webkit-text-stroke:18px #1d1d1d;paint-order:stroke fill;white-space:nowrap}
+#band{left:0;top:1300px;width:1080px;height:236px;background:#e6f5b0}#bt{left:0;width:1080px;top:1396px;text-align:center;line-height:1;white-space:nowrap}#bt .h{color:#e4007f}#hit{position:relative;display:inline-block}
+.ul{position:absolute;left:0;right:0;height:10px;border-radius:5px;background:#e60033;transform-origin:left}#en{position:absolute;left:0;bottom:calc(100% + 4px);font:900 64px/1 Poppins;color:#e4007f}
+#cr{left:90px;top:1690px;width:900px;text-align:center;font-size:21px;line-height:1.45;font-weight:400;color:#1f3a25}#cr span{background:rgba(255,255,255,.55);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 8px}</style>
+<img id=bg><div id=top></div><div id=card><div id=w></div><div id=m></div></div><div id=x style="left:0;top:0"></div>
+<div id=band></div><div id=bt></div><div id=cr><span></span></div>
+<script>
+let T,els=[];const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),back=x=>{x=cl(x);return 1+2.9*(x-1)**3+1.9*(x-1)**2};
+const fit=(e,max,f)=>{while(e.scrollWidth>max&&f>30)e.style.fontSize=(f-=2)+'px'};
+function init(o){T=o.T;const S=o.S,G=S.goro;$('top').textContent=S.level+'　頻出語';$('w').textContent=S.word;$('m').textContent='「'+S.mean+'」';$('w').style.fontSize='102px';for(let f=102;$('w').scrollWidth>640||$('w').offsetWidth>640;)$('w').style.fontSize=(f-=4)+'px';for(let f=60;$('m').offsetWidth>640;)$('m').style.fontSize=(f-=2)+'px';
+$('cr').firstChild.innerHTML='※語呂合わせは覚え方の一例です<br>'+o.credit;
+const cap=(txt,tp,f,a,b,ff)=>{const d=document.createElement('div');d.className='cap';const s=document.createElement('span');s.textContent=txt;d.append(s);d.style.cssText=`top:${tp}px;font-size:${f}px;${ff||''}`;$('x').append(d);while(s.offsetWidth>900)d.style.fontSize=(f-=4)+'px';els.push([d,a,b])};
+cap(S.word,1365,120,T.word[0]-.05,T.mean[0]-.03,'font-family:Poppins');cap(S.mean,1375,110,T.mean[0]-.03,T.lines[0][0][0]-.08);
+for(const c of o.cols){const d=document.createElement('div');d.className='c';d.textContent=c.t;d.innerHTML=d.innerHTML.replace(/!\?|！？|!!|！！/g,m=>'<span class=tcy>'+(m.includes('?')||m.includes('？')?'!?':'!!')+'</span>');d.style.cssText=`left:${c.x}px;top:${c.y}px;font-size:${c.f}px`;$('x').append(d);els.push([d,c.a,c.b])}
+const esc=s=>{const d=document.createElement('i');d.textContent=s;return d.innerHTML},L=G.line,i=L.indexOf(G.hit),k=L.indexOf(G.mean_part,i+G.hit.length),H=`<span id=hit>${esc(G.hit)}<i class=ul id=u1 style="top:calc(100% + 4px)"></i><i class=ul id=u2 style="top:calc(100% + 19px)"></i><span id=en></span></span>`,Q=s=>`<span class=h>${esc(s)}</span>`;
+if(k>=0)$('bt').innerHTML=esc(L.slice(0,i))+H+esc(L.slice(i+G.hit.length,k))+Q(G.mean_part)+esc(L.slice(k+G.mean_part.length));
+else{const k2=L.indexOf(G.mean_part);$('bt').innerHTML=esc(L.slice(0,k2))+Q(G.mean_part)+esc(L.slice(k2+G.mean_part.length,i))+H+esc(L.slice(i+G.hit.length))}
+$('bt').style.fontSize=Math.min(96,Math.floor(900/L.length))+'px';$('en').textContent=S.word}
+async function seek(t,img){const b=$('bg');if(b.dataset.s!==img){b.dataset.s=img;b.src=img;await b.decode()}
+for(const [d,a,e] of els){const on=t>=a-.001&&t<e;d.style.display=on?'':'none';const p=(t-a)/.3;d.style.transform=`scale(${.35+.65*back(p)})`;d.style.opacity=cl(p*5+.3)}
+const q=cl((t-(T.band[0]-.2))/.2);$('band').style.opacity=$('bt').style.opacity=q;
+const u=T.band[0]+.5;$('u1').style.transform=`scaleX(${cl((t-u)/.35)})`;$('u2').style.transform=`scaleX(${cl((t-T.hit1[0])/.3)})`;const e=(t-T.hit2[0])/.3,n=$('en');n.style.opacity=cl(e*4);n.style.transform=`scale(${.5+.5*back(e)})`;n.style.transformOrigin='left bottom'}
+// 画面に出ている文字の位置(はみ出し・重なりの確認用)
+function texts(){return [...document.querySelectorAll('.c,.cap span,#bt,#en,#w,#m')].filter(e=>{const p=e.closest('.cap')||e,b=$('bt');return getComputedStyle(p).display!='none'&&!((e.id=='bt'||e.id=='en')&&(b.style.opacity<.5||e.style.opacity<.5&&e.id=='en'))}).map(e=>{const r=document.createRange();r.selectNodeContents(e);const q=r.getBoundingClientRect();return {t:e.textContent.slice(0,12),k:e.id||e.className,r:[q.left,q.top,q.right,q.bottom].map(Math.round)}})}
+</script>

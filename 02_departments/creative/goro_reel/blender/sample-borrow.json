@@ -1,0 +1,23 @@
+{
+ "type": "goro_blender",
+ "level": "英検3級",
+ "word": "borrow",
+ "mean": "借りる",
+ "goro": {"line": "ボロボロを借りる", "hit": "ボロボロ", "mean_part": "借りる", "hit_stress": [1]},
+ "bgm": "fluffing-a-duck.mp3",
+ "place": "park",
+ "weather": "rain",
+ "scenes": [
+  {"cast": {"dog": {"at": "center", "face": "cry", "act": "shake"}},
+   "lines": [{"who": "dog", "t": "雨だワン…"}, {"who": "dog", "t": "傘がないワン", "pose": "up"}]},
+  {"cast": {"dog": {"at": "left", "face": "normal"}, "bear": {"at": "right", "enter": "right", "face": "happy"}},
+   "things": [{"prop": "umbrella", "with": "bear", "where": "hand", "side": "left", "act": "sway"}],
+   "lines": [{"who": "bear", "t": "ボロボロ/だけど"}, {"who": "bear", "t": "使うクマ？", "react": {"dog": {"face": "surprise", "act": "hop1"}}}]},
+  {"cast": {"dog": {"at": "center", "face": "surprise", "act": "hop1"}},
+   "things": [{"prop": "umbrella", "with": "dog", "where": "hand", "act": "shake"}],
+   "shock": 0,
+   "lines": [{"who": "dog", "t": "ボロボロ!?"}, {"who": "dog", "t": "でも/借りるワン！", "face": "happy", "act": "jump"}]}
+ ],
+ "end": {"cast": {"dog": {"at": "left", "face": "happy", "act": "jump"}, "bear": {"at": "right", "face": "happy", "pose": "wave", "act": "sway"}},
+         "things": [{"prop": "umbrella", "with": "dog", "where": "hand", "act": "sway"}]}
+}
