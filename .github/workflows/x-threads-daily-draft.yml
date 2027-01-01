@@ -43,9 +43,9 @@ jobs:
           if [ $((N % 7)) -eq 6 ]; then MODE=sequel; LV=""; else MODE=normal; LV=${PAT[$(( (N - N/7) % 6 ))]}; fi
           echo "クイズの通し番号=$N 種類=$MODE 級=$LV"
           echo "qmode=$MODE" >> "$GITHUB_OUTPUT"; echo "qlevel=$LV" >> "$GITHUB_OUTPUT"
-          # 2026-12-30 益田さん決定: 語呂合わせの級は 3級→準2級→準2級プラス→2級→準1級 を順番に回す
+          # 2027-01-01 益田さん決定: 語呂合わせの級は 準2級→準2級プラス→2級→準1級 を順番に回す(3級はやめた。知っている人が多く保存されにくいため)
           GN=$(ls 02_departments/x_threads/drafts/ | grep -E '^task-.*-goro-001\.md$' | wc -l)
-          GL=(3級 準2級 準2級プラス 2級 準1級); echo "glevel=${GL[$((GN % 5))]}" >> "$GITHUB_OUTPUT"
+          GL=(準2級 準2級プラス 2級 準1級); echo "glevel=${GL[$((GN % 4))]}" >> "$GITHUB_OUTPUT"
 
       - name: Install tools for question line check
         if: steps.kind.outputs.kind == 'quiz'
