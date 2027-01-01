@@ -131,7 +131,8 @@ const ACTS = [...KIT_SRC.slice(KIT_SRC.indexOf('const A = {')).matchAll(/^\s{4}(
 const CAPS_SRC = fs.readFileSync(path.join(__dirname, 'caps.js'), 'utf8'), DIR_SRC = fs.readFileSync(path.join(__dirname, 'direction.js'), 'utf8');
 const CAPS_SETS = [...new Set([...CAPS_SRC.matchAll(/SETS\.(\w+) = \{/g), ...DIR_SRC.matchAll(/SETS\.(\w+) = \{/g)].map(m => m[1]))];
 const CAPS_OBJS = [...CAPS_SRC.slice(CAPS_SRC.indexOf('const OBJ = {')).matchAll(/^\s{4}(\w+): \{ (?:nopop: 1, )?(?:free: 1, )?make/gm)].map(m => m[1]);
-const CAPS_CAMS = ['wide', 'far', 'two', 'med', 'close', 'low', 'high', 'top', 'side', 'side2', 'orbit', 'dutch', 'obj', 'up', 'sky', 'desk', 'mark', 'bars'];
+const CAPS_CAMS = ['wide', 'far', 'two', 'med', 'close', 'low', 'high', 'top', 'side', 'side2', 'orbit', 'dutch', 'obj', 'up', 'sky', 'desk', 'mark', 'bars', 'seat', 'seat2', 'seatc'];
+const CAPS_SEATS = ['write', 'think', 'worry', 'shock', 'aha', 'stop'];   // 着席のしぐさ(caps.js の SEAT)
 function validateCaps(S, err) {
   const len = x => [...String(x || '').replace(/\//g, '')].length, lines = x => String(x || '').split('/');
   const n = (S.shots || []).length; if (S.goro ? (n < 3 || n > 8) : (n < 10 || n > 26)) err.push(S.goro ? '語呂合わせは shots 3〜8カット' : 'shots は10〜26カット');
@@ -150,6 +151,7 @@ function validateCaps(S, err) {
     if (sh.set && !CAPS_SETS.includes(sh.set)) err.push(`${at}.set「${sh.set}」は無い(${CAPS_SETS.join(' ')})`);
     if (sh.cam && !CAPS_CAMS.includes(String(sh.cam).split(':')[0])) err.push(`${at}.cam「${sh.cam}」は無い`);
     for (const o of sh.obj || []) if (!CAPS_OBJS.includes(o.n)) err.push(`${at}.obj「${o.n}」は無い(${CAPS_OBJS.join(' ')})`);
+    for (const [k, a] of Object.entries(sh.seat || {})) { if (!cast.includes(k)) err.push(`${at}.seat の「${k}」は cast にいない`); if (!CAPS_SEATS.includes(a)) err.push(`${at}.seat「${a}」は無い(${CAPS_SEATS.join(' ')})`); }
     for (const [k, a] of Object.entries(sh.act || {})) { if (!cast.includes(k)) err.push(`${at}.act の「${k}」は cast にいない`); if (!ACTS.includes(a)) err.push(`${at}.act「${a}」は部品集にない`); }
     for (const k of sh.cast || []) if (!cast.includes(k)) err.push(`${at}.cast の「${k}」は cast にいない`);
     if (sh.say && (!cast.includes(sh.say.who) || !sh.say.text || len(sh.say.text) > (S.goro ? 20 : 14))) err.push(`${at}.say は cast の人・${S.goro ? 20 : 14}文字まで`);
@@ -251,7 +253,7 @@ function castVoice(S, who) {
 }
 if (process.env.CAPS_VOICE_JSON) Object.assign(CAPS_VOICE, JSON.parse(process.env.CAPS_VOICE_JSON));   // 2026-12-30 益田さん: 人に近い声にする(ずんだもん・四国めたんは使わない)
 function sayOf(S, g) {
-  if (S.type === 'caps') return g.shot && g.shot.say ? { who: g.shot.say.who, text: g.shot.say.text } : null;
+  if (S.type === 'caps') return g.shot && g.shot.say ? { who: g.shot.say.who, text: g.shot.say.text, yomi: g.shot.say.yomi } : null;
   if (S.type === 'line') {   // LINE: 子のメッセージは子の声、返信は母の声、そのあと子の反応
     if (g.kind === 'chat') return (g.msgs || []).map(m => ({ who: m.from, text: m.text }));
     if (g.kind === 'bad' || g.kind === 'good') return [{ who: 'parent', text: g.text }, { who: 'kid', text: g.reaction, mood: g.kind === 'bad' ? 'sad' : 'happy' }];
@@ -324,7 +326,7 @@ async function tts(text, id, file, speed, stress) {
       if (S.type === 'caps') { const d = (S.cast || {})[say.who] || {}; const [nm, sty] = castVoice(S, say.who); v = { name: nm, style: sty || 'ノーマル' }; }
       const st = (v.mood && v.mood[say.mood]) || v.style;
       const file = path.join(wdir, `n${n++}.wav`);
-      const a = noVoice ? [...speakText(say.text)].length / 8 : await tts(speakText(say.text), await speakerId(v.name, st), file);
+      const a = noVoice ? [...speakText(say.text)].length / 8 : await tts(say.yomi || speakText(say.text), await speakerId(v.name, st), file);
       if (!noVoice) clips.push({ file, at: t + c + 0.15 + COVER }); g.says.push({ at: c + 0.15, dur: a, who: say.who }); used.add(v.name);
       if (!g.sayAt) { g.sayAt = c + 0.15; g.sayDur = a; }
       c += 0.15 + a + 0.12;

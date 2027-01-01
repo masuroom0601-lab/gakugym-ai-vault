@@ -312,6 +312,33 @@ export function createCaps(ctx) {
   // ---------- キャラ ----------
   // S.cast: {"a": {"look":"boy","body":"#3f7fd6","label":"高卒","glasses":true}, "b": {...}}。look: boy / girl / mom / kid
   const chars = {};
+  // ---------- 2027-01-01 益田さん指摘「試験中なのに椅子に座って机に向かっていない」: 着席(カットに "seat": {"a": "write"}) ----------
+  // write=答案に書く think=鉛筆を止めて考える worry=頭をかかえる shock=のけぞる aha=気づく stop=手をひざに置く
+  const SEAT = {
+    write(c, lt, t) { c.headG.rotation.set(0.32, 0, 0.04); arm(c, 1, 0.5, 1.12, 0.62, -1.25, -0.25 + Math.sin(t * 15) * 0.06); arm(c, 0, -0.55, 1.1, 0.6, -1.25, 0.3); c._pen.position.x += Math.sin(t * 15) * 0.05; },
+    think(c, lt, t) { c.headG.rotation.set(0.05, 0.15, 0.16 + Math.sin(t * 2) * 0.05); arm(c, 1, 0.62, 1.25, 0.6, -2.3, -0.35); arm(c, 0, -0.55, 1.1, 0.6, -1.25, 0.3); c._pen.visible = false; },
+    worry(c, lt, t) { c.headG.rotation.set(0.3, Math.sin(t * 9) * 0.1, 0); c.mouth.rotation.z = 0; for (const i of [0, 1]) arm(c, i, i ? 0.86 : -0.86, 1.6, 0.35, -0.5, i ? 2.75 : -2.75); c._pen.visible = false; },
+    shock(c, lt, t) { const k = eob(clamp(lt / 0.2)); c.g.rotation.x = -0.12 * k; c.g.position.y += Math.sin(clamp(lt / 0.35) * Math.PI) * 0.25; c.mouth.rotation.z = 0; c.arms[0].rotation.z = -2.2 * k; c.arms[1].rotation.z = 2.2 * k; c._pen.visible = false; },
+    aha(c, lt, t) { const k = eob(clamp(lt / 0.25)); c.g.position.y += Math.sin(clamp(lt / 0.35) * Math.PI) * 0.2; c.headG.rotation.x = 0.1; arm(c, 1, 0.8, 1.5, 0.2, 0, 0.35 + 2.3 * k); arm(c, 0, -0.55, 1.1, 0.6, -1.25, 0.3); c._pen.visible = false; },
+    stop(c, lt, t) { c._pen.position.set(0.75, 1.44, 1.6); c._pen.rotation.set(-Math.PI / 2, 0, 0.3); c.headG.rotation.set(0.14, Math.sin(t * 2.2) * 0.12, 0); for (const i of [0, 1]) arm(c, i, i ? 0.5 : -0.5, 1.1, 0.6, -1.25, i ? -0.3 : 0.3); } };
+  function arm(c, i, x, y, z, rx, rz) { c.arms[i].position.set(x, y, z); c.arms[i].rotation.set(rx, 0, rz); }
+  function mkSeat(c) {
+    const g = new THREE.Group(), W = '#d9a47c', D = '#a9764f', M = '#7d8894', P = '#3b4a63';
+    add(g, box(1.5, 0.12, 1.3, W), 0, 0.72, -0.1); add(g, box(1.5, 0.75, 0.12, W), 0, 1.75, -0.78); for (const x of [-0.62, 0.62]) { add(g, box(0.1, 1.5, 0.1, M), x, 1.35, -0.8); add(g, box(0.1, 0.7, 0.1, M), x, 0.35, -0.68); add(g, box(0.1, 0.7, 0.1, M), x, 0.35, 0.45); }   // 椅子
+    add(g, box(2.7, 0.13, 1.45, W), 0, 1.32, 1.45); add(g, box(2.4, 0.3, 1.1, D), 0, 1.12, 1.5); for (const x of [-1.2, 1.2]) for (const z of [0.9, 2.0]) add(g, box(0.1, 1.28, 0.1, M), x, 0.64, z);   // 机
+    for (const x of [-0.28, 0.28]) { const th = capsule(0.2, 0.6, P); th.rotation.x = Math.PI / 2; add(g, th, x, 0.92, 0.45); add(g, capsule(0.17, 0.45, P), x, 0.55, 0.88); const f = sphere(0.24, '#5a4136', 20); f.scale.set(1, 0.6, 1.3); add(g, f, x, 0.14, 0.96); }   // 脚
+    const cv = document.createElement('canvas'); cv.width = 300; cv.height = 360; const q = cv.getContext('2d'); q.fillStyle = '#fffdf6'; q.fillRect(0, 0, 300, 360); q.fillStyle = '#ef7f6d'; q.fillRect(0, 0, 300, 16);
+    for (let r = 0; r < 7; r++) for (let k = 0; k < 4; k++) { q.beginPath(); q.ellipse(90 + k * 52, 52 + r * 45, 14, 17, 0, 0, 7); if (r < 5 && k === (r * 3 + 1) % 4) { q.fillStyle = '#33363c'; q.fill(); } else { q.strokeStyle = '#e2705d'; q.lineWidth = 3; q.stroke(); } }
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.14), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 })); sh.rotation.x = -Math.PI / 2; sh.rotation.z = Math.PI; add(g, sh, 0.05, 1.4, 1.42);   // 答案(本人から読める向き)
+    add(g, box(0.28, 0.12, 0.18, '#3f7fd6'), -0.95, 1.45, 1.35);
+    const pen = new THREE.Group(); add(pen, cyl(0.045, 0.045, 0.75, '#2f9e6a', 8), 0, 0.5, 0); add(pen, cyl(0.045, 0.008, 0.16, '#f0cf9f', 8), 0, 0.06, 0); pen.rotation.set(-0.45, 0, -0.35); g.add(pen); c._pen = pen;
+    g.scale.setScalar(c.base); scene.add(g); c._seat = g; c._feet = c.g.children.filter(m => Math.abs(m.position.y - 0.15) < 1e-6); c._arm0 = c.arms.map(a => a.position.clone());
+  }
+  function seatOff(c) { if (!c._seat || !c._seat.visible) return; c._seat.visible = false; c._feet.forEach(f => { f.visible = true; }); c.arms.forEach((a, i) => a.position.copy(c._arm0[i])); }
+  function seatOn(c, mode, lt, t) {
+    if (!c._seat) mkSeat(c); const s = c._seat; s.visible = true; c._feet.forEach(f => { f.visible = false; }); c.arms.forEach((a, i) => a.position.copy(c._arm0[i]));
+    s.position.set(c.g.position.x, 0, c.g.position.z); s.rotation.y = c.g.rotation.y; c._pen.visible = true; c._pen.position.set(0.32, 1.42, 1.3); c._pen.rotation.set(-0.45, 0, -0.35);
+    c.g.position.y = 0.5 * c.base + Math.sin(t * 2.4) * 0.015; (SEAT[mode] || SEAT.write)(c, lt, t); }
   // 2026-12-30 益田さん指示(①英単語語呂合わせ): 動物のキャラ。人のキャラと同じ体に、耳・鼻・しっぽ・牙を足す
   const ANIMALS = { dog: { fur: '#d9a15b', belly: '#f3d3a3' }, cat: { fur: '#f2b36b', belly: '#fff1dc' }, boar: { fur: '#d8a6a0', belly: '#f0cfc9' },
     squirrel: { fur: '#b8743d', belly: '#f3d6ae' }, bear: { fur: '#8d6244', belly: '#d9b38c' }, rabbit: { fur: '#f4f1ec', belly: '#ffffff' } };
@@ -382,6 +409,9 @@ export function createCaps(ctx) {
     else if (n === 'dutch') { P(f.x + 2, 3.6, f.z + 11.5 + push * 0.6, f.x, f.y - 0.6, f.z); cam.rotateZ(0.16); }
     else if (n === 'obj') { const o = sh._objC || { x: 0, z: 0, h: 4 }; P(o.x + 0.6 + sw, o.h * 0.55 + 1.5, o.z + 10 + o.h * 1.5 + push, o.x, o.h * 0.42, o.z); }   // 物(柱など)の全体
     else if (n === 'up') { const o = sh._objC || { x: 0, z: 0, h: 4 }; P(o.x + 2.5, 0.8, o.z + 8 + o.h * 0.8 + push, o.x, o.h * 0.55, o.z); }        // 物を見上げる
+    else if (n === 'seat') P(mx + 6.2 + sw, 5.0, 14.5 + push, mx + 0.1, 1.75, 0.9);               // 着席を斜めから(椅子・脚・机・答案が見える)
+    else if (n === 'seat2') P(mx - 5.0 + sw, 4.6, 12.0 + push, mx + 0.1, 1.9, 0.9);            // 反対側から少し寄り
+    else if (n === 'seatc') P(f.x + 2.2, 5.0, f.z + 9.2 + push, f.x + 0.05, 2.05, f.z + 0.5);     // 着席の寄り(顔と答案)
     else if (n === 'desk') P(sw, 15.5 + push, 8.6, -0.1, 0, 1.9);                      // 机の上(マークシート全体)
     else if (n === 'mark') P(1.0 + sw, 10.2 + push, 6.2, 0.75, 0, 1.0);                    // マークの寄り
     else if (n === 'bars') P(0.5 + sw, 4.4, 24 + push, 0, 1.3, 0);                         // 棒グラフ(下の名前が字幕にかからない高さ)
@@ -461,17 +491,18 @@ export function createCaps(ctx) {
       // キャラ: 出る人・位置
       const on = (sh.cast || keys).filter(k => chars[k]);
       const n = on.length; const auto = n === 1 ? [[0, 0.6]] : n === 2 ? [[-1.7, 0.4], [1.7, 0.4]] : [[-2.5, 0.2], [0, 0.6], [2.5, 0.2]];
-      for (const k of keys) chars[k].g.visible = on.includes(k);
+      for (const k of keys) { chars[k].g.visible = on.includes(k); seatOff(chars[k]); }
       on.forEach((k, i) => { const c = chars[k]; const p = (sh.pos || {})[k] || auto[i] || [0, 0];
         setMood(c, '', 0, t); c.g.position.set(p[0], 0, p[1]); c.g.rotation.set(0, p[2] !== undefined ? p[2] : (n > 1 ? (i === 0 ? 0.3 : i === n - 1 ? -0.3 : 0) : 0.1), 0);
         c.g.position.y = Math.abs(Math.sin(t * 3.2 + i)) * 0.06;
         const a = (sh.act || {})[k]; if (a && kit.A[a]) kit.A[a](c, lt, t, chars[on.find(x => x !== k)]);
+        const st = (sh.seat || {})[k]; if (st) seatOn(c, st, lt, t);
         const md = (sh.mood || {})[k]; if (md) setMood(c, md, clamp(lt / 0.25), t);
         talk(c, sh.say && sh.say.who === k && lt > 0.15 && lt < 0.15 + (g.sayDur || 0.8), t); });
       // 物
       for (const id of Object.keys(objs)) objs[id].m.visible = false;
       let oc = null;
-      (sh.obj || []).forEach(o => { const id = o.id || o.n; const ob = objs[id]; if (!ob || (ob.n === 'word3' && window.CAPS_IN_COVER)) return; ob.m.visible = true;
+      (sh.obj || []).forEach(o => { const id = o.id || o.n; const ob = objs[id]; if (!ob || (ob.n === 'word3' && (window.CAPS_IN_COVER || (isLoop && S.loop_cam)))) return; ob.m.visible = true;
         const fresh = !shots.slice(0, si).some(s2 => (s2.obj || []).some(x => (x.id || x.n) === id)) || isLoop;
         const k = fresh && !ob.def.nopop ? eob(clamp(lt / 0.3)) : 1; ob.m.scale.setScalar(Math.max(0.001, k * (o.s || 1)));
         ob.m.position.set(o.x || 0, (o.y || 0) + (fresh ? (1 - k) * 1.5 : 0), o.z || 0); ob.m.rotation.y = o.ry || 0;
@@ -482,12 +513,12 @@ export function createCaps(ctx) {
       sh._objC = oc ? { x: oc.reduce((a, b) => a + b.x, 0) / oc.length, z: oc.reduce((a, b) => a + b.z, 0) / oc.length, h: Math.max(...oc.map(b => b.h)) + Math.max(0, Math.max(...oc.map(b => b.x)) - Math.min(...oc.map(b => b.x))) * 0.6 } : null;
       // 昔の部品集(props.js の小物)も使える: "prop": "clock"
       const focus = chars[sh.who] || chars[on[0]];
-      camShot(isLoop ? (first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), lt, t, sh);
+      camShot(isLoop ? (S.loop_cam || first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), lt, t, sh);
       // 2026-12-30 益田さん指摘「縦動画の左右の端でキャラが見切れている」: 寄りのカメラで、話していない人が
       // 画面の左右の端にかかる(一部だけ映る)なら、そのカットではその人を映さない。カットの最初で1回だけ決める
       // 見切れの判定は、カメラが寄りきった後(カットの最後)の位置で行う(寄る途中で判定すると、寄りきった時に見切れる)
-      const camEnd = () => { camShot(isLoop ? (first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), Math.max(lt, 0.6), t, sh); cam.updateMatrixWorld(true); };
-      const camNow = () => { camShot(isLoop ? (first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), lt, t, sh); cam.updateMatrixWorld(true); };
+      const camEnd = () => { camShot(isLoop ? (S.loop_cam || first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), Math.max(lt, 0.6), t, sh); cam.updateMatrixWorld(true); };
+      const camNow = () => { camShot(isLoop ? (S.loop_cam || first.cam || 'wide') : sh.cam, focus, on.map(k => chars[k]), lt, t, sh); cam.updateMatrixWorld(true); };
       cam.updateMatrixWorld(true);
       if (!sh._cut) { camEnd(); sh._cut = {}; const M = 24;
         on.forEach(k => { const c = chars[k]; if (c === focus) return; /* 話している人(中心の人)は消さない */ c.g.updateMatrixWorld(true); const r = objRect(c.g);
@@ -528,7 +559,7 @@ export function createCaps(ctx) {
         h += `<div class="cbig" style="top:${si < ts ? 565 : sc !== null && sc !== undefined ? 310 : 260}px">${b.l ? `<div class="l">${esc(b.l)}</div>` : ''}<div class="v" style="color:${colorOf(b.c || 'white', COL)};transform:scale(${o})">${esc(b.v)}</div></div>`; }
       // 説明カード(1〜2枚): [{"h":"説1","t":"力がつく","i":"💪"}]
       if (sh.card) { const cs = Array.isArray(sh.card) ? sh.card : [sh.card];
-        h += `<div class="ccards">${cs.map((c, i) => `<div class="cc" style="transform:scale(${pop(lt, 0.1 + i * 0.35, 0.25)})"><div class="h" style="background:${colorOf(c.c || 'orange', SEC)}">${esc(c.h || '')}</div>${c.i ? `<div class="i">${esc(c.i)}</div>` : ''}<div class="t">${hlText(c.t || '', c.hl)}</div></div>`).join('')}</div>`; }
+        h += `<div class="ccards"${sh.card_top ? ` style="top:${sh.card_top}px"` : ''}>${cs.map((c, i) => `<div class="cc" style="transform:scale(${pop(lt, 0.1 + i * 0.35, 0.25)})"><div class="h" style="background:${colorOf(c.c || 'orange', SEC)}">${esc(c.h || '')}</div>${c.i ? `<div class="i">${esc(c.i)}</div>` : ''}<div class="t">${hlText(c.t || '', c.hl)}</div></div>`).join('')}</div>`; }
       // LINE の画面(④の LINE 回): "chat": [{"from":"kid","text":"E判定だった"},{"from":"parent","text":"..."}]。最後のメッセージがポンと出る
       if (sh.chat) { const ms = sh.chat; const o = (si > 0 && shots[si - 1].chat) ? 1 : pop(lt, 0.02, 0.25);
         h += `<div class="phone" style="top:${sh.big ? 480 : 360}px;height:${sh.big ? 640 : 720}px;transform:scale(${o});transform-origin:50% 0"><div class="ph-head">‹ ${esc(S.kid_name || 'はると')}</div><div class="ph-body">${ms.map((m, i) => { const k = i === ms.length - 1 ? pop(lt, 0.15, 0.2) : 1;
