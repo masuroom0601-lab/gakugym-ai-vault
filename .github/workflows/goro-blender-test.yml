@@ -1,5 +1,5 @@
 name: goro-blender-test
-# 一時的な確認用(確認後に消す): GitHub の機械で Blender 版の道具が入り、声・静止画・数コマの書き出しが動くか
+# 一時的な確認用2(確認後に消す): GitHub の機械で Blender 版の道具が入り、声・静止画・数コマの書き出しが動くか
 on:
   push:
     branches: [claude/funny-dirac-scuu0u]

@@ -12,8 +12,8 @@ ci-setup)   # GitHub Actions 用(goro-reel.yml から呼ぶ)
   sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic fonts-noto-cjk libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1
   python3 -m pip install -q piper-tts uv; mkdir -p ~/piper
   for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json; do [ -s ~/piper/$f ] || curl -sfL -o ~/piper/$f "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/high/$f"; done
-  bash "$H/run.sh" setup; npm i --no-save --no-package-lock playwright@1.56.1; npx playwright install --with-deps chromium;;
-setup) uv venv -q -p 3.13 "$(dirname "$(dirname "$PY")")" && uv pip install -q -p "$PY" bpy==5.2.5 && npm i --no-save --no-package-lock;;
+  bash "$H/run.sh" setup; npm i --no-save --no-package-lock playwright@1.63.0; npx playwright install --with-deps chromium;;
+setup) [ -x "$PY" ] || { uv venv -q -p 3.13 "$(dirname "$(dirname "$PY")")" && uv pip install -q -p "$PY" bpy==5.2.5; }; npm i --no-save --no-package-lock;;
 stills) W=$(realpath -m "${2:-$(mktemp -d)}"); rm -rf "$W/lo" "$W/png"; mkdir -p "$W/lo" "$W/png"; L=4,12,22,34,50,66,80,86,98,108,120,150
   draw "$W/lo" 30 6 $L; CUTS=$(grep -o 'cuts.*' "$W/lo.log" | tail -1 | cut -c6-)
   node stills.js "$V" "$W/lo" "$CUTS" "$CREDIT" $L "$W/png"; ffmpeg -v error -y -pattern_type glob -i "$W/png/*.png" -vf tile=6x2 "$W/stills.png"; echo "$W/stills.png";;
