@@ -3,7 +3,7 @@ bgm: investigations.mp3
 department: sumaho_habit
 series: urawaza
 date: 2027-01-01
-status: review
+status: approved
 reel_format: caps
 theme: 見直しで答えを変えるか
 ---
@@ -12,6 +12,7 @@ theme: 見直しで答えを変えるか
 
 - 台本: `02_departments/creative/parents_reel/samples/urawaza/01-minaoshi.json`
 - 動画: `02_departments/creative/parents_reel/samples/urawaza/01-minaoshi.mp4`
+- 完成: 2027-01-01 益田さん確認(48秒の版)
 - 投稿日: 未定(投稿の枠は益田さんが後で決める)
 
 ## 出典
