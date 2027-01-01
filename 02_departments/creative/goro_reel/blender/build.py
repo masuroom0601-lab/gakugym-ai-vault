@@ -119,19 +119,25 @@ def place(S, T, W):
             cs = cols(l['t']); m = max(map(clen, cs)); seen = [f for q, f in enumerate(LY[i]) if q >= 2 * k]; best = None
             face = [r for f in seen for r in f['face']]; thing = [r for f in seen for r in f['thing']]; body = [r for f in seen for r in f['body']]; now = [r for z, r in busy if z > a + .01]
             sp = LY[i][2 * k]['face'][list(s['cast']).index(l['who'])]; cx = (sp[0] + sp[2]) / 2
-            for f in range(112, 59, -4):
-                w = len(cs) * f * 1.14; h = m * (f + 2)
-                for x in range(60, int(930 - w) + 1, 18):
-                    for y in range(630, int(1525 - h) + 1, 18):
-                        r = [x - 8, y - 8, x + w + 8, y + h + 8]
-                        if any(ov(r, q) for q in now) or any(ov(r, q) for q in face): continue
-                        area = w * h; c = (112 - f) * 7 + 420 * min(1, sum(ov(r, q) for q in thing) / max(1, area) / max(1, len(seen))) + 130 * min(1, sum(ov(r, q) for q in body) / max(1, area) / max(1, len(seen))) + abs(x + w / 2 - cx) * .25 + abs(y - sp[1]) * .12
-                        c += sum(400 for q in now if x > q[0]) + (.45 * (930 - x - w) if k + 1 < len(s['lines']) else 0)   # 縦書きなので、後のセリフは左へ続ける
-                        if best is None or c < best[0]: best = (c, x, y, f, r)
+            for now in ([now, []] if now else [now]):   # 大きく置けない時は、前のセリフを消して場所をあける
+                for f in range(112, 59, -4):
+                    w = len(cs) * f * 1.14; h = m * (f + 2)
+                    for x in range(60, int(930 - w) + 1, 18):
+                        for y in range(630, int(1525 - h) + 1, 18):
+                            r = [x - 8, y - 8, x + w + 8, y + h + 8]
+                            if any(ov(r, q) for q in now) or any(ov(r, q) for q in face): continue
+                            area = w * h; c = (112 - f) * 7 + 420 * min(1, sum(ov(r, q) for q in thing) / max(1, area) / max(1, len(seen))) + 130 * min(1, sum(ov(r, q) for q in body) / max(1, area) / max(1, len(seen))) + abs(x + w / 2 - cx) * .25 + abs(y - sp[1]) * .12
+                            c += sum(400 for q in now if x > q[0]) + (.45 * (930 - x - w) if k + 1 < len(s['lines']) else 0)   # 縦書きなので、後のセリフは左へ続ける
+                            if best is None or c < best[0]: best = (c, x, y, f, r)
+                if best and best[3] >= 76: break
+                if now:
+                    best = None; busy = [(a, r) for _, r in busy]
+                    for o in out:
+                        if o['i'] == i: o['b'] = min(o['b'], a)
             if best is None:
                 f = 62; best = (0, 930 - len(cs) * f * 1.14, 630, f, [0, 0, 0, 0]); warn.append(f"scenes[{i}] 「{l['t']}」: 顔をよけて置ける場所が無い。セリフを短くするか、cam を wide にする")
             _, x, y, f, r = best; busy.append((b, r)); n = len(cs); dt = (T['lines'][i][k][1] - a) / max(1, sum(map(clen, cs))); acc = 0
-            for q, c_ in enumerate(cs): out.append({'t': c_, 'x': round(x + (n - 1 - q) * f * 1.14), 'y': y, 'f': f, 'a': round(a + acc * dt, 3), 'b': b}); acc += clen(c_)
+            for q, c_ in enumerate(cs): out.append({'i': i, 't': c_, 'x': round(x + (n - 1 - q) * f * 1.14), 'y': y, 'f': f, 'a': round(a + acc * dt, 3), 'b': b}); acc += clen(c_)
     return out, warn
 
 
