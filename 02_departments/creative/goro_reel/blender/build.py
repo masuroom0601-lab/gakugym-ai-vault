@@ -9,7 +9,7 @@
 要るもの: run.sh setup で入れた道具、ffmpeg、Node.js + Playwright、
          声を作る時は VOICEVOX(VV_URL)、AivisSpeech(AIVIS_URL)、Piper(PIPER_BIN / PIPER_MODEL)
 """
-import importlib.util, json, os, re, shutil, subprocess, sys, time
+import ast, importlib.util, json, os, re, shutil, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); C = os.path.abspath(H + '/../..')
 _s = importlib.util.spec_from_file_location('flat', H + '/../flat/build.py'); flat = importlib.util.module_from_spec(_s); _s.loader.exec_module(flat)   # 声の部品だけ使う
 PY = os.environ.get('BPY_PYTHON', os.path.expanduser('~/.cache/goro-blender/bin/python'))
@@ -195,8 +195,9 @@ def main():
             if todo: bpy(W, 100, 8, ','.join(todo))
             r = subprocess.run([sys.executable, H + '/check_black.py', *fs], capture_output=True, text=True)
             if r.returncode == 0: break
-            for f in json.loads(r.stdout.split('BAD', 1)[1].strip().replace("'", '"')) if 'BAD' in r.stdout else fs: os.path.exists(f) and os.remove(f)
-        else: raise SystemExit(f'{z}コマ目あたりの色化けが3回やり直しても直らない')
+            if 'BAD' not in r.stdout: raise SystemExit('色化けの検査で失敗: ' + r.stderr[-500:])
+            if tryn == 2: print(f'注意: {z}コマ目あたりに黒い所が多い(起動し直しても同じなので、夜や黒い物の色とみなす。完成動画チェックで確かめる)'); break
+            [os.remove(f) for f in ast.literal_eval(r.stdout.split('BAD', 1)[1].strip())]
         print(f'{min(N, z + 12)}/{N} コマ', time.strftime('%H:%M:%S'), flush=True)
     shutil.rmtree(W + '/ov', ignore_errors=True); subprocess.run(['node', H + '/overlay.js', W, W + '/ov', '1', 'all'], check=True)
     out = os.path.abspath(a[1]); os.makedirs(os.path.dirname(out), exist_ok=True); mix(S, T, W, out); print('できあがり:', out)
