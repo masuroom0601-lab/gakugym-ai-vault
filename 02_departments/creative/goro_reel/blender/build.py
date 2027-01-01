@@ -168,7 +168,7 @@ def main():
     W = os.path.abspath(a[a.index('--stills') + 1] if still else a[2] if len(a) > 2 else a[1] + '.work'); os.makedirs(W, exist_ok=True); real = '--no-voice' not in sys.argv
     os.environ['NODE_PATH'] = subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip() + os.pathsep + H + '/node_modules'
     key = json.dumps(S, ensure_ascii=False, sort_keys=True); old = open(W + '/key').read() if os.path.exists(W + '/key') else None
-    say = lambda Z: json.dumps([Z['word'], Z['mean'], Z.get('mean_yomi'), Z['goro'], [[(l['who'], l['t'], l.get('yomi')) for l in s['lines']] for s in Z['scenes']]], ensure_ascii=False)
+    say = lambda Z: json.dumps([Z['word'], Z['mean'], Z.get('mean_yomi'), Z['goro'], [[(l['who'], l['t'], l.get('yomi')) for l in s['lines']] for s in Z['scenes']]], ensure_ascii=False, sort_keys=True)
     T = json.load(open(W + '/t.json')) if os.path.exists(W + '/t.json') else None
     keep = T and T['real'] >= real and old and say(json.loads(old)) == say(S)   # セリフが同じなら、前の声をそのまま使う
     if not keep: T = voices(S, W, real)
