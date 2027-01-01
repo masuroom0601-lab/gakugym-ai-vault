@@ -97,3 +97,4 @@ node render.js 台本.json 出力フォルダ --stills 5,17.5 --no-voice    # �
 - 場所: `exam` 試験会場(`sign` で黒板の字) / `desk` 机の上 / `blue` 青い背景(数字・グラフ用)
 - カメラ: `mark` マークの寄り / `desk` マークシート全体 / `bars` 棒グラフ
 - 物: `word3` 立体の大きな文字(p、c=色、w=幅) / `bar` 棒グラフ(p=％、l=下の名前。同じ id で伸びる。0 なら出ない) / `xmark` 大きな× / `marksheet`(p: keep 迷う・change 消してぬり直す・smudge 消し跡・clean きれい・blank) / `sheets` 答案の束(p=1〜40) / `paper` 論文の紙(p=「/」区切り、上3行が題。実際の題を書く) / `btn` 押せるボタン(at=押される秒)
+- 出典(`src`)は動画の中に薄い文字で小さく入れる(2027-01-01 益田さん指示)。全体に `"src_faint": true` を書く。

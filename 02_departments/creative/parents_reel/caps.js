@@ -586,7 +586,7 @@ export function createCaps(ctx) {
       // 字幕+出どころ
       if (!isLoop && !S.goro) { const c = [...(g.subs || [])].reverse().find(x => lt >= x.at - 0.02);
         if (c) { const nl = c.text.split('/').length; h += `<div class="csub" style="top:${SUB_TOP}px">${hlText(c.text, sh.hl, sh.hlc)}</div>`;
-          if (sh.src) h += `<div class="csrc" style="top:${SUB_TOP + nl * 80 + 14}px">${esc(sh.src)}</div>`; } }
+          if (sh.src) h += `<div class="csrc" style="top:${SUB_TOP + nl * 80 + 14}px${S.src_faint ? ';font-size:22px;opacity:.62;-webkit-text-stroke-width:4px' : ''}">${esc(sh.src)}</div>`; } }
       // ループ: 出だしの絵に戻り、題を大きく
       if (isLoop && S.goro) { const G = S.goro; const e = pop(lt, 0.02, 0.2); const u = clamp((lt - 0.5) / 0.6);   // 締めの帯: 語呂の文。音の部分に赤い下線が引かれ、意味の部分は赤
         const line = esc(G.line).replace(esc(G.hit), `<span class="hit">${esc(G.hit)}<i style="width:${u * 100}%"></i></span>`).replace(esc(G.mean_part || G.mean), `<span class="mn">${esc(G.mean_part || G.mean)}</span>`);
