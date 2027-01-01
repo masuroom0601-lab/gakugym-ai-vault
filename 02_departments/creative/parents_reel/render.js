@@ -130,8 +130,8 @@ const ACTS = [...KIT_SRC.slice(KIT_SRC.indexOf('const A = {')).matchAll(/^\s{4}(
 // caps 型のセット・物の名前(caps.js と direction.js から読む)
 const CAPS_SRC = fs.readFileSync(path.join(__dirname, 'caps.js'), 'utf8'), DIR_SRC = fs.readFileSync(path.join(__dirname, 'direction.js'), 'utf8');
 const CAPS_SETS = [...new Set([...CAPS_SRC.matchAll(/SETS\.(\w+) = \{/g), ...DIR_SRC.matchAll(/SETS\.(\w+) = \{/g)].map(m => m[1]))];
-const CAPS_OBJS = [...CAPS_SRC.slice(CAPS_SRC.indexOf('const OBJ = {')).matchAll(/^\s{4}(\w+): \{ make/gm)].map(m => m[1]);
-const CAPS_CAMS = ['wide', 'far', 'two', 'med', 'close', 'low', 'high', 'top', 'side', 'side2', 'orbit', 'dutch', 'obj', 'up', 'sky'];
+const CAPS_OBJS = [...CAPS_SRC.slice(CAPS_SRC.indexOf('const OBJ = {')).matchAll(/^\s{4}(\w+): \{ (?:nopop: 1, )?(?:free: 1, )?make/gm)].map(m => m[1]);
+const CAPS_CAMS = ['wide', 'far', 'two', 'med', 'close', 'low', 'high', 'top', 'side', 'side2', 'orbit', 'dutch', 'obj', 'up', 'sky', 'desk', 'mark', 'bars'];
 function validateCaps(S, err) {
   const len = x => [...String(x || '').replace(/\//g, '')].length, lines = x => String(x || '').split('/');
   const n = (S.shots || []).length; if (S.goro ? (n < 3 || n > 8) : (n < 10 || n > 26)) err.push(S.goro ? '語呂合わせは shots 3〜8カット' : 'shots は10〜26カット');

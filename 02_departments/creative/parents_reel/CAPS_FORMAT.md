@@ -90,3 +90,10 @@ node render.js 台本.json 出力フォルダ --stills 5,17.5 --no-voice    # �
 - `"felt": true` でフェルト風の表面。`"narrator": "春日部つむぎ:ノーマル"` で地の文の声を変える。
 - 動物の cast: `look` に dog / cat / boar / squirrel / bear / rabbit(`hat`: chef / police)。声は 犬=白上虎太郎、猫=猫使ビィ、イノシシ=玄野武宏、リス=雨晴はう、クマ=剣崎雌雄、うさぎ=もち子さん(`voice` で変えられる)。
 - 物: shrimp(p=大きさ。1→0.4で縮む)/ umbrella(p "old" でボロボロ)/ rain / mailbox / pan
+
+## 裏技シリーズ(③テストの解き方。2027-01-01 追加)
+お手本: `samples/urawaza/01-minaoshi.json`。決まりと根拠: `../urawaza_analysis.md`。
+- 全体に `"drift": 0.35` を書くと、カットの間ずっとカメラが少しずつ寄る。カットに `"whip": 1` で横ぶれの切り替え。`title_shots` は 0(上に立体文字を出すため)。
+- 場所: `exam` 試験会場(`sign` で黒板の字) / `desk` 机の上 / `blue` 青い背景(数字・グラフ用)
+- カメラ: `mark` マークの寄り / `desk` マークシート全体 / `bars` 棒グラフ
+- 物: `word3` 立体の大きな文字(p、c=色、w=幅) / `bar` 棒グラフ(p=％、l=下の名前。同じ id で伸びる。0 なら出ない) / `xmark` 大きな× / `marksheet`(p: keep 迷う・change 消してぬり直す・smudge 消し跡・clean きれい・blank) / `sheets` 答案の束(p=1〜40) / `paper` 論文の紙(p=「/」区切り、上3行が題。実際の題を書く) / `btn` 押せるボタン(at=押される秒)

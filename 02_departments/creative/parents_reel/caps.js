@@ -192,6 +192,20 @@ export function createCaps(ctx) {
     for (let i = 0; i < 7; i++) { const s = box(0.7, 0.02, 3.6, '#f1f1f1'); s.position.set(-3 + i * 1.0, 0.02, -2.6); g.add(s); }
     [[-9, -10, 5, 12], [-3, -12, 6, 15], [3.5, -11, 5, 11], [9, -10, 6, 14]].forEach(([x, z, w, h]) => add(g, building(w, h, 4, '#232a4a', '#30385e', 0.45, '#ffe29a', Math.round(w * 1.2), Math.round(h)), x, 0, z));
     add(g, lamp(5), 4.5, 0, -3.5); } };
+  // ---------- 2027-01-01 裏技シリーズ(③。分析は ../urawaza_analysis.md) ----------
+  SETS.exam = { bg: '#f1ede2', floor: '#d3bd9b', light: 1.7, make(g) {   // 試験会場(後ろの席まで受験生)
+    wallBack(g, '#f4efe2', -13, 16, 50); add(g, box(13, 4.4, 0.2, '#b98a66'), 0, 6.6, -12.9); const bd = panel('', 12.4, 3.9, { bg: '#2f5e4e', fg: '#f5f5f5' }); bd.position.set(0, 6.6, -12.7); g.add(bd);
+    g.userData.sign = (t) => { bd.material.map = textTex(t, { bg: '#2f5e4e', fg: '#f5f5f5', w: 814, h: 256 }); };
+    const C = ['#5b8fd6', '#e2574c', '#3f9e6e', '#f2a65a', '#9b8cd9', '#6a7a8c'];
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) { const x = (i - 2) * 3.1 + (r % 2 ? 0.5 : 0), z = -4.6 - r * 2.5;
+      add(g, mob(C[(i * 2 + r) % 6], 0.95), x, 0, z); add(g, box(1.9, 0.12, 1.1, '#d9a47c'), x, 0.95, z + 0.95); add(g, box(1.7, 0.8, 0.08, '#c08a62'), x, 0.5, z + 1.4); } } };
+  SETS.desk = { bg: '#b98557', floor: '#c9976a', light: 1.55, make(g) {   // 机の上(手元の寄り用)
+    const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.fillStyle = '#d3a273'; x.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 46; i++) { x.strokeStyle = i % 3 ? 'rgba(140,90,50,.22)' : 'rgba(255,225,180,.25)'; x.lineWidth = 2 + (i * 7) % 6; x.beginPath(); const y = i * 23; x.moveTo(0, y); x.bezierCurveTo(300, y + Math.sin(i) * 22, 700, y - Math.cos(i * 1.7) * 22, 1024, y); x.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; ground(g, 26, 26, null, t); } };
+  SETS.blue = { sky: ['#1b4fa8', '#7cc4f5'], floor: '#2d6fc4', light: 1.8, make(g) {   // 青い背景(数字・グラフ用)
+    ground(g, 80, 80, null, tileTex('#3f86d8', '#7fb6ee', 6)); } };
+
   for (const k of Object.keys(SETS)) { const s = SETS[k]; s.g = new THREE.Group(); s.make(s.g); s.g.visible = false; scene.add(s.g); }
   const OLD = DIR.SET_NAMES || [];
   let curSet = null;
@@ -210,6 +224,50 @@ export function createCaps(ctx) {
   // 台本の shot.obj: [{"n":"money_tower","id":"t1","x":-0.8,"z":-0.5,"p":"2.2","c":"#3f7fd6"}]。同じ id は次のカットにも続けて出せる(p の値は前から伸びる)
   const BILL = '#efe6c8';
   const OBJ = {
+    // 2027-01-01 裏技シリーズ
+    // 立体の大きな文字(p=文字、c=色)。同じ形の板を奥へ重ねて厚みを出す
+    word3: { free: 1, make(o) { const g = new THREE.Group(); const ls = String(o.p || '').split('/'); const fs = 200, c0 = document.createElement('canvas').getContext('2d'); c0.font = `900 ${fs}px "M PLUS Rounded 1c"`;
+        const w = Math.ceil(Math.max(...ls.map(l => c0.measureText(l).width))) + 90, h = ls.length * 230 + 50;
+        const face = (stroke, fill, lw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.font = `900 ${fs}px "M PLUS Rounded 1c"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+          ls.forEach((l, i) => { const y = 140 + i * 230; x.strokeStyle = stroke; x.lineWidth = lw; x.strokeText(l, w / 2, y); x.fillStyle = fill; x.fillText(l, w / 2, y); }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+        const W3 = o.w || 5, geo = new THREE.PlaneGeometry(W3, W3 * h / w), col = o.c || '#e8192c', dk = '#' + new THREE.Color(col).multiplyScalar(0.28).getHexString();
+        const side = new THREE.MeshBasicMaterial({ map: face(dk, dk, 46), alphaTest: 0.5 }), front = new THREE.MeshBasicMaterial({ map: face('#ffffff', col, 40), transparent: true });
+        const in3 = new THREE.Group(); for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(geo, side); m.position.z = -0.045 * (i + 1); in3.add(m); } in3.add(new THREE.Mesh(geo, front)); g.add(in3); g.userData.in3 = in3; return g; },
+      tick(g, lt, t) { g.userData.in3.rotation.set(-0.06, 0.26 * Math.sin(t * 2.2), 0.03 * Math.sin(t * 3.1)); } },
+    // 棒グラフ(p=％、l=下の名前、c=色)。同じ id で p を変えると伸びる
+    bar: { free: 1, make(o) { const g = new THREE.Group(); const b = box(1.5, 1, 1.1, o.c || '#ffb300', 0.35); b.geometry.translate(0, 0.5, 0); b.castShadow = true; g.add(b); g.userData.b = b;
+        const l = panel(o.l || '', 1.9, 1.0, { bg: '#ffffff', fg: '#22324a', res: 2, pad: 50 }); l.position.set(0, 0.55, 0.75); g.add(l);
+        const c = document.createElement('canvas'); c.width = 512; c.height = 256; const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const v = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.25), new THREE.MeshBasicMaterial({ map: tx, transparent: true })); g.add(v); Object.assign(g.userData, { v, c, tx }); return g; },
+      set(g, v) { const u = g.userData, H = Math.max(0.02, v * 0.084); g.visible = v > 0.3; u.b.scale.y = H; u.v.position.set(0, H + 0.75, 0.3); const n = Math.round(v); if (u.n === n) return; u.n = n; const x = u.c.getContext('2d'); x.clearRect(0, 0, 512, 256);
+        x.font = '900 190px "M PLUS Rounded 1c"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.strokeStyle = '#16263f'; x.lineWidth = 34; x.strokeText(n + '%', 256, 132); x.fillStyle = '#ffffff'; x.fillText(n + '%', 256, 132); u.tx.needsUpdate = true; } },
+    xmark: { free: 1, make() { const g = new THREE.Group(); for (const r of [0.785, -0.785]) { const w = box(5.0, 1.15, 0.5, '#ffffff'); w.rotation.z = r; g.add(w); const b = box(4.7, 0.85, 0.62, '#e8192c', 0.35); b.rotation.z = r; g.add(b); } return g; }, tick(g, lt) { g.rotation.z = 0.5 * Math.exp(-lt * 7) * Math.cos(lt * 28); } },
+    // マークシート(机の上に寝かせる)。p: keep=②のまま鉛筆が迷う / change=②を消して③をぬる / smudge=消し跡が残ったまま③ / clean=きれいに消して③ / blank=②のまま
+    marksheet: { nopop: 1, free: 1, make(o) { const g = new THREE.Group(), K = 200, c = document.createElement('canvas'); c.width = 1100; c.height = 1300; const x = c.getContext('2d'); x.fillStyle = '#fffdf6'; x.fillRect(0, 0, 1100, 1300); x.fillStyle = '#ef7f6d'; x.fillRect(0, 0, 1100, 26); x.fillRect(0, 1274, 1100, 26);
+        const row = i => 140 + i * 170, colX = j => 380 + j * 180, ANS = [2, 0, 3, -1, 0, 2, 1], P0 = [-5.5 / 2, -6.5 / 2]; const at = (px, py) => [P0[0] + px / K, P0[1] + py / K];
+        for (let i = 0; i < 7; i++) { if (i === 3) { x.fillStyle = '#fff0a8'; x.fillRect(30, row(i) - 82, 1040, 164); } x.strokeStyle = '#f0a79a'; x.lineWidth = 3; x.strokeRect(30, row(i) - 82, 1040, 164); x.fillStyle = '#3b3b3b'; x.font = '800 72px "M PLUS Rounded 1c"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('問' + (i + 1), 160, row(i));
+          for (let j = 0; j < 4; j++) { x.beginPath(); x.ellipse(colX(j), row(i), 46, 62, 0, 0, 7); if (ANS[i] === j) { x.fillStyle = '#33363c'; x.fill(); } else { x.strokeStyle = '#e2705d'; x.lineWidth = 6; x.stroke(); x.fillStyle = '#e2705d'; x.font = '700 62px "M PLUS Rounded 1c"'; x.fillText(String(j + 1), colX(j), row(i) + 3); } } }
+        const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const sh = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.05, 6.5), [0, 1, 2, 3, 4, 5].map(i => i === 2 ? new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 }) : mat('#f4efe2'))); sh.position.y = 0.06; sh.receiveShadow = true; g.add(sh);
+        const blob = (j, col, sx = 1) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true })); m.rotation.x = -Math.PI / 2; const [a, b] = at(colX(j), row(3)); m.position.set(a, 0.1 + 0.004 * j, b); m.userData.s = [0.235 * sx, 0.315]; g.add(m); return m; };
+        const m2 = blob(1, '#33363c'), m3 = blob(2, '#33363c'), sm = blob(1, '#8d8f94', 1.35); sm.position.y = 0.095; sm.material.opacity = 0.62;
+        const pen = new THREE.Group(); add(pen, cyl(0.15, 0.15, 3.0, '#2f9e6a', 6), 0, 2.1, 0); add(pen, cyl(0.15, 0.03, 0.55, '#f0cf9f', 12), 0, 0.33, 0); add(pen, cyl(0.045, 0.005, 0.14, '#2b2b2b', 8), 0, 0.06, 0); add(pen, cyl(0.155, 0.155, 0.16, '#d8b24a', 12), 0, 3.5, 0); pen.traverse(q => { q.castShadow = true; }); pen.rotation.set(0.25, 0, -0.62); g.add(pen);
+        const er = new THREE.Group(); add(er, box(0.62, 0.36, 0.5, '#ffffff'), 0, 0, 0); add(er, box(0.95, 0.4, 0.54, '#3f7fd6'), 0.7, 0, 0); er.traverse(q => { q.castShadow = true; }); g.add(er);
+        Object.assign(g.userData, { m2, m3, sm, pen, er, st: String(o.p || 'keep'), a2: at(colX(1), row(3)), a3: at(colX(2), row(3)) }); return g; },
+      tick(g, lt, t) { const u = g.userData, S2 = (m, k) => { m.visible = k > 0.01; m.scale.set(m.userData.s[0] * k, m.userData.s[1] * k, 1); }; const st = u.st, [x2, z2] = u.a2, [x3, z3] = u.a3; const hov = 0.25 + 0.06 * Math.sin(t * 9);
+        u.er.position.set(-2.1, 0.28, 2.6); u.er.rotation.set(0, 0.5, 0); u.m2.material.opacity = 1; S2(u.sm, 0);
+        if (st === 'keep' || st === 'blank') { S2(u.m2, 1); S2(u.m3, 0); const k = st === 'keep' ? 0.5 + 0.5 * Math.sin(t * 3.2) : 0.5; u.pen.position.set(x2 + (x3 - x2) * k, hov, z2 + 0.1); return; }
+        const er = clamp((lt - 0.1) / 0.8), fi = st === 'change' ? clamp((lt - 1.1) / 0.6) : 1;
+        if (st === 'change') { S2(u.m2, 1); u.m2.material.opacity = 1 - er; if (er >= 1) u.m2.visible = false; if (er < 1) u.er.position.set(x2 + 0.15 + Math.sin(lt * 26) * 0.28, 0.32, z2); } else S2(u.m2, 0);
+        if (st === 'smudge') S2(u.sm, 1);
+        S2(u.m3, fi); u.pen.position.set(x3 + (fi < 1 ? Math.sin(t * 24) * 0.14 : 0.3), fi < 1 && fi > 0 ? 0.1 : hov, z3 + (fi < 1 ? 0 : 0.25)); } },
+    // 答案の束(p=枚数の見た目 1〜40)
+    sheets: { free: 1, make() { const g = new THREE.Group(); g.userData.s = []; for (let i = 0; i < 40; i++) { const b = box(2.6, 0.07, 1.9, i % 2 ? '#fffdf6' : '#f1e6d2'); b.position.set(Math.sin(i * 2.3) * 0.09, 0.05 + i * 0.1, Math.cos(i * 1.7) * 0.07); b.rotation.y = Math.sin(i * 3.1) * 0.06; g.add(b); g.userData.s.push(b); } return g; }, set(g, v) { const n = Math.round(v); g.userData.s.forEach((b, i) => { b.visible = i < n; }); } },
+    // 研究の紹介カード(紙)。p=「/」区切り(1行目=論文の題)
+    paper: { make(o) { const g = new THREE.Group(), c = document.createElement('canvas'); c.width = 900; c.height = 1160; const x = c.getContext('2d'); x.fillStyle = '#fffef9'; x.fillRect(0, 0, 900, 1160); x.fillStyle = '#1b4fa8'; x.fillRect(0, 0, 900, 96); x.fillStyle = '#fff'; x.font = '800 52px "M PLUS Rounded 1c"'; x.textBaseline = 'middle'; x.fillText('論文(心理学)', 50, 50);
+        x.fillStyle = '#22262e'; String(o.p || '').split('/').forEach((l, i) => { x.font = `${i < 3 ? 900 : 700} ${i < 3 ? 66 : 46}px "M PLUS Rounded 1c"`; x.fillText(l, 50, i < 3 ? 190 + i * 92 : 480 + (i - 3) * 62); });
+        x.fillStyle = '#cfd3da'; for (let i = 0; i < 9; i++) for (const q of [0, 1]) x.fillRect(50 + q * 415, 660 + i * 50, i === 8 ? 210 : 375, 18);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 5.41), new THREE.MeshBasicMaterial({ map: t })); add(g, m, 0, 3.0, 0); const bk = box(4.3, 5.5, 0.08, '#d5d9e0'); add(g, bk, 0, 3.0, -0.06); return g; }, tick(g, lt, t) { g.rotation.y = 0.12 * Math.sin(t * 1.4); } },
+    // 押せるボタン(p=文字、c=色)。少したつと押しこまれる
+    btn: { free: 1, make(o) { const g = new THREE.Group(); const b = box(3.5, 1.15, 0.6, o.c || '#2f7df0', 0.35); g.add(b); const p = panel(o.p || '', 3.3, 1.0, { fg: '#ffffff', res: 2, weight: 900 }); p.position.z = 0.31; g.add(p); g.userData.at = o.at || 0.7; return g; }, tick(g, lt) { const k = lt - g.userData.at; const q = k > 0 && k < 0.3 ? Math.sin(k / 0.3 * Math.PI) : 0; g.scale.multiplyScalar(1 - 0.14 * q); } },
     money_tower: { make(o) { const g = new THREE.Group(); g.userData.slabs = []; for (let i = 0; i < 40; i++) { const s = new THREE.Group(); add(s, box(1.3, 0.34, 0.75, BILL), 0, 0, 0); add(s, box(0.4, 0.36, 0.79, o.c || '#3f7fd6'), 0, 0, 0); /* 札束の真ん中の帯(縦につながって色の柱に見える) */ s.position.y = 0.17 + i * 0.36; g.add(s); g.userData.slabs.push(s); } return g; },
       set(g, v) { const n = Math.round(v * 4); g.userData.slabs.forEach((s, i) => { s.visible = i < n; }); } },   // 1億 = 4段(1.44)
     pole: { make() { const g = new THREE.Group(); add(g, cyl(0.07, 0.07, 12, '#e8e8e8', 8), 0, 6, 0); for (let i = 1; i <= 3; i++) { add(g, box(2.2, 0.06, 0.06, '#5b4b42'), 0, i * 1.44, 0); const l = panel(`${i}億`, 0.7, 0.35, { bg: '#ffffff', fg: '#3b2a22' }); l.position.set(0, i * 1.44 + 0.25, 0.05); g.add(l); } add(g, box(0.9, 0.12, 0.9, '#6b4a33'), 0, 0.06, 0); return g; } },
@@ -324,8 +382,12 @@ export function createCaps(ctx) {
     else if (n === 'dutch') { P(f.x + 2, 3.6, f.z + 11.5 + push * 0.6, f.x, f.y - 0.6, f.z); cam.rotateZ(0.16); }
     else if (n === 'obj') { const o = sh._objC || { x: 0, z: 0, h: 4 }; P(o.x + 0.6 + sw, o.h * 0.55 + 1.5, o.z + 10 + o.h * 1.5 + push, o.x, o.h * 0.42, o.z); }   // 物(柱など)の全体
     else if (n === 'up') { const o = sh._objC || { x: 0, z: 0, h: 4 }; P(o.x + 2.5, 0.8, o.z + 8 + o.h * 0.8 + push, o.x, o.h * 0.55, o.z); }        // 物を見上げる
+    else if (n === 'desk') P(sw, 15.5 + push, 8.6, -0.1, 0, 1.9);                      // 机の上(マークシート全体)
+    else if (n === 'mark') P(1.0 + sw, 10.2 + push, 6.2, 0.75, 0, 1.0);                    // マークの寄り
+    else if (n === 'bars') P(0.5 + sw, 4.4, 24 + push, 0, 1.3, 0);                         // 棒グラフ(下の名前が字幕にかからない高さ)
     else if (n === 'sky') P(1.5, 2.5 + push, 16, 3.6, 9.5, -12);                            // 背景(時計塔など)を見上げる
     else P(mx + sw, 4.6, 19 + push, mx, 2.8, 0);
+    if (S_ref.drift) cam.translateZ(-Math.min(pt, 4) * S_ref.drift);   // 2027-01-01 裏技シリーズ: カットの間ずっと少しずつ寄る
   }
 
   // 2026-12-30 益田さん指示: 動物の気持ちが分かるマーク(怒り💢・汗・びっくり・しょんぼり・うれしい・はてな・ハート)。顔の右上に出す
@@ -409,11 +471,11 @@ export function createCaps(ctx) {
       // 物
       for (const id of Object.keys(objs)) objs[id].m.visible = false;
       let oc = null;
-      (sh.obj || []).forEach(o => { const id = o.id || o.n; const ob = objs[id]; if (!ob) return; ob.m.visible = true;
+      (sh.obj || []).forEach(o => { const id = o.id || o.n; const ob = objs[id]; if (!ob || (ob.n === 'word3' && window.CAPS_IN_COVER)) return; ob.m.visible = true;
         const fresh = !shots.slice(0, si).some(s2 => (s2.obj || []).some(x => (x.id || x.n) === id)) || isLoop;
-        const k = fresh ? eob(clamp(lt / 0.3)) : 1; ob.m.scale.setScalar(Math.max(0.001, k * (o.s || 1)));
+        const k = fresh && !ob.def.nopop ? eob(clamp(lt / 0.3)) : 1; ob.m.scale.setScalar(Math.max(0.001, k * (o.s || 1)));
         ob.m.position.set(o.x || 0, (o.y || 0) + (fresh ? (1 - k) * 1.5 : 0), o.z || 0); ob.m.rotation.y = o.ry || 0;
-        const v1 = parseFloat(o.p); if (ob.def.set && !isNaN(v1)) { const v0 = isLoop ? v1 : prevVal(id, si); ob.def.set(ob.m, v0 + (v1 - v0) * eob(clamp((lt - 0.15) / 0.9))); }
+        const v1 = parseFloat(o.p); if (ob.def.set && !isNaN(v1)) { const v0 = isLoop ? v1 : prevVal(id, si); ob.def.set(ob.m, v0 + (v1 - v0) * (ob.def.free ? 1 - Math.pow(1 - clamp((lt - 0.15) / 0.8), 3) : eob(clamp((lt - 0.15) / 0.9)))); }
         if (ob.def.tick) ob.def.tick(ob.m, lt, t);
         const h = ob.n === 'money_tower' ? Math.max(1, (parseFloat(o.p) || 1) * 1.44) : ob.n === 'ring' ? 2 : 4.5;
         (oc = oc || []).push({ x: o.x || 0, z: o.z || 0, h }); });
@@ -436,7 +498,7 @@ export function createCaps(ctx) {
       (sh.obj || []).forEach(o => { const id = o.id || o.n; const ob = objs[id]; if (!ob || !ob.m.visible) return;
         sh._dx = sh._dx || {};
         if (sh._dx[id] === undefined) { camEnd(); const sc = ob.m.scale.x, py = ob.m.position.y; ob.m.scale.setScalar(o.s || 1); ob.m.position.y = o.y || 0; ob.m.updateMatrixWorld(true);
-          let dx = 0; const r = objRect(ob.m);
+          let dx = 0; const r = ob.def.free ? null : objRect(ob.m);
           if (r && r.x1 - r.x0 < W * 0.8) { const M = 40;
             for (let i = 0; i < 30; i++) { ob.m.position.x = (o.x || 0) + dx; ob.m.updateMatrixWorld(true); const q = objRect(ob.m);
               if (q.x0 < M) dx += 0.1; else if (q.x1 > W - M) dx -= 0.1; else break; } }
@@ -445,6 +507,7 @@ export function createCaps(ctx) {
         const sc2 = ob.m.scale.x, py2 = ob.m.position.y; ob.m.scale.setScalar(o.s || 1); ob.m.position.y = o.y || 0; ob.m.updateMatrixWorld(true);   // テロップよけは出きった大きさで測る
         const r = objRect(ob.m); if (r && r.x1 - r.x0 < W * 0.8) objRects.push(r);
         ob.m.scale.setScalar(sc2); ob.m.position.y = py2; ob.m.updateMatrixWorld(true); });
+      if (S.drift) { const w = sh.whip && !isLoop ? 1 - clamp(lt / 0.16) : 0; renderer.domElement.style.filter = w ? `blur(${(w * 16).toFixed(1)}px)` : ''; cam.rotateY(-0.35 * w * w); }   // whip: 横にふってから場面に入る
       blink(on.map(k => chars[k]), t); renderer.render(scene, cam);
 
       // ---- テロップ ----
@@ -531,7 +594,7 @@ export function createCaps(ctx) {
       else if (isLoop) { const e = pop(lt, 0.05, 0.3);
         h += `<div class="cloop" style="transform:scale(${e})">${hlText(S.loop_title || S.title, S.title_hl, 'red')}</div>`;
         if (S.loop_q) h += `<div class="cloopq" style="opacity:${clamp((lt - 0.4) / 0.2)}">${esc(S.loop_q)}</div>`; }
-      h += `<div class="cap">${esc(S.cap || '')}${S.cap ? ' / ' : ''}${S.credit || ''}</div>`;
+      h += `<div class="cap"${S.drift ? ' style="color:#fff;-webkit-text-stroke:5px #2b211c;paint-order:stroke fill"' : ''}>${esc(S.cap || '')}${S.cap ? ' / ' : ''}${S.credit || ''}</div>`;
       ui.innerHTML = h;
       // 2026-12-30: Instagram の隠れる場所(UI)と重なっていないかを render.js が調べるため、キャラと物の画面上の四角を残す
       window.CAPS_RECTS = { chars: on.filter(k => chars[k].g.visible).map(k => ({ k, r: objRect(chars[k].g) })), objs: objRects };
