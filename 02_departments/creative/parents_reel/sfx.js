@@ -49,6 +49,13 @@ function events(segs, offset) {
       if (sh.sum) add('kira', g.start + 0.1);
       if (sh.sfx) add(sh.sfx, g.start + 0.1);
       if (sh.boom) add('don', g.start + 0.05);
+      // 2027-01-01 裏技シリーズ: 横ぶれ(whip)の切り替え・棒が伸びる・消してぬる・ボタンが押される時だけ音を足す
+      if (sh.whip) add('whoosh', g.start - 0.05);
+      for (const o of sh.obj || []) { const same = (pv.obj || []).find(x => (x.id || x.n) === (o.id || o.n));
+        if (o.n === 'bar' && parseFloat(o.p) > 0 && !(same && same.p === o.p)) add('pop', g.start + 0.75);
+        if (o.n === 'marksheet' && o.p === 'change') { add('whoosh', g.start + 0.35); add('pop', g.start + 1.65); }
+        if (o.n === 'marksheet' && o.p === 'clean') add('kira', g.start + 0.2);
+        if (o.n === 'btn') add('pop', g.start + (o.at || 0.7)); }
       if (g.kind === 'loop' && segs.some(x => x.shot && x.shot._goro)) add('kira', g.start + 0.5);
       for (const sy of g.says || []) add('pop', g.start + sy.at); });
     return ev.sort((a, b) => a.at - b.at);

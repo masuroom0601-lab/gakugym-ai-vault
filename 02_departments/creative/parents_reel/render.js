@@ -38,7 +38,7 @@ function toPhrases(nar) {
   arr = arr.map(x => (typeof x === 'object' && x) ? (x.en && !x.t ? { ...x, t: x.en } : x) : { t: String(x).trim() }).filter(x => x.t && x.t.trim());
   const out = [];
   for (const o of arr) {
-    const p = o.t.trim(), meta = { prop: o.prop, act: o.act, who: o.who, speed: o.speed, en: o.en, stress: o.stress };
+    const p = o.t.trim(), meta = { prop: o.prop, act: o.act, who: o.who, speed: o.speed, en: o.en, stress: o.stress, yomi: o.yomi };
     const plain = p.replace(/\//g, '');
     if (plain.length <= 22 || p.includes('/')) { out.push({ text: p, ...meta }); continue; }
     // 長すぎる時は「、」で分ける(小物・動きの指定は最初のかけらに付ける)
@@ -64,7 +64,7 @@ function buildSegs(S) {
   // 2026-12-30 益田さん指示: CAPS navi 式(caps 型)。1カット=1フレーズ。最後に出だしの絵へ戻るループ
   if (S.type === 'caps') {
     // 2026-12-30: 語呂合わせ型(S.goro)は、セリフ(say)だけでナレーションの無いカットがある。締めは語呂の文を2回読む(loop_nar は配列も可)
-    const segs = S.shots.map(sh => ({ kind: 'shot', shot: sh, nar: sh.nar ? [{ t: sh.nar }] : [], extra: sh.hold || 0 }));
+    const segs = S.shots.map(sh => ({ kind: 'shot', shot: sh, nar: sh.nar ? [{ t: sh.nar, yomi: sh.yomi }] : [], extra: sh.hold || 0 }));
     // 2026-12-30 益田さん指示(語呂合わせの締めは全部この型): 「語呂の文(ふつうの速さ)」→「音の部分(やや速く)」→「音の部分(やや速く)」→「英単語(ネイティブ)」
     const G = S.goro, loopNar = G ? [{ t: G.line_yomi || G.line, speed: 1.2 }, { t: G.hit_yomi || G.hit, speed: 1.5 }, { t: G.hit_yomi || G.hit, speed: 1.5, stress: G.hit_stress || [] }, { en: G.word }]
       : (Array.isArray(S.loop_nar) ? S.loop_nar : [S.loop_nar]).map(x => (x && typeof x === 'object') ? x : { t: x });
@@ -331,7 +331,7 @@ async function tts(text, id, file, speed, stress) {
     }
     for (const ph of toPhrases(g.nar)) {
       const file = path.join(wdir, `n${n++}.wav`);
-      const a = noVoice ? [...speakText(ph.text)].length / 9.3 : ph.en ? ttsEn(ph.en, file) : await tts(speakText(ph.text), id, file, ph.speed, ph.stress);
+      const a = noVoice ? [...speakText(ph.text)].length / 9.3 : ph.en ? ttsEn(ph.en, file) : await tts(ph.yomi || speakText(ph.text), id, file, ph.speed, ph.stress);
       g.subs.push({ text: subText(ph.text), at: c, dur: a, prop: ph.prop, act: ph.act, who: ph.who || g.defWho });
       if (!noVoice) clips.push({ file, at: t + c + COVER });   // 表紙の分だけ後ろへ
       c += a + GAP;
