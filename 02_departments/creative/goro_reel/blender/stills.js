@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');// node stills.js 声フォルダ コマフォルダ "cuts" クレジット コマ番号 出力フォルダ
+const [,,vd,fd,cuts,credit,list,out]=process.argv;
+(async()=>{const T=JSON.parse(fs.readFileSync(vd+'/t.json')),b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:.35});await p.goto('file://'+__dirname+'/movie.html');await p.evaluate(a=>init(...a),[T,JSON.parse(cuts),credit]);await p.evaluate(()=>document.fonts.ready);
+let k=0;for(const n of list.split(',').map(Number)){await p.evaluate(([t,s])=>seek(t,s),[n/12+.04,fd+'/'+String(n).padStart(4,'0')+'.jpg']);await p.waitForTimeout(150);await p.screenshot({path:`${out}/${String(k++).padStart(2,'0')}.png`});
+const o=await p.evaluate(()=>[...document.querySelectorAll('.c,.cap,#cr,#bt')].filter(e=>getComputedStyle(e).display!='none'&&getComputedStyle(e).opacity>.5).map(e=>{const r=e.getBoundingClientRect();return [e.textContent.slice(0,8),r.left|0,r.top|0,r.right|0,r.bottom|0].join(' ')}));console.log(n,o.join(' | '))}await b.close()})()

@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="node_modules/@fontsource/noto-sans-jp/900.css"><link rel=stylesheet href="node_modules/@fontsource/noto-sans-jp/400.css"><link rel=stylesheet href="node_modules/@fontsource/poppins/900.css">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans JP";font-weight:900;color:#1d1d1d;position:relative}body>*{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px}
+#top{left:0;top:292px;width:1080px;height:80px;background:#ffe100;display:flex;align-items:center;justify-content:center;font-size:46px;letter-spacing:2px}
+#card{left:240px;top:392px;width:600px;height:200px;background:#fff;border-radius:26px;border:5px solid #1d1d1d;box-shadow:0 10px 0 #1d1d1d;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#card .w{font:900 102px/.95 Poppins;color:#e4007f;margin-top:-8px}#card .m{font-size:60px;line-height:1.15;margin-top:4px}
+.c{position:absolute;writing-mode:vertical-rl;text-orientation:upright;line-height:1.12;letter-spacing:2px;color:#ffe100;-webkit-text-stroke:16px #1d1d1d;paint-order:stroke fill;white-space:nowrap;transform-origin:50% 0}.tcy{text-combine-upright:all}
+.cap{position:absolute;left:0;width:1080px;text-align:center;color:#fff;-webkit-text-stroke:18px #1d1d1d;paint-order:stroke fill}
+#band{left:0;top:1300px;width:1080px;height:236px;background:#e6f5b0}#bt{left:150px;top:1396px;font-size:92px;line-height:1;white-space:nowrap}#bt .h{color:#e4007f}#hit{position:relative;display:inline-block}
+.ul{position:absolute;left:0;right:0;height:10px;border-radius:5px;background:#e60033;transform-origin:left}#en{position:absolute;left:0;bottom:calc(100% + 4px);font:900 64px/1 Poppins;color:#e4007f}
+#cr{left:90px;top:1690px;width:900px;text-align:center;font-size:21px;line-height:1.45;font-weight:400;color:#1f3a25}</style>
+<img id=bg><div id=top>英検3級　頻出語</div><div id=card><div class=w>borrow</div><div class=m>「借りる」</div></div><div id=x style="left:0;top:0"></div>
+<div id=band></div><div id=bt><span id=hit>ボロボロ<i class=ul id=u1 style="top:calc(100% + 4px)"></i><i class=ul id=u2 style="top:calc(100% + 19px)"></i><span id=en>borrow</span></span>を<span class=h>借りる</span></div><div id=cr></div>
+<script>
+let T,C,els=[];const cl=x=>Math.max(0,Math.min(1,x)),back=x=>{x=cl(x);return 1+2.9*(x-1)**3+1.9*(x-1)**2};
+function init(t,cuts,credit){T=t;cr.innerHTML='※語呂合わせは覚え方の一例です<br>'+credit;const [c2,c3,c4,c5]=cuts;
+const col=(txt,l,tp,f,a,b)=>{const d=document.createElement('div');d.className='c';d.innerHTML=txt;d.style.cssText=`left:${l}px;top:${tp}px;font-size:${f}px`;x.append(d);els.push([d,a,b])};
+const cap=(txt,tp,f,a,b,ff)=>{const d=document.createElement('div');d.className='cap';d.innerHTML=txt;d.style.cssText=`top:${tp}px;font-size:${f}px;${ff||''}`;x.append(d);els.push([d,a,b])};
+cap('borrow',1410,120,T.word[0]-.05,T.mean[0]-.03,'font-family:Poppins');cap('借りる',1400,110,T.mean[0]-.03,T.s1a[0]-.08);
+col('雨だワン…',788,660,88,T.s1a[0],c2);col('傘がないワン',690,660,88,T.s1b[0],c2);
+const k=(T.s2a[1]-T.s2a[0])*.58;col('ボロボロ',222,628,74,T.s2a[0],c3);col('だけど',139,628,74,T.s2a[0]+k,c3);col('使うクマ？',56,628,74,T.s2b[0],c3);
+col('ボロボロ<span class=tcy>!?</span>',782,905,116,T.s3[0],c4);
+col('ボロボロでも',846,930,84,T.s4a[0],c5);col('借りるワン！',750,930,84,T.s4b[0],c5)}
+async function seek(t,img){if(bg.dataset.s!==img){bg.dataset.s=img;bg.src=img;await bg.decode()}
+for(const [d,a,b] of els){const on=t>=a-.001&&t<b;d.style.display=on?'':'none';const p=(t-a)/.3;d.style.transform=`scale(${.35+.65*back(p)})`;d.style.opacity=cl(p*5+.3)}
+const q=cl((t-(T.band[0]-.2))/.2);band.style.opacity=bt.style.opacity=q;
+const u=T.band[0]+.5;u1.style.transform=`scaleX(${cl((t-u)/.35)})`;u2.style.transform=`scaleX(${cl((t-T.hit1[0])/.3)})`;const e=(t-T.hit2[0])/.3;en.style.opacity=cl(e*4);en.style.transform=`scale(${.5+.5*back(e)})`;en.style.transformOrigin='left bottom'}
+</script>
