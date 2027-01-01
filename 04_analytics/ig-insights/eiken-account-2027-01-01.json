@@ -1,0 +1,823 @@
+{
+ "profile": {
+  "user_id": "17841476126797477",
+  "username": "massu_gakugym",
+  "name": "まっすー | 1日1問の英検対策道場@学ジム",
+  "biography": "【英語に苦しむ受験生へ】\nそんな人におすすめなのが......英検です！👀\n中学生なら準2級、高校生なら準1級取得で、難関入試でも加点や受験免除等、入試が楽に進む優遇が受けられます！🙌\nこのアカウントでは、3級〜準1級の問題を1日1問解説付きで出題しています。\n今の貴方の実力、試してみませんか？",
+  "website": "https://www.amazon.co.jp/dp/B0HVHG7JF5",
+  "followers_count": 1240,
+  "follows_count": 838,
+  "media_count": 84,
+  "id": "29791734660446089"
+ },
+ "days": [
+  {
+   "date": "11/17",
+   "profile_views": 58,
+   "accounts_engaged": 40,
+   "views": 3328,
+   "follow_follower": 35,
+   "follow_non_follower": 0,
+   "reach": 2279,
+   "reach_non_follower": 2193,
+   "reach_follower": 105
+  },
+  {
+   "date": "11/18",
+   "profile_views": 41,
+   "accounts_engaged": 52,
+   "views": 3318,
+   "follow_follower": 18,
+   "follow_non_follower": 3,
+   "reach": 2454,
+   "reach_non_follower": 2363,
+   "reach_follower": 90
+  },
+  {
+   "date": "11/19",
+   "profile_views": 19,
+   "accounts_engaged": 8,
+   "views": 651,
+   "follow_follower": 4,
+   "follow_non_follower": 1,
+   "reach": 371,
+   "reach_non_follower": 293,
+   "reach_follower": 80
+  },
+  {
+   "date": "11/20",
+   "profile_views": 18,
+   "accounts_engaged": 12,
+   "views": 1788,
+   "follow_follower": 3,
+   "follow_non_follower": 4,
+   "reach": 1374,
+   "reach_non_follower": 1269,
+   "reach_follower": 89
+  },
+  {
+   "date": "11/21",
+   "profile_views": 12,
+   "accounts_engaged": 16,
+   "views": 3141,
+   "follow_follower": 5,
+   "follow_non_follower": 4,
+   "reach": 2594,
+   "reach_follower": 71,
+   "reach_non_follower": 2521
+  },
+  {
+   "date": "11/22",
+   "profile_views": 26,
+   "accounts_engaged": 22,
+   "views": 3458,
+   "follow_follower": 9,
+   "follow_non_follower": 6,
+   "reach": 2648,
+   "reach_follower": 80,
+   "reach_non_follower": 2580
+  },
+  {
+   "date": "11/23",
+   "profile_views": 26,
+   "accounts_engaged": 18,
+   "views": 2935,
+   "follow_follower": 4,
+   "follow_non_follower": 2,
+   "reach": 2222,
+   "reach_follower": 63,
+   "reach_non_follower": 2161
+  },
+  {
+   "date": "11/24",
+   "profile_views": 40,
+   "accounts_engaged": 39,
+   "views": 2355,
+   "follow_follower": 11,
+   "follow_non_follower": 2,
+   "reach": 1811,
+   "reach_follower": 70,
+   "reach_non_follower": 1760
+  },
+  {
+   "date": "11/25",
+   "profile_views": 55,
+   "accounts_engaged": 35,
+   "views": 2384,
+   "follow_follower": 27,
+   "follow_non_follower": 5,
+   "reach": 1406,
+   "reach_non_follower": 1341,
+   "reach_follower": 75
+  },
+  {
+   "date": "11/26",
+   "profile_views": 21,
+   "accounts_engaged": 10,
+   "views": 2640,
+   "follow_follower": 3,
+   "follow_non_follower": 2,
+   "reach": 1972,
+   "reach_follower": 74,
+   "reach_non_follower": 1900
+  },
+  {
+   "date": "11/27",
+   "profile_views": 17,
+   "accounts_engaged": 4,
+   "views": 598,
+   "follow_follower": 3,
+   "follow_non_follower": 3,
+   "reach": 368,
+   "reach_follower": 59,
+   "reach_non_follower": 308
+  },
+  {
+   "date": "11/28",
+   "profile_views": 25,
+   "accounts_engaged": 15,
+   "views": 672,
+   "follow_follower": 9,
+   "follow_non_follower": 2,
+   "reach": 369,
+   "reach_non_follower": 309,
+   "reach_follower": 65
+  },
+  {
+   "date": "11/29",
+   "profile_views": 24,
+   "accounts_engaged": 14,
+   "views": 1394,
+   "follow_follower": 10,
+   "follow_non_follower": 8,
+   "reach": 1000,
+   "reach_non_follower": 932,
+   "reach_follower": 71
+  },
+  {
+   "date": "11/30",
+   "profile_views": 32,
+   "accounts_engaged": 14,
+   "views": 1090,
+   "follow_follower": 7,
+   "follow_non_follower": 3,
+   "reach": 762,
+   "reach_non_follower": 686,
+   "reach_follower": 64
+  },
+  {
+   "date": "12/01",
+   "profile_views": 31,
+   "accounts_engaged": 22,
+   "views": 2950,
+   "follow_follower": 8,
+   "follow_non_follower": 2,
+   "reach": 2357,
+   "reach_non_follower": 2294,
+   "reach_follower": 67
+  },
+  {
+   "date": "12/02",
+   "profile_views": 21,
+   "accounts_engaged": 18,
+   "views": 2285,
+   "follow_follower": 4,
+   "follow_non_follower": 2,
+   "reach": 1718,
+   "reach_follower": 66,
+   "reach_non_follower": 1670
+  },
+  {
+   "date": "12/03",
+   "profile_views": 142,
+   "accounts_engaged": 82,
+   "views": 18178,
+   "follow_follower": 36,
+   "follow_non_follower": 6,
+   "reach": 13727,
+   "reach_follower": 91,
+   "reach_non_follower": 13696
+  },
+  {
+   "date": "12/04",
+   "profile_views": 106,
+   "accounts_engaged": 122,
+   "views": 14099,
+   "follow_follower": 52,
+   "follow_non_follower": 3,
+   "reach": 10183,
+   "reach_follower": 126,
+   "reach_non_follower": 10049
+  },
+  {
+   "date": "12/05",
+   "profile_views": 420,
+   "accounts_engaged": 396,
+   "views": 56309,
+   "follow_follower": 120,
+   "follow_non_follower": 4,
+   "reach": 39114,
+   "reach_non_follower": 39012,
+   "reach_follower": 246
+  },
+  {
+   "date": "12/06",
+   "profile_views": 128,
+   "accounts_engaged": 94,
+   "views": 19437,
+   "follow_follower": 31,
+   "follow_non_follower": 1,
+   "reach": 12888,
+   "reach_follower": 201,
+   "reach_non_follower": 12751
+  },
+  {
+   "date": "12/07",
+   "profile_views": 47,
+   "accounts_engaged": 31,
+   "views": 3529,
+   "follow_follower": 26,
+   "follow_non_follower": 3,
+   "reach": 2385,
+   "reach_non_follower": 2291,
+   "reach_follower": 113
+  },
+  {
+   "date": "12/08",
+   "profile_views": 87,
+   "accounts_engaged": 78,
+   "views": 10329,
+   "follow_follower": 19,
+   "follow_non_follower": 3,
+   "reach": 7564,
+   "reach_non_follower": 7439,
+   "reach_follower": 122
+  },
+  {
+   "date": "12/09",
+   "profile_views": 166,
+   "accounts_engaged": 136,
+   "views": 27669,
+   "follow_follower": 23,
+   "follow_non_follower": 1,
+   "reach": 20188,
+   "reach_non_follower": 19973,
+   "reach_follower": 173
+  },
+  {
+   "date": "12/10",
+   "profile_views": 162,
+   "accounts_engaged": 109,
+   "views": 21909,
+   "follow_follower": 21,
+   "follow_non_follower": 3,
+   "reach": 15668,
+   "reach_non_follower": 15566,
+   "reach_follower": 163
+  },
+  {
+   "date": "12/11",
+   "profile_views": 112,
+   "accounts_engaged": 63,
+   "views": 10890,
+   "follow_follower": 13,
+   "follow_non_follower": 2,
+   "reach": 7779,
+   "reach_non_follower": 7611,
+   "reach_follower": 170
+  },
+  {
+   "date": "12/12",
+   "profile_views": 111,
+   "accounts_engaged": 62,
+   "views": 11154,
+   "follow_follower": 17,
+   "follow_non_follower": 1,
+   "reach": 8197,
+   "reach_non_follower": 8084,
+   "reach_follower": 94
+  },
+  {
+   "date": "12/13",
+   "profile_views": 76,
+   "accounts_engaged": 82,
+   "views": 11091,
+   "follow_follower": 12,
+   "follow_non_follower": 5,
+   "reach": 8471,
+   "reach_follower": 98,
+   "reach_non_follower": 8397
+  },
+  {
+   "date": "12/14",
+   "profile_views": 87,
+   "accounts_engaged": 75,
+   "views": 12041,
+   "follow_follower": 7,
+   "follow_non_follower": 2,
+   "reach": 8978,
+   "reach_non_follower": 8856,
+   "reach_follower": 169
+  },
+  {
+   "date": "12/15",
+   "profile_views": 83,
+   "accounts_engaged": 84,
+   "views": 8147,
+   "follow_follower": 37,
+   "follow_non_follower": 3,
+   "reach": 5981,
+   "reach_follower": 208,
+   "reach_non_follower": 5806
+  },
+  {
+   "date": "12/16",
+   "profile_views": 158,
+   "accounts_engaged": 194,
+   "views": 11873,
+   "follow_follower": 67,
+   "follow_non_follower": 2,
+   "reach": 8695,
+   "reach_follower": 223,
+   "reach_non_follower": 8553
+  },
+  {
+   "date": "12/17",
+   "profile_views": 63,
+   "accounts_engaged": 67,
+   "views": 2877,
+   "follow_follower": 18,
+   "follow_non_follower": 1,
+   "reach": 2011,
+   "reach_follower": 205,
+   "reach_non_follower": 1830
+  },
+  {
+   "date": "12/18",
+   "profile_views": 72,
+   "accounts_engaged": 97,
+   "views": 4382,
+   "follow_follower": 27,
+   "follow_non_follower": 3,
+   "reach": 2063,
+   "reach_non_follower": 1933,
+   "reach_follower": 169
+  },
+  {
+   "date": "12/19",
+   "profile_views": 46,
+   "accounts_engaged": 26,
+   "views": 1841,
+   "follow_follower": 9,
+   "follow_non_follower": 8,
+   "reach": 953,
+   "reach_non_follower": 878,
+   "reach_follower": 89
+  },
+  {
+   "date": "12/20",
+   "profile_views": 33,
+   "accounts_engaged": 19,
+   "views": 1406,
+   "follow_follower": 6,
+   "follow_non_follower": 5,
+   "reach": 864,
+   "reach_follower": 56,
+   "reach_non_follower": 807
+  },
+  {
+   "date": "12/21",
+   "profile_views": 24,
+   "accounts_engaged": 13,
+   "views": 1312,
+   "follow_follower": 4,
+   "follow_non_follower": 4,
+   "reach": 798,
+   "reach_non_follower": 645,
+   "reach_follower": 149
+  },
+  {
+   "date": "12/22",
+   "profile_views": 52,
+   "accounts_engaged": 23,
+   "views": 3990,
+   "follow_follower": 8,
+   "follow_non_follower": 3,
+   "reach": 2693,
+   "reach_non_follower": 2528,
+   "reach_follower": 176
+  },
+  {
+   "date": "12/23",
+   "profile_views": 66,
+   "accounts_engaged": 54,
+   "views": 4823,
+   "follow_follower": 20,
+   "follow_non_follower": 4,
+   "reach": 3499,
+   "reach_non_follower": 3355,
+   "reach_follower": 151
+  },
+  {
+   "date": "12/24",
+   "profile_views": 62,
+   "accounts_engaged": 37,
+   "views": 6232,
+   "follow_follower": 16,
+   "follow_non_follower": 3,
+   "reach": 4417,
+   "reach_non_follower": 4267,
+   "reach_follower": 180
+  },
+  {
+   "date": "12/25",
+   "profile_views": 69,
+   "accounts_engaged": 50,
+   "views": 8976,
+   "follow_follower": 9,
+   "follow_non_follower": 5,
+   "reach": 6659,
+   "reach_follower": 179,
+   "reach_non_follower": 6510
+  },
+  {
+   "date": "12/26",
+   "profile_views": 140,
+   "accounts_engaged": 108,
+   "views": 10748,
+   "follow_follower": 38,
+   "follow_non_follower": 4,
+   "reach": 7164,
+   "reach_non_follower": 6962,
+   "reach_follower": 215
+  },
+  {
+   "date": "12/27",
+   "profile_views": 143,
+   "accounts_engaged": 96,
+   "views": 13738,
+   "follow_follower": 24,
+   "follow_non_follower": 5,
+   "reach": 9324,
+   "reach_follower": 239,
+   "reach_non_follower": 9099
+  },
+  {
+   "date": "12/28",
+   "profile_views": 79,
+   "accounts_engaged": 70,
+   "views": 9053,
+   "follow_follower": 13,
+   "follow_non_follower": 4,
+   "reach": 6061,
+   "reach_non_follower": 5873,
+   "reach_follower": 222
+  },
+  {
+   "date": "12/29",
+   "profile_views": 85,
+   "accounts_engaged": 78,
+   "views": 7118,
+   "follow_follower": 18,
+   "follow_non_follower": 8,
+   "reach": 4935,
+   "reach_follower": 205,
+   "reach_non_follower": 4714
+  },
+  {
+   "date": "12/30",
+   "profile_views": 215,
+   "accounts_engaged": 161,
+   "views": 18459,
+   "follow_follower": 35,
+   "follow_non_follower": 2,
+   "reach": 12502,
+   "reach_non_follower": 12272,
+   "reach_follower": 257
+  },
+  {
+   "date": "12/31",
+   "profile_views": 75,
+   "accounts_engaged": 53,
+   "views": 6696,
+   "reach": 4357,
+   "reach_follower": 215,
+   "reach_non_follower": 4127
+  }
+ ],
+ "demographics": {
+  "engaged_audience_demographics/age": {
+   "13-17": 1068,
+   "18-24": 349,
+   "25-34": 301,
+   "35-44": 99,
+   "45-54": 128,
+   "55-64": 53,
+   "65+": 30
+  },
+  "engaged_audience_demographics/gender": {
+   "F": 344,
+   "M": 482,
+   "U": 1202
+  },
+  "follower_demographics/age": {
+   "13-17": 638,
+   "18-24": 174,
+   "25-34": 153,
+   "35-44": 74,
+   "45-54": 120,
+   "55-64": 50,
+   "65+": 25
+  },
+  "follower_demographics/gender": {
+   "F": 235,
+   "M": 203,
+   "U": 796
+  }
+ },
+ "skips": [
+  {
+   "date": "01/01 07:53",
+   "cap": "【英単語語呂合わせ】tired=疲れた(英検3級)",
+   "views": 1965,
+   "skip_rate": 60
+  },
+  {
+   "date": "12/31 12:00",
+   "cap": "「afford」の意味、1秒で言える？",
+   "views": 1582,
+   "skip_rate": 72.6
+  },
+  {
+   "date": "12/31 10:40",
+   "cap": "「お母さんに部屋を片付けなさいと言われた」、say?tell",
+   "views": 13923,
+   "skip_rate": 61.2
+  },
+  {
+   "date": "12/30 08:01",
+   "cap": "英検2級の単語、60秒で40個いける?",
+   "views": 3799,
+   "skip_rate": 66.4
+  },
+  {
+   "date": "12/29 08:00",
+   "cap": "「〜したことで褒められた」を表す動詞、選べる?2級の語彙問題",
+   "views": 2616,
+   "skip_rate": 67.5
+  },
+  {
+   "date": "12/28 08:00",
+   "cap": "「いつから?」を表す一語、ちゃんと選べる?3級の文法問題にチ",
+   "views": 4797,
+   "skip_rate": 58.1
+  },
+  {
+   "date": "12/27 09:00",
+   "cap": "英検準2級プラスの単語、60秒で40個いける?",
+   "views": 2538,
+   "skip_rate": 64.6
+  },
+  {
+   "date": "12/26 06:32",
+   "cap": "関係代名詞、「の」の関係を見抜ける?準2級プラスの文法問題に",
+   "views": 2467,
+   "skip_rate": 64.1
+  },
+  {
+   "date": "12/25 06:30",
+   "cap": "大雪の日の電車、英語でどう言う?2級の語彙問題にチャレンジ!",
+   "views": 3185,
+   "skip_rate": 70.7
+  },
+  {
+   "date": "12/24 06:33",
+   "cap": "英検3級の単語、60秒で40個いける?",
+   "views": 1612,
+   "skip_rate": 65.4
+  },
+  {
+   "date": "12/23 06:29",
+   "cap": "「楽しみにしてる」を英語で言うとき、to の後ろの形は大丈夫",
+   "views": 742,
+   "skip_rate": 69.5
+  },
+  {
+   "date": "12/22 06:16",
+   "cap": "寒い日の一言、英語で言える?3級レベルの超基本単語チャレンジ",
+   "views": 735,
+   "skip_rate": 68
+  },
+  {
+   "date": "12/18 07:00",
+   "cap": "英検2級の単語、60秒で40個いける?",
+   "views": 4350,
+   "skip_rate": 57.7
+  },
+  {
+   "date": "12/17 07:00",
+   "cap": "「お金を無駄にしない人」を表す形容詞、準1級レベルだけど分か",
+   "views": 1945,
+   "skip_rate": 65.7
+  },
+  {
+   "date": "12/16 07:00",
+   "cap": "英検準2級プラスの単語、60秒で40個いける?",
+   "views": 7266,
+   "skip_rate": 58.2
+  },
+  {
+   "date": "12/15 07:01",
+   "cap": "「けんかのせいで学校を◯◯された」…この空欄に入る動詞、2級",
+   "views": 2252,
+   "skip_rate": 65.3
+  },
+  {
+   "date": "12/14 07:40",
+   "cap": "英検3級の単語、60秒で40個いける?",
+   "views": 2649,
+   "skip_rate": 63
+  },
+  {
+   "date": "12/12 07:00",
+   "cap": "大雨で試合がどうなった?空欄に入る動詞、わかるかな?準2級の",
+   "views": 3486,
+   "skip_rate": 65
+  },
+  {
+   "date": "12/11 06:46",
+   "cap": "英検準2級の単語、60秒で40個いける?",
+   "views": 1822,
+   "skip_rate": 66.7
+  },
+  {
+   "date": "12/10 06:45",
+   "cap": "世界中で「話されている」言語、英語でどう言う?準2級プラスの",
+   "views": 24816,
+   "skip_rate": 66.5
+  },
+  {
+   "date": "12/09 06:46",
+   "cap": "英検準1級の単語、60秒で40個いける?",
+   "views": 2301,
+   "skip_rate": 65.4
+  },
+  {
+   "date": "12/07 06:17",
+   "cap": "波が海岸をゆっくり変えていく…その動きを表す英単語、わかる?",
+   "views": 2816,
+   "skip_rate": 63.8
+  },
+  {
+   "date": "12/06 06:18",
+   "cap": "「納豆、食べたことない」を英語で言える?準2級プラスの文法問",
+   "views": 61284,
+   "skip_rate": 53
+  },
+  {
+   "date": "12/05 06:53",
+   "cap": "英検2級の単語、60秒で40個いける?",
+   "views": 9489,
+   "skip_rate": 59.8
+  },
+  {
+   "date": "12/04 07:21",
+   "cap": "「ペン貸して!」を丁寧に頼む英語、正しく言える?準2級の語彙",
+   "views": 129064,
+   "skip_rate": 59.2
+  },
+  {
+   "date": "12/03 07:19",
+   "cap": "欲しいけど高すぎる…そんなときの一言、英語で言える?英検準2",
+   "views": 12158,
+   "skip_rate": 69.3
+  },
+  {
+   "date": "12/01 06:16",
+   "cap": "新商品を「発売する」って英語で?2級の定番動詞にチャレンジ!",
+   "views": 3908,
+   "skip_rate": 66.8
+  },
+  {
+   "date": "11/30 07:15",
+   "cap": "「テーブルの下にネコが2匹いる」を英語で言うと?3級の基本文",
+   "views": 1687,
+   "skip_rate": 64.7
+  },
+  {
+   "date": "11/27 07:00",
+   "cap": "「認めも否定もしない」答え方を英語で何という?準1級の語彙問",
+   "views": 1943,
+   "skip_rate": 76.3
+  },
+  {
+   "date": "11/26 07:00",
+   "cap": "欲しいけど高すぎる…そんなときの一言、英語で言える?英検準2",
+   "views": 2938,
+   "skip_rate": 69.9
+  },
+  {
+   "date": "11/25 07:01",
+   "cap": "英検準2級の単語、60秒で40個いける?",
+   "views": 2664,
+   "skip_rate": 74
+  },
+  {
+   "date": "11/24 07:01",
+   "cap": "先生が「提出期限、忘れないでね」と念を押した!その英語は?2",
+   "views": 3059,
+   "skip_rate": 73.5
+  },
+  {
+   "date": "11/23 07:00",
+   "cap": "不祥事が「評判」にしたことは?準1級の語彙問題に挑戦!",
+   "views": 4416,
+   "skip_rate": 70.4
+  },
+  {
+   "date": "11/22 08:00",
+   "cap": "日本一の山を英語で言える?3級レベルの基本文法、サクッと確認",
+   "views": 3075,
+   "skip_rate": 71.5
+  },
+  {
+   "date": "11/21 08:00",
+   "cap": "朝ごはんを抜いた日、今どんな気分?英検3級レベルの基本単語ク",
+   "views": 1790,
+   "skip_rate": 72.7
+  },
+  {
+   "date": "11/18 18:51",
+   "cap": "英検2級の単語、60秒で40個いける?",
+   "views": 2398,
+   "skip_rate": 68.6
+  },
+  {
+   "date": "11/17 18:01",
+   "cap": "「昨日やっていたら、今日は楽なのに…」を英語で言える?2級の",
+   "views": 2904,
+   "skip_rate": 62.9
+  },
+  {
+   "date": "11/16 18:01",
+   "cap": "悪天候で試合が「延期」になった!を英語で言える?準2級の語彙",
+   "views": 2456,
+   "skip_rate": 71.3
+  },
+  {
+   "date": "11/15 08:01",
+   "cap": "「あのとき、何してた?」を英語で言えますか?3級の文法問題に",
+   "views": 9450,
+   "skip_rate": 66.9
+  },
+  {
+   "date": "11/10 07:16",
+   "cap": "「あのとき知っていたら…」を英語で言える?準2級プラスの文法",
+   "views": 2656,
+   "skip_rate": 72.6
+  },
+  {
+   "date": "11/08 07:15",
+   "cap": "「もし時間があったらな…」を英語で言える?準2級の文法チャレ",
+   "views": 4668,
+   "skip_rate": 63
+  },
+  {
+   "date": "11/07 07:14",
+   "cap": "「〜するのが得意」を英語で言える?3級の文法チャレンジ!",
+   "views": 89750,
+   "skip_rate": 61.8
+  },
+  {
+   "date": "11/06 07:13",
+   "cap": "「出版以来ずっと読まれている」を英語で言える?準2級プラスの",
+   "views": 3032,
+   "skip_rate": 68.1
+  },
+  {
+   "date": "11/05 07:00",
+   "cap": "「主張を裏付ける」を英語で言える?準1級の語彙チャレンジ!",
+   "views": 2131,
+   "skip_rate": 73.1
+  },
+  {
+   "date": "11/04 07:01",
+   "cap": "「電車に乗り遅れた」を英語で言える?準2級の基本動詞チャレン",
+   "views": 2317,
+   "skip_rate": 68.8
+  },
+  {
+   "date": "11/03 10:12",
+   "cap": "大雨でも応援をやめないファン、その気持ちを表す1語は?準1級",
+   "views": 1764,
+   "skip_rate": 71.6
+  },
+  {
+   "date": "11/02 13:47",
+   "cap": "空所に入るのは talks?talked?それとも…?準2級",
+   "views": 130987,
+   "skip_rate": 62.6
+  }
+ ],
+ "errors": []
+}
