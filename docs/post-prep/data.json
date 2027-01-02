@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 04:25",
+ "updated": "2027-01-02 10:09",
  "today": "2027-01-02",
  "posts": [
   {
@@ -125,6 +125,17 @@
   },
   {
    "date": "2027-01-02",
+   "account": "eiken",
+   "label": "①英検対策 @massu_gakugym",
+   "kind": "TikTok下書き用(インスタは自動投稿済み)",
+   "bgm": "好きな曲でOK(無しでも可)",
+   "video": "https://raw.githubusercontent.com/masuroom0601-lab/gakugym-ai-vault/main/02_departments/creative/vocab_reel/daily/vocab-2027-01-01.mp4",
+   "file": "vocab-2027-01-01.mp4",
+   "caption": "英検2級の単語、60秒で40個いける?\n何個わかったかコメントで教えてね!\n\n▼今回の40語\n1. advantage 利点\n2. agenda 議題\n3. assign 割り当てる\n4. assure 保証する\n5. automatic 自動の\n6. blame 責める\n7. bulk 大量\n8. cancel 中止する\n9. chronic 慢性の\n10. cite 引用する\n11. classify 分類する\n12. comprehensive 包括的な\n13. consent 同意\n14. considerable かなりの\n15. consistent 一貫した\n16. constant 一定の\n17. consult 相談する\n18. contemporary 現代の\n19. controversial 論争の的の\n20. convert 変換する\n21. convey 伝える\n22. declare 宣言する\n23. delay 遅らせる\n24. demand 要求する\n25. democracy 民主主義\n26. deserve 〜に値する\n27. disaster 災害\n28. dominate 支配する\n29. drastic 劇的な\n30. earn 稼ぐ\n31. encourage 励ます\n32. familiar なじみのある\n33. financial 財政の\n34. forecast 予報\n35. harm 害\n36. immense 巨大な\n37. insist 主張する\n38. justify 正当化する\n39. knowledge 知識\n40. minimize 最小化する\n\n保存して試験前にもう1回見よう📌\n\n#英検 #英検2級 #英単語 #英語学習 #受験勉強",
+   "id": "eiken:2027-01-02:vocab-2027-01-01.mp4"
+  },
+  {
+   "date": "2027-01-02",
    "account": "parents",
    "label": "④保護者向け @gakugym_parents",
    "kind": "TikTok下書き用(インスタは自動投稿済み)",
@@ -177,6 +188,28 @@
    "file": "reel-2027-01-01.mp4",
    "caption": "お正月なのに、「このままで大丈夫かな…」と焦っていませんか?😳\n\n共通テストまであと約2週間。不安なときほど、やることを増やしがちです。焦ってやりがちなことを、こう変えてみてください。\n\n・周りとくらべそうになったら、SNSを閉じて自分の今日のやることだけ見る\n・新しい参考書は買わず、今ある1冊をやり切る\n・睡眠は削らない。寝不足は本番の1点を落とします\n・過去問の点数より「どこで間違えたか」を見る\n・間違えた所は1冊のノートに集めて、直前はそれだけ見返す\n・不安で手が止まったら、タイマー5分だけ机に向かう。始めれば動けます\n・「今日もダメだった」ではなく、できたことを1つ書いて寝る\n\n焦るのは、本気で受験に向き合っている証拠です。自分を責めず、今日の1つだけやりましょう。\n\n受験生も、見守る親御さんも、フォローしてね🙌\n\n#受験生 #共通テスト #受験勉強 #受験期の不安 #勉強習慣",
    "id": "sumaho:2027-01-07:reel-2027-01-01.mp4"
+  },
+  {
+   "date": "2027-01-08",
+   "account": "sumaho",
+   "label": "③スマホ対策 @massu_smartphone",
+   "kind": "倍率ランキング",
+   "bgm": "10-FEET「第ゼロ感」",
+   "video": "https://raw.githubusercontent.com/masuroom0601-lab/gakugym-ai-vault/main/02_departments/creative/ranking/daily/2027-01-02-seikei-general.mp4",
+   "file": "2027-01-02-seikei-general.mp4",
+   "caption": "成蹊で一番倍率が高い学科、知ってる?\n\n2026年度の一般選抜(個別学部入試)で倍率が高かったのはこの3つ。\n1位 経済 現代経済 14.7倍\n2位 国際共創 国際日本学 9.0倍\n3位 理工 データ数理 7.2倍\n(倍率=受験者数÷合格者数。A方式 3教科型学部個別)\n\n出典:成蹊大学公式発表(入試結果 志願者数・合格者数・競争率)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね\n\n保存・フォローして、志望校選びに役立ててね\n\n#大学受験 #倍率 #成蹊大学 #一般選抜 #受験生応援",
+   "id": "sumaho:2027-01-08:2027-01-02-seikei-general.mp4"
+  },
+  {
+   "date": "2027-01-09",
+   "account": "sumaho",
+   "label": "③スマホ対策 @massu_smartphone",
+   "kind": "大学・学部研究",
+   "bgm": "おすすめの流行曲(ナレーションの後ろで小さめに)",
+   "video": "https://raw.githubusercontent.com/masuroom0601-lab/gakugym-ai-vault/main/02_departments/creative/kenkyu_reel/daily/2026-12-31.mp4",
+   "file": "2026-12-31.mp4",
+   "caption": "23人で同じ誕生日の確率は?\nあなたのクラスに、同じ誕生日の人はいる?\n23人のクラスで、同じ誕生日の2人がいる確率は約50%。\n40人なら約89%、70人ならほぼ確実。\n「誰かと誰か」の組み合わせが253組もあるから、と説明できるのが統計学です。\n数字の出どころ: Wikipedia「Birthday problem」/大学は各大学の公式サイトより\n#統計学 #誕生日のパラドックス #大学研究 #受験生 #高校生\n音声: VOICEVOX:青山龍星ほか\nMusic: \"Investigations\" Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0",
+   "id": "sumaho:2027-01-09:2026-12-31.mp4"
   }
  ]
 }
