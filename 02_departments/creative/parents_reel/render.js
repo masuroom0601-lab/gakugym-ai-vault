@@ -3,6 +3,7 @@
 // scene.html を Chromium で開いて1コマずつ撮り、ffmpeg で声と合わせて mp4 にする。
 // usage: node render.js <台本.md|.json> <出力.mp4>
 //        node render.js <台本.md|.json> <出力フォルダ> --stills 1.5,4.5,...  確認用。その秒の静止画だけ(cuts と書くと全カット1枚ずつ)+ 全編の重なりチェック
+//        node render.js <台本.md|.json> <作業場所> --plan     絵は描かず、声・効果音・BGM の音(audio.wav)と、秒の入った台本(s.json)だけ作る(Blender 版 blender/build.py が使う)
 // 環境変数: RENDER_JOBS(同時に描く数。既定は CPU の数、最大4)
 // 環境変数: VOICEVOX_URL(既定 http://127.0.0.1:50021)。つながらない時は --no-voice で、文字数から時間を見積もる(確認用)
 const { chromium } = require('playwright');
@@ -131,6 +132,8 @@ const ACTS = [...KIT_SRC.slice(KIT_SRC.indexOf('const A = {')).matchAll(/^\s{4}(
 const CAPS_SRC = fs.readFileSync(path.join(__dirname, 'caps.js'), 'utf8'), DIR_SRC = fs.readFileSync(path.join(__dirname, 'direction.js'), 'utf8');
 const CAPS_SETS = [...new Set([...CAPS_SRC.matchAll(/SETS\.(\w+) = \{/g), ...DIR_SRC.matchAll(/SETS\.(\w+) = \{/g)].map(m => m[1]))];
 const CAPS_OBJS = [...CAPS_SRC.slice(CAPS_SRC.indexOf('const OBJ = {')).matchAll(/^\s{4}(\w+): \{ make/gm)].map(m => m[1]);
+// Blender 版("style": "felt"。blender/FELT_FORMAT.md)だけにある、手に持つ物と置く物
+const HOLDS = ['phone', 'book', 'paper', 'test', 'cup', 'bento', 'pen', 'ladle', 'letter', 'omamori', 'timer'], FELT_OBJS = ['bars', 'crowd', 'books'];
 const CAPS_CAMS = ['wide', 'far', 'two', 'med', 'close', 'low', 'high', 'top', 'side', 'side2', 'orbit', 'dutch', 'obj', 'up', 'sky'];
 function validateCaps(S, err) {
   const len = x => [...String(x || '').replace(/\//g, '')].length, lines = x => String(x || '').split('/');
@@ -149,7 +152,8 @@ function validateCaps(S, err) {
     if (lines(sh.nar).some(l => [...l.replace(/[。]$/, '')].length > 13)) err.push(`${at}.nar の1行が13文字超(「/」で改行): ${sh.nar}`);
     if (sh.set && !CAPS_SETS.includes(sh.set)) err.push(`${at}.set「${sh.set}」は無い(${CAPS_SETS.join(' ')})`);
     if (sh.cam && !CAPS_CAMS.includes(String(sh.cam).split(':')[0])) err.push(`${at}.cam「${sh.cam}」は無い`);
-    for (const o of sh.obj || []) if (!CAPS_OBJS.includes(o.n)) err.push(`${at}.obj「${o.n}」は無い(${CAPS_OBJS.join(' ')})`);
+    for (const [k, h] of Object.entries(sh.item || {})) if (!cast.includes(k) || !HOLDS.includes(h)) err.push(`${at}.item「${k}:${h}」は無い(${HOLDS.join(' ')})`);
+    for (const o of sh.obj || []) if (!CAPS_OBJS.includes(o.n) && !(S.style === 'felt' && FELT_OBJS.includes(o.n))) err.push(`${at}.obj「${o.n}」は無い(${CAPS_OBJS.join(' ')})`);
     for (const [k, a] of Object.entries(sh.act || {})) { if (!cast.includes(k)) err.push(`${at}.act の「${k}」は cast にいない`); if (!ACTS.includes(a)) err.push(`${at}.act「${a}」は部品集にない`); }
     for (const k of sh.cast || []) if (!cast.includes(k)) err.push(`${at}.cast の「${k}」は cast にいない`);
     if (sh.say && (!cast.includes(sh.say.who) || !sh.say.text || len(sh.say.text) > (S.goro ? 20 : 14))) err.push(`${at}.say は cast の人・${S.goro ? 20 : 14}文字まで`);
@@ -353,6 +357,40 @@ async function tts(text, id, file, speed, stress) {
   }
   console.log('場面:', segs.map(g => `${g.kind}${g.start.toFixed(1)}+${g.dur.toFixed(1)}`).join(' '), '合計', t.toFixed(1) + 's');
   console.log('字幕:', segs.flatMap(g => g.subs.map(x => x.text)).join(' | '));
+  // 音のまとめ: 声・効果音を決めた時刻に置き、BGM を下に敷いて、音量を SNS の目安にそろえる。
+  // vin は0番目の入力(映像)、outArgs は [aout] をどう書き出すか
+  const mixAudio = (vin, outArgs) => {
+    // フレーズごとの声を、決めた時刻に置いて重ねる
+    const ains = [], parts = [];
+    clips.forEach((c, i) => { ains.push('-i', c.file); const ms = Math.round(c.at * 1000);
+      parts.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=${c.vol || 1}[a${i}]`); });
+    let mix = parts.join(';') + ';' + clips.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${clips.length}:normalize=0,apad`;
+    // 2026-12-29 益田さん指示: BGM を小さく入れる。声・効果音が鳴っている間はさらに下げる(サイドチェイン)
+    const bgmFile = S.bgm ? path.join(__dirname, '..', 'bgm', 'tracks', path.basename(S.bgm)) : '';
+    if (bgmFile && fs.existsSync(bgmFile)) {
+      ains.push('-stream_loop', '-1', '-i', bgmFile); const bi = clips.length + 1;
+      // 2026-12-30(CAPS navi の分析)で項目の変わり目・ループ直前に BGM を止めていたが、
+      // 同日 益田さん「BGMが一瞬途切れるのが気になる」→ 自動では止めない。台本で "pause": true と書いたカットの前だけ止める
+      let stops = '';
+      if (S.type === 'caps') { const w = [];
+        S.segs.forEach((g, i) => {
+          if (i > 0 && g.shot && g.shot.pause) { const at = g.start + COVER; w.push(`between(t,${(at - 0.32).toFixed(2)},${at.toFixed(2)})`); } });
+        if (w.length) stops = `,volume=0:enable='${w.join('+')}'`; S.bgm_stops = w.length; }
+      const bv = S.type === 'caps' ? 0.2 : 0.16, ratio = S.type === 'caps' ? 3 : 5;
+      mix += `,asplit=2[vo][sc];[${bi}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${bv},afade=t=in:d=0.6${stops}[bg0];[bg0][sc]sidechaincompress=threshold=0.015:ratio=${ratio}:attack=15:release=350[bg];[vo][bg]amix=inputs=2:normalize=0:duration=first[amx]`;
+    } else mix += '[amx]';
+    // 2026-12-30(CAPS navi の分析): CAPS は約 -11 LUFS、こちらは -22〜-24 LUFS で小さく聞こえていた。SNS の目安 -14 LUFS にそろえる
+    mix += ';[amx]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]';
+    execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, ...ains, '-filter_complex', mix, ...outArgs]);
+  };
+  if (flag === '--plan') {
+    fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, 's.json'), JSON.stringify({ ...S, cover_s: COVER, total: t + COVER, real: !noVoice }));
+    if (!noVoice) mixAudio(['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono'], ['-map', '[aout]', '-t', (t + COVER).toFixed(3), path.join(out, 'audio.wav')]);
+    fs.rmSync(wdir, { recursive: true, force: true });
+    console.log(`ok ${out} duration=${(t + COVER).toFixed(2)}s`); return;
+  }
+  for (const sh of S.shots || []) if (sh.obj) sh.obj = sh.obj.filter(o => CAPS_OBJS.includes(o.n));   // Blender 版だけの物は、こちらでは描かない
   const root = __dirname;
   const server = http.createServer((req, res) => {
     const u = decodeURIComponent(req.url.split('?')[0]);
@@ -472,29 +510,7 @@ async function tts(text, id, file, speed, stress) {
       execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', out]);
     } else {
-      // フレーズごとの声を、決めた時刻に置いて重ねる
-      const ains = [], parts = [];
-      clips.forEach((c, i) => { ains.push('-i', c.file); const ms = Math.round(c.at * 1000);
-        parts.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=${c.vol || 1}[a${i}]`); });
-      let mix = parts.join(';') + ';' + clips.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${clips.length}:normalize=0,apad`;
-      // 2026-12-29 益田さん指示: BGM を小さく入れる。声・効果音が鳴っている間はさらに下げる(サイドチェイン)
-      const bgmFile = S.bgm ? path.join(__dirname, '..', 'bgm', 'tracks', path.basename(S.bgm)) : '';
-      if (bgmFile && fs.existsSync(bgmFile)) {
-        ains.push('-stream_loop', '-1', '-i', bgmFile); const bi = clips.length + 1;
-        // 2026-12-30(CAPS navi の分析)で項目の変わり目・ループ直前に BGM を止めていたが、
-        // 同日 益田さん「BGMが一瞬途切れるのが気になる」→ 自動では止めない。台本で "pause": true と書いたカットの前だけ止める
-        let stops = '';
-        if (S.type === 'caps') { const w = [];
-          S.segs.forEach((g, i) => {
-            if (i > 0 && g.shot && g.shot.pause) { const at = g.start + COVER; w.push(`between(t,${(at - 0.32).toFixed(2)},${at.toFixed(2)})`); } });
-          if (w.length) stops = `,volume=0:enable='${w.join('+')}'`; S.bgm_stops = w.length; }
-        const bv = S.type === 'caps' ? 0.2 : 0.16, ratio = S.type === 'caps' ? 3 : 5;
-        mix += `,asplit=2[vo][sc];[${bi}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${bv},afade=t=in:d=0.6${stops}[bg0];[bg0][sc]sidechaincompress=threshold=0.015:ratio=${ratio}:attack=15:release=350[bg];[vo][bg]amix=inputs=2:normalize=0:duration=first[amx]`;
-      } else mix += '[amx]';
-      // 2026-12-30(CAPS navi の分析): CAPS は約 -11 LUFS、こちらは -22〜-24 LUFS で小さく聞こえていた。SNS の目安 -14 LUFS にそろえる
-      mix += ';[amx]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]';
-      execFileSync('ffmpeg', ['-v', 'error', '-y', ...vin, ...ains, '-filter_complex', mix, '-map', '0:v', '-map', '[aout]', '-shortest',
-        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', out]);
+      mixAudio(vin, ['-map', '0:v', '-map', '[aout]', '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', out]);
     }
     console.log(`ok ${out} duration=${dur}s frames=${shots.length}`);
   }

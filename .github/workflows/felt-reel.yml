@@ -1,0 +1,156 @@
+name: felt-reel
+
+# 2027-01-02 益田さん指示: ④保護者リールを Blender の3D(羊毛フェルト風)で作る。作り方: creative/parents_reel/blender/FELT_FORMAT.md
+# 台本 → 声と秒を決める → 静止画を見て絵を直す(絵の担当AI) → 8台に分けて描く → 1本にまとめて main に保存
+# parents-daily.yml から呼ばれる。手で動かせば、どの caps 型の台本でも試せる
+on:
+  workflow_call:
+    inputs:
+      draft: { type: string, required: true }
+      out: { type: string, required: true }
+      look: { type: boolean, default: true }
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: '台本(.md か .json)の場所'
+        required: true
+      out:
+        description: '出力する mp4 の場所'
+        required: true
+      look:
+        description: 'true なら絵の担当AIが静止画を見て直す'
+        type: boolean
+        default: false
+
+env:
+  TZ: Asia/Tokyo
+  B: 02_departments/creative/parents_reel/blender
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/goro-blender
+          key: felt-blender-5.2.5-v1
+      - name: Setup
+        run: bash $B/ci_setup.sh all
+      - name: Voices and stills
+        run: |
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
+          cp "${{ inputs.draft }}" /tmp/before.txt
+          python3 $B/build.py "${{ inputs.draft }}" --stills .felt | tee /tmp/stills.log
+      - name: Look at stills and fix the picture (絵の担当)
+        if: inputs.look
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --allowedTools "Read,Edit,Bash(python3 02_departments/creative/parents_reel/blender/build.py *)"
+          prompt: |
+            あなたは「学ジム」動画制作事業部の絵の担当AIです。④保護者リール(3D)を書き出す前に、静止画を見て絵を直します。
+            1. 02_departments/creative/parents_reel/blender/FELT_FORMAT.md を読む。台本は ${{ inputs.draft }} の ```json ブロック。
+            2. .felt/stills.jpg を Read で見る(左上が表紙、そのあとカット1から順番)。文字の重なりチェックは /tmp/stills.log の「注意」。
+            3. 次に当てはまる所があれば、台本の JSON の**絵の指定だけ**(shots の set / cam / who / cast / pos / act / mood / item / obj / sign / fx)を Edit で直す:
+               - ナレーションで言っている物や行動が絵に出ていない(例: スマホの話なのに、だれもスマホを持っていない)
+               - 人・物が隠れる、見切れる、重なる。同じ絵が3カット以上続く。1カット目に動きや驚きが無い
+               - 「注意」に出ている文字の重なり
+            4. 直したら次で作り直して、もう一度見る(最大3回):
+               python3 02_departments/creative/parents_reel/blender/build.py ${{ inputs.draft }} --stills .felt
+            ナレーション・セリフ・数字・出どころ・キャプションは校正ずみなので変えない。コミットはしない。問題が無ければ何も変えずに終わる。
+      - name: Decide voice and timing
+        run: |
+          # 絵の担当が文章を変えていたり、台本をこわしていたら、直す前に戻す
+          python3 - /tmp/before.txt "${{ inputs.draft }}" <<'PY' || cp /tmp/before.txt "${{ inputs.draft }}"
+          import json, re, sys
+          PIC = {"set", "cam", "who", "cast", "pos", "act", "mood", "item", "obj", "sign", "fx"}; R = r"```json\s*\n(.*?)\n```"
+          def split(p):
+              t = open(p, encoding="utf-8").read(); m = re.search(R, t, re.S); S = json.loads(m.group(1) if m else t)
+              return [re.sub(R, "", t, count=1, flags=re.S) if m else "", {k: v for k, v in S.items() if k != "shots"}, [{k: v for k, v in x.items() if k not in PIC} for x in S["shots"]]]
+          same = split(sys.argv[1]) == split(sys.argv[2]); print("文章は変わっていない" if same else "文章が変わったので、直す前の台本に戻す"); sys.exit(0 if same else 1)
+          PY
+          cp .felt/stills.jpg /tmp/stills.jpg; python3 $B/build.py "${{ inputs.draft }}" --plan .felt || { cp /tmp/before.txt "${{ inputs.draft }}"; python3 $B/build.py "${{ inputs.draft }}" --plan .felt; }
+          mkdir -p /tmp/work; cp .felt/s.json .felt/audio.wav /tmp/work/; cp "${{ inputs.draft }}" /tmp/work/draft.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: felt-plan, path: /tmp/work, retention-days: 3 }
+      - uses: actions/upload-artifact@v4
+        with: { name: felt-stills, path: /tmp/stills.jpg, retention-days: 7 }
+
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/goro-blender
+          key: felt-blender-5.2.5-v1
+      - name: Setup
+        run: bash $B/ci_setup.sh draw
+      - uses: actions/download-artifact@v4
+        with: { name: felt-plan, path: .felt }
+      - run: python3 -u $B/build.py - --part ${{ matrix.k }}/8 .felt
+      - uses: actions/upload-artifact@v4
+        with: { name: "felt-f${{ matrix.k }}", path: .felt/f, retention-days: 1 }
+
+  finish:
+    needs: draw
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/goro-blender
+          key: felt-blender-5.2.5-v1
+      - name: Setup
+        run: bash $B/ci_setup.sh all
+      - uses: actions/download-artifact@v4
+        with: { name: felt-plan, path: .felt }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'felt-f*', path: .felt/f, merge-multiple: true }
+      - name: Make the video
+        run: |
+          OUT="${{ inputs.out }}"; F="${{ inputs.draft }}"
+          python3 -u $B/build.py "$F" "$OUT" .felt
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"); SIZE=$(stat -c %s "$OUT"); echo "duration=$DUR size=$SIZE"
+          python3 -c "import sys; d=float('$DUR'); s=int('$SIZE'); sys.exit(0 if 25<=d<=60 and 1e6<s<95e6 else 1)"
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          cp .felt/draft.txt "$F"   # 絵の担当が直した台本
+          case "$F" in *.md) grep -qF "リール動画: $OUT" "$F" || { grep -q '^## リール動画' "$F" || printf '\n## リール動画\n' >> "$F"; echo "- リール動画: $OUT" >> "$F"; } ;; esac
+          git add "$F" "$OUT" "${OUT%.mp4}-cover.jpg" "${OUT%.mp4}-cover.png"
+          git commit -q -m "felt reel: $(basename "$OUT")"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          git fetch -q origin main; git diff --quiet origin/main HEAD -- "$OUT"

@@ -1,0 +1,240 @@
+{
+ "type": "caps",
+ "series": "わが家の受験ノート",
+ "title": "「スマホやめて」/と言った結果…",
+ "title_hl": "言った結果",
+ "cover": "スマホの一言で/変わった結果",
+ "cover_hl": "変わった結果",
+ "bgm": "fluffing-a-duck.mp3",
+ "cap": "※例は創作です",
+ "title_shots": 1,
+ "cast": {
+  "a": {
+   "look": "mom",
+   "label": "お母さん",
+   "lc": "green"
+  },
+  "b": {
+   "look": "kid",
+   "label": "はると",
+   "lc": "orange"
+  }
+ },
+ "sections": [
+  {
+   "no": "その1",
+   "t": "手放せないタイプ",
+   "c": "blue"
+  },
+  {
+   "no": "その2",
+   "t": "夜ふかしタイプ",
+   "c": "orange"
+  },
+  {
+   "no": "研究では",
+   "c": "navy"
+  }
+ ],
+ "loop_q": "あなたの家は、どのタイプ?",
+ "loop_nar": "あなたの家は、/どのタイプだった?",
+ "shots": [
+  {
+   "set": "living",
+   "cam": "wide",
+   "nar": "スマホ禁止より、/効く一言がある。",
+   "act": {
+    "b": "look",
+    "a": "point"
+   },
+   "hl": "効く一言",
+   "item": {
+    "b": "phone"
+   }
+  },
+  {
+   "set": "living",
+   "cam": "two",
+   "nar": "共通テストまで、/あと2週間。",
+   "act": {
+    "a": "nod",
+    "b": "sit"
+   }
+  },
+  {
+   "set": "study",
+   "cam": "wide",
+   "sec": 0,
+   "nar": "その1、手放せないタイプ。/机でもスマホ。",
+   "act": {
+    "b": "sit",
+    "a": "shocked"
+   },
+   "item": {
+    "b": "phone"
+   }
+  },
+  {
+   "set": "study",
+   "cam": "two",
+   "who": "a",
+   "nar": "つい出てしまう、/責める一言。",
+   "say": {
+    "who": "a",
+    "text": "いつまで見てるの!"
+   },
+   "big": {
+    "v": "NG",
+    "c": "red"
+   },
+   "act": {
+    "a": "angry",
+    "b": "sit"
+   },
+   "item": {
+    "b": "phone"
+   }
+  },
+  {
+   "set": "study",
+   "cam": "two",
+   "nar": "使う時間を、/先に決める。",
+   "say": {
+    "who": "a",
+    "text": "夕飯のあとに1科目?"
+   },
+   "big": {
+    "v": "OK",
+    "c": "green"
+   },
+   "act": {
+    "b": "nod"
+   },
+   "hl": "先に決める",
+   "hlc": "green"
+  },
+  {
+   "set": "bedroom",
+   "cam": "wide",
+   "sec": 1,
+   "nar": "その2、夜ふかしタイプ。/布団でもスマホ。",
+   "act": {
+    "b": "lie"
+   },
+   "item": {
+    "b": "phone"
+   }
+  },
+  {
+   "set": "bedroom",
+   "cam": "close",
+   "who": "a",
+   "nar": "時計を見て、/急かしてしまう。",
+   "say": {
+    "who": "a",
+    "text": "早く寝なさいよ!"
+   },
+   "big": {
+    "v": "NG",
+    "c": "red"
+   },
+   "act": {
+    "a": "angry"
+   }
+  },
+  {
+   "set": "bedroom",
+   "cam": "two",
+   "nar": "「〜したら」で、/切り替えを決める。",
+   "say": {
+    "who": "a",
+    "text": "お風呂のあと、充電ね"
+   },
+   "big": {
+    "v": "OK",
+    "c": "green"
+   },
+   "act": {
+    "b": "stretch"
+   },
+   "hl": "「〜したら」",
+   "hlc": "green"
+  },
+  {
+   "set": "lecture",
+   "cam": "wide",
+   "sec": 2,
+   "sign": "心理学の研究",
+   "nar": "2006年、/ゴルヴィッツァーらの研究。",
+   "cast": [],
+   "src": "出どころ: Gollwitzer & Sheeran(2006)のメタ分析"
+  },
+  {
+   "set": "lab",
+   "cam": "obj",
+   "nar": "94件の研究を、/まとめて分析。",
+   "cast": [],
+   "big": {
+    "l": "まとめて分析した研究",
+    "v": "94件",
+    "c": "yellow"
+   },
+   "src": "出どころ: Gollwitzer & Sheeran(2006)のメタ分析"
+  },
+  {
+   "set": "plaza",
+   "cam": "wide",
+   "nar": "目標だけか、/行動の合図も決めるか。",
+   "card": [
+    {
+     "h": "目標だけ",
+     "i": "↓",
+     "t": "後回しに/なりやすい",
+     "c": "red"
+    },
+    {
+     "h": "「〜したら」",
+     "i": "↑",
+     "t": "動きやすい/傾向",
+     "c": "green"
+    }
+   ]
+  },
+  {
+   "set": "classroom",
+   "cam": "wide",
+   "nar": "心理学では、/実行意図と言う。",
+   "cast": [],
+   "term": {
+    "field": "心理学",
+    "word": "実行意図",
+    "yomi": "じっこういと"
+   }
+  },
+  {
+   "set": "living",
+   "cam": "two",
+   "nar": "声かけは、/「いつ」まで決める。",
+   "sum": {
+    "h": "この動画のまとめ",
+    "t": "目標だけでなく/「〜したら」を/一緒に決める",
+    "hl": "〜したら"
+   },
+   "act": {
+    "a": "nod",
+    "b": "cheer"
+   }
+  },
+  {
+   "set": "living",
+   "cam": "wide",
+   "nar": "今夜の一言、/変えてみて。",
+   "act": {
+    "a": "wave",
+    "b": "nod"
+   }
+  }
+ ],
+ "style": "felt",
+ "episode": 7
+}
