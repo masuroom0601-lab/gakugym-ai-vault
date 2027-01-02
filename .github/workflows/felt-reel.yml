@@ -54,6 +54,7 @@ jobs:
         run: bash $B/ci_setup.sh all
       - name: Voices and stills
         run: |
+          set -o pipefail
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
           cp "${{ inputs.draft }}" /tmp/before.txt
           python3 $B/build.py "${{ inputs.draft }}" --stills .felt | tee /tmp/stills.log
@@ -118,7 +119,7 @@ jobs:
         with: { name: felt-plan, path: .felt }
       - run: python3 -u $B/build.py - --part ${{ matrix.k }}/8 .felt
       - uses: actions/upload-artifact@v4
-        with: { name: "felt-f${{ matrix.k }}", path: .felt/f, retention-days: 1 }
+        with: { name: "felt-f${{ matrix.k }}", path: .felt/f, retention-days: 1, include-hidden-files: true }
 
   finish:
     needs: draw
