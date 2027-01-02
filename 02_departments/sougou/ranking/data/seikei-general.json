@@ -1,0 +1,52 @@
+{
+ "university": "成蹊大学",
+ "short": "成蹊",
+ "selection": "一般選抜",
+ "year": 2026,
+ "count_key": "examinees",
+ "rows": [
+  {"name": "経済 現代経済 A方式", "examinees": 1557, "passers": 106, "ratio": 14.7, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "国際共創 国際日本学 A方式", "examinees": 646, "passers": 72, "ratio": 9.0, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "理工 データ数理 A方式", "examinees": 324, "passers": 45, "ratio": 7.2, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "法 法律 A方式", "examinees": 1243, "passers": 181, "ratio": 6.9, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "法 政治 A方式", "examinees": 971, "passers": 148, "ratio": 6.6, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "経営 総合経営 A方式", "examinees": 2012, "passers": 308, "ratio": 6.5, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "文 現代社会 A方式", "examinees": 735, "passers": 122, "ratio": 6.0, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "経済 経済数理 A方式", "examinees": 393, "passers": 67, "ratio": 5.9, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "理工 応用化学 A方式", "examinees": 325, "passers": 57, "ratio": 5.7, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "文 日本文 A方式", "examinees": 414, "passers": 75, "ratio": 5.5, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "理工 電気電子 A方式", "examinees": 334, "passers": 67, "ratio": 5.0, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "国際共創 環境サステナビリティ学 A方式", "examinees": 283, "passers": 57, "ratio": 5.0, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "理工 コンピュータ科学 A方式", "examinees": 363, "passers": 77, "ratio": 4.7, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "文 英語英米文 A方式", "examinees": 306, "passers": 85, "ratio": 3.6, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "文 国際文化 A方式", "examinees": 365, "passers": 120, "ratio": 3.0, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"},
+  {"name": "理工 機械システム A方式", "examinees": 324, "passers": 108, "ratio": 3.0, "source_url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf"}
+ ],
+ "source": {
+  "publisher": "成蹊大学",
+  "title": "入試結果(志願者数・受験者数・合格者数・競争率 過去3年分)一般選抜 2026年度",
+  "url": "https://www.seikei.ac.jp/university/s-net/pdf/2026result_data01.pdf",
+  "index_url": "https://www.seikei.ac.jp/university/s-net/admissions/general/",
+  "published": "2026-07-01",
+  "fetched": "2027-01-02",
+  "year_evidence": "PDF表の列見出し「2026年度」「2025年度」「2024年度」と表題「一般選抜」を確認(2026年度の列のみ使用)。入試情報ページ「入試結果」欄に掲載。公表日はPDF作成日(2026-07-01)で、PDF本文に公表日の記載なし",
+  "items": "個別学部入試=A方式(3教科型学部個別)のみ使用。E方式(全学部統一)、C・P・S方式(共通テスト利用)は除外"
+ },
+ "footer": "出典:成蹊大学「入試結果(一般選抜 2026年度)」(2026/7公表)",
+ "formula": "受験者数÷合格者数(A方式 3教科型学部個別。合格者数は大学公表の「合格者数」欄)",
+ "school_color": {
+  "hex": "#192f60",
+  "name": "紺青色",
+  "note": "成蹊学園公式「校章/スクールカラー/ロゴマークについて」(https://www.seikei.ac.jp/gakuen/feature/logo.html)に「紺青色」とある。RGB値の記載はないため伝統色の紺青の近似値"
+ },
+ "campus_photo": {
+  "path": "assets/campus_seikei.jpg",
+  "credit": "写真:Kakidai / Wikimedia Commons(CC BY-SA 4.0)",
+  "source": "https://commons.wikimedia.org/wiki/File:Seikei_Gakuen_Main_Building.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "caption": "成蹊で一番倍率が高い学科、知ってる?\n\n2026年度の一般選抜(個別学部入試)で倍率が高かったのはこの3つ。\n1位 経済 現代経済 14.7倍\n2位 国際共創 国際日本学 9.0倍\n3位 理工 データ数理 7.2倍\n(倍率=受験者数÷合格者数。A方式 3教科型学部個別)\n\n出典:成蹊大学公式発表(入試結果 志願者数・合格者数・競争率)\n\nオープンチャットで学部研究シートを配布中。プロフィールのリンクから参加してね\n\n保存・フォローして、志望校選びに役立ててね\n\n#大学受験 #倍率 #成蹊大学 #一般選抜 #受験生応援",
+ "factcheck": {
+  "status": "pending"
+ }
+}
