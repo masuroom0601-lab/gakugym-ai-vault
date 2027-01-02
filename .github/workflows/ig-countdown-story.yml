@@ -1,0 +1,75 @@
+name: ig-countdown-story
+
+# 2027-01-02 益田さん指示: 「共通テストまであと〇日」の画像を、①〜④の全アカウントのストーリーズに毎日 9:30 に投稿する。
+# 設定: 02_departments/creative/ig_publish/accounts.json の countdown_story / 本体: countdown_story.py
+# GitHub の予約実行は数時間遅れるため、9:30 に間に合わせる起動は Claude の定期タスク(9:12)が行う。下の予約は、それが動かなかった日の予備
+# (投稿済みのアカウントには出さない)。
+on:
+  schedule:
+    - cron: '20 0 * * *'   # 09:20 JST(予備)
+    - cron: '0 4 * * *'    # 13:00 JST(予備)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true なら画像の取り込みまで試し、公開しない'
+        required: false
+        default: 'false'
+      date:
+        description: 'dry_run のときの画像の日付(YYYY-MM-DD)。空なら今日'
+        required: false
+        default: ''
+
+env:
+  TZ: Asia/Tokyo
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-countdown-story
+  cancel-in-progress: false
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      IG_TODAY: ${{ github.event.inputs.date }}
+      DRY: ${{ github.event.inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Prepare JPEG
+        run: |
+          python3 -m pip install -q pillow
+          python3 02_departments/creative/ig_publish/countdown_story.py --prepare
+          if [ -n "$(git status --porcelain 02_departments/creative/countdown)" ]; then
+            git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+            git add 02_departments/creative/countdown; git commit -m "countdown story jpeg"
+            git pull --rebase origin main; git push origin HEAD:main
+            sleep 20   # raw.githubusercontent.com に反映されるのを待つ
+          fi
+      - name: Post stories
+        env:
+          PARENTS_IG_ACCESS_TOKEN: ${{ secrets.PARENTS_IG_ACCESS_TOKEN }}
+          PARENTS_IG_USER_ID: ${{ secrets.PARENTS_IG_USER_ID }}
+          EIKEN_IG_ACCESS_TOKEN: ${{ secrets.EIKEN_IG_ACCESS_TOKEN }}
+          EIKEN_IG_USER_ID: ${{ secrets.EIKEN_IG_USER_ID }}
+          SOUGOU_IG_ACCESS_TOKEN: ${{ secrets.SOUGOU_IG_ACCESS_TOKEN }}
+          SOUGOU_IG_USER_ID: ${{ secrets.SOUGOU_IG_USER_ID }}
+          SUMAHO_IG_ACCESS_TOKEN: ${{ secrets.SUMAHO_IG_ACCESS_TOKEN }}
+          SUMAHO_IG_USER_ID: ${{ secrets.SUMAHO_IG_USER_ID }}
+        run: |
+          if [ "$DRY" = "true" ]; then python3 02_departments/creative/ig_publish/countdown_story.py --dry-run
+          else python3 02_departments/creative/ig_publish/countdown_story.py; fi
+      - name: Record and push
+        if: always() && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+          [ -f 02_departments/creative/ig_publish/posted/countdown_story.json ] || exit 0
+          git add 02_departments/creative/ig_publish/posted/countdown_story.json
+          git diff --cached --quiet && exit 0
+          git commit -m "countdown story posted $(date +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 10; done
+          exit 1

@@ -4,8 +4,8 @@ name: countdown-story-image
 # あと〇日」カウントダウン画像を毎日自動生成してmainにコミットする。
 # 2026-10-27追加。詳細: 01_HQ/roadmap.md参照。
 #
-# ストーリーズへの投稿自体はInstagram Graph APIのStories自動投稿が未整備のため、
-# 画像生成までを自動化し、投稿は益田さんが毎日手動で行う。
+# 2027-01-02 益田さん指示: daily_classic/ の画像を、①〜④の全アカウントのストーリーズに毎日 9:30 に自動投稿する
+# (ig-countdown-story.yml。共通テスト当日の 2027-01-16 まで)。daily/ は音源を付けて手動投稿したいとき用。
 
 on:
   schedule:
