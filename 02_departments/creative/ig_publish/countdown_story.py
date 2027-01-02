@@ -2,7 +2,7 @@
 """「共通テストまであと〇日」の画像を、①〜④の全アカウントのストーリーズに毎日 9:30 に投稿する(ig-countdown-story.yml から呼ぶ)。
 
 2027-01-02 益田さん指示: リールと同じ動画をストーリーズに上げるのはやめ、ストーリーズの自動投稿はこの画像だけにする。
-- 設定: accounts.json の countdown_story(enabled / time / start / until / image / accounts)
+- 設定: accounts.json の countdown_story(enabled / time / start / until(省略可)/ image / accounts)
 - 画像: creative/countdown/daily_classic/countdown-<日付>.png(Instagram は JPEG だけなので --prepare で .jpg を作る)
 - 記録: posted/countdown_story.json。記録のあるアカウントには、その日はもう出さない
 - 引数: --prepare(今日の JPEG を作る)/ --dry-run(画像の取り込みまで試し、公開しない。日付は IG_TODAY で指定できる)/ なし(投稿)
@@ -49,8 +49,8 @@ def main():
     c = conf['countdown_story']
     now = dt.datetime.now(ig.JST)
     today = os.environ.get('IG_TODAY') if (dry or prep) and os.environ.get('IG_TODAY') else now.strftime('%Y-%m-%d')
-    if not c.get('enabled') or not c['start'] <= today <= c['until']:
-        print(f'{today}: 投稿する期間ではありません(enabled={c.get("enabled")}、{c["start"]}〜{c["until"]})')
+    if not c.get('enabled') or not c['start'] <= today <= c.get('until', '9999-12-31'):
+        print(f'{today}: 投稿する期間ではありません(enabled={c.get("enabled")}、{c["start"]}〜{c.get("until", "期限なし")})')
         return 0
     png = c['image'].format(date=today)
     jpg = png[:-4] + '.jpg'

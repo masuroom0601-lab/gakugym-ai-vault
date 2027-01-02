@@ -126,7 +126,7 @@ daily-draft生成ワークフロー(`.github/workflows/sumaho-habit-daily-draft.
   について」節に用意済み)
 
 ### 3. 「共通テストまであと〇日」カウントダウン(ストーリーズ・毎日)
-**【2027-01-02 益田さん指示】`countdown/daily_classic/` の画像を、①〜④の全アカウントのストーリーズに毎日 9:30 に自動投稿する**(`creative/ig_publish/countdown_story.py`・`ig-countdown-story.yml`。共通テスト当日の 2027-01-16 まで)。手動投稿はしなくてよい。以下の「手動で投稿」は昔の記録。
+**【2027-01-02 益田さん指示】`countdown/daily_classic/` の画像を、①〜④の全アカウントのストーリーズに毎日 9:30 に自動投稿する**(`creative/ig_publish/countdown_story.py`・`ig-countdown-story.yml`。期限なし。2027-01-17 からは翌年の共通テストまでの日数で続ける)。手動投稿はしなくてよい。以下の「手動で投稿」は昔の記録。
 
 全受験生に刺さる汎用的な習慣化フックとして、2026-10-27に新設した。
 英検はCBT化が進み単一の試験日訴求が弱くなったため、①向けに検討していた

@@ -5,7 +5,7 @@ name: countdown-story-image
 # 2026-10-27追加。詳細: 01_HQ/roadmap.md参照。
 #
 # 2027-01-02 益田さん指示: daily_classic/ の画像を、①〜④の全アカウントのストーリーズに毎日 9:30 に自動投稿する
-# (ig-countdown-story.yml。共通テスト当日の 2027-01-16 まで)。daily/ は音源を付けて手動投稿したいとき用。
+# (ig-countdown-story.yml。1/17 からは翌年の共通テストまでの日数で続ける)。daily/ は音源を付けて手動投稿したいとき用。
 
 on:
   schedule:
@@ -44,10 +44,14 @@ jobs:
           D=$(date +%F)
           echo "date=$D" >> "$GITHUB_OUTPUT"
           TODO=""
-          for STYLE in lyrics classic; do
-            if [ "$STYLE" = lyrics ]; then DIR=daily; else DIR=daily_classic; fi
-            OUT="02_departments/creative/countdown/$DIR/countdown-${D}.png"
-            if [ -f "$OUT" ]; then echo "$OUT は生成済みのためスキップ"; else TODO="$TODO $STYLE:$OUT"; fi
+          # 2027-01-02: 9:30 の自動投稿に間に合うよう、今日から7日先までの分を先に作っておく
+          for N in 0 1 2 3 4 5 6 7; do
+            DAY=$(date -d "$D +$N days" +%F)
+            for STYLE in lyrics classic; do
+              if [ "$STYLE" = lyrics ]; then DIR=daily; else DIR=daily_classic; fi
+              OUT="02_departments/creative/countdown/$DIR/countdown-${DAY}.png"
+              [ -f "$OUT" ] || TODO="$TODO $STYLE:$OUT:$DAY"
+            done
           done
           echo "todo=$TODO" >> "$GITHUB_OUTPUT"
           if [ -z "$TODO" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
@@ -66,8 +70,8 @@ jobs:
           REEL_MINCHO_FONT: /usr/share/fonts/opentype/ipafont-mincho/ipam.ttf
         run: |
           for ITEM in ${{ steps.target.outputs.todo }}; do
-            STYLE="${ITEM%%:*}"; OUT="${ITEM#*:}"
-            COUNTDOWN_STYLE="$STYLE" python3 02_departments/creative/countdown/render_countdown.py "$OUT"
+            IFS=: read -r STYLE OUT DAY <<< "$ITEM"
+            COUNTDOWN_STYLE="$STYLE" python3 02_departments/creative/countdown/render_countdown.py "$OUT" "$DAY"
             SIZE=$(stat -c %s "$OUT"); echo "$OUT size=$SIZE"
             [ "$SIZE" -gt 20000 ] || { echo "画像サイズが異常に小さい"; exit 1; }
           done
