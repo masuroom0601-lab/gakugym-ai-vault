@@ -152,7 +152,7 @@ jobs:
                  【2026-12-30〜 caps 型】JSON の cap に「※例は創作です」(ranking / number は「※数字は出典より」)が入っている
                - 003(reel_type が ranking / number)、001(taipu)・002(line)は frontmatter に `factcheck: ok` が無ければ合格にしない
                - 【2026-12-30 益田さん指示: 台本は caps 型(CAPS navi 式)】02_departments/creative/parents_reel/CAPS_FORMAT.md を読み、
-                 "type": "caps" か、shots が14〜22カットか、taipu なら タイプごとの NG(big NG)→OK(big OK)→研究(src に研究者・年)→term(用語)→sum(まとめ)がそろっているか、
+                 "type": "caps" か、shots が12〜16カットか("style": "felt" の3D版。書き方は 02_departments/creative/parents_reel/blender/FELT_FORMAT.md)、taipu なら タイプごとの NG(big NG)→OK(big OK)→研究(src に研究者・年)→term(用語)→sum(まとめ)がそろっているか、
                  loop_nar が保護者への問いか、set・cam・obj・act の名前が CAPS_FORMAT.md の一覧にあるかを確かめる。
                  「困った」で始まる構成になっていないか(なっていたら推奨として指摘。不合格にはしない)
                - 【2026-12-30 益田さん運用のため緩めた点。これらは不合格の理由にしない(気づいたらコメントで「推奨」として書くだけ)】

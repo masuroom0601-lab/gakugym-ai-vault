@@ -63,8 +63,9 @@ reports_to: 統括担当
   `sa`(△と◯の差)は2本中0本、`tsukurikata`(〜の作り方)は1本中0本なので**休み**。本数が少ないので、数字がたまったら見直す。
 - 平均の視聴は12〜16秒(動画は約47秒)。大事なことは最初の10秒に入れ、全体は30〜40秒に短くする。
 
-動画はすべて **three.js で描く丸っこい3Dキャラ**(`creative/parents_reel/`)。台本(JSON)を書けば機械的に動画になる。
-- **長さは30〜60秒**(2026-12-28 益田さん指示。CAPS navi のリールに合わせる)
+動画は **Blender の3D(羊毛フェルト風)**(`creative/parents_reel/blender/`。書き方は `FELT_FORMAT.md`。2027-01-02 益田さん指示「従来よりも高品質に」)。台本(JSON)を書けば機械的に動画になる。
+前の three.js 版(`render.js`)は、3D の書き出しが失敗した日の予備。
+- **長さは30〜40秒・12〜16カット**(2027-01-02〜。もとは30〜60秒。2026-12-28 益田さん指示。CAPS navi のリールに合わせる)
 - **ナレーションは VOICEVOX の青山龍星(ノーマル)**(2026-12-28 益田さん指示)。場面ごとの声の長さで場面の時間が決まる。
   画面下にナレーションの字幕が出る。動画下とキャプションに「VOICEVOX:青山龍星」のクレジットを必ず入れる(VOICEVOXの利用規約)
 - BGMは入れていない。必要なら投稿時にInstagramで小さめに付ける
@@ -191,7 +192,7 @@ JSONのキー(`/` は改行、`*_hl` は赤くする語。本文に含まれる�
 
 ## 流れ(自動)
 06:40 `parents-daily.yml` が**翌日に投稿する分**の台本を作る(Claude)→ 003は別のClaudeが出典を開いて数字を確かめる(合わなければ status: ng で動画を作らない)
-→ VOICEVOX(Dockerの公式イメージ `voicevox/voicevox_engine:cpu-0.26.2`)で読み上げ → `creative/parents_reel/render.js` で動画を作り `creative/parents_reel/daily/<日付>-00N.mp4` に保存 → mainにコミット
+→ VOICEVOX(Dockerの公式イメージ `voicevox/voicevox_engine:cpu-0.26.2`)で読み上げ → `felt-reel.yml`(静止画を絵の担当AIが見て直す → 8台に分けて3Dを描く)で動画を作り `creative/parents_reel/daily/<日付>-00N.mp4` に保存 → mainにコミット
 
 ## 投稿(2026-12-28 益田さん決定: Instagram API で自動投稿。2026-12-29 から全自動)
 - **2026-12-29 益田さん指示で全自動(`mode: auto`)に切り替え。** 校正に合格し(003は数字の確認 factcheck: ok も)動画ができたものを、承認なしで1日1本投稿する(2027-01-02〜)。factcheck: ng の台本は出さない

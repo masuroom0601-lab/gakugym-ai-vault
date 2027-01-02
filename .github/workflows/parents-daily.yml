@@ -4,7 +4,8 @@ name: parents-daily
 # 2026-12-28追加(益田さん指示): ④保護者向けアカウント(新設・Instagram未作成)のリールを毎日2〜3本作る。
 # 2027-01-02〜 1日1本(益田さん指示): タイプ別(taipu)→ タイプ別 → 数字・LINE・ランキングを順番に。投稿日の前日に作る
 # 台本(Claude)→ 003だけ出典の数字を別のClaudeが確かめる → 校正担当のチェック(proofread-drafts.yml。2026-12-29追加)
-# → 合格(status: review)した台本だけ three.js(creative/parents_reel/render.js)で動画 → main にコミット
+# → 合格(status: review)した台本だけ Blender の3D(felt-reel.yml。羊毛フェルト風)で動画 → main にコミット
+# 2027-01-02 益田さん指示: Blender で従来より高品質に。3D の書き出しが失敗した日だけ、前の three.js 版(render.js)で作って投稿を止めない
 # ルール: 02_departments/parents/department.md
 
 on:
@@ -84,9 +85,16 @@ jobs:
             書き方は 02_departments/creative/parents_reel/CAPS_FORMAT.md(必ず全部読む)。お手本: 02_departments/creative/parents_reel/samples/caps-2026-12-30/parents.json。
             02_departments/creative/review/video_qa_log.md(完成動画チェック担当の記録)の最近20行も読み、指摘された失敗(読み間違い・文字の重なりなど)を今回の台本でくり返さない。
             分析の要点(02_departments/creative/caps_navi_analysis.md):
-            - 1カット=1フレーズ(nar 26文字まで・1行13文字まで・「/」で改行)。カットは14〜22個、全体で35〜50秒(読み上げは1.35倍速。1カット約2〜2.5秒)
+            - 1カット=1フレーズ(nar 26文字まで・1行13文字まで・「/」で改行)。カットは12〜16個、全体で30〜40秒(読み上げは1.35倍速。1カット約2〜2.5秒)
             - カットごとに set(場所)か cam(カメラ)を変える。同じ set は3カットまで続けてよい(その間はカメラを変える)。家族の家(living / kitchen / study / bedroom)だけでなく、
               話に合わせて classroom / juku / gate / station / train / oneroom / cafeteria / plaza / citynight / lecture なども使う
+            【2027-01-02 益田さん指示: 絵は Blender の3D(羊毛フェルト風)】JSON に "style": "felt" と "title_shots": 1 を必ず入れる。
+            書き方は 02_departments/creative/parents_reel/blender/FELT_FORMAT.md(必ず全部読む。CAPS_FORMAT.md と食い違う所はこちらが優先)。
+            お手本: 02_departments/creative/parents_reel/samples/felt-2027-01-02/sample.json。
+            - 平均の視聴は12〜16秒。最初の10秒(1〜4カット目)で、いちばん大事な場面(NG の一言など)まで見せる
+            - 話に出た物は item(手に持つ物)か obj で必ず絵に出す(スマホの話なら "item": {"b": "phone"})
+            - 場所は FELT_FORMAT.md の「作り込んである場所」から選ぶ。数字は obj の bars(棒グラフ)・crowd(10人中何人)も使える
+
             - 「困った」で始めない。「でも」「ところが」「実は」で話を転がす。1カット目は一番意外な一文(前置きなし)
             - 数字は big(上に大きく)で見せ、出どころは src に書く(研究者・年 / 調査名・年度)
             - 最後は自動で1カット目に戻る(ループ)。loop_nar と loop_q は保護者への問い(例: あなたの家は、どのタイプ?)
@@ -96,7 +104,7 @@ jobs:
             - 全カットの半分以上に act(動き)を入れる。部品集にない名前・set・cam・obj は使わない(機械チェックで止まる)
 
             中身の型ごとの流れ(sections は左上の札。番号順に使う):
-            - 【taipu(001・主軸)】タイプ別 NG→OK→研究→用語→まとめ。sections はタイプ2〜3個+「研究では」(navy)。
+            - 【taipu(001・主軸)】タイプ別 NG→OK→研究→用語→まとめ。sections はタイプ2個+「研究では」(navy)。
               各タイプ: 場面を見せるカット(sec)→ NG カット(say にお母さんのNGの一言、big {"v":"NG","c":"red"})→ OK カット(say にOKの一言、big {"v":"OK","c":"green"}、hl を緑)。
               そのあと 研究のカット2〜3個(src に研究者・年。数字は big)→ card で研究の結論を2枚(例: 能力をほめる / 努力をほめる)→ term(〇〇学の用語。yomi も)→ sum(この動画のまとめ。12文字×3行まで)→ 締めの1カット
             - 【sa(△と◯の差)】cast に c を足さず、a=はると、b=ほかの子({"look":"boy","body":"#7aa6e8","label":"△△な子"})にしてよい。sections は場面ごと(朝 / 夜 / 模試の後 など)。
@@ -197,41 +205,23 @@ jobs:
       label: parents
     secrets: inherit
 
-  render:
+  # 合格した台本だけ通し、話数と BGM を決める(1日1本なので台本は1つ)
+  gate:
     needs: [drafts, proof]
     if: always() && needs.drafts.outputs.todo != '' && needs.drafts.result == 'success'
-    outputs:
-      qa_pairs: ${{ steps.qa.outputs.pairs }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    services:
-      # 2026-12-28 益田さん指示: ナレーションは VOICEVOX の青山龍星
-      voicevox:
-        image: voicevox/voicevox_engine:cpu-0.26.2
-        ports:
-          - 50021:50021
+    timeout-minutes: 15
+    outputs:
+      draft: ${{ steps.g.outputs.draft }}
+      out: ${{ steps.g.outputs.out }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install dependencies
-        working-directory: 02_departments/creative/parents_reel
+      - name: Check and number
+        id: g
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
-          npm ci
-          npm i --no-save playwright@1.63.0
-          npx playwright install --with-deps chromium
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
-
-      - name: Render reels
-        run: |
-          D="${{ needs.drafts.outputs.date }}"; MADE=""
+          D="${{ needs.drafts.outputs.date }}"
           for S in ${{ needs.drafts.outputs.todo }}; do
             DRAFT="02_departments/parents/drafts/reel-${D}-${S}.md"
             OUT="02_departments/creative/parents_reel/daily/${D}-${S}.mp4"
@@ -267,6 +257,60 @@ jobs:
           open(p, "w", encoding="utf-8").write(t)
           print("話数:", n)
           PY
+            git config user.name "gakugym-ai-bot"; git config user.email "bot@example.com"
+            git add "$DRAFT" 02_departments/parents/episode.json
+            git diff --cached --quiet || git commit -q -m "parents reel ${D}-${S}: 話数とBGM"
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+            echo "draft=$DRAFT" >> "$GITHUB_OUTPUT"; echo "out=$OUT" >> "$GITHUB_OUTPUT"; break
+          done
+
+  # Blender の3D(羊毛フェルト風)で動画にする
+  felt:
+    needs: gate
+    if: always() && needs.gate.outputs.draft != ''
+    uses: ./.github/workflows/felt-reel.yml
+    with:
+      draft: ${{ needs.gate.outputs.draft }}
+      out: ${{ needs.gate.outputs.out }}
+    secrets: inherit
+
+  # 予備: 3D の書き出しが失敗した日だけ、前の three.js 版で作る
+  render:
+    needs: [gate, felt]
+    if: always() && needs.gate.outputs.draft != '' && needs.felt.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      # 2026-12-28 益田さん指示: ナレーションは VOICEVOX の青山龍星
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        working-directory: 02_departments/creative/parents_reel
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+          npm ci
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 3; done
+
+      - name: Render reels
+        run: |
+          MADE=""
+          for DRAFT in "${{ needs.gate.outputs.draft }}"; do
+            OUT="${{ needs.gate.outputs.out }}"; S=$(basename "$OUT" .mp4)
+            [ -f "$DRAFT" ] || { echo "$S: 台本なし(スキップ)"; continue; }
             node 02_departments/creative/parents_reel/render.js "$DRAFT" "$OUT" || { echo "$S: 描画に失敗"; continue; }
             DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"); SIZE=$(stat -c %s "$OUT")
             echo "$S duration=$DUR size=$SIZE"
@@ -286,24 +330,16 @@ jobs:
           git config user.name "gakugym-ai-bot"
           git config user.email "bot@example.com"
           git add 02_departments/parents/drafts/ 02_departments/creative/parents_reel/daily/ 02_departments/parents/episode.json
-          git commit -m "parents reels ${D}:${MADE}" || { echo "コミットするものなし"; exit 0; }
+          git commit -m "parents reels(予備の three.js 版):${MADE}" || { echo "コミットするものなし"; exit 0; }
           git pull --rebase origin main
           git push origin HEAD:main
-      - name: Pairs for video check
-        id: qa
-        if: always()
-        run: |
-          git pull -q origin main || true
-          D="${{ needs.drafts.outputs.date }}"; P=""
-          for S in ${{ needs.drafts.outputs.todo }}; do V="02_departments/creative/parents_reel/daily/${D}-${S}.mp4"; [ -f "$V" ] && P="$P 02_departments/parents/drafts/reel-${D}-${S}.md=$V"; done
-          echo "pairs=$P" >> "$GITHUB_OUTPUT"
 
   # 2026-12-30: 動画制作事業部の完成動画チェック担当(02_departments/creative/review/department.md)
   qa:
-    needs: [render]
-    if: always() && needs.render.outputs.qa_pairs != ''
+    needs: [gate, felt, render]
+    if: always() && (needs.felt.result == 'success' || needs.render.result == 'success')
     uses: ./.github/workflows/video-qa.yml
     with:
-      pairs: ${{ needs.render.outputs.qa_pairs }}
+      pairs: ${{ needs.gate.outputs.draft }}=${{ needs.gate.outputs.out }}
       label: parents-daily
     secrets: inherit
