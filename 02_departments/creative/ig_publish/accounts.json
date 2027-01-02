@@ -23,7 +23,8 @@
           "type": "reel"
         }
       ],
-      "max_per_day": 2,
+      "max_per_day": 1,
+      "not_before": "11:00",
       "story": false,
       "comment": true,
       "comment_default": {

@@ -351,6 +351,9 @@ def main():
     if posted_today >= a.get('max_per_day', 3) and not dry:
         print(f'{a["label"]}: 今日はもう {posted_today} 本投稿したので終わり')
         return
+    if a.get('not_before') and not dry and now.strftime('%H:%M') < a['not_before']:   # 2027-01-02: 1日1本のアカウントが、夜中の回で先に出てしまわないように
+        print(f'{a["label"]}: {a["not_before"]} より前なので、今回は投稿しません')
+        return
     if not cands:
         print(f'{a["label"]}: 投稿するものがありません(mode={a.get("mode")}, start_date={a.get("start_date")})')
         return

@@ -2,7 +2,7 @@ name: parents-daily
 
 # 2026-12-30 益田さん指示: 台本は全部 CAPS navi 式の caps 型(creative/parents_reel/CAPS_FORMAT.md)。中身の型は frontmatter の reel_type
 # 2026-12-28追加(益田さん指示): ④保護者向けアカウント(新設・Instagram未作成)のリールを毎日2〜3本作る。
-# 2026-12-29〜 1日2本: 001(毎日)+ 002 と 003 を1日おきに交互(2026-12-29 起点で偶数日が003)
+# 2027-01-02〜 1日1本(益田さん指示): タイプ別(taipu)→ タイプ別 → 数字・LINE・ランキングを順番に。投稿日の前日に作る
 # 台本(Claude)→ 003だけ出典の数字を別のClaudeが確かめる → 校正担当のチェック(proofread-drafts.yml。2026-12-29追加)
 # → 合格(status: review)した台本だけ three.js(creative/parents_reel/render.js)で動画 → main にコミット
 # ルール: 02_departments/parents/department.md
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: '対象日(YYYY-MM-DD)。空なら今日(JST)'
+        description: '対象日(YYYY-MM-DD)。投稿する日。空なら明日(JST)'
         required: false
 
 env:
@@ -43,11 +43,13 @@ jobs:
       - name: Decide target
         id: t
         run: |
+          # 2027-01-02 益田さん指示: 1日1本。対象日は投稿する日で、前日に作る(作るのが遅れても昼の投稿に間に合う)
           D="${{ github.event.inputs.date }}"
-          [ -z "$D" ] && D=$(date +%F)
-          N=$(python3 -c "import datetime as d;print(1 if (d.date.fromisoformat('$D')-d.date(2026,12,29)).days%2==0 else 0)")
-          # 2026-12-29 益田さん指示: 1日2本に。001 は毎日、もう1本は 002(偶数日以外)と 003(1日おき)を交互
-          SLOTS="001 002"; [ "$N" = 1 ] && SLOTS="001 003"
+          [ -z "$D" ] && D=$(date -d tomorrow +%F)
+          # 型: 1,000回を超えたのは taipu(4本中3本)と number(1本中1本)。sa(2本中0本)と tsukurikata(1本中0本)は休み。
+          # 2027-01-04 を起点に taipu → taipu → number / line / ranking を順番に
+          PLAN=$(python3 -c "import datetime as d;k=(d.date.fromisoformat('$D')-d.date(2027,1,4)).days;print('001=taipu' if k%3<2 else ['003=number','002=line','003=ranking'][(k//3)%3])")
+          SLOTS="${PLAN%%=*}"
           TODO=""
           for S in $SLOTS; do
             [ -f "02_departments/creative/parents_reel/daily/${D}-${S}.mp4" ] || TODO="$TODO $S"
@@ -60,9 +62,6 @@ jobs:
           echo "has_number=$(echo " $TODO " | grep -Eq ' (001|002|003) ' && echo true || echo false)" >> "$GITHUB_OUTPUT"   # 001(研究の解説)と003(数字)は出典の確認をする
           F=""; for S in $TODO; do F="$F 02_departments/parents/drafts/reel-${D}-${S}.md"; done
           echo "files=$F" >> "$GITHUB_OUTPUT"
-          # 2026-12-28 益田さん指示(CAPS navi で伸びた型): 001=〇〇別あるある(毎日)、002=△と◯の差→〜の作り方→言いがち→言い換え を日替わり、
-          # 003=ランキングと数字で見る受験を交互(1日おき)
-          PLAN=$(python3 -c "import datetime as d;k=(d.date.fromisoformat('$D')-d.date(2026,12,29)).days;print('001=taipu '+('003='+['ranking','number'][(k//2)%2] if k%2==0 else '002='+['sa','tsukurikata','line'][(k//2)%3]))")
           echo "plan=$PLAN" >> "$GITHUB_OUTPUT"; echo "型の割り当て: $PLAN"
           echo "対象日=$D 作る動画=[$TODO] 台本が必要=[$NEED_DRAFT]"
 
@@ -77,8 +76,8 @@ jobs:
             --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch,Bash(ls *),Bash(git *)"
           prompt: |
             あなたは「学ジム」の④保護者向けアカウント(大学受験生の保護者向け。Instagramは準備中)のリール台本担当AIです。
-            今日(${{ steps.t.outputs.date }})の台本を、次の番号の分だけ作ってください:${{ steps.t.outputs.need_draft }}
-            今日の番号ごとの中身の型(reel_type): ${{ steps.t.outputs.plan }}
+            ${{ steps.t.outputs.date }}(投稿する日。作るのは前日)の台本を、次の番号の分だけ作ってください:${{ steps.t.outputs.need_draft }}
+            番号ごとの中身の型(reel_type): ${{ steps.t.outputs.plan }}
 
             【2026-12-30 益田さん指示: 台本は全部 CAPS navi 式の「caps 型」で書く】
             JSON の "type" は必ず "caps"。中身の型(taipu / sa / tsukurikata / line / ranking / number)は frontmatter の reel_type に書く。
