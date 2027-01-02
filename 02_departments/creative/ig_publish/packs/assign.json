@@ -7,30 +7,35 @@
    "slots": {
     "2027-01-01": "02_departments/sougou/drafts/reel7-2026-12-30-001.md",
     "2027-01-02": "02_departments/sougou/drafts/reel7-2026-12-31-001.md",
-    "2027-01-03": "02_departments/sougou/drafts/reel7-2027-01-01-001.md"
+    "2027-01-03": "02_departments/sougou/drafts/reel7-2027-01-01-001.md",
+    "2027-01-04": "02_departments/sougou/drafts/reel7-2027-01-02-001.md"
    },
-   "next_unassigned": "2027-01-04",
+   "next_unassigned": "2027-01-05",
    "tiktok_sent": {}
   },
   "sumaho": {
    "start": "2027-01-07",
    "cutoff": "2026-12-30",
    "slots": {
-    "2027-01-07": "02_departments/sumaho_habit/drafts/task-2027-01-01-sumaho-001.md"
+    "2027-01-07": "02_departments/sumaho_habit/drafts/task-2027-01-01-sumaho-001.md",
+    "2027-01-08": "02_departments/creative/ranking/captions/2027-01-02-seikei-general.md",
+    "2027-01-09": "02_departments/sumaho_habit/kenkyu/kenkyu-2026-12-31-001.md"
    },
-   "next_unassigned": "2027-01-08",
+   "next_unassigned": "2027-01-10",
    "tiktok_sent": {
     "2026-12-29": "v_inbox_file~v2.7724585225141127169",
     "2026-12-30": "v_inbox_file~v2.7725088637284616213",
     "2026-12-31": "v_inbox_file~v2.7725173886261954578",
-    "2027-01-01": "v_inbox_file~v2.7725551999793547285"
+    "2027-01-01": "v_inbox_file~v2.7725551999793547285",
+    "2027-01-02": "v_inbox_file~v2.7725922266172868660"
    },
    "tiktok_start": "2026-12-30",
    "tiktok_early": {
     "2026-12-29": "02_departments/sumaho_habit/drafts/task-2026-12-29-sumaho-001.md",
     "2026-12-30": "02_departments/creative/ranking/captions/2026-12-27-ritsumei-general.md",
     "2026-12-31": "02_departments/sumaho_habit/drafts/task-2026-12-27-sumaho-001.md",
-    "2027-01-01": "02_departments/sumaho_habit/drafts/task-2026-12-25-sumaho-001.md"
+    "2027-01-01": "02_departments/sumaho_habit/drafts/task-2026-12-25-sumaho-001.md",
+    "2027-01-02": "02_departments/creative/ranking/captions/2026-12-23-doshisha-general.md"
    }
   }
  }

@@ -14,5 +14,13 @@
   "comment": "この語呂、覚えられた?「覚えた」とコメントしてね👇",
   "comment_id": "18123517340036669",
   "story_media_id": "17931324444204185"
+ },
+ "02_departments/x_threads/drafts/task-2027-01-01-vocab-001.md": {
+  "posted_at": "2027-01-02T07:53:36+09:00",
+  "ig_media_id": "18111823142374723",
+  "video": "02_departments/creative/vocab_reel/daily/vocab-2027-01-01.mp4",
+  "comment": "いちばん難しかった単語はどれ?👇",
+  "comment_id": "18130435439297514",
+  "story_error": "Instagram API エラー 400: {\"error\":{\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"AjwkNml7B2ZBp92OyifxHFC\"}}"
  }
 }
